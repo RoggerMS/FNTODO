@@ -1,6 +1,14 @@
 // Flip Nuclear · rig local. Unidades en metros, +Y arriba, +Z delante.
 // Se anima por muestreo absoluto para permitir cortes o rebobinado sin simulación previa.
 import * as T from 'three'
+import {features} from './costume.js'
+
+// Perfil reutilizable. El editor y el reparto usan exactamente este diseño.
+export const liraDesign={
+  lira:true,horns:false,ears:true,feminine:true,styleHair:'elf',outfit:'skirt',
+  gait:'graceful',skin:'#ffbd8d',cape:'#127058',tunic:'#fff0cc',hair:'#c54a24',
+  freckles:true,iris:'#04966d',cheeks:.72,browArch:1.18,smile:.79,lashes:1.04
+}
 const {cos,sin,sqrt,min,max,abs,PI}=Math,tau=PI*2, v=(...p)=>new T.Vector3(...p)
 const clamp=x=>min(1,max(0,x)), ease=x=>(x=clamp(x),x*x*(3-2*x)), mix=(a,b,x)=>a+(b-a)*x
 const DOWN=v(0,-1,0),UP=v(0,1,0)
@@ -61,9 +69,9 @@ function arc(g,m,pts,r){
   return part(g,new T.TubeGeometry(new T.CatmullRomCurve3(pts),16,r,6),m)
 }
 // Cada cara usa coordenadas proyectadas sobre la esfera, no un plano orientado a cámara.
-function faceMaterial(){
+function faceMaterial(resolution=512){
   const canvas=document.createElement('canvas')
-  canvas.width=canvas.height=512
+  canvas.width=canvas.height=resolution
   const tex=new T.CanvasTexture(canvas)
   tex.colorSpace=T.SRGBColorSpace;tex.generateMipmaps=false;tex.minFilter=T.LinearFilter
   const m=mat('#ffffff',0)
@@ -78,16 +86,22 @@ const moods={
   shy:[1,-.65,.8,.67,0,.1],worried:[1,-.74,.87,-.48,.13,.04],
   suspicious:[-8,.4,.66,0,0,-.06],tired:[-8,-.6,.48,-.24,.17,-.12],
   pain:[-8,-.8,.12,-.68,.35,.18],determined:[-9,.86,.95,.16,0,-.03],
-  evil:[-5,.95,.82,1,.3,-.1]
+  evil:[-5,.95,.82,1,.3,-.1],
+  playful:[5,.18,.92,1,.09,.064],curious:[8,-.2,1.09,.43,.1,-.115]
 }
 function paint(m,t,s,skin,sleep){
   const c=m.map.image.getContext('2d'),name=s.emotion,a=moods[name]||moods.neutral
   const phase=(t+1.7)%4.1,blink=max(sleep,s.blink??(phase<.175?sin(PI*phase/.175):0))
   const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=s.talk?.055+(.6+.32*a[4])*abs(sin(t*12.5)*cos(t*6.2)):max(a[4],s.mouth||0)
-  const key=[name,opening,mouth,s.gazeX,s.gazeY,s.brows,s.pupil,skin,s.glow,s.scrunch].join('|')
+  const opt=m.userData.features||{},feminine=opt.feminine
+  const lift=s.browLift??(name==='playful'?.69:name==='curious'?.38:0)
+  const res=m.map.image.width/512
+  // En los figurantes el iris se cuantiza al píxel del mapa reducido.
+  const gaze=x=>res<1?Math.round((x||0)*10):(x||0)
+  const key=[name,opening,mouth,gaze(s.gazeX),gaze(s.gazeY),s.brows,s.pupil,skin,s.glow,s.scrunch,lift].join('|')
   if(m.userData.key===key)return
   m.userData.key=key
-  c.setTransform(1,0,0,1,256,256);c.fillStyle=skin;c.fillRect(-256,-256,512,512)
+  c.setTransform(res,0,0,res,256*res,256*res);c.fillStyle=skin;c.fillRect(-256,-256,512,512)
   const dark='#24122e'
   function ellipse(x,y,w,h,color){c.beginPath();c.ellipse(x,y,w,h,0,0,tau);c.fillStyle=color;c.fill()}
   function line(x,y,X,Y,u,d,w=14){
@@ -96,14 +110,48 @@ function paint(m,t,s,skin,sleep){
   }
   for(const i of [-1,1]){
     const x=i*94+23*(s.gazeX||0),y=18-23*(s.gazeY||0)
-    const by=-65-a[0]-21*(s.brows||0)+(name==='confused'?i*19:0)
+    const by=-65-a[0]-21*(s.brows||0)+(name==='confused'?i*19:0)-(i>0?lift*24:0)
     const b=a[1]*22
-    line(i*41,by+b,i*92,by-29,i*142,by-b+3,18)
+    if(feminine){
+      c.beginPath()
+      c.moveTo(i*51,by+b)
+      c.quadraticCurveTo(i*101,by-35*(opt.browArch??.94),i*143,by-b-2)
+      c.quadraticCurveTo(i*104,by-15*(opt.browArch??.94),i*53,by+b+12)
+      c.fillStyle=opt.lira?'#7f2720':'#432332'
+      c.fill()
+    }else line(i*41,by+b,i*92,by-29,i*142,by-b+3,18)
     const blush=c.createRadialGradient(i*149,73,0,i*149,73,53)
     blush.addColorStop(0,name==='shy'?'#f34061da':'#fc684388');blush.addColorStop(1,'#ff602300')
     ellipse(i*149,73,53,53,blush)
+    if(opt.freckles){
+      for(const [u,h,r] of [[68,70,3],[90,82,3.4],[110,64,3.9],[129,77,4.1],[109,89,2.2],[153,63,2.7],[46,65,2.3]])
+        ellipse(i*u,h+3*sin(u*i),r,r*.91,'#9c41289f')
+    }
     if(opening<.13)line(i*49,19,i*97,name==='pain'?53:-6,i*138,18,12)
-    else{
+    else if(feminine||opt.iris){
+      const w=(opt.eyeWidth??39)*(s.pupil??1),h=(opt.eyeHeight??50)*opening
+      const left=i*92,top=18-h
+      // El párpado queda fijo al rostro. La pupila recorre el iris sin salir de él.
+      const gx=left+10*(s.gazeX||0),gy=18-10*(s.gazeY||0)*opening
+      c.save()
+      ellipse(left,18,w+3,h+3,dark)
+      ellipse(left,18,w-1,h-1,'#ffeada')
+      c.clip()
+      const rim=c.createLinearGradient(0,top,0,top+h*2)
+      rim.addColorStop(.08,'#22172d');rim.addColorStop(.58,opt.iris||'#854322')
+      rim.addColorStop(.96,opt.lira?'#7df5a3':'#f0b664')
+      ellipse(gx,gy,w*.87,h*1.04,rim)
+      ellipse(gx,gy-h*.135,w*.51,h*.78,'#1c142a')
+      ellipse(gx-w*.31,gy-h*.36,w*.273,h*.215,'#fffdf1')
+      ellipse(gx+w*.34,gy+h*.42,w*.123,h*.11,'#fff6de')
+      c.restore()
+      line(i*(92-w),top+h*.56,i*88,top-h*.45,i*(92+w+6),top+h*.26,9.5)
+      const lash=opt.lashes??(feminine?1:0)
+      if(lash){
+        line(i*(92+w-5),top+h*.25,i*(92+w+9),top+h*.31,i*(92+w+19*lash),top+h*.035,7)
+        line(i*(92+w-14),top+h*.10,i*(92+w-1),top+h*.11,i*(92+w+6*lash),top-h*.118,6)
+      }
+    }else{
       const w=35*(s.pupil??1),h=48*opening
       ellipse(x,y,w,h,dark)
       if(s.glow){c.shadowColor='#fe2bfb';c.shadowBlur=30;ellipse(x,y,w*.77,h*.77,'#ff78fe');c.shadowBlur=0}
@@ -129,16 +177,35 @@ function paint(m,t,s,skin,sleep){
       ellipse(0,115,w,h,dark)
       ellipse(0,115+h*.52,w*.63,h*.35,'#ff8387')
     }
-  }else line(-34,113,0,113+a[3]*33,34,113-(name==='evil'?12:0),11)
+  }else{
+    const width=opt.smile??1
+    line(-34*width,113,0,113+a[3]*33,34*width,113-(name==='evil'||name==='playful'?12:0),feminine?8:11)
+  }
   m.map.needsUpdate=true
 }
 function makeHead(a){
   a.locks=[]
   const p=a.head,c=a.c,g=a.hood=group(p),f=a.bare=group(p)
-  const geo=new T.SphereGeometry(.348,64,40)
+  const opt=a.options,featured=opt.feminine||opt.styleHair||opt.outfit
+  const geo=new T.SphereGeometry(.348,featured&&!opt.lira?32:64,featured&&!opt.lira?20:40)
   const {position,uv}=geo.attributes
   for(let k=0;k<position.count;k++)uv.setXY(k,.5+position.getX(k)/.696,.5+position.getY(k)/.696)
-  part(p,geo,a.face=faceMaterial())
+  if(featured){
+    const cheek=opt.cheeks??(opt.feminine?.64:.06)
+    for(let k=0;k<position.count;k++){
+      const y=position.getY(k),chin=ease(-y/.326)
+      position.setX(k,position.getX(k)*(1-.193*chin*cheek))
+      position.setY(k,y*(1-.067*chin*cheek))
+      position.setZ(k,position.getZ(k)*(1-.123*chin*cheek))
+    }
+    geo.computeVertexNormals()
+  }
+  const face=part(p,geo,a.face=faceMaterial(featured&&!opt.lira?256:512))
+  if(featured){
+    a.face.userData.features=opt
+    part(face,geo,ink).scale.setScalar(1.014)
+    return
+  }
   oval(p,ink,0,0,0,.353)
   // Capucha abierta y forro. Los pliegues y el ribete siguen el volumen del cráneo.
   fabric(g,c.cape,56,28,(u,q)=>{
@@ -310,6 +377,15 @@ function makeSide(a,i){
   oval(foot,c.boot,0,-.021,.043,.092,.065,.139,.005)
   oval(foot,c.dark,0,-.065,.044,.094,.024,.141,.003)
   oval(foot,c.boot,0,.003,0,.081,.086,.09)
+  if(a.dressed){
+    oval(shoulder,c.tunic,0,-.102,0,.092,.159,.094,.004)
+    tube(shoulder,c.cape,-.19,.088,.074,.054)
+    tube(shoulder,c.gold,-.206,.081,.078,.011)
+    oval(elbow,c.tunic,0,-.083,0,.07,.148,.071,.004)
+    tube(elbow,c.leather,-.159,.071,.059,.068)
+    tube(elbow,c.gold,-.17,.067,.063,.012)
+    return {i,hip,knee,foot,shoulder,elbow,hand,...makeHand(a,i,elbow,hand)}
+  }
   oval(shoulder,c.cape,0,-.116,0,.084,.195,.084,.005)
   oval(elbow,c.cape,0,-.093,0,.069,.155,.068,.004)
   tube(elbow,c.trim,-.144,.076,.073,.052)
@@ -455,7 +531,7 @@ function animateArm(a,d,b,s,t){
   const point=clamp((R?s.pointR:s.pointL)??aimAt?.[3]??(aimAt||R&&pose==='point'?1:0))
   const pinch=clamp((R?s.pinchR:s.pinchL)??0)
   const pickup=take&&!dest
-  const gem=R?clamp(s.gemGrip??(holding||pickup?1:0)):0
+  const gem=R?clamp(s.gemGrip??(holding||pickup?1:0)):clamp(s.gemGripL??0)
   let bend=s.curl??curl
   if(R){
     // El centro del objeto descansa sobre la palma. Al levantarlo del suelo,
@@ -531,6 +607,8 @@ function makeMagic(a){
 export class Actor{
   static speed={walk:1.12,run:2.8,slow:.68,fear:.58,back:-.74}
   constructor(options={}){
+    this.dressed=!!(options.feminine||options.styleHair||options.outfit)
+    if(this.dressed)options={horns:false,...options}
     this.options=options
     this.root=group()
     this.pelvis=group(this.root)
@@ -550,11 +628,12 @@ export class Actor{
       c[name].side=T.DoubleSide
     }
     this.palette=palette
-    makeSuit(this)
+    if(!this.dressed)makeSuit(this)
     makeHead(this)
     this.gloved=options.horns!==false
     this.right=makeSide(this,-1)
     this.left=makeSide(this,1)
+    if(this.dressed)this.style=features(this,{mat,part,oval,group,tube,halo,arc,ink,edge})
     this.grip=group(this.right.hand)
     this.sword=makeSword(group(this.right.hand,0,.019,.054),this.c)
     makeMagic(this)
@@ -614,12 +693,15 @@ export class Actor{
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
       (s.headRoll||0)+(moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
-    this.pocket.visible=!!s.storyPocket
-    this.pocketGlow.material.opacity=s.pulse||0
-    this.pocketGlow.visible=!!s.pulse
+    if(!this.dressed){
+      this.pocket.visible=!!s.storyPocket
+      this.pocketGlow.material.opacity=s.pulse||0
+      this.pocketGlow.visible=!!s.pulse
+      this.fold.visible=s.hood===false
+    }
     this.head.visible=!s.first
-    this.fold.visible=s.hood===false
-    this.hood.visible=!this.fold.visible;this.bare.visible=this.fold.visible
+    this.hood.visible=!this.dressed&&!this.fold.visible
+    this.bare.visible=!this.hood.visible
     for(const key of ['cape','skin','hair','tunic']){
       const m=this.c[key]
       m.color.set(s[key]||this.palette[key])
@@ -644,7 +726,8 @@ export class Actor{
       animateArm(this,d,b,s,t)
     }
     for(const lock of this.locks)lock.rotation.x=s.hairLag||0
-    animateCloth(this,b,t,s)
+    if(this.style)this.style(b,t,s)
+    else animateCloth(this,b,t,s)
     return this
   }
 }

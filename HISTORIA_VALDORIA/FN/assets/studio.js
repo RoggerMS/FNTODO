@@ -16,9 +16,9 @@ const icons={
 }
 export function icon(name){return '<svg viewBox="0 0 24 24" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>'}
 const labels={
- pose:{idle:'En reposo',look:'Mirar alrededor',lie:'Acostarse',wake:'Despertar',sit:'Sentarse',kneel:'Arrodillarse',crouch:'Agacharse',walk:'Caminar',slow:'Paso lento',fear:'Con miedo',back:'Retroceder',run:'Correr',jump:'Saltar',hands:'Mirar las manos',pickup:'Recoger objeto',putdown:'Dejar objeto',wave:'Saludar',point:'Señalar',guard:'En guardia',attack:'Ataque',slash:'Tajo',thrust:'Estocada',hit:'Recibir golpe',cast:'Conjurar'},
- emotion:{neutral:'Neutral',happy:'Feliz',sad:'Triste',angry:'Enojo',surprised:'Sorpresa',confused:'Confusión',scared:'Miedo',shy:'Vergüenza',worried:'Preocupación',suspicious:'Desconfianza',tired:'Cansancio',pain:'Dolor',determined:'Decisión',evil:'Sonrisa malvada'},
- role:{traveler:'Viajero',elf:'Exploradora elfa',squire:'Escudero humano'},
+ pose:{idle:'En reposo',bow:'Reverencia',listen:'Escuchar',expect:'Manos en la cintura',conjure:'Gesto sonoro',look:'Mirar alrededor',lie:'Acostarse',wake:'Despertar',sit:'Sentarse',kneel:'Arrodillarse',crouch:'Agacharse',walk:'Caminar',slow:'Paso lento',fear:'Con miedo',back:'Retroceder',run:'Correr',jump:'Saltar',hands:'Mirar las manos',pickup:'Recoger objeto',putdown:'Dejar objeto',wave:'Saludar',point:'Señalar',guard:'En guardia',attack:'Ataque',slash:'Tajo',thrust:'Estocada',hit:'Recibir golpe',cast:'Conjurar'},
+ emotion:{neutral:'Neutral',playful:'Pícara',curious:'Curiosidad',happy:'Feliz',sad:'Triste',angry:'Enojo',surprised:'Sorpresa',confused:'Confusión',scared:'Miedo',shy:'Vergüenza',worried:'Preocupación',suspicious:'Desconfianza',tired:'Cansancio',pain:'Dolor',determined:'Decisión',evil:'Sonrisa malvada'},
+ role:{traveler:'Viajero',lira:'Lira · elfa de los Juglares',elf:'Exploradora elfa',squire:'Escudero humano'},
  power:{aether:'Éter',fire:'Bola de fuego',shield:'Escudo'},
  item:{gem:'Cristal',orb:'Orbe',fruit:'Manzana',none:'Ninguno'},
  place:{alley:'Callejón',city:'Valdoria',palace:'Castillo'},
