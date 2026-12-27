@@ -156,7 +156,7 @@ Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae 
 
 **NARRADOR**<br>Todavía estás intentando encontrarle una explicación razonable a todo esto. Una broma, un secuestro o, con algo de suerte, un sueño bastante extraño.
 
-*La cámara gana altura sobre su hombro. Se abre el mercado de Valdoria con sus toldos y torres.*
+*La cámara gana altura sobre su hombro. Cruza un carro por la calzada. La gente va por el borde del mercado, entre los toldos y las ruedas.*
 
 *Contraplano de asombro y pausa para asimilar lo que ve.*
 
@@ -164,7 +164,7 @@ Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae 
 
 **PENSAMIENTO**<br>¿Dónde demonios estoy?
 
-*Subjetiva del cargador con cajas, la elfa y su luz. La mirada asciende a las torres.*
+*Tras el carro, el cargador con cajas se cruza con la elfa. Desde los ojos del viajero seguimos su luz hasta las torres.*
 
 *Se pregunta si es una feria. Avanza un paso mirando arriba, sin comprobar la calzada.*
 
@@ -448,7 +448,7 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 
 Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del toldo y confía en Teo.
 
-*Milo señala el cabo. El viajero alterna la mirada entre el vendedor y la cuerda.*
+*La cámara retrocede desde Milo hasta el cabo que señala. El viajero alterna la mirada entre el vendedor y la cuerda.*
 
 **MILO**<br>Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.
 
@@ -692,7 +692,7 @@ La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce 
 
 **TEO**<br>Claro. Vamos.
 
-*Tres golpes de madera. Por continuidad de movimiento, corte al acceso de la plazuela.*
+*Tres golpes de madera. La cámara sigue unas golondrinas sobre los tejados y baja hasta los amigos en la calle de la plazuela.*
 
 **LIRA**<br>¡Se busca actor! ¡Dos cobres por diez minutos!
 

@@ -3,7 +3,7 @@ import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
 import {stage} from './sequence.js'
 import * as T from 'three'
 import {Performer} from './choreography.js'
-import {CameraTrack,duration,timecode} from './director.js'
+import {CameraTrack,duration,timecode,bridge} from './director.js'
 import {Powers} from './powers.js'
 import {Actor} from './actor.js'
 import {Prop,World} from './world.js'
@@ -209,6 +209,7 @@ function paint(now=performance.now()){
  if(opening){f.chapter=0;f.part=0;f.shot=1;f.line=null}
  extras.forEach(cb=>cb(t,frame))
  if(override)override(t,frame)
+ bridge(camera,world.sky,f,film)
  world.sky.position.copy(camera.position)
  renderer.render(world.scene,camera)
  el('loading').hidden=true
@@ -350,7 +351,6 @@ function present(film,f){
  const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
  el('frame').classList.toggle('manga',manga)
  canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
- canvas.style.opacity=film&&!opening&&t<.48?.12+.88*t/.48:1
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height

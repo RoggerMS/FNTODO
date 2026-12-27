@@ -15,7 +15,7 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. El último corte elide el trayecto hasta la calle de los Juglares y mantiene la marcha. La voz de Lira llega desde fuera de campo.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo.
 
 ### Lectura de la tabla
 
@@ -122,11 +122,11 @@ Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae 
 | 02:41,52–02:48,43 | Pensamiento | Perfecto. Seguro que alguien puede decirme dónde estoy. Y, con suerte, prestarme un teléfono. |
 | 02:48,69–02:58,02 | C031 | Travelling de espalda. Pasa junto a una caja rota y se recoge la capa para esquivar el charco. La luz crece. |
 | 02:50,55–03:01,67 | Narrador | Todavía estás intentando encontrarle una explicación razonable a todo esto. Una broma, un secuestro o, con algo de suerte, un sueño bastante extraño. |
-| 02:58,02–03:02,69 | C032 | La cámara gana altura sobre su hombro. Se abre el mercado de Valdoria con sus toldos y torres. |
+| 02:58,02–03:02,69 | C032 | La cámara gana altura sobre su hombro. Cruza un carro por la calzada. La gente va por el borde del mercado, entre los toldos y las ruedas. |
 | 03:02,69–03:08,66 | C033 | Contraplano de asombro y pausa para asimilar lo que ve. |
 | 03:02,80–03:03,99 | Protagonista | ¿Qué…? |
 | 03:06,18–03:08,50 | Pensamiento | ¿Dónde demonios estoy? |
-| 03:08,66–03:14,80 | C034 | Subjetiva del cargador con cajas, la elfa y su luz. La mirada asciende a las torres. |
+| 03:08,66–03:14,80 | C034 | Tras el carro, el cargador con cajas se cruza con la elfa. Desde los ojos del viajero seguimos su luz hasta las torres. |
 | 03:14,80–03:20,80 | C035 | Se pregunta si es una feria. Avanza un paso mirando arriba, sin comprobar la calzada. |
 | 03:15,09–03:19,14 | Pensamiento | ¿Esto es algún tipo de evento medieval o qué? |
 
@@ -321,7 +321,7 @@ Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del tol
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 08:02,80–08:10,50 | C091 | Milo señala el cabo. El viajero alterna la mirada entre el vendedor y la cuerda. |
+| 08:02,80–08:10,50 | C091 | La cámara retrocede desde Milo hasta el cabo que señala. El viajero alterna la mirada entre el vendedor y la cuerda. |
 | 08:03,35–08:10,05 | Milo | Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso. |
 | 08:10,50–08:16,15 | C092 | Plano corto de la sonrisa. Antes de aceptar, examina el racimo azul. |
 | 08:11,15–08:14,23 | Pensamiento | ¿Un pan con queso por sostener una cuerda? |
@@ -478,7 +478,7 @@ La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce 
 | 12:25,52–12:32,80 | C138 | Los dos se ponen de acuerdo, se levantan y echan a andar. |
 | 12:25,66–12:26,83 | Protagonista | ¿Me llevas? |
 | 12:27,30–12:28,45 | Teo | Claro. Vamos. |
-| 12:32,80–12:37,65 | C139 | Tres golpes de madera. Por continuidad de movimiento, corte al acceso de la plazuela. |
+| 12:32,80–12:37,65 | C139 | Tres golpes de madera. La cámara sigue unas golondrinas sobre los tejados y baja hasta los amigos en la calle de la plazuela. |
 | 12:34,29–12:37,48 | Lira | ¡Se busca actor! ¡Dos cobres por diez minutos! |
 | 12:37,65–12:44,35 | C140 | Viaje de cámara por delante de los amigos. Teo reconoce a Lira. |
 | 12:37,85–12:40,12 | Otra voz | ¿Y qué le pasó al de ayer? |

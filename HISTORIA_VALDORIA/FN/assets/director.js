@@ -109,3 +109,69 @@ export class CameraTrack{
   if(q)q.apply(ease(q.start,q.start+q.seconds,t))
  }
 }
+
+// Se rueda la elipsis mirando al mismo trozo de cielo desde las dos calles.
+// Tanto la trayectoria de las aves como la cámara se calculan al rebobinar.
+function swallows(parent){
+ const flock=new T.Group()
+ const dark=new T.MeshBasicMaterial({color:0x313051,side:T.DoubleSide})
+ const plumes=new T.BufferGeometry()
+ plumes.setAttribute('position',new T.Float32BufferAttribute([
+  .19,0,0, .12,.05,.36, -.18,.021,.13,
+  -.18,.021,.13, .12,.05,.36, -.22,-.02,.77,
+  -.22,-.02,.77, -.13,.018,.26, -.21,.01,.11,
+  -.12,0,.02, -.56,.035,.19, -.29,0,0
+ ],3))
+ const body=new T.SphereGeometry(1,10,7)
+ for(let i=0;i<4;i++){
+  const bird=new T.Group(),breast=new T.Mesh(body,dark)
+  breast.scale.set(.31,.067,.09)
+  bird.add(breast)
+  for(const side of [-1,1]){
+   const wing=new T.Mesh(plumes,dark)
+   wing.scale.z=side
+   bird.add(wing)
+  }
+  flock.add(bird)
+ }
+ parent.add(flock)
+ return flock
+}
+
+export function bridge(camera,sky,frame,film){
+ const {scene:n,sceneTime:t}=frame
+ const dt=n===5?t-scenes[5][0]+scenes[4][0]:n===6?t:n===16?t-63:Infinity
+ const span=dt<0?1.55:1.24
+ const pass=film&&Math.abs(dt)<span
+ if(sky.userData.flock)sky.userData.flock.visible=pass
+ if(!film)return
+ let amount=0
+ if(pass){
+  const flock=sky.userData.flock??=swallows(sky)
+  const sign=n===16?-1:1
+  flock.children.forEach((bird,i)=>{
+   const u=dt-.16*i,side=i%2?1:-1
+   bird.position.set(sign*(10*u+2),17.5+.53*i,2.7+.76*i*side+1.45*u)
+   bird.rotation.set(.31*side,sign>0?-.15:PI+.15,.07*cos(2*u),'YXZ')
+   const beat=.18+.65*sin(u*15+i*.23)
+   bird.children[1].rotation.x=beat
+   bird.children[2].rotation.x=-beat
+  })
+  amount=1-T.MathUtils.smootherstep(Math.abs(dt),0,span)
+  const to=camera.getWorldDirection(V()),heading=Math.atan2(to.x,to.z)*(1-amount)
+  const pitch=T.MathUtils.lerp(Math.asin(to.y),1.422,amount)
+  camera.position.y+=1.62*amount
+  camera.lookAt(camera.position.clone().add(V(sin(heading)*cos(pitch),sin(pitch),cos(heading)*cos(pitch))))
+  camera.fov=T.MathUtils.lerp(camera.fov,48,amount)
+ }else if((n===10&&t>54.85)||(n===11&&t<1.55)){
+  // Misma óptica y mismo eje durante la réplica de Milo, de la cara al nudo.
+  amount=n===10?ease(54.85,56,t):1-ease(0,1.55,t)
+  camera.position.lerp(V(-4.39,1.59,-16.46),amount)
+  camera.lookAt(frame.aim.clone().lerp(V(-3.92,1.31,-13.8),amount))
+  camera.fov=T.MathUtils.lerp(camera.fov,43,amount)
+ }else return
+ camera.updateProjectionMatrix()
+ frame.eye.copy(camera.position)
+ frame.aim.copy(camera.position).add(camera.getWorldDirection(V()))
+ frame.fov=camera.fov
+}

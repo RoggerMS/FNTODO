@@ -20,7 +20,7 @@ export const friendshipCues=[
    [58,61.51,'Bueno… supongo que ninguna se escapó.','Milo']
   ],
   shots:[
-   [0,'Milo señala el cabo. El viajero alterna la mirada entre el vendedor y la cuerda.'],
+   [0,'La cámara retrocede desde Milo hasta el cabo que señala. El viajero alterna la mirada entre el vendedor y la cuerda.'],
    [7.7,'Plano corto de la sonrisa. Antes de aceptar, examina el racimo azul.'],
    [13.35,'Las manos toman la cuerda. El racimo tira hacia arriba y le levanta los brazos.'],
    [18.75,'Al resbalar, busca un apoyo. Paneo hacia las botas y el travesaño de la mesa.'],
@@ -162,7 +162,7 @@ export const friendshipCues=[
    [40.53,'Réplica perpleja. Teo señala la calle de los Juglares.'],
    [49.49,'Sopesa la pista, esconde de nuevo la piedra y decide ir.'],
    [55.72,'Los dos se ponen de acuerdo, se levantan y echan a andar.'],
-   [63,'Tres golpes de madera. Por continuidad de movimiento, corte al acceso de la plazuela.'],
+   [63,'Tres golpes de madera. La cámara sigue unas golondrinas sobre los tejados y baja hasta los amigos en la calle de la plazuela.'],
    [67.85,'Viaje de cámara por delante de los amigos. Teo reconoce a Lira.'],
    [74.55,'La última duda del viajero acompaña sus pasos. El plano continúa abierto.']
   ],

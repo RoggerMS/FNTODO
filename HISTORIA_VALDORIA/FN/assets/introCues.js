@@ -96,9 +96,9 @@ export const introCues=[
    [0,'El grito del vendedor lo hace girar hacia el arco iluminado.'],
    [4.43,'Primeros pasos. Sopesando la posibilidad de pedir ayuda, se orienta hacia la salida.'],
    [14.89,'Travelling de espalda. Pasa junto a una caja rota y se recoge la capa para esquivar el charco. La luz crece.'],
-   [24.22,'La cámara gana altura sobre su hombro. Se abre el mercado de Valdoria con sus toldos y torres.'],
+   [24.22,'La cámara gana altura sobre su hombro. Cruza un carro por la calzada. La gente va por el borde del mercado, entre los toldos y las ruedas.'],
    [28.89,'Contraplano de asombro y pausa para asimilar lo que ve.'],
-   [34.86,'Subjetiva del cargador con cajas, la elfa y su luz. La mirada asciende a las torres.'],
+   [34.86,'Tras el carro, el cargador con cajas se cruza con la elfa. Desde los ojos del viajero seguimos su luz hasta las torres.'],
    [41,'Se pregunta si es una feria. Avanza un paso mirando arriba, sin comprobar la calzada.']
   ],
   fx:[[5.97,'steps'],[6.62,'steps'],[7.27,'steps'],[19.46,'pocket'],[45.93,'steps']]
