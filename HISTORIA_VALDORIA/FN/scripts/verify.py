@@ -54,6 +54,25 @@ with sync_playwright() as p:
             total++
           }
         }
+        const point=o=>o.getWorldPosition(new F.T.Vector3())
+        const cut=(n,t)=>F.cut(Math.round((F.score[n-1].start+t)*10000)/10000)
+        const hero=F.actor
+        for(const actor of [hero,...Object.values(F.filmSet.m).flat().filter(o=>o instanceof F.Actor)]){
+          for(const hand of [actor.left,actor.right]){
+            const mat=actor===hero?actor.c.glove:actor.c.skin
+            if(hand.fingers.length!==4||!hand.thumbTip||hand.surface.some(part=>part.material!==mat))
+              throw Error('Dedos o guantes incorrectos')
+          }
+        }
+        cut(3,24.7)
+        const base=F.prop.root.position.clone()
+        if(point(hero.grip).y<base.y+.05)throw Error('Falta la pausa antes del contacto')
+        cut(3,25.29)
+        if(point(hero.grip).distanceTo(base)>.001)throw Error('Salto durante la recogida')
+        for(const t of [25.4,26,27.24,32.43,47,53.58,68,75,80.8]){
+          cut(3,t)
+          if(point(hero.grip).distanceTo(F.prop.root.position)>.001)throw Error('Piedra fuera de la palma en '+t)
+        }
         for(const t of [7.19,7.2,7.99,8]){
           F.cut(t)
           const glitch=t>=7.2 && t<8

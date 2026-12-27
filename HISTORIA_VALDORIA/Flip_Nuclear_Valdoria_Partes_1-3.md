@@ -92,7 +92,7 @@ Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una
 
 **PENSAMIENTO**<br>Si esto venía conmigo, tal vez me ayude a entender qué hago aquí.
 
-*Plano bajo. Baja la mano derecha, la suspende medio segundo y por fin toca la piedra. Fogonazo.*
+*Plano bajo. La mano derecha se detiene medio segundo sobre el cristal. El pulgar y los dedos lo rodean. Destello al girar la palma hacia arriba.*
 
 **PROTAGONISTA**<br>¡AU! ¡Está caliente!
 

@@ -142,6 +142,8 @@ export class Prop {
   if(held)actor.grip.getWorldPosition(this.root.position)
   else this.root.position.copy(origin)
   this.root.scale.copy(actor.root.scale)
-  this.root.rotation.y=t*1.35
+  // El objeto en reposo no gira. Una vez recogido comparte el giro de la mano.
+  if(held)actor.right.hand.getWorldQuaternion(this.root.quaternion)
+  else this.root.rotation.set(0,0,0)
  }
 }
