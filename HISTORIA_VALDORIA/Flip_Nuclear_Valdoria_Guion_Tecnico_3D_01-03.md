@@ -2,7 +2,7 @@
 
 ## Valdoria · Guion técnico 3D 01–03
 
-**13:41,80** de montaje base · 16 escenas · 158 planos · 186 intervenciones
+**13:57,80** de montaje base · 16 escenas · 161 planos · 190 intervenciones
 
 Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.
 
@@ -169,9 +169,9 @@ Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al úni
 
 ## Parte 2 · Este mundo me resulta familiar
 
-**04:15,80–08:22,80**
+**04:15,80–08:38,80**
 
-### 06 · El mercado · 04:15,80–04:48,80
+### 06 · El mercado · 04:15,80–05:04,80
 
 El movimiento independiente de una oreja lo distrae de su presentación. La hipótesis del disfraz empieza a fallar.
 
@@ -189,337 +189,344 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 | 04:32,86–04:33,68 | Teo | ¿Hola? |
 | 04:34,33–04:36,47 | Protagonista | Ah, perdón. Me distraje. |
 | 04:36,90–04:38,72 | Teo | Sí, eso ya lo vi. |
-| 04:39,21–04:44,96 | C052 | Plano abierto hacia la gente del mercado. Los amigos llegan al mostrador. |
+| 04:39,21–04:44,96 | C052 | Plano abierto del mercado. Los amigos se detienen al costado libre del puesto de Milo. |
 | 04:40,03–04:44,87 | Pensamiento | Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso? |
-| 04:44,96–04:48,80 | C053 | Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara. |
+| 04:44,96–04:50,80 | C053 | Plano de tres junto al mostrador y la cubeta de agua mientras el narrador cierra la llegada. |
+| 04:45,15–04:50,60 | Narrador | Mientras intentas entender lo de las orejas, llegan al puesto de frutas. |
+| 04:50,80–04:56,50 | C054 | Teo señala el barro de su mejilla y pide agua o un trapo al vendedor. |
+| 04:51,00–04:56,30 | Teo | Buenas, señor. ¿Tendrá algo de agua o un trapo para quitarme este barro? |
+| 04:56,50–05:01,20 | C055 | Milo escurre un paño húmedo sobre la cubeta, rodea la mesa sin rozar la madera y lo entrega. |
+| 04:56,70–05:01,90 | Milo | Vaya baño te dio el carro. Toma este trapo húmedo, recién escurrido. |
+| 05:01,20–05:04,80 | C056 | Teo agradece el gesto y empieza a limpiarse la cara con el trapo húmedo. |
+| 05:02,30–05:04,50 | Teo | Uf, muchas gracias. Me salvó. |
 
-**Efectos** · 04:16,10 Paso · 04:16,71 Paso · 04:17,30 Paso · 04:17,90 Paso · 04:18,50 Paso · 04:19,10 Paso · 04:19,70 Paso · 04:20,30 Paso · 04:20,90 Paso · 04:21,50 Paso · 04:22,10 Paso · 04:34,80 Paso · 04:35,40 Paso · 04:36,00 Paso · 04:36,60 Paso · 04:37,20 Paso · 04:37,80 Paso · 04:38,40 Paso · 04:46,45 Tela · 04:47,66 Tela
+**Efectos** · 04:16,10 Paso · 04:16,71 Paso · 04:17,30 Paso · 04:17,90 Paso · 04:18,50 Paso · 04:19,10 Paso · 04:19,70 Paso · 04:20,30 Paso · 04:20,90 Paso · 04:21,50 Paso · 04:22,10 Paso · 04:34,80 Paso · 04:35,40 Paso · 04:36,00 Paso · 04:36,60 Paso · 04:37,20 Paso · 04:37,80 Paso · 04:38,40 Paso · 04:57,35 Agua · 04:58,90 Paso · 04:59,55 Paso · 05:00,90 Tela · 05:02,70 Tela
 
-### 07 · Su primer contacto con la magia · 04:48,80–05:53,80
+### 07 · Su primer contacto con la magia · 05:04,80–06:09,80
 
 Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 04:48,80–04:51,60 | C054 | Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado. |
-| 04:51,60–04:55,50 | C055 | Travelling corto bajo la fruta solar. El guante busca un soporte y roza la cuerda. |
-| 04:52,60–04:55,20 | Protagonista | ¿Por qué están flotando esas frutas? |
-| 04:55,50–05:02,90 | C056 | Dos perfiles. Milo señala la luz. El viajero ladea la cabeza. |
-| 04:55,60–04:58,00 | Milo | ¿Nunca habías visto una fruta solar? |
-| 04:58,40–04:59,60 | Protagonista | Pues… no. |
-| 05:00,10–05:02,40 | Milo | Mientras les dé el sol, flotan. |
-| 05:02,80–05:05,50 | Protagonista | ¿Y cómo las recogen de los árboles? |
-| 05:02,90–05:09,00 | C057 | Pausa en la expresión perpleja de Milo antes de responder. |
-| 05:06,40–05:08,80 | Milo | De noche, muchacho. ¿Cómo más? |
-| 05:09,00–05:13,70 | C058 | El viajero se avergüenza y mira de reojo el toldo. |
-| 05:09,20–05:12,50 | Pensamiento | Ah, claro. Qué pregunta tan estúpida la mía. |
-| 05:12,80–05:14,90 | Protagonista | ¿Y si las pongo en la sombra? |
-| 05:13,70–05:20,60 | C059 | Detalle continuo. Milo desliza el cordel a la sombra. El azul se apaga, la cuerda se comba y la fruta cae en la palma. |
-| 05:15,80–05:19,20 | Milo | Después de unos segundos empiezan a caer. |
-| 05:20,60–05:24,40 | C060 | La mano vuelve al sol. La fruta recupera el brillo, asciende y tira del hilo. |
-| 05:24,20–05:27,70 | Milo | Por eso no conviene dejarlas sueltas. Ayer perdí seis. |
-| 05:24,40–05:30,99 | C061 | Reacción del viajero. Milo se vuelve hacia la bolsa. |
-| 05:28,00–05:30,90 | Pensamiento | En este mundo hasta comprar fruta es complicado. |
-| 05:30,99–05:36,01 | C062 | La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos. |
-| 05:33,79–05:35,90 | Pensamiento | Espera. ¿Eso fue magia? |
-| 05:36,01–05:42,30 | C063 | El viajero examina su palma, elige la manzana roja e imita el gesto. |
-| 05:36,62–05:38,93 | Pensamiento | ¿Y si yo también puedo hacerlo? |
-| 05:40,22–05:42,72 | Pensamiento | A ver… hizo así con los dedos. |
-| 05:42,30–05:46,92 | C064 | Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero. |
-| 05:43,92–05:45,17 | Protagonista | Lo hice… |
-| 05:45,75–05:46,84 | Protagonista | ¡Lo hice! |
-| 05:46,92–05:50,85 | C065 | Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo. |
-| 05:48,28–05:50,84 | Milo | ¿La vas a comprar o seguimos jugando? |
-| 05:50,85–05:53,80 | C066 | Teo se ríe y el viajero deja caer los brazos, avergonzado. |
-| 05:51,91–05:53,31 | Pensamiento | Bueno… casi. |
+| 05:04,80–05:07,60 | C057 | Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado. |
+| 05:07,60–05:11,50 | C058 | Travelling corto bajo la fruta solar. El guante busca un soporte y roza la cuerda. |
+| 05:08,60–05:11,20 | Protagonista | ¿Por qué están flotando esas frutas? |
+| 05:11,50–05:18,90 | C059 | Dos perfiles. Milo señala la luz. El viajero ladea la cabeza. |
+| 05:11,60–05:14,00 | Milo | ¿Nunca habías visto una fruta solar? |
+| 05:14,40–05:15,60 | Protagonista | Pues… no. |
+| 05:16,10–05:18,40 | Milo | Mientras les dé el sol, flotan. |
+| 05:18,80–05:21,50 | Protagonista | ¿Y cómo las recogen de los árboles? |
+| 05:18,90–05:25,00 | C060 | Pausa en la expresión perpleja de Milo antes de responder. |
+| 05:22,40–05:24,80 | Milo | De noche, muchacho. ¿Cómo más? |
+| 05:25,00–05:29,70 | C061 | El viajero se avergüenza y mira de reojo el toldo. |
+| 05:25,20–05:28,50 | Pensamiento | Ah, claro. Qué pregunta tan estúpida la mía. |
+| 05:28,80–05:30,90 | Protagonista | ¿Y si las pongo en la sombra? |
+| 05:29,70–05:36,60 | C062 | Detalle continuo. Milo desliza el cordel a la sombra. El azul se apaga, la cuerda se comba y la fruta cae en la palma. |
+| 05:31,80–05:35,20 | Milo | Después de unos segundos empiezan a caer. |
+| 05:36,60–05:40,40 | C063 | La mano vuelve al sol. La fruta recupera el brillo, asciende y tira del hilo. |
+| 05:40,20–05:43,70 | Milo | Por eso no conviene dejarlas sueltas. Ayer perdí seis. |
+| 05:40,40–05:46,99 | C064 | Reacción del viajero. Milo se vuelve hacia la bolsa. |
+| 05:44,00–05:46,90 | Pensamiento | En este mundo hasta comprar fruta es complicado. |
+| 05:46,99–05:52,01 | C065 | La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos. |
+| 05:49,79–05:51,90 | Pensamiento | Espera. ¿Eso fue magia? |
+| 05:52,01–05:58,30 | C066 | El viajero examina su palma, elige la manzana roja e imita el gesto. |
+| 05:52,62–05:54,93 | Pensamiento | ¿Y si yo también puedo hacerlo? |
+| 05:56,22–05:58,72 | Pensamiento | A ver… hizo así con los dedos. |
+| 05:58,30–06:02,92 | C067 | Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero. |
+| 05:59,92–06:01,17 | Protagonista | Lo hice… |
+| 06:01,75–06:02,84 | Protagonista | ¡Lo hice! |
+| 06:02,92–06:06,85 | C068 | Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo. |
+| 06:04,28–06:06,84 | Milo | ¿La vas a comprar o seguimos jugando? |
+| 06:06,85–06:09,80 | C069 | Teo se ríe y el viajero deja caer los brazos, avergonzado. |
+| 06:07,91–06:09,31 | Pensamiento | Bueno… casi. |
 
-**Efectos** · 04:50,10 Tela · 04:53,96 Tela · 05:15,10 Cuerda tirante · 05:18,00 Descarga solar · 05:19,70 Tela · 05:22,30 Recarga solar · 05:23,90 Cuerda tirante · 05:31,66 Magia · 05:32,31 Magia · 05:32,99 Magia · 05:42,88 Magia · 05:47,42 Magia
+**Efectos** · 05:06,10 Tela · 05:09,96 Tela · 05:31,10 Cuerda tirante · 05:34,00 Descarga solar · 05:35,70 Tela · 05:38,30 Recarga solar · 05:39,90 Cuerda tirante · 05:47,66 Magia · 05:48,31 Magia · 05:48,99 Magia · 05:58,88 Magia · 06:03,42 Magia
 
-### 08 · Una ciudad conocida · 05:53,80–06:37,80
+### 08 · Una ciudad conocida · 06:09,80–06:53,80
 
 El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 05:53,80–05:59,44 | C067 | El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar. |
-| 05:59,44–06:04,36 | C068 | Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero. |
-| 06:04,36–06:09,08 | C069 | Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres. |
-| 06:04,47–06:08,03 | Pensamiento | Definitivamente esto ya no parece un evento medieval. |
-| 06:09,08–06:11,80 | C070 | Entrecierra los ojos y da un paso lateral para reconocer la silueta. |
-| 06:09,45–06:10,63 | Pensamiento | Un momento… |
-| 06:11,80–06:16,06 | C071 | Contraplano con las dos torres mayores y la menor entre ellas. |
-| 06:11,86–06:15,65 | Pensamiento | Esas dos torres… y esa más pequeña en medio… |
-| 06:16,06–06:26,48 | C072 | Plano corto de ambos. El viajero pregunta por el nombre de la ciudad. |
-| 06:16,85–06:19,90 | Pensamiento | ¿Por qué siento que ya he visto esto antes? |
-| 06:21,09–06:24,99 | Protagonista | Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad? |
-| 06:25,41–06:26,38 | Teo | Valdoria. |
-| 06:26,48–06:33,12 | C073 | La sonrisa se borra. El viajero intenta confirmar el número de campanarios. |
-| 06:27,00–06:27,97 | Protagonista | ¿Valdoria…? |
-| 06:28,66–06:30,68 | Pensamiento | No. Debe ser una coincidencia. |
-| 06:31,22–06:32,90 | Protagonista | ¿La de los siete campanarios? |
-| 06:33,12–06:36,34 | C074 | Milo objeta desde el mostrador y alza una mano hacia la torre menor. |
-| 06:33,22–06:36,19 | Milo | Seis y medio. El alcalde todavía nos debe medio. |
-| 06:36,34–06:37,80 | C075 | La mirada del viajero vuelve al conjunto de campanarios. |
-| 06:36,71–06:37,68 | Pensamiento | No puede ser… |
+| 06:09,80–06:15,44 | C070 | El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar. |
+| 06:15,44–06:20,36 | C071 | Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero. |
+| 06:20,36–06:25,08 | C072 | Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres. |
+| 06:20,47–06:24,03 | Pensamiento | Definitivamente esto ya no parece un evento medieval. |
+| 06:25,08–06:27,80 | C073 | Entrecierra los ojos y da un paso lateral para reconocer la silueta. |
+| 06:25,45–06:26,63 | Pensamiento | Un momento… |
+| 06:27,80–06:32,06 | C074 | Contraplano con las dos torres mayores y la menor entre ellas. |
+| 06:27,86–06:31,65 | Pensamiento | Esas dos torres… y esa más pequeña en medio… |
+| 06:32,06–06:42,48 | C075 | Plano corto de ambos. El viajero pregunta por el nombre de la ciudad. |
+| 06:32,85–06:35,90 | Pensamiento | ¿Por qué siento que ya he visto esto antes? |
+| 06:37,09–06:40,99 | Protagonista | Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad? |
+| 06:41,41–06:42,38 | Teo | Valdoria. |
+| 06:42,48–06:49,12 | C076 | La sonrisa se borra. El viajero intenta confirmar el número de campanarios. |
+| 06:43,00–06:43,97 | Protagonista | ¿Valdoria…? |
+| 06:44,66–06:46,68 | Pensamiento | No. Debe ser una coincidencia. |
+| 06:47,22–06:48,90 | Protagonista | ¿La de los siete campanarios? |
+| 06:49,12–06:52,34 | C077 | Milo objeta desde el mostrador y alza una mano hacia la torre menor. |
+| 06:49,22–06:52,19 | Milo | Seis y medio. El alcalde todavía nos debe medio. |
+| 06:52,34–06:53,80 | C078 | La mirada del viajero vuelve al conjunto de campanarios. |
+| 06:52,71–06:53,68 | Pensamiento | No puede ser… |
 
-**Efectos** · 05:55,31 Portal · 05:58,73 Portal · 05:59,17 Tela · 06:00,04 Portal · 06:03,81 Portal · 06:10,64 Paso · 06:11,23 Paso · 06:16,43 Paso
+**Efectos** · 06:11,31 Portal · 06:14,73 Portal · 06:15,17 Tela · 06:16,04 Portal · 06:19,81 Portal · 06:26,64 Paso · 06:27,23 Paso · 06:32,43 Paso
 
-### 09 · El manga · 06:37,80–07:26,80
+### 09 · El manga · 06:53,80–07:42,80
 
 El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 06:37,80–06:43,52 | C076 | Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada. |
-| 06:38,94–06:43,33 | Pensamiento | Si esto es lo que creo que es, entonces en ese tejado debería haber… |
-| 06:43,52–06:49,70 | C077 | Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto. |
-| 06:44,48–06:45,50 | Teo | Otra vez no. |
-| 06:46,26–06:49,95 | Protagonista | En la primera página… había un tipo colgando de ahí. |
-| 06:49,70–06:52,88 | C078 | Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro. |
-| 06:52,78–07:07,73 | Narrador | Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo. |
-| 06:52,88–06:58,92 | C079 | Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero. |
-| 06:58,92–07:07,95 | C080 | Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa. |
-| 07:07,95–07:10,35 | C081 | Regreso al color y al gesto atónito del viajero. |
-| 07:08,57–07:09,94 | Protagonista | Sigue ahí… |
-| 07:10,35–07:15,18 | C082 | Barrido por los campanarios, el mercado y las frutas que reconoce. |
-| 07:11,28–07:14,96 | Pensamiento | Valdoria… los campanarios… las frutas flotantes… |
-| 07:15,18–07:19,85 | C083 | Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena. |
-| 07:16,78–07:19,03 | Pensamiento | ¡Estoy dentro de mi manga! |
-| 07:19,85–07:26,80 | C084 | El viajero abre los brazos y gira emocionado, Teo comparte su alegría. |
-| 07:20,84–07:24,38 | Pensamiento | ¡Esto es increíble! ¡Conozco este lugar! |
+| 06:53,80–06:59,52 | C079 | Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada. |
+| 06:54,94–06:59,33 | Pensamiento | Si esto es lo que creo que es, entonces en ese tejado debería haber… |
+| 06:59,52–07:05,70 | C080 | Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto. |
+| 07:00,48–07:01,50 | Teo | Otra vez no. |
+| 07:02,26–07:05,95 | Protagonista | En la primera página… había un tipo colgando de ahí. |
+| 07:05,70–07:08,88 | C081 | Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro. |
+| 07:08,78–07:23,73 | Narrador | Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo. |
+| 07:08,88–07:14,92 | C082 | Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero. |
+| 07:14,92–07:23,95 | C083 | Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa. |
+| 07:23,95–07:26,35 | C084 | Regreso al color y al gesto atónito del viajero. |
+| 07:24,57–07:25,94 | Protagonista | Sigue ahí… |
+| 07:26,35–07:31,18 | C085 | Barrido por los campanarios, el mercado y las frutas que reconoce. |
+| 07:27,28–07:30,96 | Pensamiento | Valdoria… los campanarios… las frutas flotantes… |
+| 07:31,18–07:35,85 | C086 | Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena. |
+| 07:32,78–07:35,03 | Pensamiento | ¡Estoy dentro de mi manga! |
+| 07:35,85–07:42,80 | C087 | El viajero abre los brazos y gira emocionado, Teo comparte su alegría. |
+| 07:36,84–07:40,38 | Pensamiento | ¡Esto es increíble! ¡Conozco este lugar! |
 
-**Efectos** · 06:43,38 Paso · 06:44,17 Tela · 06:52,15 Papel · 07:07,95 Papel · 07:20,23 Paso
+**Efectos** · 06:59,38 Paso · 07:00,17 Tela · 07:08,15 Papel · 07:23,95 Papel · 07:36,23 Paso
 
-### 10 · El hambre y la primera decisión importante · 07:26,80–08:22,80
+### 10 · El hambre y la primera decisión importante · 07:42,80–08:38,80
 
 El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 07:26,80–07:34,47 | C085 | Recorre la ciudad con la mirada y cuenta tesoros con los dedos. |
-| 07:27,15–07:34,46 | Pensamiento | Si estoy en Valdoria, entonces sé dónde está enterrada la espada del primer rey. Y debajo del puente hay un cofre con… |
-| 07:34,47–07:40,80 | C086 | El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre. |
-| 07:35,98–07:37,45 | Teo | ¿Eso fuiste tú? |
-| 07:38,06–07:40,64 | Protagonista | Estoy tratando de que no vuelva a pasar. |
-| 07:40,80–07:46,55 | C087 | Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno. |
-| 07:43,52–07:46,44 | Pensamiento | Primero debería conseguir algo de comer. |
-| 07:46,55–07:51,85 | C088 | Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior. |
-| 07:48,19–07:50,75 | Pensamiento | Claro… sin dinero. Qué conveniente. |
-| 07:51,80–07:56,42 | Pensamiento | Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla. |
-| 07:51,85–07:57,08 | C089 | El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto. |
-| 07:57,08–08:04,03 | C090 | Se detiene. La mirada pasa de la comida a su capa. |
-| 07:57,47–08:03,89 | Pensamiento | No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa. |
-| 08:04,03–08:08,14 | C091 | Cierra y presiona la tela antes de apartar la mano. |
-| 08:05,07–08:07,99 | Pensamiento | No pienso cambiar mi única pista por un desayuno. |
-| 08:08,14–08:13,73 | C092 | El vendedor se esfuerza con una caja mientras atiende a otros dos clientes. |
-| 08:09,81–08:13,69 | Pensamiento | Aunque… parece que a alguien le vendría bien un poco de ayuda. |
-| 08:13,73–08:19,50 | C093 | Acercamiento al puesto. El viajero ofrece las manos para ayudar. |
-| 08:15,13–08:19,48 | Protagonista | Señor, ¿le ayudo a descargar a cambio de algo para comer? |
-| 08:19,50–08:22,80 | C094 | Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos. |
-| 08:20,99–08:22,48 | Milo | ¿Sabes hacer un nudo? |
+| 07:42,80–07:50,47 | C088 | Recorre la ciudad con la mirada y cuenta tesoros con los dedos. |
+| 07:43,15–07:50,46 | Pensamiento | Si estoy en Valdoria, entonces sé dónde está enterrada la espada del primer rey. Y debajo del puente hay un cofre con… |
+| 07:50,47–07:56,80 | C089 | El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre. |
+| 07:51,98–07:53,45 | Teo | ¿Eso fuiste tú? |
+| 07:54,06–07:56,64 | Protagonista | Estoy tratando de que no vuelva a pasar. |
+| 07:56,80–08:02,55 | C090 | Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno. |
+| 07:59,52–08:02,44 | Pensamiento | Primero debería conseguir algo de comer. |
+| 08:02,55–08:07,85 | C091 | Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior. |
+| 08:04,19–08:06,75 | Pensamiento | Claro… sin dinero. Qué conveniente. |
+| 08:07,80–08:12,42 | Pensamiento | Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla. |
+| 08:07,85–08:13,08 | C092 | El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto. |
+| 08:13,08–08:20,03 | C093 | Se detiene. La mirada pasa de la comida a su capa. |
+| 08:13,47–08:19,89 | Pensamiento | No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa. |
+| 08:20,03–08:24,14 | C094 | Cierra y presiona la tela antes de apartar la mano. |
+| 08:21,07–08:23,99 | Pensamiento | No pienso cambiar mi única pista por un desayuno. |
+| 08:24,14–08:29,73 | C095 | El vendedor se esfuerza con una caja mientras atiende a otros dos clientes. |
+| 08:25,81–08:29,69 | Pensamiento | Aunque… parece que a alguien le vendría bien un poco de ayuda. |
+| 08:29,73–08:35,50 | C096 | Acercamiento al puesto. El viajero ofrece las manos para ayudar. |
+| 08:31,13–08:35,48 | Protagonista | Señor, ¿le ayudo a descargar a cambio de algo para comer? |
+| 08:35,50–08:38,80 | C097 | Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos. |
+| 08:36,99–08:38,48 | Milo | ¿Sabes hacer un nudo? |
 
-**Efectos** · 07:34,55 Estómago · 07:46,90 Tela · 07:51,23 Tela · 08:04,38 Tela · 08:08,77 Caja · 08:11,32 Caja · 08:14,05 Paso · 08:14,62 Paso
+**Efectos** · 07:50,55 Estómago · 08:02,90 Tela · 08:07,23 Tela · 08:20,38 Tela · 08:24,77 Caja · 08:27,32 Caja · 08:30,05 Paso · 08:30,62 Paso
 
 ## Parte 3 · El primer amigo
 
-**08:22,80–13:41,80**
+**08:38,80–13:57,80**
 
-### 11 · Trabajando por comida · 08:22,80–09:58,80
+### 11 · Trabajando por comida · 08:38,80–10:14,80
 
 Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración de Milo, extiende el toldo y confía en Teo.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 08:22,80–08:30,50 | C095 | Desde Milo, abrir a los tres, la cuerda, el travesaño y el cajón bajo el toldo. |
-| 08:23,35–08:30,05 | Milo | Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso. |
-| 08:30,50–08:36,15 | C096 | El viajero mira el racimo, baja al nudo y sonríe. |
-| 08:31,15–08:34,23 | Pensamiento | ¿Un pan con queso por sostener una cuerda? |
-| 08:34,88–08:36,07 | Protagonista | Trato hecho. |
-| 08:36,15–08:42,10 | C097 | Transferencia de carga. Suben las manos, resbalan las botas. |
-| 08:38,80–08:41,90 | Protagonista | ¡Oye! ¡¿Pero cuántas frutas hay aquí?! |
-| 08:42,10–08:46,40 | C098 | Sigue la mirada hasta el pie derecho que busca el travesaño. |
-| 08:42,42–08:44,84 | Pensamiento | ¡Tengo que apoyar el pie en algo! |
-| 08:46,40–08:50,80 | C099 | Recupera el equilibrio, Milo cambia el cabo. |
-| 08:47,04–08:50,63 | Pensamiento | Mucho mejor… Ahora entiendo por qué las amarran. |
-| 08:50,80–08:53,15 | C100 | Macro del lazo que cede. Se separan las hebras del extremo. |
-| 08:51,60–08:54,15 | Pensamiento | Espera… ¿ese nudo se está soltando? |
-| 08:53,15–08:56,40 | C101 | Ojos muy abiertos. Estira la izquierda y el racimo tira de él. |
-| 08:54,98–08:56,56 | Protagonista | ¡No, no, no, no! |
-| 08:56,40–08:59,50 | C102 | Liberación. Seguir la azul de la lazada dorada. El cordel cae. |
-| 08:57,08–08:58,36 | Pensamiento | ¡Mi desayuno! |
-| 08:58,80–09:00,34 | Protagonista | ¡TEO! ¡LA AZUL! |
-| 08:59,50–09:04,00 | C103 | Teo busca entre las otras once, distingue la fugitiva y arranca. |
-| 09:00,80–09:02,46 | Teo | ¡¿CUÁL DE TODAS?! |
-| 09:02,80–09:04,14 | Protagonista | ¡LA QUE SE VA! |
-| 09:04,00–09:07,60 | C104 | Perfil de cuerpo entero. Dos zancadas, impulso, manos abiertas en el aire y aterrizaje. |
-| 09:07,30–09:08,38 | Teo | ¡No llego! |
-| 09:07,60–09:09,10 | C105 | La ráfaga lleva la fruta hasta la cara inferior de la lona. |
-| 09:09,10–09:15,30 | C106 | Subjetiva. Del punto de presión al toldo y la anilla. Regresa la voz de Milo. |
-| 09:09,15–09:11,74 | Pensamiento | Espera… ¿qué había dicho el vendedor? |
-| 09:12,05–09:15,25 | Milo · recuerdo | Después de unos segundos en la sombra empiezan a caer. |
-| 09:15,30–09:17,05 | C107 | Primer plano. Comprende el efecto de la sombra y busca a Teo. |
-| 09:15,58–09:16,50 | Pensamiento | ¡La sombra! |
-| 09:17,05–09:23,80 | C108 | Plano conjunto. Teo sigue la mirada hacia el cajón y vuelve a mirar arriba. |
-| 09:17,20–09:18,99 | Protagonista | ¡Teo, súbete a ese cajón! |
-| 09:19,20–09:19,80 | Teo | ¿Qué? |
-| 09:20,05–09:23,64 | Protagonista | ¡Voy a taparle el sol! ¡Atrápala antes de que golpee el mostrador! |
-| 09:23,80–09:26,80 | C109 | Botas sobre madera. El peso pasa a la primera pierna y sube la segunda. |
-| 09:26,80–09:30,90 | C110 | Mirada a la mano derecha. El codo izquierdo falla, vuelve y engancha el aro. |
-| 09:26,90–09:29,23 | Pensamiento | Si suelto esto, se van todas… |
-| 09:30,90–09:32,05 | C111 | El cordel tenso arrastra la polea. El brazo articulado despliega la lona. |
-| 09:31,33–09:32,41 | Protagonista | ¡Prepárate! |
-| 09:32,05–09:34,60 | C112 | La sombra barre la esfera. Se desplaza por debajo de la tela y pierde brillo. |
-| 09:34,17–09:35,60 | Teo | Vamos… vamos… |
-| 09:34,60–09:37,30 | C113 | La tela deja de ceder. La fruta baja entre las palmas abiertas y Teo amortigua el peso. |
-| 09:36,55–09:37,65 | Teo | ¡LA TENGO! |
-| 09:37,30–09:41,80 | C114 | Celebración conjunta. Milo asegura el cabo, la niña aplaude y Teo hace una reverencia. |
-| 09:37,80–09:38,57 | Protagonista | ¡SÍ! |
-| 09:41,80–09:46,80 | C115 | Descenso en dos apoyos. Teo lleva la fruta al vendedor a la sombra. |
-| 09:46,80–09:50,50 | C116 | Detalle del relevo, Milo ajusta la lazada antes de salir al sol. |
-| 09:50,50–09:54,45 | C117 | Vuelve la luz. La fruta sube frenada por la cuerda. |
-| 09:54,45–09:58,80 | C118 | Milo concede la victoria. El viajero mira el pan con queso. |
-| 09:54,83–09:58,35 | Milo | Bueno… técnicamente no se escapó ninguna. |
+| 08:38,80–08:46,50 | C098 | Desde Milo, abrir a los tres, la cuerda, el travesaño y el cajón bajo el toldo. |
+| 08:39,35–08:46,05 | Milo | Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso. |
+| 08:46,50–08:52,15 | C099 | El viajero mira el racimo, baja al nudo y sonríe. |
+| 08:47,15–08:50,23 | Pensamiento | ¿Un pan con queso por sostener una cuerda? |
+| 08:50,88–08:52,07 | Protagonista | Trato hecho. |
+| 08:52,15–08:58,10 | C100 | Transferencia de carga. Suben las manos, resbalan las botas. |
+| 08:54,80–08:57,90 | Protagonista | ¡Oye! ¡¿Pero cuántas frutas hay aquí?! |
+| 08:58,10–09:02,40 | C101 | Sigue la mirada hasta el pie derecho que busca el travesaño. |
+| 08:58,42–09:00,84 | Pensamiento | ¡Tengo que apoyar el pie en algo! |
+| 09:02,40–09:06,80 | C102 | Recupera el equilibrio, Milo cambia el cabo. |
+| 09:03,04–09:06,63 | Pensamiento | Mucho mejor… Ahora entiendo por qué las amarran. |
+| 09:06,80–09:09,15 | C103 | Macro del lazo que cede. Se separan las hebras del extremo. |
+| 09:07,60–09:10,15 | Pensamiento | Espera… ¿ese nudo se está soltando? |
+| 09:09,15–09:12,40 | C104 | Ojos muy abiertos. Estira la izquierda y el racimo tira de él. |
+| 09:10,98–09:12,56 | Protagonista | ¡No, no, no, no! |
+| 09:12,40–09:15,50 | C105 | Liberación. Seguir la azul de la lazada dorada. El cordel cae. |
+| 09:13,08–09:14,36 | Pensamiento | ¡Mi desayuno! |
+| 09:14,80–09:16,34 | Protagonista | ¡TEO! ¡LA AZUL! |
+| 09:15,50–09:20,00 | C106 | Teo busca entre las otras once, distingue la fugitiva y arranca. |
+| 09:16,80–09:18,46 | Teo | ¡¿CUÁL DE TODAS?! |
+| 09:18,80–09:20,14 | Protagonista | ¡LA QUE SE VA! |
+| 09:20,00–09:23,60 | C107 | Perfil de cuerpo entero. Dos zancadas, impulso, manos abiertas en el aire y aterrizaje. |
+| 09:23,30–09:24,38 | Teo | ¡No llego! |
+| 09:23,60–09:25,10 | C108 | La ráfaga lleva la fruta hasta la cara inferior de la lona. |
+| 09:25,10–09:31,30 | C109 | Subjetiva. Del punto de presión al toldo y la anilla. Regresa la voz de Milo. |
+| 09:25,15–09:27,74 | Pensamiento | Espera… ¿qué había dicho el vendedor? |
+| 09:28,05–09:31,25 | Milo · recuerdo | Después de unos segundos en la sombra empiezan a caer. |
+| 09:31,30–09:33,05 | C110 | Primer plano. Comprende el efecto de la sombra y busca a Teo. |
+| 09:31,58–09:32,50 | Pensamiento | ¡La sombra! |
+| 09:33,05–09:39,80 | C111 | Plano conjunto. Teo sigue la mirada hacia el cajón y vuelve a mirar arriba. |
+| 09:33,20–09:34,99 | Protagonista | ¡Teo, súbete a ese cajón! |
+| 09:35,20–09:35,80 | Teo | ¿Qué? |
+| 09:36,05–09:39,64 | Protagonista | ¡Voy a taparle el sol! ¡Atrápala antes de que golpee el mostrador! |
+| 09:39,80–09:42,80 | C112 | Botas sobre madera. El peso pasa a la primera pierna y sube la segunda. |
+| 09:42,80–09:46,90 | C113 | Mirada a la mano derecha. El codo izquierdo falla, vuelve y engancha el aro. |
+| 09:42,90–09:45,23 | Pensamiento | Si suelto esto, se van todas… |
+| 09:46,90–09:48,05 | C114 | El cordel tenso arrastra la polea. El brazo articulado despliega la lona. |
+| 09:47,33–09:48,41 | Protagonista | ¡Prepárate! |
+| 09:48,05–09:50,60 | C115 | La sombra barre la esfera. Se desplaza por debajo de la tela y pierde brillo. |
+| 09:50,17–09:51,60 | Teo | Vamos… vamos… |
+| 09:50,60–09:53,30 | C116 | La tela deja de ceder. La fruta baja entre las palmas abiertas y Teo amortigua el peso. |
+| 09:52,55–09:53,65 | Teo | ¡LA TENGO! |
+| 09:53,30–09:57,80 | C117 | Celebración conjunta. Milo asegura el cabo, la niña aplaude y Teo hace una reverencia. |
+| 09:53,80–09:54,57 | Protagonista | ¡SÍ! |
+| 09:57,80–10:02,80 | C118 | Descenso en dos apoyos. Teo lleva la fruta al vendedor a la sombra. |
+| 10:02,80–10:06,50 | C119 | Detalle del relevo, Milo ajusta la lazada antes de salir al sol. |
+| 10:06,50–10:10,45 | C120 | Vuelve la luz. La fruta sube frenada por la cuerda. |
+| 10:10,45–10:14,80 | C121 | Milo concede la victoria. El viajero mira el pan con queso. |
+| 10:10,83–10:14,35 | Milo | Bueno… técnicamente no se escapó ninguna. |
 
-**Efectos** · 08:36,56 Cuerda tirante · 08:38,21 Cuerda tirante · 08:40,13 Barro y deslizamiento · 08:41,58 Barro y deslizamiento · 08:45,65 Golpe de madera · 08:51,28 Cuerda tirante · 08:52,80 Fibras del nudo · 08:55,63 Cuerda tirante · 08:56,80 Fibras del nudo · 09:04,20 Paso · 09:04,57 Paso · 09:04,96 Paso · 09:05,67 Salto · 09:06,63 Aterrizaje · 09:08,50 Tela · 09:12,01 Resonancia del cristal · 09:24,12 Paso · 09:25,26 Caja · 09:26,43 Caja · 09:28,65 Tela · 09:30,27 Cuerda tirante · 09:31,30 Polea · 09:31,80 Tela · 09:34,07 Descarga solar · 09:35,94 Captura · 09:38,63 Cuerda tirante · 09:38,80 Aplausos · 09:42,70 Caja · 09:44,12 Paso · 09:45,10 Paso · 09:45,64 Paso · 09:48,70 Cuerda tirante · 09:51,76 Recarga solar · 09:53,90 Cuerda tirante
+**Efectos** · 08:52,56 Cuerda tirante · 08:54,21 Cuerda tirante · 08:56,13 Barro y deslizamiento · 08:57,58 Barro y deslizamiento · 09:01,65 Golpe de madera · 09:07,28 Cuerda tirante · 09:08,80 Fibras del nudo · 09:11,63 Cuerda tirante · 09:12,80 Fibras del nudo · 09:20,20 Paso · 09:20,57 Paso · 09:20,96 Paso · 09:21,67 Salto · 09:22,63 Aterrizaje · 09:24,50 Tela · 09:28,01 Resonancia del cristal · 09:40,12 Paso · 09:41,26 Caja · 09:42,43 Caja · 09:44,65 Tela · 09:46,27 Cuerda tirante · 09:47,30 Polea · 09:47,80 Tela · 09:50,07 Descarga solar · 09:51,94 Captura · 09:54,63 Cuerda tirante · 09:54,80 Aplausos · 09:58,70 Caja · 10:00,12 Paso · 10:01,10 Paso · 10:01,64 Paso · 10:04,70 Cuerda tirante · 10:07,76 Recarga solar · 10:09,90 Cuerda tirante
 
-### 12 · Compartiendo el desayuno · 09:58,80–10:34,80
+### 12 · Compartiendo el desayuno · 10:14,80–10:50,80
 
 El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 09:58,80–10:03,18 | C119 | Detalle de Milo entregando el pan con queso. Las manos coinciden sobre el mostrador. |
-| 10:01,38–10:02,88 | Protagonista | ¡Muchas gracias! |
-| 10:03,18–10:05,42 | C120 | El viajero acerca el pan a la boca. Teo recoge sus cosas y se marcha. |
-| 10:05,42–10:13,64 | C121 | Plano sobre el hombro. La mirada va del amigo al desayuno y vuelve a Teo. |
-| 10:05,57–10:10,06 | Pensamiento | Espera… si él no hubiera atrapado esa fruta, ni siquiera tendría esto. |
-| 10:11,04–10:13,27 | Pensamiento | Y encima me salvó la vida. |
-| 10:13,64–10:15,80 | C122 | Lo llama. Teo vuelve sobre sus pasos. |
-| 10:13,88–10:15,58 | Protagonista | ¡Oye, Teo! ¡Espera! |
-| 10:15,80–10:20,24 | C123 | Detalle de las manos al partir el pan y sopesar las dos mitades. Le ofrece la que tiene más queso. |
-| 10:20,24–10:29,23 | C124 | Plano medio compartido. Teo acepta su parte y los dos se ríen. |
-| 10:20,60–10:22,34 | Teo | Pero era tu pago. |
-| 10:22,85–10:25,11 | Protagonista | Y tú hiciste la mitad del trabajo. |
-| 10:25,77–10:27,72 | Teo | La parte difícil, además. |
-| 10:29,23–10:34,80 | C125 | Cámara lateral. Caminan a los cajones junto al puesto y se sientan. |
+| 10:14,80–10:19,18 | C122 | Detalle de Milo entregando el pan con queso. Las manos coinciden sobre el mostrador. |
+| 10:17,38–10:18,88 | Protagonista | ¡Muchas gracias! |
+| 10:19,18–10:21,42 | C123 | El viajero acerca el pan a la boca. Teo recoge sus cosas y se marcha. |
+| 10:21,42–10:29,64 | C124 | Plano sobre el hombro. La mirada va del amigo al desayuno y vuelve a Teo. |
+| 10:21,57–10:26,06 | Pensamiento | Espera… si él no hubiera atrapado esa fruta, ni siquiera tendría esto. |
+| 10:27,04–10:29,27 | Pensamiento | Y encima me salvó la vida. |
+| 10:29,64–10:31,80 | C125 | Lo llama. Teo vuelve sobre sus pasos. |
+| 10:29,88–10:31,58 | Protagonista | ¡Oye, Teo! ¡Espera! |
+| 10:31,80–10:36,24 | C126 | Detalle de las manos al partir el pan y sopesar las dos mitades. Le ofrece la que tiene más queso. |
+| 10:36,24–10:45,23 | C127 | Plano medio compartido. Teo acepta su parte y los dos se ríen. |
+| 10:36,60–10:38,34 | Teo | Pero era tu pago. |
+| 10:38,85–10:41,11 | Protagonista | Y tú hiciste la mitad del trabajo. |
+| 10:41,77–10:43,72 | Teo | La parte difícil, además. |
+| 10:45,23–10:50,80 | C128 | Cámara lateral. Caminan a los cajones junto al puesto y se sientan. |
 
-**Efectos** · 10:00,85 Pan · 10:04,13 Tela · 10:17,18 Pan · 10:28,35 Aire de la risa · 10:29,65 Pisada · 10:33,78 Golpe de madera
+**Efectos** · 10:16,85 Pan · 10:20,13 Tela · 10:33,18 Pan · 10:44,35 Aire de la risa · 10:45,65 Pisada · 10:49,78 Golpe de madera
 
-### 13 · El primer momento de nostalgia · 10:34,80–11:00,80
+### 13 · El primer momento de nostalgia · 10:50,80–11:16,80
 
 El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 10:34,80–10:39,80 | C126 | Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria. |
-| 10:35,46–10:39,76 | Pensamiento | Un desayuno en otro mundo… esto sí que merece una foto. |
-| 10:39,80–10:44,40 | C127 | Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío. |
-| 10:42,35–10:43,84 | Pensamiento | Ah… cierto. |
-| 10:44,40–10:49,25 | C128 | Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá. |
-| 10:45,48–10:48,22 | Pensamiento | Esto se lo habría mandado a mamá. |
-| 10:49,25–10:55,15 | C129 | Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza. |
-| 10:49,74–10:52,81 | Pensamiento | ¿Ya se habrá dado cuenta de que no estoy? |
-| 10:55,15–11:00,80 | C130 | Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente. |
-| 10:55,81–10:56,77 | Teo | ¿Agua? |
-| 10:58,62–10:59,75 | Protagonista | Gracias. |
+| 10:50,80–10:55,80 | C129 | Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria. |
+| 10:51,46–10:55,76 | Pensamiento | Un desayuno en otro mundo… esto sí que merece una foto. |
+| 10:55,80–11:00,40 | C130 | Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío. |
+| 10:58,35–10:59,84 | Pensamiento | Ah… cierto. |
+| 11:00,40–11:05,25 | C131 | Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá. |
+| 11:01,48–11:04,22 | Pensamiento | Esto se lo habría mandado a mamá. |
+| 11:05,25–11:11,15 | C132 | Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza. |
+| 11:05,74–11:08,81 | Pensamiento | ¿Ya se habrá dado cuenta de que no estoy? |
+| 11:11,15–11:16,80 | C133 | Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente. |
+| 11:11,81–11:12,77 | Teo | ¿Agua? |
+| 11:14,62–11:15,75 | Protagonista | Gracias. |
 
-**Efectos** · 10:40,68 Tela · 10:57,32 Agua
+**Efectos** · 10:56,68 Tela · 11:13,32 Agua
 
-### 14 · La Orden del Sol · 11:00,80–11:42,80
+### 14 · La Orden del Sol · 11:16,80–11:58,80
 
 La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 11:00,80–11:03,50 | C131 | Detalle del sol y la espada sobre la cantimplora. La acerca para reconocer el emblema. |
-| 11:01,30–11:02,74 | Pensamiento | Ese símbolo… |
-| 11:03,50–11:07,90 | C132 | Abre los ojos y se vuelve hacia Teo. |
-| 11:03,80–11:07,60 | Protagonista | ¡Yo conozco esa espada! ¿Eres de la Orden del Sol? |
-| 11:07,90–11:11,08 | C133 | Teo señala su pecho al decir que es escudero. |
-| 11:08,25–11:10,63 | Teo | Escudero. Tercer año. |
-| 11:11,08–11:18,42 | C134 | Reacción admirada. Pregunta por Aldren mientras deja bajar la cantimplora. |
-| 11:11,38–11:15,39 | Pensamiento | ¡La misma orden a la que pertenece el protagonista del manga! |
-| 11:15,87–11:18,00 | Protagonista | ¿Y has conocido a Aldren? |
-| 11:18,42–11:23,29 | C135 | Plano de Teo contando el encuentro con absoluta seriedad. |
-| 11:18,63–11:22,93 | Teo | Lo vi una vez. Me pidió que me hiciera a un lado. |
-| 11:23,29–11:30,41 | C136 | Réplica incrédula y remate. La risa compartida rompe la solemnidad. |
-| 11:23,55–11:24,64 | Protagonista | ¿Te habló? |
-| 11:25,15–11:28,60 | Teo | Dos veces. A la primera no lo escuché. |
-| 11:30,41–11:36,45 | C137 | El viajero dibuja con la mano el paso de las familias por el puente. |
-| 11:30,64–11:36,26 | Protagonista | Mi parte favorita es cuando se mete solo en el puente para que crucen las familias. |
-| 11:36,45–11:42,80 | C138 | Plano de ambos. Asienten al compartir el mismo recuerdo y la misma admiración. |
-| 11:36,84–11:39,11 | Teo | La mía también. Por eso entré. |
-| 11:39,78–11:42,65 | Pensamiento | Creo que este tipo y yo nos vamos a llevar bastante bien. |
+| 11:16,80–11:19,50 | C134 | Detalle del sol y la espada sobre la cantimplora. La acerca para reconocer el emblema. |
+| 11:17,30–11:18,74 | Pensamiento | Ese símbolo… |
+| 11:19,50–11:23,90 | C135 | Abre los ojos y se vuelve hacia Teo. |
+| 11:19,80–11:23,60 | Protagonista | ¡Yo conozco esa espada! ¿Eres de la Orden del Sol? |
+| 11:23,90–11:27,08 | C136 | Teo señala su pecho al decir que es escudero. |
+| 11:24,25–11:26,63 | Teo | Escudero. Tercer año. |
+| 11:27,08–11:34,42 | C137 | Reacción admirada. Pregunta por Aldren mientras deja bajar la cantimplora. |
+| 11:27,38–11:31,39 | Pensamiento | ¡La misma orden a la que pertenece el protagonista del manga! |
+| 11:31,87–11:34,00 | Protagonista | ¿Y has conocido a Aldren? |
+| 11:34,42–11:39,29 | C138 | Plano de Teo contando el encuentro con absoluta seriedad. |
+| 11:34,63–11:38,93 | Teo | Lo vi una vez. Me pidió que me hiciera a un lado. |
+| 11:39,29–11:46,41 | C139 | Réplica incrédula y remate. La risa compartida rompe la solemnidad. |
+| 11:39,55–11:40,64 | Protagonista | ¿Te habló? |
+| 11:41,15–11:44,60 | Teo | Dos veces. A la primera no lo escuché. |
+| 11:46,41–11:52,45 | C140 | El viajero dibuja con la mano el paso de las familias por el puente. |
+| 11:46,64–11:52,26 | Protagonista | Mi parte favorita es cuando se mete solo en el puente para que crucen las familias. |
+| 11:52,45–11:58,80 | C141 | Plano de ambos. Asienten al compartir el mismo recuerdo y la misma admiración. |
+| 11:52,84–11:55,11 | Teo | La mía también. Por eso entré. |
+| 11:55,78–11:58,65 | Pensamiento | Creo que este tipo y yo nos vamos a llevar bastante bien. |
 
-**Efectos** · 11:03,07 Brillo del emblema · 11:28,87 Aire de la risa
+**Efectos** · 11:19,07 Brillo del emblema · 11:44,87 Aire de la risa
 
-### 15 · Los demonios · 11:42,80–12:23,80
+### 15 · Los demonios · 11:58,80–12:39,80
 
 La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 11:42,80–11:45,74 | C139 | El pregonero fija un aviso. La niña deja de jugar y baja las orejas. |
-| 11:45,74–11:47,92 | C140 | El viajero advierte la reacción de la pequeña. Sigue su mirada. |
-| 11:45,96–11:47,78 | Pensamiento | ¿Qué estará mirando? |
-| 11:47,92–11:52,23 | C141 | Reencuadre desde la niña hasta la silueta con cuernos del aviso de la guardia. |
-| 11:49,32–11:51,66 | Pensamiento | Ah… claro. Los demonios. |
-| 11:52,23–11:57,12 | C142 | Acercamiento al aviso mientras el narrador recuerda la versión del manga. |
-| 11:52,23–12:02,47 | Narrador | En la historia que tanto disfrutabas, los demonios eran los enemigos de la humanidad. Al menos, eso era lo que siempre te habían contado sus protagonistas. |
-| 11:57,12–12:02,83 | C143 | Vuelta al rostro preocupado del viajero, siempre encapuchado. |
-| 12:02,83–12:11,27 | C144 | Pregunta a Teo. El escudero le responde con naturalidad. |
-| 12:03,16–12:05,78 | Protagonista | Teo… ¿hay demonios por acá? |
-| 12:06,32–12:10,85 | Teo | Eso dicen. Nos tienen entrenando para cazarlos desde el primer día. |
-| 12:11,27–12:16,42 | C145 | El viajero mira otra vez el cartel. Teo nota su inquietud. |
-| 12:11,46–12:16,25 | Pensamiento | Con lo peligrosos que eran en el manga, espero no encontrarme con ninguno. |
-| 12:16,42–12:23,80 | C146 | Una mano en el hombro. La promesa le devuelve la sonrisa. |
-| 12:16,92–12:20,11 | Teo | Si alguna vez ves uno, tú corre hacia mí. ¿Ya? |
-| 12:20,73–12:21,35 | Protagonista | Ya. |
-| 12:21,70–12:23,78 | Pensamiento | Definitivamente tuve suerte de encontrarme con él. |
+| 11:58,80–12:01,74 | C142 | El pregonero fija un aviso. La niña deja de jugar y baja las orejas. |
+| 12:01,74–12:03,92 | C143 | El viajero advierte la reacción de la pequeña. Sigue su mirada. |
+| 12:01,96–12:03,78 | Pensamiento | ¿Qué estará mirando? |
+| 12:03,92–12:08,23 | C144 | Reencuadre desde la niña hasta la silueta con cuernos del aviso de la guardia. |
+| 12:05,32–12:07,66 | Pensamiento | Ah… claro. Los demonios. |
+| 12:08,23–12:13,12 | C145 | Acercamiento al aviso mientras el narrador recuerda la versión del manga. |
+| 12:08,23–12:18,47 | Narrador | En la historia que tanto disfrutabas, los demonios eran los enemigos de la humanidad. Al menos, eso era lo que siempre te habían contado sus protagonistas. |
+| 12:13,12–12:18,83 | C146 | Vuelta al rostro preocupado del viajero, siempre encapuchado. |
+| 12:18,83–12:27,27 | C147 | Pregunta a Teo. El escudero le responde con naturalidad. |
+| 12:19,16–12:21,78 | Protagonista | Teo… ¿hay demonios por acá? |
+| 12:22,32–12:26,85 | Teo | Eso dicen. Nos tienen entrenando para cazarlos desde el primer día. |
+| 12:27,27–12:32,42 | C148 | El viajero mira otra vez el cartel. Teo nota su inquietud. |
+| 12:27,46–12:32,25 | Pensamiento | Con lo peligrosos que eran en el manga, espero no encontrarme con ninguno. |
+| 12:32,42–12:39,80 | C149 | Una mano en el hombro. La promesa le devuelve la sonrisa. |
+| 12:32,92–12:36,11 | Teo | Si alguna vez ves uno, tú corre hacia mí. ¿Ya? |
+| 12:36,73–12:37,35 | Protagonista | Ya. |
+| 12:37,70–12:39,78 | Pensamiento | Definitivamente tuve suerte de encontrarme con él. |
 
-**Efectos** · 11:43,67 Papel · 11:44,48 Golpe de madera
+**Efectos** · 11:59,67 Papel · 12:00,48 Golpe de madera
 
-### 16 · Una pista para regresar a casa · 12:23,80–13:41,80
+### 16 · Una pista para regresar a casa · 12:39,80–13:57,80
 
 La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 12:23,80–12:30,43 | C147 | Teo insiste en saber su nombre. El viajero intenta presentarse. |
-| 12:24,14–12:27,73 | Teo | Oye, al final no me dijiste cómo te llamas. |
-| 12:28,28–12:30,46 | Protagonista | Ah, cierto. Me llamo… |
-| 12:30,43–12:35,94 | C148 | Vibración del bolsillo, dos pulsos bajo la tela. Se oye la primera pregunta del viajero. |
-| 12:31,47–12:32,56 | Pensamiento | ¿Otra vez? |
-| 12:34,19–12:35,74 | Cristal | ¿Dónde estoy? |
-| 12:35,94–12:41,69 | C149 | Cruce de miradas. Teo confunde la repetición con una pregunta. |
-| 12:36,48–12:38,73 | Teo | Ya te dije. En Valdoria. |
-| 12:39,30–12:41,16 | Protagonista | Esta vez no fui yo. |
-| 12:41,69–12:47,12 | C150 | Mira la tela, piensa en el conocimiento local de Teo y busca la piedra. |
-| 12:42,16–12:46,87 | Pensamiento | Espera… Teo es de aquí. Tal vez él sepa cómo funciona esta cosa. |
-| 12:47,12–12:53,66 | C151 | Detalle del cristal apenas asomado del bolsillo derecho. Teo se inclina. |
-| 12:47,96–12:53,07 | Protagonista | Encontré esto cuando desperté. Parece que puede repetir cosas que escucha. |
-| 12:53,66–13:04,33 | C152 | Pregunta por grabaciones anteriores. El escudero recuerda a una elfa. |
-| 12:54,26–12:58,62 | Protagonista | ¿Sabes si hay alguna manera de escuchar lo que grabó antes? |
-| 12:59,13–13:04,09 | Teo | Yo no… pero conozco a una elfa que hace hablar hasta a las sillas. |
-| 13:04,33–13:13,29 | C153 | Réplica perpleja. Teo señala la calle de los Juglares. |
-| 13:04,63–13:05,91 | Protagonista | ¿A las sillas? |
-| 13:06,45–13:08,70 | Teo | Es complicado de explicar. |
-| 13:09,92–13:12,95 | Teo | Suele estar por la plazuela de los Juglares. |
-| 13:13,29–13:19,52 | C154 | Sopesa la pista, esconde de nuevo la piedra y decide ir. |
-| 13:13,59–13:18,62 | Pensamiento | Si puede ayudarme a escuchar lo que pasó antes de despertar, vale la pena intentarlo. |
-| 13:19,52–13:26,80 | C155 | Los dos se ponen de acuerdo, se levantan y echan a andar. |
-| 13:19,66–13:20,83 | Protagonista | ¿Me llevas? |
-| 13:21,30–13:22,45 | Teo | Claro. Vamos. |
-| 13:26,80–13:31,65 | C156 | Tres golpes de madera. La cámara sigue unas golondrinas sobre los tejados y baja hasta los amigos en la calle de la plazuela. |
-| 13:28,29–13:31,48 | Lira | ¡Se busca actor! ¡Dos cobres por diez minutos! |
-| 13:31,65–13:38,35 | C157 | Viaje de cámara por delante de los amigos. Teo reconoce a Lira. |
-| 13:31,85–13:34,12 | Otra voz | ¿Y qué le pasó al de ayer? |
-| 13:34,57–13:36,89 | Lira | ¡Hoy buscamos uno que sepa caer! |
-| 13:37,36–13:38,18 | Teo | Ahí está. |
-| 13:38,35–13:41,80 | C158 | La última duda del viajero acompaña sus pasos. El plano continúa abierto. |
-| 13:38,66–13:41,67 | Pensamiento | Por alguna razón, eso último no me dio mucha confianza. |
+| 12:39,80–12:46,43 | C150 | Teo insiste en saber su nombre. El viajero intenta presentarse. |
+| 12:40,14–12:43,73 | Teo | Oye, al final no me dijiste cómo te llamas. |
+| 12:44,28–12:46,46 | Protagonista | Ah, cierto. Me llamo… |
+| 12:46,43–12:51,94 | C151 | Vibración del bolsillo, dos pulsos bajo la tela. Se oye la primera pregunta del viajero. |
+| 12:47,47–12:48,56 | Pensamiento | ¿Otra vez? |
+| 12:50,19–12:51,74 | Cristal | ¿Dónde estoy? |
+| 12:51,94–12:57,69 | C152 | Cruce de miradas. Teo confunde la repetición con una pregunta. |
+| 12:52,48–12:54,73 | Teo | Ya te dije. En Valdoria. |
+| 12:55,30–12:57,16 | Protagonista | Esta vez no fui yo. |
+| 12:57,69–13:03,12 | C153 | Mira la tela, piensa en el conocimiento local de Teo y busca la piedra. |
+| 12:58,16–13:02,87 | Pensamiento | Espera… Teo es de aquí. Tal vez él sepa cómo funciona esta cosa. |
+| 13:03,12–13:09,66 | C154 | Detalle del cristal apenas asomado del bolsillo derecho. Teo se inclina. |
+| 13:03,96–13:09,07 | Protagonista | Encontré esto cuando desperté. Parece que puede repetir cosas que escucha. |
+| 13:09,66–13:20,33 | C155 | Pregunta por grabaciones anteriores. El escudero recuerda a una elfa. |
+| 13:10,26–13:14,62 | Protagonista | ¿Sabes si hay alguna manera de escuchar lo que grabó antes? |
+| 13:15,13–13:20,09 | Teo | Yo no… pero conozco a una elfa que hace hablar hasta a las sillas. |
+| 13:20,33–13:29,29 | C156 | Réplica perpleja. Teo señala la calle de los Juglares. |
+| 13:20,63–13:21,91 | Protagonista | ¿A las sillas? |
+| 13:22,45–13:24,70 | Teo | Es complicado de explicar. |
+| 13:25,92–13:28,95 | Teo | Suele estar por la plazuela de los Juglares. |
+| 13:29,29–13:35,52 | C157 | Sopesa la pista, esconde de nuevo la piedra y decide ir. |
+| 13:29,59–13:34,62 | Pensamiento | Si puede ayudarme a escuchar lo que pasó antes de despertar, vale la pena intentarlo. |
+| 13:35,52–13:42,80 | C158 | Los dos se ponen de acuerdo, se levantan y echan a andar. |
+| 13:35,66–13:36,83 | Protagonista | ¿Me llevas? |
+| 13:37,30–13:38,45 | Teo | Claro. Vamos. |
+| 13:42,80–13:47,65 | C159 | Tres golpes de madera. La cámara sigue unas golondrinas sobre los tejados y baja hasta los amigos en la calle de la plazuela. |
+| 13:44,29–13:47,48 | Lira | ¡Se busca actor! ¡Dos cobres por diez minutos! |
+| 13:47,65–13:54,35 | C160 | Viaje de cámara por delante de los amigos. Teo reconoce a Lira. |
+| 13:47,85–13:50,12 | Otra voz | ¿Y qué le pasó al de ayer? |
+| 13:50,57–13:52,89 | Lira | ¡Hoy buscamos uno que sepa caer! |
+| 13:53,36–13:54,18 | Teo | Ahí está. |
+| 13:54,35–13:57,80 | C161 | La última duda del viajero acompaña sus pasos. El plano continúa abierto. |
+| 13:54,66–13:57,67 | Pensamiento | Por alguna razón, eso último no me dio mucha confianza. |
 
-**Efectos** · 12:30,45 Tela · 12:32,92 Vibración bajo la tela · 12:33,56 Vibración bajo la tela · 12:34,17 Resonancia del cristal · 12:47,28 Tela · 13:19,05 Tela · 13:24,03 Pisada · 13:26,83 Golpe de madera · 13:27,21 Golpe de madera · 13:27,59 Golpe de madera · 13:35,68 Pisada
+**Efectos** · 12:46,45 Tela · 12:48,92 Vibración bajo la tela · 12:49,56 Vibración bajo la tela · 12:50,17 Resonancia del cristal · 13:03,28 Tela · 13:35,05 Tela · 13:40,03 Pisada · 13:42,83 Golpe de madera · 13:43,21 Golpe de madera · 13:43,59 Golpe de madera · 13:51,68 Pisada
 
 ### Fuentes de esta versión
 

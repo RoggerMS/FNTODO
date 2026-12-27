@@ -217,7 +217,37 @@ export function market(world){
  const mud=group(teo.head)
  for(let i=0;i<9;i++)ball(mud,0x783e2b,.19+.075*sin(i*1.8),-.13+.074*cos(i*2.3),.327-.048*sin(i*1.8),.024+i*.002)
  const drip=ball(teo.head,0x783e2b,.046,-.091,.39,.026,.054,.031)
- const towel=box(teo.right.hand,0xe6c299,0,.056,0,.21,.085,.2)
+ // Paño húmedo con pliegues reales y bordes caídos (nunca un bloque rígido) + cubeta de agua junto a Milo.
+ function wetClothMesh(parent,cols=16,rows=18){
+  const g=new T.PlaneGeometry(1,1,cols,rows),n=g.attributes.position.count
+  const colors=new Float32Array(n*3),cDry=new T.Color(0xeaf6fb),cWet=new T.Color(0x9fd3e8),cHem=new T.Color(0x4689a8),tmp=new T.Color()
+  for(let y=0,k=0;y<=rows;y++)for(let x=0;x<=cols;x++,k++){
+   const u=x/cols,v=y/rows
+   const hem=(Math.abs(u-.11)<.035||Math.abs(u-.89)<.035||Math.abs(v-.91)<.032)?1:0
+   const damp=.35+.45*sin(v*PI)+.2*cos(u*PI*3)
+   tmp.copy(cDry).lerp(cWet,Math.max(0,Math.min(1,damp))).lerp(cHem,.75*hem)
+   colors[k*3]=tmp.r;colors[k*3+1]=tmp.g;colors[k*3+2]=tmp.b
+  }
+  g.setAttribute('color',new T.BufferAttribute(colors,3))
+  const mat=new T.MeshStandardMaterial({vertexColors:true,roughness:.68,side:T.DoubleSide})
+  const mesh=new T.Mesh(g,mat);mesh.castShadow=true;mesh.frustumCulled=false;parent.add(mesh)
+  mesh.reshape=fn=>{
+   const pos=g.attributes.position
+   for(let y=0,k=0;y<=rows;y++)for(let x=0;x<=cols;x++)pos.setXYZ(k++,...fn(x/cols,y/rows))
+   pos.needsUpdate=true;g.computeVertexNormals()
+  }
+  return mesh
+ }
+ const towel=group(teo.right.hand)
+ const towelPad=wetClothMesh(towel,14,16)
+ towelPad.reshape((u,v)=>{
+  // En la mano derecha (+Y dedos, -Z palma): almohadilla mullida en la palma y faldón plegado cayendo hacia abajo.
+  const s=u-.5,pleat=.018*sin(u*PI*4)*(.3+.7*v)
+  const x=s*(.11+.11*v)+.014*sin(v*PI*2)
+  const y=.095-.18*v-.035*s*s*v
+  const z=-.046+.16*v*v+pleat+.015*cos(u*PI*2)
+  return [x,y,z]
+ })
  const drops=Array.from({length:21},()=>ball(p,0x73431e,0,0,0,.026,.046,.027))
  const puddle=ball(p,0x626585,0,.012,-16.17,.73,.012,.39)
  const blue=[]
@@ -225,6 +255,25 @@ export function market(world){
  const counter=box(p,0x864226,-4.05+DX,.93,-13.33,1.22,.10,.72)
  for(let i of [-1,1])box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43)
  const bag=barrel(p,-3.72+DX,1.13,-13.43,.207)
+ // Cubeta de madera con agua limpia al costado libre de Milo para mojar y escurrir el trapo.
+ const washTub=group(p,-2.56+DX,0,-13.48)
+ crate(washTub,0,0,.34).scale.set(.74,1,.78)
+ obj(washTub,new T.CylinderGeometry(.285,.235,.36,16),0xa96234,0,.52,0,1,1,1)
+ for(const h of [.41,.63])obj(washTub,new T.CylinderGeometry(.293*(h>.5?1:.88),.293*(h>.5?1:.88),.032,16),0x4e3038,0,h,0,1,1,1)
+ ring(washTub,0x7a4222,0,.7,0,.272).rotation.x=PI/2
+ const waterMat=new T.MeshStandardMaterial({color:0x5fd0f2,emissive:0x1b6b8a,emissiveIntensity:.28,roughness:.16,transparent:true,opacity:.88})
+ cyl(washTub,waterMat,0,.672,0,.258,.018)
+ const rippleMat=new T.MeshBasicMaterial({color:0xdcfaff,transparent:true,opacity:.62})
+ const washRipple=ring(washTub,rippleMat,0,.682,0,.08)
+ washRipple.rotation.x=PI/2;washRipple.visible=false
+ const spareCloth=wetClothMesh(washTub,10,12)
+ spareCloth.reshape((u,v)=>{
+  const s=u-.5,over=v<.38?v/.38:1-(v-.38)/.62
+  const r=.255+.042*(v>.38?1:-1)*Math.min(1,Math.abs(v-.38)*3.2)
+  const y=.718-.19*(v<.38?(.38-v)*1.2:(v-.38)*1.35)-.015*s*s
+  return [.24+s*.13,y,r*.78+.01*sin(u*PI*3)+0*over]
+ })
+ const washDrops=Array.from({length:6},()=>ball(p,0x8ceaff,0,0,0,.017,.032,.017))
  const apple=fruit(p,0xe62135,.12)
  const pears=Array.from({length:3},()=>fruit(p,0xa3c238,.095))
  const appleMagic=group(p)
@@ -233,8 +282,20 @@ export function market(world){
   blue.push(fruit(p,j%2?0x197fe7:0x36b8fa,.113))
  }
  const cloth=group(p)
- box(cloth,0xe6c299,0,0,0,.21,.085,.20)
- for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
+ const clothSheet=wetClothMesh(cloth,16,18)
+ cloth.userData.shape=(wring=0,sway=0)=>{
+  clothSheet.reshape((u,v)=>{
+   const s=u-.5,pinch=.26+.74*v
+   const width=(.075+.165*pinch)*(1-.44*wring*sin(v*PI))
+   const twist=wring*1.9*(v-.25)
+   const lx=s*width,lz=.024*sin(u*PI*3.4)*pinch*(1-.35*wring)+.014*cos(v*PI*2)
+   const x=lx*cos(twist)-lz*sin(twist)+sway*v*v
+   const z=lx*sin(twist)+lz*cos(twist)+.45*sway*v*v
+   const y=.035-.255*v-.042*s*s*v+.022*wring*sin(v*PI)
+   return [x,y,z]
+  })
+ }
+ cloth.userData.shape(0,0)
  const mudHand=group(teo.right.hand)
  for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
  const delivery=group(p)
@@ -375,5 +436,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

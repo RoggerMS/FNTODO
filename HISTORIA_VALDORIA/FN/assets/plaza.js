@@ -66,21 +66,26 @@ export function plaza(ctx){
  }
  if(n===6){
   // Pasan primero frente al puesto del tendero gruñón (pociones y animales),
-  // se detienen en el mismo punto por las liebres y luego avanzan hasta el segundo puesto (Milo).
-  const walk1=3.55*L(0,6.56),walk2=2.85*L(18.74,22.8),arrive=E(22.8,28.66)
-  x=-2.4-walk1-walk2-3.07*arrive;z=-14.4-.53*arrive
-  bx=-3.46-walk1-walk2-2.64*arrive;bz=-14.26+.16*arrive
-  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*E(26.2,28.8)
-  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*E(26.2,28.8)
-  a.emotion=mood(0,'happy',7.45,'confused',9.1,'surprised',18.24,'shy',22.41,'suspicious',30,'confused')
-  b.emotion=mood(0,'neutral',3.22,'happy',9,'confused',19.28,'happy')
-  a.headYaw=look+.52*sin(t*2)*W(.27,4.22,1)+.82*W(4.31,6.36)-.98*W(7.02,12.4,2.4)-.94*W(12.45,16.96,1.53)+.96*W(17.39,18.8)+.7*sin(t*1.7)*W(22.56,29.61)
-  a.headPitch=nod-.47*W(7.7,12,.46)+.12*W(12.4,17)+.21*W(18.4,19.66)
+  // se detienen en el mismo punto por las liebres y luego llegan al costado libre de Milo sin chocar con el poste.
+  const walk1=3.55*L(0,6.56),walk2=2.85*L(18.74,22.8),arrive=E(22.8,28.4)
+  x=-2.4-walk1-walk2-1.05*arrive;z=-14.4-1.35*arrive
+  bx=-3.46-walk1-walk2-1.1*arrive;bz=-14.26-.3*arrive
+  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+1.29*E(26.2,28.8)
+  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.29*E(26.0,28.6)+.24*E(42.6,44.6)
+  a.emotion=mood(0,'happy',7.45,'confused',9.1,'surprised',18.24,'shy',22.41,'suspicious',29.2,'confused',35.2,'neutral',41,'happy')
+  b.emotion=mood(0,'neutral',3.22,'happy',9,'confused',19.28,'happy',28.5,'shy',42,'happy')
+  c.emotion=mood(0,'neutral',29,'happy',35.5,'confused',40.7,'happy')
+  a.headYaw=look+.52*sin(t*2)*W(.27,4.22,1)+.82*W(4.31,6.36)-.98*W(7.02,12.4,2.4)-.94*W(12.45,16.96,1.53)+.96*W(17.39,18.8)
+    +.55*sin(t*1.5)*W(22.56,28.8)-.32*W(34.8,40.6,.7)+.22*W(40.8,46.2,.7)-.28*W(46.2,49,.6)
+  a.headPitch=nod-.47*W(7.7,12,.46)+.12*W(12.4,17)+.21*W(18.4,19.66)-.12*W(29.4,34.6,.8)
   a.eyesOpen=1+.15*W(9.04,16.44)
-  b.headYaw=look+.59*W(10,16.45)+.56*W(21,25)+.43*W(26,30)
+  b.headYaw=look+.59*W(10,16.45)+.56*W(21,25)+.22*W(26,29)-.08*W(35,45)
   b.lh=palm(1,W(16.8,18.54),1.11)
-  const walk=W(-.45,6.64,.39)+W(18.61,28.75,.48)
-  step(a,walk1+walk2+3.12*arrive,walk);step(b,walk1+walk2+2.65*arrive,walk)
+  // Teo señala su mejilla manchada de barro al pedir agua o un trapo.
+  const askMud=W(35.1,40.3,.55)
+  if(askMud>0)b.lh=[.23,1.18+.03*sin(t*5),.34,askMud,1.22,.24]
+  const walk=W(-.45,6.64,.39)+W(18.61,28.5,.48)
+  step(a,walk1+walk2+1.71*arrive,walk);step(b,walk1+walk2+1.14*arrive,walk)
   for(const [j,v] of [m.mom,m.kid].entries()){
    const u=Math.min(t,19)
    extra(v,t<19,'-',-12.55+.96*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.96*u,emotion:'happy',headYaw:.44*W(8,15)})
@@ -89,14 +94,28 @@ export function plaza(ctx){
     ear.rotation.z=-.25*side+(j?-side*.76*W(12.82,15,.57):i?-.92*W(8.43,11,1):0)+.074*sin(4*t)
    })
   }
-  const handover=E(27.87,30.14)
-  mx-=1.51*handover;mz-=.65*handover
-  step(c,1.66*handover,W(27.87,30.14,.54))
-  c.rh=[-.066,.96,.425,W(29.77,31.65,.46)]
-  b.rh=[-.14,.96+.26*E(31.13,31.83),.37,E(29.47,30.39)]
-  b.headPitch=.32*W(29.46,31.58)
-  m.mud.visible=true;m.mud.scale.setScalar(.19*(1-E(31.58,33)))
-  m.mudHand.visible=t<30.8
+  // Milo gira hacia la cubeta, moja y escurre el trapo sobre el agua, rodea su mesa y lo entrega a Teo.
+  const dip=W(40.5,43.0,.45),handover=E(42.8,44.6),offer=W(43.8,46.2,.45)
+  mx=mx+.18*dip-.13*handover+.14*sin(PI*handover)
+  mz=mz-.12*dip-.84*handover
+  myaw=-2.22-.24*E(29.2,31.5)-1.68*dip+.3*handover
+  step(c,.88*handover,W(42.8,44.6,.42))
+  c.lean=.18*dip+.06*offer
+  c.headPitch=nod+.36*dip+.12*offer
+  if(dip>0){
+   const sq=.045*sin(t*14)*W(41.2,42.8,.3)
+   c.rh=[-.1+sq,.8+.11*E(41.1,42.2),.42,dip,1.45,.76]
+   c.lh=[.1-sq,.79+.11*E(41.1,42.2),.4,dip,1.42,.74]
+  }
+  if(offer>0)c.rh=[-.06,.98,.45,offer,1.36,.32]
+  const receive=W(44.1,45.45,.32),wipe=E(45.3,46.15)
+  if(t>=44.0){
+   const rub=.055*sin(6.2*t)*wipe
+   b.rh=[-.06+.19*wipe+rub,.97+.28*wipe+.025*cos(6.2*t)*wipe,.44-.09*wipe,Math.max(receive,wipe),1.32-.14*wipe,.34+.24*wipe]
+  }
+  b.headPitch=nod+.14*askMud+.18*W(44.4,48.8,.5)
+  m.mud.visible=true;m.mud.scale.setScalar(1-.84*E(45.8,48.9))
+  m.mudHand.visible=t<46.2
  }
  if(n===7){
   // Tras la demostración se retoma el reloj original de la magia de Milo.
@@ -274,9 +293,25 @@ export function plaza(ctx){
  extra(B,true,'Teo',bx,bz,byaw,b)
  extra(M,true,'Milo',mx,mz,myaw,c)
  if(n===6){
-  const give=E(30.23,30.71)
-  if(I(29.57,30.72))show(m.cloth,path(grip(M),grip(B),give))
-  m.towel.visible=t>=30.72
+  const wring=W(41.15,42.85,.35),give=E(44.55,45.25)
+  if(I(40.75,45.26)){
+   const hands=path(grip(M),grip(M,true),.5)
+   const held=t<42.9?path(V(-9.36,.74,-13.48),hands,E(40.75,41.45)):path(grip(M),grip(B),give)
+   show(m.cloth,held)
+   m.cloth.userData.shape(wring,.032*sin(t*5.5)*(1-wring))
+   m.cloth.rotation.y=myaw+PI
+  }
+  if(I(40.9,43.4)){
+   const r=L(40.9,43.4)
+   m.washRipple.visible=true
+   m.washRipple.scale.set(.06+.15*r,.06+.15*r,.03)
+   m.washDrops.forEach((d,i)=>{
+    const u=L(41.25+.18*i,42.05+.18*i)
+    d.visible=u>0&&u<1
+    put(d,-9.36+.055*sin(i*2.3),.88-.21*u*u,-13.48+.055*cos(i*2.3))
+   })
+  }
+  m.towel.visible=t>=45.26
  }
  if(n===10){
   const drop=E(51.42,52.62)
@@ -320,11 +355,17 @@ export function plaza(ctx){
    shot(frame(head,.69,.17,-1.56),frame(head,0,.13),40)
   }else if(t<23.41)pair(2.85,.14,.13,47)
   else if(t<29.16){
-   const advance=E(23.41,29.16)
-   cam(-7.23+DX+.82*advance,1.94,-18.65+1.1*advance,V(-5.24+DX,1.36,-14.09),52)
+   const advance=E(23.41,28.8)
+   cam(-13.45+.75*advance,1.86,-18.35+.85*advance,V(-10.55,1.25,-14.08),50)
+  }else if(t<35){
+   cam(-12.55+.25*E(29.16,35),1.62,-16.75+.2*E(29.16,35),V(-10.35,1.22,-13.88),46)
+  }else if(t<40.7){
+   cam(-9.05,1.4,-14.48,path(frame(te,0,-.06),mi,.2),40)
+  }else if(t<45.4){
+   const pass=E(42.6,44.7)
+   cam(-8.35-.35*pass,1.46,-14.92-.25*pass,path(V(-9.6,1.02,-13.4),V(-10.52,1.08,-14.24),pass),42)
   }else{
-   const atHand=path(grip(M),grip(B),E(30.23,30.81))
-   own(path(atHand,te,E(30.94,32.5)),61)
+   cam(-9.52,1.38,-14.74,frame(te,0,-.07),39)
   }
  }else if(n===7){
   m.bag.visible=t<29

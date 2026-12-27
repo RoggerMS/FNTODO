@@ -2,7 +2,7 @@
 
 ## Valdoria · Guion de animación 01–03
 
-**13:41,80** de montaje base · 16 escenas · 158 planos · 186 intervenciones
+**13:57,80** de montaje base · 16 escenas · 161 planos · 190 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
@@ -228,9 +228,9 @@ Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al úni
 
 ## Parte 2 · Este mundo me resulta familiar
 
-**04:15,80–08:22,80**
+**04:15,80–08:38,80**
 
-### 06 · El mercado · 04:15,80–04:48,80
+### 06 · El mercado · 04:15,80–05:04,80
 
 El movimiento independiente de una oreja lo distrae de su presentación. La hipótesis del disfraz empieza a fallar.
 
@@ -258,13 +258,27 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 
 **TEO**<br>Sí, eso ya lo vi.
 
-*Plano abierto hacia la gente del mercado. Los amigos llegan al mostrador.*
+*Plano abierto del mercado. Los amigos se detienen al costado libre del puesto de Milo.*
 
 **PENSAMIENTO**<br>Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso?
 
-*Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara.*
+*Plano de tres junto al mostrador y la cubeta de agua mientras el narrador cierra la llegada.*
 
-### 07 · Su primer contacto con la magia · 04:48,80–05:53,80
+**NARRADOR**<br>Mientras intentas entender lo de las orejas, llegan al puesto de frutas.
+
+*Teo señala el barro de su mejilla y pide agua o un trapo al vendedor.*
+
+**TEO**<br>Buenas, señor. ¿Tendrá algo de agua o un trapo para quitarme este barro?
+
+*Milo escurre un paño húmedo sobre la cubeta, rodea la mesa sin rozar la madera y lo entrega.*
+
+**MILO**<br>Vaya baño te dio el carro. Toma este trapo húmedo, recién escurrido.
+
+*Teo agradece el gesto y empieza a limpiarse la cara con el trapo húmedo.*
+
+**TEO**<br>Uf, muchas gracias. Me salvó.
+
+### 07 · Su primer contacto con la magia · 05:04,80–06:09,80
 
 Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
 
@@ -330,7 +344,7 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 **PENSAMIENTO**<br>Bueno… casi.
 
-### 08 · Una ciudad conocida · 05:53,80–06:37,80
+### 08 · Una ciudad conocida · 06:09,80–06:53,80
 
 El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
 
@@ -374,7 +388,7 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 
 **PENSAMIENTO**<br>No puede ser…
 
-### 09 · El manga · 06:37,80–07:26,80
+### 09 · El manga · 06:53,80–07:42,80
 
 El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.
 
@@ -412,7 +426,7 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 
 **PENSAMIENTO**<br>¡Esto es increíble! ¡Conozco este lugar!
 
-### 10 · El hambre y la primera decisión importante · 07:26,80–08:22,80
+### 10 · El hambre y la primera decisión importante · 07:42,80–08:38,80
 
 El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.
 
@@ -460,9 +474,9 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 
 ## Parte 3 · El primer amigo
 
-**08:22,80–13:41,80**
+**08:38,80–13:57,80**
 
-### 11 · Trabajando por comida · 08:22,80–09:58,80
+### 11 · Trabajando por comida · 08:38,80–10:14,80
 
 Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración de Milo, extiende el toldo y confía en Teo.
 
@@ -564,7 +578,7 @@ Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración d
 
 **MILO**<br>Bueno… técnicamente no se escapó ninguna.
 
-### 12 · Compartiendo el desayuno · 09:58,80–10:34,80
+### 12 · Compartiendo el desayuno · 10:14,80–10:50,80
 
 El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.
 
@@ -596,7 +610,7 @@ El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya 
 
 *Cámara lateral. Caminan a los cajones junto al puesto y se sientan.*
 
-### 13 · El primer momento de nostalgia · 10:34,80–11:00,80
+### 13 · El primer momento de nostalgia · 10:50,80–11:16,80
 
 El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.
 
@@ -622,7 +636,7 @@ El gesto automático de buscar un teléfono lo devuelve a casa por un instante. 
 
 **PROTAGONISTA**<br>Gracias.
 
-### 14 · La Orden del Sol · 11:00,80–11:42,80
+### 14 · La Orden del Sol · 11:16,80–11:58,80
 
 La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.
 
@@ -664,7 +678,7 @@ La insignia abre una conversación. Los dos admiran al mismo caballero por haber
 
 **PENSAMIENTO**<br>Creo que este tipo y yo nos vamos a llevar bastante bien.
 
-### 15 · Los demonios · 11:42,80–12:23,80
+### 15 · Los demonios · 11:58,80–12:39,80
 
 La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.
 
@@ -702,7 +716,7 @@ La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometer
 
 **PENSAMIENTO**<br>Definitivamente tuve suerte de encontrarme con él.
 
-### 16 · Una pista para regresar a casa · 12:23,80–13:41,80
+### 16 · Una pista para regresar a casa · 12:39,80–13:57,80
 
 La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.
 
