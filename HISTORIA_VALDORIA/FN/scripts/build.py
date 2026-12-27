@@ -1,0 +1,33 @@
+"""Empaqueta los módulos del estudio sin red ni gestor de paquetes. Python 3.9+."""
+from pathlib import Path
+from zipfile import ZipFile, ZIP_DEFLATED
+import re,sys
+root=Path(__file__).resolve().parents[1]
+a=root/'assets'
+base=root.parents[2] if root.parent.name=='skills' and root.parent.parent.name=='.agents' else root.parent
+out=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base
+out.mkdir(parents=True,exist_ok=True)
+def read(name):return (a/name).read_text(encoding='utf8')
+def bundle(name):
+    js=read(name+'.js')
+    exports=re.findall(r'\bexport\s+(?:const|let|class|function)\s+(\w+)',js)
+    js=re.sub(r'\bexport\s+','',js)
+    def dep(m):
+        spec,path=m.groups()
+        lib='FNLib' if path.startswith('three') else 'modules["'+Path(path).stem+'"]'
+        spec=re.sub(r'\*\s+as\s+','',spec).replace(' as ',':')
+        return f'const {spec} = {lib};'
+    js=re.sub(r"""\bimport\s*([\w\s,*{}]+?)\s*from\s*['"]([^'"]+)['"];?""",dep,js)
+    return 'modules["'+name+'"]=(()=>{\n'+js+'\nreturn {'+','.join(exports)+'};})();\n'
+src='/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('three.min.js')+'\n;(()=>{"use strict";const modules={};\n'
+for f in ('actor','choreography','powers','alley','city','world','cues','director','sound','market','sequence','studio','main'):src+=bundle(f)
+src+='})();'
+html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
+p=out/'Flip_Nuclear_Valdoria_01-03.html'
+p.write_text(html,encoding='utf8')
+print(p,p.stat().st_size)
+with ZipFile(out/'Valdoria_Fuentes_01-03.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
+    for f in sorted(root.rglob('*')):
+        if f.is_file() and f.suffix in {'.js','.md','.css','.py','.txt','.html','.json'} and f!=p:
+            z.write(f,root.name+'/'+f.relative_to(root).as_posix())
+

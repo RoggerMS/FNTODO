@@ -1,0 +1,371 @@
+import {stage} from './sequence.js'
+import * as T from 'three'
+import {Performer} from './choreography.js'
+import {CameraTrack,duration,timecode} from './director.js'
+import {Powers} from './powers.js'
+import {Actor} from './actor.js'
+import {Prop,World} from './world.js'
+import {studio,el,icon,defaults,bar} from './studio.js'
+import {shot,movieCamera,cameraControl,lines,chapters} from './director.js'
+import {Sound} from './sound.js'
+
+const V=(...p)=>new T.Vector3(...p),{clamp,degToRad:rad,radToDeg:degrees}=T.MathUtils
+const wrap=x=>(x%360+540)%360-180
+const canvas=el('view'),gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})
+if(!gl){
+ el('loading').textContent='Activa WebGL 2 y la aceleración gráfica en Chrome o Edge.'
+ throw new Error('WebGL 2 no disponible')
+}
+const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
+renderer.shadowMap.enabled=true
+renderer.shadowMap.type=T.PCFSoftShadowMap
+const world=new World(),prop=new Prop(world.scene),audio=new Sound(),powers=new Powers(world.scene)
+const roles={
+ traveler:{},elf:{horns:false,ears:true,skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
+ squire:{horns:false,skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
+}
+const cast={traveler:new Actor()}
+let actor=cast.traveler
+function selectActor(name){
+ world.scene.remove(actor.root)
+ actor=cast[name]??=new Actor(roles[name]);world.scene.add(actor.root)
+ for(const k of ['hair','cape','tunic','skin'])s[k]=roles[name][k]||defaults[k]
+ s.hood=name==='traveler'
+ sync()
+}
+world.scene.add(actor.root)
+const camera=new T.PerspectiveCamera(42,16/9,.025,900)
+const s={...defaults},keys=new Set(),extras=[]
+const filmSet=stage(world)
+let reading=false,spoken=null,cursor=0,opening=false
+let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
+let ground=null
+let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
+const stateName=()=>s.cam==='movie'
+function changeQuality(){
+ const w={low:640,medium:1280,high:1920}[s.quality]
+ renderer.setSize(w,w*9/16,false)
+ const sh=world.sun.shadow
+ const n={low:512,medium:1536,high:2048}[s.quality]
+ if(sh.mapSize.x!==n){
+  sh.mapSize.set(n,n)
+  if(sh.map){sh.map.dispose();sh.map=null}
+ }
+ dirty=true
+}
+function playNow(value){
+ if(value&&opening){seek(0);opening=false}
+ if(!value)hush()
+ play=value;last=performance.now();dirty=true
+ if(!play)audio.stop()
+ else if(audio.on)audio.unlock()
+ el('play').innerHTML=icon(play?'pause':'play')
+}
+function seek(v){opening=false;hush();t=clamp(v,0,duration);dirty=true;audio.stop()}
+function setPose(name,auto=true){
+ if(frame?.held&&chapter<0&&name!=='pickup'&&name!=='putdown'&&s.pose==='pickup')held=true
+ if(name==='pickup'||name==='putdown'){
+  s.sword=false;s.magic=false
+  if(frame&&chapter<0){s.x=actor.root.position.x;s.z=actor.root.position.z}
+  ground=null;held=false
+ }
+ s.pose=name
+ if(name==='pickup'||['guard','attack','thrust','slash','cast'].includes(name)){
+  held=false;s.sword=false;s.magic=false
+  if(name==='pickup'&&s.item==='none')s.item='gem'
+ }
+ seek(0);playNow(auto);sync()
+}
+function location(id){
+ s.place=id
+ Object.assign(s,{x:0,y:0,z:id==='city'?-17:0,yaw:-12,cam:'manual',cx:0,cz:id==='city'?-12:4,cy:1.45,
+  pan:0,tilt:0,height:id==='alley'?.26:.18,focusY:id==='alley'?.94:1.19,focusX:0,focusZ:0,distance:id==='alley'?3.25:3.94,fov:id==='alley'?39:46})
+ world.set(id);held=false;ground=null;seek(0);sync()
+}
+function leaveMovie(){
+ if(!stateName())return
+ s.cam='manual';s.pose='idle';held=false;seek(0);playNow(false);sync()
+}
+function movie(at=0,auto=true){
+ if(!stateName()){
+  s.pose='idle'
+  location('alley')
+  if(s.role!=='traveler'){s.role='traveler';selectActor(s.role)}
+ }
+ s.cam='movie';keys.clear();moving=0;jump=-1
+ seek(at);playNow(auto);sync()
+}
+function edit(id){
+ if(id==='quality')changeQuality()
+ if(id==='cam'){
+  if(s.cam==='movie')return movie()
+  if(chapter>=0){playNow(false);seek(0)}
+  if(s.cam==='fixed')s.focusZ=s.z
+  else s.focusZ=0
+  if(s.cam==='orbit')playNow(true)
+  if(s.cam==='first')s.pan=s.tilt=0
+  sync()
+ }else if(id==='place'){location(s.place);playNow(false)}
+ else if(!['day','quality','shadows','fog','light','dust','skin','hair','cape','tunic'].includes(id)){
+  if(stateName()){s.cam='manual';playNow(false);seek(0)}
+  if(['x','y','z','scale','yaw','item'].includes(id))ground=null
+  if(id==='role')selectActor(s.role)
+  if(id==='pose')setPose(s.pose)
+  if(id==='power'){s.magic=true;edit('magic');seek(0);playNow(true)}
+  if((id==='sword'&&s.sword)||(id==='magic'&&s.magic)){
+   held=false
+   if(id==='sword')s.magic=false;else s.sword=false
+   if(['pickup','putdown','hands','cast','guard','attack','thrust','slash'].includes(s.pose))setPose('idle',false)
+  }
+  if(id==='item'&&s.item==='none')held=false
+  sync()
+ }
+ dirty=true
+}
+const sync=studio(s,edit,at=>movie(at,false))
+function move(dt,now){
+ const dx=+keys.has('KeyD')-keys.has('KeyA'),dz=+keys.has('KeyW')-keys.has('KeyS')
+ const fast=keys.has('ShiftLeft')||keys.has('ShiftRight')
+ const delta=Math.min(dt,.11),direction=camera.getWorldDirection(V());direction.y=0;direction.normalize()
+ direction.multiplyScalar(dz).addScaledVector(camera.getWorldDirection(V()).cross(V(0,1,0)).normalize(),dx).normalize()
+ if(dx||dz){
+  const speed=dz<0&&['first','follow','third'].includes(s.cam)?-Actor.speed.back:fast?Actor.speed.run:Actor.speed.walk
+  if(s.cam==='free'){
+   s.cx+=direction.x*delta*speed*2*s.cameraSpeed;s.cz+=direction.z*delta*speed*2*s.cameraSpeed
+  }else{
+   if(!moving){if(!ground)ground=prop.root.position.clone();s.x=actor.root.position.x;s.z=actor.root.position.z;relative=0;manualHeld=!!frame?.held;s.pose='idle'}
+   moving=fast?2:1
+   const p=V(s.x,s.y,s.z)
+   const next=world.constrain(p,p.clone().addScaledVector(direction,speed*s.scale*delta),.23*s.scale)
+   relative+=p.distanceTo(next)/speed/s.scale
+   s.x=next.x;s.z=next.z
+   if(!['first','follow','third','side'].includes(s.cam))s.yaw=degrees(Math.atan2(direction.x,direction.z))
+   else if(dz<0)s.yaw=wrap(s.yaw)
+  }
+  dirty=true;sync()
+ }else if(moving){held=manualHeld;moving=0;dirty=true;sync()}
+ if(jump>=0){if(now-jump>1150)jump=-1;dirty=true}
+ if(drag||Math.abs(residual.x)+Math.abs(residual.y)>.02){
+  const k=s.smooth?1-Math.exp(-delta/s.smooth):1
+  s.pan=wrap(s.pan+residual.x*k);s.tilt=clamp(s.tilt+residual.y*k,-85,85)
+  residual.multiplyScalar(1-k);dirty=true;sync()
+ }
+}
+function rehearsal(now){
+ const local=t*s.tempo,yaw=rad(s.yaw),p=V(s.x,s.y,s.z),state={...s}
+ if(!s.blink)delete state.blink
+ if(!s.curl)delete state.curl
+ const n=Actor.speed[s.pose]
+ let elapsed=local
+ if(n&&!moving){
+  const dest=p.clone().addScaledVector(V(Math.sin(yaw),0,Math.cos(yaw)),local*n*s.scale)
+  const target=world.constrain(p,dest,.25*s.scale)
+  elapsed=target.distanceTo(p)/Math.abs(n*s.scale)
+  if(Math.abs(local-elapsed)>.1)state.move=0
+  p.copy(target)
+ }
+ if(moving){
+  elapsed=relative;state.pose=moving===2?'run':'walk'
+  if(keys.has('KeyS')&&['first','follow','third'].includes(s.cam))state.pose='back'
+ }
+ if(jump>=0){elapsed=(now-jump)/1000;state.pose='jump'}
+ state.first=s.cam==='first'
+ if(state.pose==='putdown'){state.pose=local<3?'pickup':'idle';elapsed=local<3?3-local:local-3}
+ const got=moving?manualHeld:held||s.pose==='pickup'&&local>=1.18||s.pose==='putdown'&&local<=1.82
+ state.holding=got
+ return {chapter:-1,p,yaw,s:state,local:elapsed,held:got}
+}
+function paint(now=performance.now()){
+ dirty=false
+ const film=stateName()
+ frame=film?shot(opening?9.85:t):rehearsal(now)
+ const f=frame,state=f.s
+ if(film)for(const k of ['skin','hair','cape','tunic'])state[k]=s[k]
+ const scale=film?1:s.scale
+ actor.root.position.copy(f.p);actor.root.rotation.y=f.yaw;actor.root.scale.setScalar(scale)
+ if(!film||t<30)actor.update(f.local,state);powers.update(actor,f.local,state)
+ const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),film?0:rad(s.yaw))
+ if(!film)rest.add(V(s.x,s.y,s.z))
+ prop.show(actor,film?'gem':s.item,f.held,t,!film&&ground?ground:rest)
+ if(!film||t<30)world.light(s,f.p,t)
+ else {const cart=filmSet.m.cart;cart.position.set(-48+(t+54.1)%60*1.9,0,-17.2)}
+ if(film){if(t<30)movieCamera(camera,actor,f,t)}
+ else cameraControl(camera,actor,world,s,t,state)
+ filmSet.m.p.visible=film
+ if(film)filmSet.direct(opening?9.85:t,actor,f,camera,prop)
+ if(film&&t>=30){
+  world.light(s,actor.root.position,t)
+  filmSet.m.cart.visible=t<49
+  world.blob.position.y=.029
+ }
+ if(opening){f.chapter=0;f.shot=1;f.line=null}
+ extras.forEach(cb=>cb(t,frame))
+ if(override)override(t,frame)
+ world.sky.position.copy(camera.position)
+ renderer.render(world.scene,camera)
+ el('loading').hidden=true
+ el('tc').textContent=timecode(t)
+ el('seek').value=t;bar(el('seek'))
+ present(film,f)
+ el('title').textContent=film?(t<60?'01  /  Callejón de los Tintoreros':t<188?'02  /  Mercado':'03  /  Camino a los Juglares'):({alley:'Callejón de Valdoria',city:'Mercado de Valdoria',palace:'Salón del trono'})[s.place]
+ el('shot').textContent=film?chapters[f.chapter][1]:el('cam').selectedOptions[0].textContent
+ if(chapter!==f.chapter){
+  chapter=f.chapter
+  for(const btn of document.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',film&&+btn.dataset.part===(t<60?0:t<188?60:188))
+  if(film){const c=el('chapters'),b=c.children[chapter];c.scrollLeft=b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2}
+  ;[...el('chapters').children].forEach((e,i)=>e.classList.toggle('selected',chapter===i))
+ }
+ if(film&&play)audio.sample(t,+el('rate').value)
+}
+function animate(now){
+ const dt=Math.max(0,(now-last)/1000);last=now
+ move(dt,now)
+ if(play){
+  t+=dt*+el('rate').value
+  if(t>=duration){t=duration;playNow(false)}
+  dirty=true
+ }
+ if(dirty)paint(now)
+ requestAnimationFrame(animate)
+}
+function interact(drop=frame?.held){
+ leaveMovie()
+ if(drop){
+  if(frame?.held)setPose('putdown')
+ }else setPose('pickup')
+}
+function toggle(){if(t>=duration)seek(0);if(opening&&!audio.on)el("audio").click();playNow(!play)}
+function restore(){
+ playNow(false);seek(0);Object.assign(s,defaults);selectActor(s.role);keys.clear();moving=0;jump=-1;held=false;ground=null
+ residual.set(0,0);world.set(s.place);changeQuality();sync()
+}
+function clean(){document.body.classList.toggle('clean')}
+el('clean').onclick=clean
+el('demo').onclick=()=>{if(!audio.on)el('audio').click();movie()}
+el('defaults').onclick=restore
+el('play').onclick=toggle
+el('pick').onclick=()=>interact(false)
+el('drop').onclick=()=>interact(true)
+el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
+el('cc').onclick=()=>{captions=!captions;el('cc').setAttribute('aria-pressed',captions);dirty=true}
+el('audio').onclick=()=>{
+ audio.on=!audio.on
+ if(audio.on)audio.unlock();else audio.stop()
+ el('audio').setAttribute('aria-pressed',audio.on);el('audio').innerHTML=icon(audio.on?'sound':'mute')
+}
+el('reset').onclick=()=>seek(0)
+el('seek').oninput=e=>{playNow(false);seek(+e.target.value)}
+function step(n){playNow(false);seek((Math.round(t*30)+n)/30)}
+el('prev').onclick=()=>step(-1)
+el('next').onclick=()=>step(1)
+const residual=new T.Vector2()
+canvas.oncontextmenu=e=>e.preventDefault()
+canvas.onpointerdown=e=>{
+ if(stateName()&&document.body.classList.contains('cinema')){toggle();return}
+ leaveMovie();drag=[e.clientX,e.clientY,e.button];canvas.setPointerCapture(e.pointerId)
+}
+canvas.onpointermove=e=>{
+ if(!drag)return
+ const x=e.clientX-drag[0],y=e.clientY-drag[1]
+ drag[0]=e.clientX;drag[1]=e.clientY
+ if(drag[2]===2){s.focusX-=x*.005;s.focusY=clamp(s.focusY+y*.005,0,14);sync();dirty=true}
+ else residual.add(new T.Vector2(-x,y).multiplyScalar(.27*s.cameraSpeed))
+}
+canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null
+canvas.onwheel=e=>{
+ e.preventDefault();if(document.body.classList.contains('cinema'))return;leaveMovie()
+ if(['first','free','fixed'].includes(s.cam))s.fov=clamp(s.fov+e.deltaY*.024,22,85)
+ else s.distance=clamp(s.distance*Math.exp(e.deltaY*.001),.7,16)
+ sync();dirty=true
+}
+const perspectives=['manual','first','third','follow','side','free','orbit','fixed']
+window.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog').open||e.ctrlKey||e.metaKey||e.altKey)return
+ if(e.code==='Tab'){e.preventDefault();if(!e.repeat)clean();return}
+ if(e.code==='Escape'){document.body.classList.remove('clean');return}
+ if(['INPUT','SELECT'].includes(e.target.tagName)&&['ArrowLeft','ArrowRight','ArrowDown','ArrowUp','Space'].includes(e.code))return
+ if(stateName()&&document.body.classList.contains('cinema')&&['KeyW','KeyA','KeyS','KeyD','KeyE','KeyH','KeyV','KeyF'].includes(e.code))return
+ if(['KeyW','KeyA','KeyS','KeyD','ShiftLeft','ShiftRight'].includes(e.code)){
+  if(!e.code.startsWith('Shift'))leaveMovie()
+  keys.add(e.code);return
+ }
+ if(e.repeat)return
+ switch(e.code){
+  case 'KeyP':toggle();break
+  case 'KeyC':el('demo').click();break
+  case 'KeyR':seek(0);break
+  case 'KeyF':interact();break
+  case 'KeyH':s.hood=!s.hood;edit('hood');break
+  case 'KeyE':s.sword=!s.sword;edit('sword');break
+  case 'KeyV':s.cam=perspectives[(perspectives.indexOf(s.cam)+1)%perspectives.length];edit('cam');break
+  case 'Space':if(stateName()){toggle();break}leaveMovie();jump=performance.now();break
+  case 'ArrowLeft':step(-1);break
+  case 'ArrowRight':step(1);break
+  default:return
+ }
+ e.preventDefault()
+})
+window.onkeyup=e=>keys.delete(e.code)
+window.onblur=()=>{keys.clear();drag=null}
+window.Flip={filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
+ get frame(){return frame},get time(){return t},get playing(){return play},
+ cut(at){movie(at,false);paint()},seek(at){playNow(false);seek(at);paint()},
+ render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
+const synth=window.speechSynthesis
+function hush(){if(spoken&&synth)synth.cancel();spoken=null}
+function locals(){return synth?.getVoices().filter(q=>q.localService&&/^es([_-]|$)/i.test(q.lang))||[]}
+el('read').onclick=()=>{
+ if(!locals().length){el('read').textContent='Sin voz local';el('read').title='Se necesita una voz local en español. Los subtítulos siguen disponibles.';return}
+ reading=!reading;hush();el('read').setAttribute('aria-pressed',reading);dirty=true
+}
+function speak(q){
+ if(q===spoken)return
+ hush()
+ if(!q||!reading||!play)return
+ const [a,b,line,n]=q,voices=locals()
+ if(!voices.length)return
+ const v=new SpeechSynthesisUtterance(line)
+ v.voice=voices[(n==='Teo'?1:n==='Milo'?2:n==='Lira'?3:0)%voices.length]
+ v.lang=v.voice.lang;v.pitch=({Teo:1.18,Cristal:1.02,Milo:.79,Narrador:.88})[n]||1.02
+ v.rate=clamp(+el('rate').value*Math.max(1,line.length/(13.2*(b-a))),.65,2.65)
+ v.volume=n==='Cristal'?.62:.93;spoken=q;synth.speak(v)
+}
+const noise=el('noise'),nc=noise.getContext('2d')
+function present(film,f){
+ const q=film?f.line:null
+ if(reading&&play)speak(q)
+ const sub=el('subtitle'),text=q?.[2]||''
+ let words=text
+ if(text.length>73){
+   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
+   words=chunks[Math.min(chunks.length-1,Math.floor((t-q[0])/(q[1]-q[0])*chunks.length))].trim()
+ }
+ const glitch=film&&t>=5.6&&t<6.4
+ sub.textContent=captions?(glitch&&t<5.93?'lo̷s… ▒ ░':words):''
+ sub.dataset.voice=q?.[3]||''
+ el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  49':''
+ const manga=film&&t>=152&&t<153
+ canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
+ canvas.style.opacity=film&&!opening&&t<.48?.12+.88*t/.48:1
+ noise.hidden=!glitch
+ if(glitch){
+  noise.width=canvas.width;noise.height=canvas.height
+  const seed=Math.floor(t*30)
+  for(let j=0;j<13;j++){
+   const y=noise.height*(.5+.48*Math.sin(j*132+seed)),h=noise.height*(j<3?.069:.012)
+   nc.drawImage(canvas,0,y,noise.width,h,Math.sin(seed*33+j)*noise.width*.078,y,noise.width,h)
+   nc.fillStyle=j%2?'#80ffdd37':'#bd46ff3d';nc.fillRect(0,y,noise.width,h)
+  }
+ }
+}
+el('cc').setAttribute('aria-pressed',true)
+el('study').onclick=()=>{
+ const cine=document.body.classList.toggle('cinema')
+ el('study').textContent=cine?'Estudio 3D':'Volver al montaje'
+ if(!cine){cursor=t;restore()}else movie(cursor,false)
+}
+for(const b of document.querySelectorAll('[data-part]'))b.onclick=()=>movie(+b.dataset.part,false)
+window.addEventListener('pagehide',hush)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)playNow(false)})
+changeQuality();movie(0,false);opening=true;paint();requestAnimationFrame(animate)
+
