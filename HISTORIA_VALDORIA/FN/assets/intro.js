@@ -257,23 +257,28 @@ function departure({t,A,B,M,m,f,extra,actor,cam,own,I,E,L,W,path}){
   extra(M,true,'Vendedor',-3.19,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
   const tstep=E(40.7,47)
   extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'slow',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
-  extra(m.lady,I(21,33),'-',-7.81+.98*(t-21),-16,PI/2,{pose:'walk',armR:1.24})
+  // La calle se recorre en franjas. Los tenderetes ocupan hasta -13.15
+  // y desde -18.55. Nadie cruza el carril de las ruedas mientras pasa Bram.
+  const passer=.98*(t-21)
+  extra(m.lady,I(21,33),'-',-7.81+passer,-15.57,PI/2,{pose:'walk',armR:1.24,pace:passer})
   for(const [j,v] of [m.mom,m.kid].entries()){
    const b=E(21,30)
-   extra(v,true,'-',-9.36+2.81*b+.79*j,-15.25+.47*j,1.57,{pose:'slow',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
+   extra(v,true,'-',-9.36+2.81*b+.86*j,-14.53+.29*j,1.57,{pose:'slow',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
    v.ears.forEach((ear,i)=>ear.rotation.z=(i?-.29:.29)+.05*sin(3*t))
   }
   // Primer carro cruza la calle comercial. El que anuncia Bram llega después.
   m.cart.visible=I(19,35.99)||t>39
   put(m.cart,t<36?(t-28.38)*2.72:-8.54+3.2*(t-47),0,-17.2)
+  // Tras salir el carro, el cargador y la elfa se cruzan en sentidos
+  // contrarios sin rozar ni la carga ni los tablones de los puestos.
   const d=t-35.75
-  extra(m.man,I(27,46),'-',1.05*d,-17.45,PI/2,{pose:'walk',pace:1.05*(t-27),
+  extra(m.man,I(27,46),'-',1.05*d,-16.67,PI/2,{pose:'walk',pace:1.05*(t-27),
     rh:[-.22,.948,.34,1,1.5,.21],lh:[.22,.948,.34,1,1.5,.21]})
   m.beast.visible=m.crates.visible=m.man.root.visible
   m.beast.position.copy(at(m.man.head))
   m.beast.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
-  m.crates.position.copy(at(m.man.spine,0,.396,.581));m.crates.rotation.y=PI/2
-  extra(m.elf,I(28,46),'-',-1.08*(t-38.1),-18.97,-PI/2,{pose:'walk',pace:1.08*(t-28),
+  m.crates.position.copy(at(m.man.spine,0,.397,.511));m.crates.rotation.y=PI/2
+  extra(m.elf,I(32,44.8),'-',-1.08*(t-38.1),-17.91,-PI/2,{pose:'walk',pace:1.08*(t-32),
    rh:[-.286,.972,.412,1,1.08,.21],headYaw:.33*sin(1.2*t)})
  }
  if(t<4.43){

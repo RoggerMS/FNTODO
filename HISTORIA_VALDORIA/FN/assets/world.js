@@ -31,9 +31,22 @@ export class World {
    side:T.BackSide,depthWrite:false,
    vertexShader:'varying vec3 p;void main(){p=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`varying vec3 p;uniform vec3 zenith,horizon;
+   float hash(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5453);}
+   float clouds(vec2 p){
+    vec2 i=floor(p),f=fract(p);
+    f=f*f*(3.-2.*f);
+    return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.)),f.x),f.y);
+   }
    void main(){vec3 d=normalize(p);float k=pow(clamp(d.y*1.45,0.,1.),.62);
    float sun=pow(max(0.,dot(d,normalize(vec3(.18,.29,-1.)))),18.);
-   gl_FragColor=vec4(mix(horizon,zenith,k)+sun*vec3(.54,.32,.14),1.);
+   vec3 sky=mix(horizon,zenith,k)+sun*vec3(.54,.32,.14);
+   if(d.y>.24){
+     vec2 uv=d.xz/d.y*vec2(2.8,4.1)+vec2(2.03,5.11);
+     float a=clouds(uv)*.64+clouds(uv*2.6)*.25+clouds(uv*6.1)*.11;
+     float density=smoothstep(.24,.65,d.y)*smoothstep(.52,.71,a);
+     sky=mix(sky,mix(zenith,horizon,.71),density*.88);
+   }
+   gl_FragColor=vec4(sky,1.);
    #include <colorspace_fragment>
    }`}))
   scene.add(this.sky)
