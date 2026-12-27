@@ -1,78 +1,33 @@
-export const voices=[[0.1, 5.6, "El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…", "Narrador"],
-[9.0, 10.05, "¿Dónde estoy?", "Viajero"],
-[11.2, 14.0, "Si yo estaba en mi cama… leyendo el manga.", "Pensamiento"],
-[14.2, 14.9, "¿Y eso?", "Pensamiento"],
-[15.65, 16.92, "¡Au! Está caliente.", "Viajero"],
-[19.65, 20.7, "¿Dónde estoy?", "Cristal"],
-[21.05, 22.45, "Esa es mi voz.", "Pensamiento"],
-[23.0, 26.55, "Si graba lo que oye… quizá grabó cómo llegué aquí.", "Pensamiento"],
-[26.85, 29.45, "¡Dos por un cobre! ¡Las azules, dos por un cobre!", "Milo"],
-[29.66, 30.62, "¡Ojo con la rueda!", "Bram"],
-[33.17, 35.68, "¡Que tiene cuatro ruedas, muchacho! ¡Cuatro!", "Bram"],
-[36.1, 37.06, "¿Estás entero?", "Teo"],
-[37.8, 38.7, "Creo que sí.", "Viajero"],
-[40.1, 41.6, "Tienes un poquito de…", "Viajero"],
-[43.0, 44.2, "Ah. Un poquito.", "Teo"],
-[45.7, 48.3, "A ver si tengo algo para limpiarlo.", "Pensamiento"],
-[51.1, 52.9, "No tengo ni un pañuelo. Perdón.", "Viajero"],
-[53.45, 57.4, "Hay agua en el puesto. Ven, antes de que pase otro.", "Teo"],
-[62.3, 65.5, "Oye… gracias por lo de antes. ¿Cómo te llamas?", "Viajero"],
-[66.3, 67.65, "Teo. ¿Y tú?", "Teo"],
-[70.6, 72.86, "¿Acaba de mover una sola oreja?", "Pensamiento"],
-[74.3, 75.03, "¿Hola?", "Teo"],
-[75.65, 77.1, "Perdón. Me distraje.", "Viajero"],
-[77.52, 79.36, "Sí, eso ya lo vi.", "Teo"],
-[88.25, 92.5, "Si vas a soltarla, cierras el puño. Que ayer perdí seis.", "Milo"],
-[99.1, 101.82, "A ver… hizo así con los dedos.", "Pensamiento"],
-[104.55, 105.55, "Lo hice.", "Viajero"],
-[110.05, 112.8, "¿La vas a comprar o seguimos jugando?", "Milo"],
-[125.7, 128.65, "Esas dos torres… ¿y la chiquita en medio?", "Pensamiento"],
-[129.17, 132.58, "Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad?", "Viajero"],
-[132.95, 133.76, "Valdoria.", "Teo"],
-[134.15, 135.88, "¿La de los siete campanarios?", "Viajero"],
-[136.05, 139.25, "Seis y medio. El alcalde todavía nos debe medio.", "Milo"],
-[144.1, 147.65, "En la primera página… había un tipo colgando de ahí.", "Viajero"],
-[148.5, 157.78, "Te pasaste meses leyendo Las crónicas del héroe sagrado. Y cada vez que volvías al primer capítulo te preguntabas si ese pobre tipo habría conseguido terminar el techo.", "Narrador"],
-[158.57, 159.52, "Sigue ahí.", "Viajero"],
-[161.0, 163.12, "Estoy dentro de mi manga.", "Pensamiento"],
-[166.1, 171.2, "Si esto es Valdoria… sé dónde está la espada enterrada. Y debajo del puente hay un cofre con…", "Pensamiento"],
-[171.85, 173.01, "¿Eso fuiste tú?", "Teo"],
-[173.3, 175.96, "Estoy tratando de que no vuelva a pasar.", "Viajero"],
-[176.92, 181.06, "Podría venderlo… ¿y si ahí quedó grabado cómo volver a mi casa?", "Pensamiento"],
-[181.73, 185.45, "Señor, ¿le ayudo a descargar a cambio de algo para comer?", "Viajero"],
-[186.16, 187.74, "¿Sabes hacer un nudo?", "Milo"],
-[188.94, 194.74, "Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.", "Milo"],
-[195.1, 196.92, "¿Solo sujetar esto? Trato hecho.", "Viajero"],
-[201.49, 203.43, "Ah. Por eso las amarran.", "Pensamiento"],
-[207.9, 208.98, "¡Teo, la azul!", "Viajero"],
-[209.51, 210.59, "¡¿Cuál de todas?!", "Teo"],
-[210.95, 212.05, "¡La que se va!", "Viajero"],
-[237.08, 240.13, "Si no la atrapaba, yo me quedaba sin comer.", "Pensamiento"],
-[240.48, 241.8, "Oye, Teo. Espera.", "Viajero"],
-[244.76, 245.95, "Era tu pago.", "Teo"],
-[246.24, 248.59, "Y tú hiciste la mitad del trabajo.", "Viajero"],
-[249.03, 250.65, "La parte difícil, además.", "Teo"],
-[255.16, 257.75, "Esto se lo habría mandado a mamá.", "Pensamiento"],
-[263.14, 266.85, "¡Yo conozco esa espada! ¿Eres de la Orden del Sol?", "Viajero"],
-[267.25, 268.78, "Escudero. Tercer año.", "Teo"],
-[269.26, 271.15, "¿Y has conocido a Aldren?", "Viajero"],
-[271.48, 275.47, "Lo vi una vez. Me pidió que me hiciera a un lado.", "Teo"],
-[275.81, 276.48, "¿Te habló?", "Viajero"],
-[276.65, 279.39, "Dos veces. A la primera no lo escuché.", "Teo"],
-[280.87, 286.3, "Mi parte favorita es cuando se mete solo en el puente para que crucen las familias.", "Viajero"],
-[286.83, 289.16, "La mía también. Por eso entré.", "Teo"],
-[293.44, 294.92, "¿Hay demonios por acá?", "Viajero"],
-[295.12, 299.27, "Eso dicen. Nos tienen entrenando para cazarlos desde el primer día.", "Teo"],
-[301.24, 305.39, "Si alguna vez ves uno, tú corre hacia mí. ¿Ya?", "Teo"],
-[305.97, 306.61, "Ya.", "Viajero"],
-[309.46, 312.71, "Oye, al final no me dijiste cómo te llamas.", "Teo"],
-[316.0, 317.05, "¿Dónde estoy?", "Cristal"],
-[318.62, 320.68, "Ya te dije. En Valdoria.", "Teo"],
-[321.03, 322.56, "Esta vez no fui yo.", "Viajero"],
-[323.0, 326.45, "¿Sabes cómo escuchar lo que grabó antes de eso?", "Viajero"],
-[326.98, 331.58, "Yo no. Pero conozco a una elfa que hace hablar hasta a las sillas.", "Teo"],
-[340.68, 343.37, "¡Se busca actor! ¡Dos cobres por diez minutos!", "Lira"],
-[343.63, 346.05, "¿Y qué le pasó al de ayer?", "Otra voz"],
-[346.56, 348.94, "¡Hoy buscamos uno que sepa caer!", "Lira"]]
-export const scenes=[[0, "El callejón"], [8.7, "Despertar"], [14.1, "El destello"], [17.1, "La respuesta"], [26.7, "El carruaje"], [33, "Capa roja"], [60, "El mercado"], [85, "Primera magia"], [115, "Las torres"], [142, "El manga"], [166, "Hambre"], [188, "El desayuno"], [230, "El reparto"], [261, "El escudero"], [290, "La promesa"], [314, "Los juglares"]]
-export const marks=[0.0, 4.6, 8.7, 11.7, 14.1, 17.1, 21.7, 26.7, 30.0, 32.0, 33.0, 39.0, 45.0, 52.0, 60.0, 85.0, 92.0, 99.0, 106.0, 115.0, 121.0, 129.0, 139.0, 142.0, 148.0, 158.0, 166.0, 171.2, 176.3, 188.0, 197.0, 205.0, 213.0, 222.0, 230.0, 237.0, 242.0, 252.0, 261.0, 267.0, 279.0, 290.0, 295.0, 301.0, 314.0, 319.0, 331.0, 337.0, 345.0]
+// Cada bloque usa tiempos locales. Centralizar las sumas evita que al alargar una
+// escena se desplacen entre sí las voces, las cámaras y los sonidos de las demás.
+import {introCues} from './introCues.js'
+import {plazaCues} from './plazaCues.js'
+import {friendshipCues} from './friendshipCues.js'
+
+export const score=[...introCues,...plazaCues,...friendshipCues]
+export const scenes=[]
+export const marks=[]
+export const voices=[]
+export const effects=[]
+export const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo']
+export const partStart=[]
+const precise=t=>Math.round(t*10000)/10000
+let offset=0
+for(const [index,scene] of score.entries()){
+ scene.start=offset
+ scene.part=index<5?0:index<10?1:2
+ partStart[scene.part]??=offset
+ scenes.push([offset,scene.title])
+ const clock=t=>precise(offset+t)
+ for(const [a,b,text,who] of scene.lines)voices.push([clock(a),clock(b),text,who])
+ for(const [at] of scene.shots)marks.push(clock(at))
+ for(const [at,name] of scene.fx||[])effects.push([clock(at),name])
+ offset=clock(scene.duration)
+}
+export const duration=offset
+export function cueAt(t){
+ return voices.find(([a,b])=>a<=t&&t<b)
+}
+export function sceneAt(t){
+ return score[scenes.findLastIndex(([start])=>start<=t)]
+}

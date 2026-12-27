@@ -1,0 +1,64 @@
+// Node 22.7+. Sin paquetes. Usa los mismos tiempos y textos que el montaje.
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+import {score,voices,duration,marks,parts,partStart} from '../assets/cues.js'
+function timecode(n){const cs=Math.round(n*100);return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100)}
+const dest=process.argv[2]??fileURLToPath(new URL('../..',import.meta.url))
+mkdirSync(dest,{recursive:true})
+const pad=n=>String(n).padStart(2,'0')
+const stamp=n=>timecode(n).replace('.',',')
+const span=(a,b)=>stamp(a)+'–'+stamp(b)
+const who=n=>n==='Viajero'?'Protagonista':n
+const sounds={
+ glitch:'Interferencia digital · 0,80 s',drop:'Gota en el rostro',slip:'Barro y deslizamiento',steps:'Pisada',step:'Paso',pocket:'Roce de la capa',tin:'Rebote del cristal',sparkle:'Destello',heat:'Calor repentino',blow:'Soplido',echo:'Resonancia del cristal',hoof:'Cascos',cloth:'Tela',splash:'Agua',magic:'Magia',portal:'Portal',paper:'Papel',stomach:'Estómago',wood:'Caja',rope:'Cuerda tirante',knock:'Golpe de madera',jump:'Salto',catch:'Captura',bread:'Pan',laugh:'Aire de la risa',bell:'Brillo del emblema',pulse:'Vibración bajo la tela'
+}
+const motives=[
+ 'Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.',
+ 'El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una explicación y descubre la ropa ajena.',
+ 'Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una prueba antes de confiarle la posibilidad de volver a casa.',
+ 'Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae justo cuando debería mirar la calzada.',
+ 'Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al único desconocido que se ha preocupado por él.',
+ 'El movimiento independiente de una oreja lo distrae de su presentación. La hipótesis del disfraz empieza a fallar.',
+ 'Descarta soportes e hilos. Intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.',
+ 'El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.',
+ 'El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.',
+ 'El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.',
+ 'Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del toldo y confía en Teo.',
+ 'El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.',
+ 'El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.',
+ 'La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.',
+ 'La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.',
+ 'La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.'
+]
+const head='# Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?'
+const timing='**'+stamp(duration)+'** de montaje base · '+score.length+' escenas · '+marks.length+' planos · '+voices.length+' intervenciones'
+const book=[head,'## Valdoria · Guion de animación 01–03',timing,
+ 'El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.',
+ 'El viajero cree ser humano. La capucha permanece puesta. La amistad de Teo es sincera y los dos ignoran el peligro que encierra su promesa.']
+const tech=[head,'## Valdoria · Guion técnico 3D 01–03',timing,
+ 'Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.',
+ '### Continuidad de rodaje',
+ '- Cámara entre fachadas y primer plano de gotas. La introducción termina la frase en «los…». No hay palabras ocultas en el audio ni en los subtítulos. El defecto de señal ocupa 00:07,20–00:08,00.\n- Escena 03, segundo local 25,29. La mano derecha toma el cristal tras medio segundo de duda. A los 81,62 s ya está dentro. Durante el rescate, el trabajo y la conversación sobre demonios, ambas manos quedan libres de la piedra.\n- Escena 05. Sacudida entre 2,50 y 3,25 s. El ambiente se retira entre 3,82 y 5,25 s. En la escena 09 el cambio a tinta se aplica al mundo 3D y deja legibles los subtítulos.\n- Escena 13. Tras la pregunta sobre mamá, dejar tres segundos sin voces. Mantener el mercado. Escena 16. Dos destellos detrás de la tela, una repetición conocida y una muestra parcial antes de volver a guardar el cristal.',
+ '### Geografía y reparto',
+ 'Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. El último corte elide el trayecto hasta la calle de los Juglares y mantiene la marcha. La voz de Lira llega desde fuera de campo.',
+ '### Lectura de la tabla',
+ 'C indica el plano. Las intervenciones llevan tiempo de entrada y de salida. Los efectos puntuales figuran por escena. Se superponen viento y murmullo, ruedas lejanas en la apertura, pasos de marcha y campanas en la salida.']
+let count=0
+for(const [i,s] of score.entries()){
+ const p=s.part
+ if(partStart[p]===s.start)for(const doc of [book,tech])doc.push('## Parte '+(p+1)+' · '+parts[p], '**'+span(s.start,partStart[p+1]??duration)+'**')
+ const h='### '+pad(i+1)+' · '+s.title+' · '+span(s.start,s.start+s.duration)
+ for(const doc of [book,tech])doc.push(h,motives[i])
+ const rows=['| Tiempo | Pista | Dirección o texto |','|---|---|---|']
+ const items=s.shots.map(([t,desc],j)=>[t,s.shots[j+1]?.[0]??s.duration,'C'+String(++count).padStart(3,'0'),desc,true])
+ for(const [a,b,text,role] of s.lines)items.push([a,b,who(role),text,false])
+ for(const [a,b,key,text,visual] of items.sort((a,b)=>a[0]-b[0])){
+  book.push(visual?'*'+text+'*':'**'+key.toUpperCase()+'**  \n'+text)
+  rows.push('| '+span(s.start+a,s.start+b)+' | '+key+' | '+text+' |')
+ }
+ tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
+}
+book.push('*Se alejan caminando. La voz de Lira todavía llega desde la plazuela.*')
+tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los tres bloques de diálogos. La dirección está en `intro.js`, `plaza.js` y `friendship.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
+for(const [name,doc] of [['Partes_1-3',book],['Guion_Tecnico_3D_01-03',tech]])writeFileSync(join(dest,'Flip_Nuclear_Valdoria_'+name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')

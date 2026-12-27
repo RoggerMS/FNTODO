@@ -103,3 +103,10 @@ body.cinema #track{margin:1px 0 4px}
 #matte{background:radial-gradient(ellipse at center,#1d192d,#090812)}
 @media(max-width:1020px){#chapbar{display:block}#parts{justify-content:center;border:0}.ep,.tag,#angle{display:none}}
 @media(max-width:700px){#study,#clean,#demo{font-size:0;gap:0;padding:0 6px}#study:after{content:'3D';font-size:12px}.actions button{padding:0 4px}.brand svg{width:24px}.brand{font-size:15px}body.cinema:not(.clean) main{padding:3px}body.cinema #deck{padding:4px}#parts button{font-size:10px;padding:0 6px}#read{font-size:10px}}
+#voiceWarning{color:#ffdf94;font-size:12px;font-weight:500}
+#cc:disabled{cursor:default}
+#frame.manga::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#130f2299 .7px,transparent 1px) 0 0/4px 4px;mix-blend-mode:multiply;box-shadow:inset 0 0 0 .52cqw #161319}
+#subtitle{z-index:1}
+#subtitle[data-voice=Narrador]{color:#e1dcff}
+#subtitle[data-voice=Milo]{color:#d8ffd7}
+@media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}

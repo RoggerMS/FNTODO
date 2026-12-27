@@ -483,6 +483,7 @@ export function alley(group, blocks) {
     finish()
   }
 
+  const folds=[]
   function clothesline(z,h,angle){
     const sag=u=>h-.89*(1-u*u/8.41);
     for(let j=0;j<21;j++){
@@ -500,6 +501,7 @@ export function alley(group, blocks) {
         };
         for(const [a,b,col] of [[0,.81,c],[.81,.89,0xe8b572],[.89,1,c]]){
           const P=pt(u,a),Q=pt(u,b),R=pt(u+1,b),S=pt(u+1,a);
+          folds.push([batch[0].p.length,[a,a,b,a,b,b,b,b,a,b,a,a]])
           quad(P,Q,R,S,col,0,.8,1,1,.8);quad(S,R,Q,P,col,0,.8,1,1,.8);
         }
       }
@@ -540,8 +542,18 @@ export function alley(group, blocks) {
         beam(t,.023,v,t+rnd()*.32,.021,v+rnd()*.56,.027,pick(wood));
       }
     }
+    finish();start("Telas al viento");
     clothesline(10.25,5.06,.21);clothesline(3.45,4.97,-.16);clothesline(-6.95,5.29,.32);
     finish()
+    const fabric=target.children[0].geometry,pos=fabric.attributes.position,rest=pos.array.slice()
+    group.userData.flutter=time=>{
+      for(const [i,weights] of folds)for(let j=0;j<weights.length;j++){
+        const k=i+3*j,w=weights[j],phase=3.2*time+2.1*rest[k]+rest[k+2]*.3
+        pos.array[k+2]=rest[k+2]+w*(.18*sin(phase)+.042*sin(3.1*phase))
+        pos.array[k+1]=rest[k+1]+w*.06*(1+sin(phase-.8))
+      }
+      pos.needsUpdate=true;fabric.computeVertexNormals()
+    }
   }
   // Luz polvorienta bajo el arco. El volumen se dibuja en bandas con
   // bordes de opacidad nula y recibe la iluminación del entorno.

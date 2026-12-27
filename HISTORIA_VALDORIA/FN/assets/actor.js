@@ -83,8 +83,8 @@ const moods={
 function paint(m,t,s,skin,sleep){
   const c=m.map.image.getContext('2d'),name=s.emotion,a=moods[name]||moods.neutral
   const phase=(t+1.7)%4.1,blink=max(sleep,s.blink??(phase<.175?sin(PI*phase/.175):0))
-  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=max(a[4],s.mouth||0,s.talk?.1+.66*abs(sin(t*12.5)*cos(t*6.2)):0)
-  const key=[name,opening,mouth,s.gazeX,s.gazeY,s.brows,s.pupil,skin,s.glow].join('|')
+  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=s.talk?.055+(.6+.32*a[4])*abs(sin(t*12.5)*cos(t*6.2)):max(a[4],s.mouth||0)
+  const key=[name,opening,mouth,s.gazeX,s.gazeY,s.brows,s.pupil,skin,s.glow,s.scrunch].join('|')
   if(m.userData.key===key)return
   m.userData.key=key
   c.setTransform(1,0,0,1,256,256);c.fillStyle=skin;c.fillRect(-256,-256,512,512)
@@ -112,6 +112,12 @@ function paint(m,t,s,skin,sleep){
       ellipse(x+w*.33,y+h*.43,w*.12,h*.105,'#fff7ef')
       if(opening<1.12)line(i*49,21-h+b*.6,i*87,6-h,i*138,19-h-b*.5,11)
     }
+  }
+  if(s.scrunch){
+    c.globalAlpha=s.scrunch*.62
+    line(-13,71,0,60,13,71,5)
+    line(-17,79,0,69,17,79,4)
+    c.globalAlpha=1
   }
   if(mouth>.11){
     const w=24+mouth*9+max(a[3],0)*20,h=mouth*33
@@ -235,6 +241,16 @@ function makeSide(a,i){
   oval(thumb,c.glove,0,.021,0,.028,.049,.029)
   return {i,hip,knee,foot,shoulder,elbow,hand,fingers,thumb}
 }
+let pulseMap
+function pocketMap(){
+ if(!pulseMap){
+  const c=document.createElement('canvas');c.width=c.height=64
+  const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32)
+  r.addColorStop(0,'#fff');r.addColorStop(.44,'#ffffff6b');r.addColorStop(1,'#ffffff00')
+  g.fillStyle=r;g.fillRect(0,0,64,64);pulseMap=new T.CanvasTexture(c)
+ }
+ return pulseMap
+}
 function makeSuit(a){
   const p=a.spine,c=a.c
   oval(p,c.tunic,0,.168,0,.2,.26,.145,.005)
@@ -255,6 +271,15 @@ function makeSuit(a){
   halo(p,edge,0,.356,.244,.053,.006)
   const stone=part(p,new T.OctahedronGeometry(.034),c.gem,0,.356,.258)
   stone.scale.set(.8,1.16,.42)
+  // Abertura interior derecha orientada hacia la mano del viajero.
+  a.pocket=group(p,-.18,.16,.148)
+  oval(a.pocket,c.liner,0,-.044,-.011,.083,.103,.028)
+  oval(a.pocket,c.cape,0,-.058,.008,.086,.086,.031)
+  arc(a.pocket,c.trim,[v(-.08,.008,.02),v(0,-.006,.047),v(.079,.01,.02)],.006)
+  const light=new T.SpriteMaterial({map:pocketMap(),color:0x51ffe9,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
+  a.pocketGlow=new T.Sprite(light)
+  a.pocketGlow.position.z=.058;a.pocketGlow.scale.setScalar(.36)
+  a.pocket.add(a.pocketGlow)
   a.cloak=fabric(a.root,c.cape,44,18)
   a.hem=fabric(a.root,c.trim,44,1)
   // Una estrella de ocho puntas y sus filetes se cosen a la malla de la capa.
@@ -371,8 +396,9 @@ function animateCloth(a,b,t,s){
     const fold=1+.048*cos(p*8+h*1.8)+.026*sin(p*5-h*2)
     const sway=wind*h*h*sin(t*3.75-h*3.9)+.047*h*swing+.158*h*h*(s.turn||0)
     const x=mix(attach.x,0,h)+(.23+.191*h+offset)*sin(p)*fold+sway
-    const y=mix(attach.y,hemY,h)+h*h*(.022*sin(p*5+t*2)+.017*cos(p*7))-.018*cos(p)*sin(h*PI)
-    const z=mix(attach.z,depth,h)-(.187+.046*h+offset)*cos(p)*fold-.082*sin(PI*h)+.041*sin(p*6)*h*h
+    const lifted=(s.liftCape||0)*ease((u-.49)/.5)*h*h
+    const y=.32*lifted+mix(attach.y,hemY,h)+h*h*(.022*sin(p*5+t*2)+.017*cos(p*7))-.018*cos(p)*sin(h*PI)
+    const z=.14*lifted+mix(attach.z,depth,h)-(.187+.046*h+offset)*cos(p)*fold-.082*sin(PI*h)+.041*sin(p*6)*h*h
     return [x,mix(y,.032+.019*cos(p*4),lying),mix(z,-.72+.872*h+.045*cos(p*7),lying)]
   }
   a.cloak.reshape((u,h)=>textile(u,h))
@@ -451,12 +477,12 @@ export class Actor{
     const b={phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,wave,swing,weapon,
       magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose}
     // Centro de masa y contrarrotación de las cinturas.
-    const sway=.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
+    const sway=(s.weight||0)+.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
     const hipY=mix(.601+bob-.041*move-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
     this.pelvis.position.set(sway,hipY,-.022*low-.139*take*low)
     this.pelvis.rotation.set(0,.126*swing,-.033*move*sin(theta))
     const hit=pose==='hit'?ease(t/.12)-ease((t-.12)/.67):0
-    const breath=.012*sin(t*2.7)
+    const breath=.012*sin((s.clock??t)*2.7)
     const forward=(s.lean||0)+.07*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
     this.spine.position.copy(this.pelvis.position)
     this.spine.position.y+=breath*.42
@@ -464,7 +490,10 @@ export class Actor{
     this.neck.rotation.set(-.549*take*low+.011*cos(t*2.7),0,.011*sin(t*2))
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
-      (moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
+      (s.headRoll||0)+(moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
+    this.pocket.visible=!!s.storyPocket
+    this.pocketGlow.material.opacity=s.pulse||0
+    this.pocketGlow.visible=!!s.pulse
     this.head.visible=!s.first
     this.fold.visible=s.hood===false
     this.hood.visible=!this.fold.visible;this.bare.visible=this.fold.visible
@@ -473,13 +502,15 @@ export class Actor{
       m.color.set(s[key]||this.palette[key])
       m.emissive.copy(m.color).multiplyScalar(.084)
     }
-    if(!s.first)paint(this.face,t,s,s.skin||this.palette.skin,isWake?1-ease((t-.22)/.5):pose==='lie'?1:0)
+    if(!s.first)paint(this.face,s.clock??t,s,s.skin||this.palette.skin,s.sleep??(isWake?1-ease((t-.22)/.5):pose==='lie'?1:0))
     this.sword.visible=!!weapon;this.magic.visible=!!magic
     this.magic.rotation.set(t*.64,t*1.23,t*.38)
     this.magic.scale.setScalar(.87+.096*sin(t*6.3))
     for(const d of [this.right,this.left]){
       const [pos,rot]=stepTarget(d.i,b)
       if(s.seated)pos.y-=s.seated*.285
+      const foot=d.i<0?s.footR:s.footL
+      if(foot)pos.lerp(v(...foot.slice(0,3)),foot[3]??1)
       ik(d,false,pos,kneel&&d.i<0?v(-1.04,-1,.55):v(d.i*(.14+.68*low),0,1),rot)
       animateArm(this,d,b,s,t)
     }

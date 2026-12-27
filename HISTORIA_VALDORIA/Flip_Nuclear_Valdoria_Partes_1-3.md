@@ -2,387 +2,710 @@
 
 ## Valdoria · Guion de animación 01–03
 
-**Duración orientativa de 5 min 50 s** · Versión de trabajo para lectura de voces y puesta en escena. Los primeros 30 segundos conservan el recorrido de cámara del montaje «Despertar». Las voces, los encuentros y la función del cristal que siguen son propuestas de guion.
+**12:47,80** de montaje base · 16 escenas · 141 planos · 171 intervenciones
 
-**La pregunta de esta apertura**  
-¿Qué pasará el día que el muchacho que te prometió protegerte de los demonios descubra que eres uno de ellos?
+El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
-**Punto de vista**  
-El viajero cree que sigue siendo humano. Le gustan los héroes de su manga. De haber estado en casa leyendo esta historia, habría aplaudido al muchacho que caza demonios. El público tiene una pequeña ventaja sobre él gracias al título. El narrador deja en suspenso a quién caza Teo hasta que él mismo lo cuenta en la escena 15. La identidad del antagonista, la explicación de la reencarnación y el desenlace quedan abiertos.
+El viajero cree ser humano. La capucha permanece puesta. La amistad de Teo es sincera y los dos ignoran el peligro que encierra su promesa.
 
-**Convenciones de lectura**  
-El narrador le habla al espectador de tú. Los pensamientos tienen la voz del viajero, cercana, sin movimiento de boca. El diálogo en la calle sí mueve la boca y cambia de volumen con la distancia. El cristal solo puede repetir palabras pronunciadas en voz alta. En las pausas se sigue oyendo el lugar.
+## Parte 1 · ¿Dónde estoy?
 
----
+**00:00,00–04:15,80**
 
-# Parte 1 · La piedra que te contestó
+### 01 · Introducción · 00:00,00–00:15,80
 
-**00:00–01:00 · Callejón de los Tintoreros y boca del mercado**
+Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.
 
-### 01 · 00:00–00:08,7 · Alguien duerme en el suelo
+*Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda.*
 
-**Cámara y aire.** Un instante de negro. El roce de una página se funde con el aleteo de una tela tendida. Entramos por el callejón rozando el farol izquierdo. Una corriente de aire entra desde la calle del mercado, levanta una esquina de la capa y empuja dos hojas secas hacia nosotros. El viajero está de costado sobre los adoquines. Bajo la mejilla se ha formado una pequeña marca.
+**NARRADOR**<br>El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…
 
-**Narrador, con calma**
+*Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s.*
 
-> El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…
+*Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.*
 
-En «salvarte la vida» lo encontramos en el suelo. La cámara comienza la órbita.
+**PROTAGONISTA**<br>Mmm… cinco minutos más…
 
-**Glitch de audio e imagen · unos 0,8 s.** El narrador sigue hablando con naturalidad. En la pista de voz original completa la frase con «de tu especie». Justo después de «los», sustituir todo ese fragmento por dos breves repeticiones digitales de la última sílaba y una interferencia entrecortada a volumen de voz. Ajustar la duración a la locución para que no se oiga ninguna palabra oculta. La calle sigue sonando por debajo.
+*Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista.*
 
-En el primer chasquido, dos franjas horizontales de la imagen se desplazan durante tres fotogramas. El subtítulo se distorsiona al llegar a «los…» y desaparece sin mostrar las palabras tapadas. La cámara continúa su órbita. El fallo afecta al espectador y el viajero no reacciona a él.
+**PROTAGONISTA**<br>¡Ah! ¿Qué…?
 
-**Vuelta al ambiente.** Ya limpia la imagen, una gota del alero le cae en la oreja. Arruga la cara, sacude la cabeza y se incorpora apoyándose en la palma. El guante resbala un par de centímetros. Corrige el apoyo con el codo. Termina la vuelta de cámara al quedar de pie.
+### 02 · El despertar · 00:15,80–01:04,80
 
-**Sonido.** Una rueda con un eje que chirría, muy lejos. Un pregón incomprensible. Nadie entra al callejón. No poner acento dramático al final de la frase. La incomodidad de la gota da el primer cambio de tono.
+El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una explicación y descubre la ropa ajena.
 
-### 02 · 00:08,7–00:14,1 · Hace un segundo estaba en casa
+*Subjetiva ladeada contra las piedras mojadas. El guante busca apoyo, resbala en el barro y vuelve a afirmarse.*
 
-**Viajero, en voz alta, todavía ronco**
+**PENSAMIENTO**<br>¿Por qué está tan frío el piso?
 
-> ¿Dónde estoy?
+*La vista sube hasta la pared. Gira la cabeza despacio al reconocer la piedra.*
 
-Busca una voz que le responda. A un lado, una puerta cerrada. Al otro, el farol. Baja la vista. Al pasar a primera persona intenta frotarse el ojo y frena al notar el cuero contra la cara. Gira las dos palmas, dobla los dedos.
+**PENSAMIENTO**<br>Espera… ¿qué piso?
 
-**Piensa**
+*Contrapicado corto. Se incorpora de golpe y queda sentado.*
 
-> Si yo estaba en mi cama… leyendo el manga.
+**PROTAGONISTA**<br>¿Dónde estoy?
 
-**Detalle.** La mano izquierda roza la derecha y deja una raya de barro en el guante derecho. Mantenerla en los siguientes planos. Ningún flashback muestra al protagonista en su habitación.
+*Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha.*
 
-### 03 · 00:14,1–00:17,1 · El destello
+*Picado inverso hacia la estrecha franja de cielo entre tejados y telas.*
 
-Al girar la palma, un reflejo turquesa le cruza los nudillos. Baja la vista para encontrar el origen. Hay una gema suelta en la huella seca que dejó su cuerpo, junto a la piedra mojada. Las demás incrustaciones del suelo son opacas.
+**PENSAMIENTO**<br>¿Qué rayos hago en un callejón?
 
-**Piensa**
+*Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño.*
 
-> ¿Y eso?
+**PENSAMIENTO**<br>A ver… tranquilo. Lo último que recuerdo es que estaba en mi cuarto, acostado, leyendo el manga…
 
-Se agacha. A los 15,28 segundos la levanta con la derecha. El brillo sube de golpe. Abre la mano por reflejo y la gema queda sobre la palma extendida.
+**PENSAMIENTO**<br>¿Me quedé dormido?
 
-**Viajero**
+*Intenta frotarse un ojo y detiene la mano al ver el cuero.*
 
-> ¡Au! Está caliente.
+**PENSAMIENTO**<br>¿Y estos guantes?
 
-### 04 · 00:17,1–00:26,7 · La respuesta
+*Subjetiva. Abre y cierra los dedos ante los ojos, mira mangas y botas.*
 
-Desde la calle llega un «¡A un lado!» lejano. Se vuelve hacia la voz humana porque quiere pedir ayuda. Empieza a caminar. Inclina la mano derecha fuera del cuerpo para dejar caer la piedra.
+*Reacción. Pellizca el borde de la capa. Pequeña sonrisa, pausa y último esfuerzo para ponerse de pie.*
 
-**Cristal, muy bajito, con la voz ronca de hace diez segundos**
+**PROTAGONISTA**<br>¿Quién me vistió así?
 
-> ¿Dónde estoy?
+**PENSAMIENTO**<br>Bueno… por lo menos no me dejaron desnudo.
 
-Los dedos se cierran justo antes de soltarla. Sigue andando, pero mira de reojo su mano.
+### 03 · El cristal misterioso · 01:04,80–02:33,80
 
-**Piensa**
+Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una prueba antes de confiarle la posibilidad de volver a casa.
 
-> Esa es mi voz.
+*Detalle de la capa al terminar de levantarse. El cristal cae, rebota tres veces y rueda junto al desagüe.*
 
-El color desciende. Prueba la piedra con el pulgar. Ya puede apretarla sin dolor. Empiezan las campanadas. El eco de la calle gana presencia.
+*Sigue la trayectoria con la mirada y se comprueba la ropa.*
 
-**Piensa**
+**PENSAMIENTO**<br>¿Eh? ¿Eso se me acaba de caer a mí?
 
-> Si graba lo que oye… quizá grabó cómo llegué aquí.
+*Macro del cristal. Reflejo turquesa sobre el adoquín húmedo y el hilo de agua.*
 
-Mantiene la piedra en la mano hasta salir del callejón. El objeto ya tiene valor para él. La posibilidad de que exista una grabación anterior sigue sin comprobarse.
+**PENSAMIENTO**<br>¿Una especie de… joya?
 
-### 05 · 00:26,7–00:33 · El tirón
+*Plano medio. Revisa el bolsillo buscando el celular o la billetera. No encuentra nada.*
 
-**Cámara.** La cámara sube por encima de su hombro hacia los campanarios. Se ve la calle entre los tejados. El toldo rojo se infla con una ráfaga. Las siete campanadas terminan en esa subida. El nombre de la ciudad se reserva para una conversación posterior.
+**PENSAMIENTO**<br>No tengo mi celular, ni mi billetera… ni siquiera sé de dónde salió esta ropa.
 
-**Voces que ya se entienden**
+*Vuelve la vista a la única pista. Primero razona y después decide recogerla.*
 
-> **Milo, a la izquierda** —¡Dos por un cobre! ¡Las azules, dos por un cobre!  
-> **Bram, desde el carro** —¡Ojo con la rueda!
+**PENSAMIENTO**<br>Si esto venía conmigo, tal vez me ayude a entender qué hago aquí.
 
-Los cascos pasan de izquierda a derecha. Una figura de capa roja que venía de la frutería ve al viajero distraído. Al bajar la cámara, el caballo ya ha pasado, pero el viajero está por pisar delante de la rueda trasera. Un muchacho lo agarra de la manga izquierda y lo tira hacia atrás. La rueda atraviesa el charco donde iba a poner la bota.
+*Plano bajo. Baja la mano derecha, la suspende medio segundo y por fin toca la piedra. Fogonazo.*
 
-**Plano de tres golpes.** Tela tensa. Rueda contra el adoquín. Barro en la cara del muchacho. El ruido de la ciudad se apaga medio segundo con el susto. La gema sigue en la derecha.
+**PROTAGONISTA**<br>¡AU! ¡Está caliente!
 
-### 06 · 00:33–01:00 · El muchacho de la capa roja
+*Abre los dedos, sopla y ladea la palma para tirarla. Antes de soltarla suena su voz.*
 
-El conductor se aleja sin parar. La tela que cubre una caja aletea en la parte trasera. Dejar libre la calzada detrás del carro.
+**PROTAGONISTA**<br>¡Pero qué cosa es esta!
 
-> **Bram, ya de lejos** —¡Que tiene cuatro ruedas, muchacho! ¡Cuatro!  
-> **Teo, sin soltarle la manga** —¿Estás entero?  
-> **Viajero, mirándose de arriba abajo** —Creo que sí.
+**CRISTAL**<br>¿Dónde estoy?
 
-Una gota de barro desciende por la nariz de Teo. El viajero se señala su propia mejilla para avisarle.
+*Se queda inmóvil. Gira hacia atrás, comprueba ambos lados y regresa al cristal.*
 
-> **Viajero** —Tienes un poquito de…  
-> **Teo, al limpiarse y ver el guante entero marrón** —Ah. Un poquito.
+*Espera respuesta. Al reconocer su voz acerca la piedra al oído.*
 
-Teo se ríe primero. El viajero suelta el aire y se ríe con él. Ahora ve que el chico se ha ensuciado por salvarlo. Quiere ayudarle.
+**PROTAGONISTA**<br>¿Hola?
 
-**Piensa**
+**PENSAMIENTO**<br>Un momento… esa era mi voz.
 
-> A ver si tengo algo para limpiarlo.
+*Detalle de la prueba de voz, espera y dos pulsos de luz. El eco reproduce la frase sin movimiento de labios.*
 
-Toca el bolsillo interior con la izquierda. Nota el forro seco. Comprueba que el cristal ya está frío y lo mete con la derecha hasta el fondo. Presiona la tela por fuera para asegurarse de que no se va a caer. Busca en el otro bolsillo. Nada.
+**PROTAGONISTA**<br>Probando… uno, dos…
 
-> **Viajero** —No tengo ni un pañuelo. Perdón.  
-> **Teo** —Hay agua en el puesto. Ven, antes de que pase otro.
+**CRISTAL**<br>Probando… uno, dos…
 
-Teo le ofrece la mano limpia. El viajero mira primero a ambos lados de la calle. Teo lo ve y sonríe. Caminan juntos por la orilla, hacia el toldo rojo, sin cruzar el carril.
+*Retira de golpe la mano. La sorpresa deja paso a la curiosidad.*
 
----
+**PROTAGONISTA**<br>¡¿Graba?!
 
-# Parte 2 · En mi manga, esto no se movía
+*Acercamiento al rostro al comprender que quizá pueda recuperar un recuerdo anterior.*
 
-**01:00–03:08 · Primer puesto de fruta y acera del mercado**
+**PENSAMIENTO**<br>Espera… si esta cosa puede grabar lo que escucha…
 
-### 07 · 01:00–01:25 · Una calle que ya estaba despierta
+**PENSAMIENTO**<br>¿Y si también grabó lo que pasó antes de que despertara?
 
-**Una sola caminata.** La cámara retrocede delante de los dos. El viajero se abre un poco para dejar pasar a una mujer con orejas de liebre y una cesta de pan. Su hija va agarrada al asa y, por mirar al viajero, casi se lleva por delante un poste. La madre la endereza sin interrumpir su conversación con una vecina. Una pareja de cargadores avanza por la acera opuesta, con un tablón largo al hombro.
+*Baja la luz. Tantea con el pulgar, cierra la mano y decide guardar su única pista.*
 
-> **Viajero** —Oye… gracias por lo de antes. ¿Cómo te llamas?  
-> **Teo** —Teo. ¿Y tú?
+**PENSAMIENTO**<br>Ya se enfrió…
 
-El viajero abre la boca. Una de las orejas de la mujer gira hacia el grito del vendedor mientras la otra sigue inclinada hacia el niño.
+**PENSAMIENTO**<br>Será mejor que la guarde. Por ahora es la única pista que tengo para saber cómo terminé aquí.
 
-**Piensa**
+*Abre el bolsillo interior derecho, mete el cristal y comprueba con la palma que sigue dentro.*
 
-> ¿Acaba de mover una sola oreja?
+*Se endereza y decide averiguar dónde está. Ambas manos quedan libres.*
 
-> **Teo** —¿Hola?  
-> **Viajero** —Perdón. Me distraje.  
-> **Teo** —Sí, eso ya lo vi.
+**PROTAGONISTA**<br>Bien. Ahora necesito averiguar dónde estoy.
 
-Antes de que consiga presentarse, Milo les alcanza un trapo mojado. Durante la acción se oye a una clienta pedir medio kilo de peras. Teo queda a la espera de que le diga su nombre.
+### 04 · La salida del callejón · 02:33,80–03:20,80
 
-### 08 · 01:25–01:55 · La primera magia
+Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae justo cuando debería mirar la calzada.
 
-**Lugar.** Debajo del toldo rojo la luz se vuelve cálida. En la mesa hay una balanza, tres cestas y una palangana. Una fruta azul flota dos dedos por encima de las demás, sujeta por el rabito a un cordel. El viajero le pasa la mano por debajo buscando un soporte.
+*El grito del vendedor lo hace girar hacia el arco iluminado.*
 
-> **Milo** —Si vas a soltarla, cierras el puño. Que ayer perdí seis.
+**VENDEDOR**<br>¡Dos por un cobre! ¡Las azules, dos por un cobre!
 
-Teo se limpia la cara. Milo pesa las peras sin dejar de atender a la clienta. Al cerrar dos dedos, levanta tres frutas a la vez y las hace entrar una a una en su bolsa. Una pera se atasca en el borde. Milo la empuja con el codo, aburrido.
+*Primeros pasos. Sopesando la posibilidad de pedir ayuda, se orienta hacia la salida.*
 
-**Piensa**
+**PENSAMIENTO**<br>¿Personas?
 
-> A ver… hizo así con los dedos.
+**PENSAMIENTO**<br>Perfecto. Seguro que alguien puede decirme dónde estoy. Y, con suerte, prestarme un teléfono.
 
-El viajero copia el gesto apuntando a una manzana roja de la mesa. Un segundo de concentración. La manzana sube lentamente. Él abre la boca, emocionado.
+*Travelling de espalda. Pasa junto a una caja rota y se recoge la capa para esquivar el charco. La luz crece.*
 
-> **Viajero, en un susurro** —Lo hice.
+**NARRADOR**<br>Todavía estás intentando encontrarle una explicación razonable a todo esto. Una broma, un secuestro o, con algo de suerte, un sueño bastante extraño.
 
-La cámara se abre. Al otro lado de la mesa, Milo tiene los dedos levantados. Mueve la manzana de lado a lado. El viajero la sigue con la cabeza.
+*La cámara gana altura sobre su hombro. Se abre el mercado de Valdoria con sus toldos y torres.*
 
-> **Milo** —¿La vas a comprar o seguimos jugando?
+*Contraplano de asombro y pausa para asimilar lo que ve.*
 
-Teo se tapa la boca con el trapo. La clienta se marcha con sus peras. La manzana vuelve al mismo sitio.
+**PROTAGONISTA**<br>¿Qué…?
 
-### 09 · 01:55–02:22 · ¿En qué ciudad estoy?
+**PENSAMIENTO**<br>¿Dónde demonios estoy?
 
-Pasa una elfa de pelo plateado con una pequeña esfera luminosa que alumbra el interior de su bolso mientras busca una moneda. Detrás, un hombre apurado se mete en un portal ovalado. El portal se cierra, vuelve a abrirse a la altura de una mano y recoge el sombrero que se le cayó. Ninguno de los vendedores interrumpe su trabajo.
+*Subjetiva del cargador con cajas, la elfa y su luz. La mirada asciende a las torres.*
 
-**Cámara.** Primera persona. Seguimos la mano del portal hasta que se cierra. A través del hueco que deja aparece la torre más baja, encajada entre dos altas. El viajero se desplaza medio paso hacia el borde del toldo para ver mejor.
+*Se pregunta si es una feria. Avanza un paso mirando arriba, sin comprobar la calzada.*
 
-**Piensa**
+**PENSAMIENTO**<br>¿Esto es algún tipo de evento medieval o qué?
 
-> Esas dos torres… ¿y la chiquita en medio?
+### 05 · El carruaje · 03:20,80–04:15,80
 
-> **Viajero** —Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad?  
-> **Teo** —Valdoria.  
-> **Viajero** —¿La de los siete campanarios?  
-> **Milo, desde la balanza** —Seis y medio. El alcalde todavía nos debe medio.
+Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al único desconocido que se ha preocupado por él.
 
-Una ráfaga levanta el borde del toldo. La torre pequeña termina en un tejadito de madera provisional. Darle dos segundos a la silueta. La broma del «medio» explica por qué el viajero recuerda esa composición.
+*Plano bajo desde la calzada. Los cascos hacen que el viajero se vuelva tarde hacia el carro de Bram.*
 
-### 10 · 02:22–02:46 · Una página de papel
+**BRAM**<br>¡OJO CON LA RUEDA!
 
-El viajero se pone a la altura desde la que recuerda la ilustración. Levanta los índices y pulgares formando un rectángulo. Un paso a la izquierda, otro medio hacia atrás. Teo, por precaución, vuelve a agarrarlo de la manga antes de que pise el carril.
+*Inserto de la rueda trasera al acercarse al borde del charco.*
 
-**Viajero, muy bajito**
+**PROTAGONISTA**<br>¡¿EH?!
 
-> En la primera página… había un tipo colgando de ahí.
+*El guante de Teo cierra sobre la manga. Tirón hacia atrás y sacudida.*
 
-Señala el tejadito. En lo alto, un techador diminuto cuelga de una cuerda con un cubo de pintura. Balancea las piernas para acercarse a la pared. La imagen pasa un instante a tinta en blanco y negro. El cubo queda inclinado exactamente como en el recuerdo. Regresamos al color. Una gota blanca cae sobre la nariz de una estatua.
+*Las gotas de la rueda alcanzan a Teo. Silencio del susto, respiración y mirada perdida.*
 
-**Narrador**
+*Contraplano del viajero con el carruaje alejándose por detrás.*
 
-> Te pasaste meses leyendo Las crónicas del héroe sagrado. Y cada vez que volvías al primer capítulo te preguntabas si ese pobre tipo habría conseguido terminar el techo.
+**PENSAMIENTO**<br>Acabo de llegar y casi me atropellan…
 
-> **Viajero** —Sigue ahí.
+**BRAM**<br>¡Que tiene cuatro ruedas, muchacho! ¡Cuatro!
 
-Teo mira al techador. Después lo mira a él, desconcertado.
+*Plano de dos. Teo pregunta y la mirada del viajero baja a piernas, luego manos.*
 
-**Piensa**
+**TEO**<br>¿Estás entero?
 
-> Estoy dentro de mi manga.
+**PROTAGONISTA**<br>Creo que sí…
 
-Dejar que sonría. Dos segundos de alegría, sin amenaza, sin voz de narrador. Se oye el mercado entero otra vez.
+*Acercamiento a la gota de barro que baja por la nariz de Teo. El guante termina manchado.*
 
-### 11 · 02:46–03:08 · La primera decisión en Valdoria
+**PROTAGONISTA**<br>Oye… tienes un poquito de…
 
-**Piensa, acelerándose**
+**TEO**<br>Ah. Un poquito.
 
-> Si esto es Valdoria… sé dónde está la espada enterrada. Y debajo del puente hay un cofre con…
+*El viajero ahoga la risa y se avergüenza al mirar a Teo.*
 
-El estómago le ruge. Milo levanta la cabeza. Teo mira debajo de la mesa.
+**PENSAMIENTO**<br>Genial. El pobre acaba de salvarme la vida y terminó así por mi culpa.
 
-> **Teo** —¿Eso fuiste tú?  
-> **Viajero** —Estoy tratando de que no vuelva a pasar.
+*Detalle de ambos bolsillos. La búsqueda del pañuelo termina con las palmas vacías.*
 
-Huele el pan caliente de la cesta que lleva una repartidora junto al puesto. Da un paso tras ella y busca dinero. Encuentra el cristal. Lo palpa por encima de la tela y se detiene.
+**PENSAMIENTO**<br>A ver si tengo algún pañuelo…
 
-**Piensa**
+*Los amigos se miran. Teo indica el puesto con el brazo libre.*
 
-> Podría venderlo… ¿y si ahí quedó grabado cómo volver a mi casa?
+**PROTAGONISTA**<br>No tengo nada. Perdón.
 
-Aparta la mano. Ve a Milo intentando acomodar una caja con la cadera mientras sostiene la balanza.
+**TEO**<br>Tranquilo. Hay agua en el puesto de allá. Ven, antes de que pase otro.
 
-> **Viajero** —Señor, ¿le ayudo a descargar a cambio de algo para comer?
+*Contracampo hacia el puesto y la calle. El viajero comprueba ambos sentidos.*
 
-Milo le da un rápido vistazo a las botas, las manos y la caja.
+*Plano a dos, cambio de peso, asentimiento y primeros pasos hacia el puesto.*
 
-> **Milo** —¿Sabes hacer un nudo?
+**PENSAMIENTO**<br>Bueno, parece buena persona. Además, necesito preguntarle dónde estoy.
 
----
+**PROTAGONISTA**<br>Sí… mejor.
 
-# Parte 3 · El primero que te tendió la mano
+## Parte 2 · Este mundo me resulta familiar
 
-**03:08–05:50 · Desde la frutería hasta la entrada de la plazuela de los Juglares**
+**04:15,80–08:02,80**
 
-### 12 · 03:08–03:50 · Se escapa el desayuno
+### 06 · El mercado · 04:15,80–04:48,80
 
-Milo señala el cordel enrollado en una clavija. Un extremo pasa por los rabitos de una docena de frutas azules. El otro está a punto de soltarse del poste. El toldo inflado acaba de aflojar el nudo.
+El movimiento independiente de una oreja lo distrae de su presentación. La hipótesis del disfraz empieza a fallar.
 
-> **Milo** —Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.  
-> **Viajero** —¿Solo sujetar esto? Trato hecho.
+*Travelling de conversación. Al caminar el protagonista mira escaparates y después a su compañero.*
 
-Toma el cabo con ambas manos. La tensión tira de sus brazos hacia arriba. Las suelas patinan un poco sobre el agua que Teo dejó al escurrir el trapo. Planta la bota izquierda contra el pie del puesto y aguanta.
+**PROTAGONISTA**<br>Oye, gracias por lo de antes. ¿Cómo te llamas?
 
-**Piensa**
+**TEO**<br>Teo. ¿Y tú?
 
-> Ah. Por eso las amarran.
+*La madre liebre corta la presentación al pasar frente a ellos. La cámara sigue su oreja derecha.*
 
-Un bucle se abre y una fruta asciende. La niña de orejas de liebre, ahora junto al puesto vecino, la señala. El viajero mira sus dos manos ocupadas. Ve a Teo guardar el trapo.
+**PROTAGONISTA**<br>Yo me llamo…
 
-> **Viajero** —¡Teo, la azul!  
-> **Teo, mirando las doce** —¡¿Cuál de todas?!  
-> **Viajero** —¡La que se va!
+**PENSAMIENTO**<br>¿Acaba de mover una sola oreja?
 
-Teo salta. Falla por muy poco. Ve un cajón junto al poste y se sube. El viajero mira la sombra de la fruta deslizándose por el toldo. Engancha el borde del toldo con el codo sin soltar el cabo y tira hacia abajo. La tela se inclina. La fruta sube pegada a la cara inferior de la tela, siguiendo la pendiente hasta las manos de Teo, que ya está de pie sobre un cajón. Milo aprieta el nudo nuevo.
+*Raccord de mirada a su hija, que mueve las dos orejas al mismo tiempo.*
 
-**Sonido.** Una sola palmada de la niña. Los demás siguen comprando. Teo baja con la fruta abrazada al pecho y hace una pequeña reverencia exclusivamente para ella.
+**PENSAMIENTO**<br>No puede ser… ¿son de verdad?
 
-### 13 · 03:50–04:21 · La mitad con más queso
+*Teo reclama su atención. El viajero se vuelve y retoman la marcha.*
 
-Milo prueba el nudo con dos tirones, saca su almuerzo de una caja de hojalata y cumple el trato. Pan redondo, todavía tibio, con una loncha de queso que sobresale por un lado. El viajero se lo acerca a la boca. Teo le devuelve a Milo la fruta, recoge su bolsa de cuero y se prepara para marcharse.
+**TEO**<br>¿Hola?
 
-**Piensa**
+**PROTAGONISTA**<br>Ah, perdón. Me distraje.
 
-> Si no la atrapaba, yo me quedaba sin comer.
+**TEO**<br>Sí, eso ya lo vi.
 
-> **Viajero** —Oye, Teo. Espera.
+*Plano abierto hacia la gente del mercado. Los amigos llegan al mostrador.*
 
-Parte el pan. Mira las dos mitades. Vacila apenas un instante antes de ofrecerle la que tiene más queso.
+**PENSAMIENTO**<br>Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso?
 
-> **Teo** —Era tu pago.  
-> **Viajero** —Y tú hiciste la mitad del trabajo.  
-> **Teo, aceptando** —La parte difícil, además.
+*Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara.*
 
-Se sientan en dos cajones vacíos junto al costado del puesto, fuera del paso. Teo le hace sitio con el codo. Antes de morder el pan, el viajero lo encuadra un instante con el mercado al fondo. Busca por costumbre el teléfono en el bolsillo del pantalón. Saca la mano vacía.
+### 07 · Su primer contacto con la magia · 04:48,80–05:33,80
 
-**Piensa, con una pequeña sonrisa que se le apaga**
+Descarta soportes e hilos. Intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
 
-> Esto se lo habría mandado a mamá.
+*Baja la mirada. Un fruto azul oscila a la altura de sus ojos.*
 
-Dejar tres segundos de ambiente. Teo ve el cambio en su cara y le acerca la cantimplora sin preguntar.
+**PENSAMIENTO**<br>¿Y ahora qué? ¿Una fruta flotando?
 
-### 14 · 04:21–04:50 · El oficio de Teo
+*Plano detalle lateral. La mano pasa por debajo de la esfera, después busca un hilo por encima.*
 
-Al recibir la cantimplora, el viajero distingue en la correa un bordado de una espada sobre un sol de ocho puntas. El hilo de un borde está suelto. Acerca el emblema para verlo mejor.
+**PENSAMIENTO**<br>No tiene nada debajo… ¿cómo se sostiene?
 
-> **Viajero** —¡Yo conozco esa espada! ¿Eres de la Orden del Sol?  
-> **Teo, enderezándose** —Escudero. Tercer año.  
-> **Viajero** —¿Y has conocido a Aldren?  
-> **Teo** —Lo vi una vez. Me pidió que me hiciera a un lado.  
-> **Viajero** —¿Te habló?  
-> **Teo, orgullosísimo** —Dos veces. A la primera no lo escuché.
+*Milo lo interrumpe. La mano se retira y el viajero mira los amarres.*
 
-Los dos se ríen con la boca llena. El viajero ha encontrado a alguien tan fanático del héroe del manga como él. Se anima a contarle lo que más le gusta de Aldren.
+**MILO**<br>Si vas a soltarla, cierras el puño. Que ayer perdí seis.
 
-> **Viajero** —Mi parte favorita es cuando se mete solo en el puente para que crucen las familias.  
-> **Teo** —La mía también. Por eso entré.
+**PROTAGONISTA**<br>¿Perdió seis?
 
-Hacer una pausa breve. El orgullo de Teo es sincero.
+*Inserto de la cuerda. La fruta asciende hasta tensarla.*
 
-### 15 · 04:50–05:14 · Un consejo entre amigos
+**PENSAMIENTO**<br>¿Por qué tendría que amarrar una…?
 
-La niña de orejas de liebre deja de jugar. Junto a la esquina, un pregonero acaba de desplegar una lámina de la guardia con la silueta de dos cuernos. Su madre se agacha para leerle la advertencia. El viajero sigue la mirada de la niña.
+**PENSAMIENTO**<br>Ah.
 
-> **Viajero** —¿Hay demonios por acá?  
-> **Teo** —Eso dicen. Nos tienen entrenando para cazarlos desde el primer día.
+*La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos.*
 
-Teo habla con la misma naturalidad con que hace un momento le prestó la cantimplora. Ve que el viajero mira la lámina y supone que tiene miedo. Le toca el hombro para tranquilizarlo.
+**PENSAMIENTO**<br>Espera. ¿Eso fue magia?
 
-> **Teo** —Si alguna vez ves uno, tú corre hacia mí. ¿Ya?  
-> **Viajero, aliviado** —Ya.
+*El viajero examina su palma, elige la manzana roja e imita el gesto.*
 
-El viajero le devuelve el agua. Teo guarda la cantimplora y se termina el pan.
+**PENSAMIENTO**<br>¿Y si yo también puedo hacerlo?
 
-> **Teo** —Oye, al final no me dijiste cómo te llamas.
+**PENSAMIENTO**<br>A ver… hizo así con los dedos.
 
-El viajero toma aire para responder. Nada de ojos rojos, sombras siniestras o música de traición. En este momento los dos se sienten más seguros juntos.
+*Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.*
 
-### 16 · 05:14–05:50 · Alguien que entiende de cristales
+**PROTAGONISTA**<br>Lo hice…
 
-El cristal emite dos pulsos contra el pecho del viajero. Reconoce la vibración anterior y lo cubre con el guante para amortiguarlo. El murmullo viene de dentro del bolsillo.
+**PROTAGONISTA**<br>¡Lo hice!
 
-**Cristal, con su propia voz**
+*Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.*
 
-> ¿Dónde estoy?
+**MILO**<br>¿La vas a comprar o seguimos jugando?
 
-Teo se inclina.
+*Teo se ríe y el viajero deja caer los brazos, avergonzado.*
 
-> **Teo** —Ya te dije. En Valdoria.  
-> **Viajero** —Esta vez no fui yo.
+**PENSAMIENTO**<br>Bueno… casi.
 
-Abre el bolsillo apenas lo suficiente para enseñarle el brillo. Mantiene la piedra sujeta.
+### 08 · Una ciudad conocida · 05:33,80–06:17,80
 
-> **Viajero** —¿Sabes cómo escuchar lo que grabó antes de eso?  
-> **Teo** —Yo no. Pero conozco a una elfa que hace hablar hasta a las sillas.
+El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
 
-Teo baja del cajón. El viajero mira el cristal, después la calle que le indica Teo. Lo guarda y se levanta para acompañarlo. La cámara los acompaña por la orilla del mercado. Unos segundos después, cortamos al extremo de la calle, donde miran a ambos lados y cruzan hacia la plazuela. Al fondo, desde la plazuela, se oyen tres golpes de madera y una voz de mujer.
+*El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar.*
 
-> **Lira, aún fuera de cuadro** —¡Se busca actor! ¡Dos cobres por diez minutos!  
-> **Otra voz, desde el público** —¿Y qué le pasó al de ayer?  
-> **Lira** —¡Hoy buscamos uno que sepa caer!
+*Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.*
 
-Teo reconoce la voz y acelera. El viajero intenta seguirlo sin perder de vista la procedencia del golpe. Avanzan hacia el escenario. El siguiente fragmento puede empezar en el mismo paso, sin fundido ni cierre de capítulo.
+*Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres.*
 
----
+**PENSAMIENTO**<br>Definitivamente esto ya no parece un evento medieval.
 
-## Hoja de continuidad para animación
+*Entrecierra los ojos y da un paso lateral para reconocer la silueta.*
 
-### Recorrido y personas en cuadro
+**PENSAMIENTO**<br>Un momento…
 
-| Zona | Personas y trayectos | Acción que guía la mirada |
-|---|---|---|
-| Interior de Tintoreros | Solo el viajero. Los vendedores se oyen desde la salida. | El brillo sube del suelo al guante. |
-| Arco y calzada | Teo viene del lado del puesto rojo. Bram y el carro atraviesan de izquierda a derecha. | La manga se tensa antes de que se vea a Teo. |
-| Frutería | Milo permanece detrás de la mesa. La clienta de las peras se retira con su compra. La madre y la niña se quedan en el puesto de al lado. | La misma niña ve la fruta escaparse y luego el aviso de la guardia. |
-| Acera opuesta | Dos cargadores con una tabla, una elfa que busca una moneda, un cliente con portal. Aparecen en momentos distintos. | Un portal deja a la vista la torre que el viajero reconoce. |
-| Cajones laterales | Teo y el viajero comen. El pregonero cuelga un aviso en la esquina. | La correa bordada enlaza la charla sobre Aldren con el oficio de Teo. |
-| Camino a los Juglares | Teo se adelanta. El viajero lo sigue. Lira y un espectador tienen voz fuera de campo. | Los golpes sobre la tarima anticipan el próximo lugar. |
+*Contraplano con las dos torres mayores y la menor entre ellas.*
 
-### Empalme con el montaje de FNTODO
+**PENSAMIENTO**<br>Esas dos torres… y esa más pequeña en medio…
 
-- Conservar el avance, la órbita, el rostro, las manos en primera persona, la recogida a los 15,28 s, el seguimiento desde atrás y la elevación a los 26,7 s. Ajustar los diálogos del montaje. El viajero reconoce una imagen del manga, no un sonido que hubiera oído al leerlo.
-- En el HTML de referencia el carro con caballo avanza en dirección +X por Z = −17,2. Situar la acción junto a su rueda posterior. Si se alarga el plano, desplazar el paso del carro con la acción. Dejar la cámara en el mismo lado del eje durante el rescate.
-- Al salir hacia −Z, tomar a la izquierda el puesto de toldo rojo en X = −5,6, Z = −12,3. Caminar después por el borde del mercado en dirección −X hasta el acceso a los Juglares. La tarima queda en torno a X = −31,5, Z = −31,5. Colocar la conversación de los cajones fuera del carril de los carros. Reservar el castillo y el resto de la ciudad para otros momentos.
-- El motor ya ofrece viajero, escudero, exploradora elfa, cristal, manzana, carruaje, puestos y tarima. El barro en la manga, la fruta amarrada, el toldo manipulable, el techador, el portal, el pan y las actuaciones de los vecinos son propuestas nuevas. La torre puede resolverse con un remate temporal de madera en la vista prevista.
-- Si se reduce el reparto, mantener a Teo, Milo, la niña y su madre. El pregonero y Bram pueden oírse sin primer plano. El techador funciona como silueta. Nunca llenar el encuadre a costa de ocultar los guantes, la rueda o la fruta.
+*Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.*
 
-### Lo que sabe cada uno al llegar a la plazuela
+**PENSAMIENTO**<br>¿Por qué siento que ya he visto esto antes?
 
-**Viajero.** Reconoció su manga. Cree que sigue siendo humano y quiere descubrir qué pasó antes de despertar. Tiene hambre al principio, consigue comida por su cuenta y elige compartirla. Confía en Teo. No ha reconocido sus cuernos ni ha visto su reflejo.
+**PROTAGONISTA**<br>Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad?
 
-**Teo.** Conoció a un muchacho sin dinero, distraído, generoso y fanático de su mismo héroe. Le cuesta imaginar que un demonio pueda ser así. Su promesa de protegerlo es sincera.
+**TEO**<br>Valdoria.
 
-**Público.** Conoce el peligro que ambos ignoran. Aún no sabe qué guardó el cristal, qué papel tendrá Lira ni quién es el verdadero antagonista. El relato no asigna al viajero una muerte escrita, un crimen previo ni un destino de villano.
+*La sonrisa se borra. El viajero intenta confirmar el número de campanarios.*
 
-**Objeto.** Guante derecho con barro, gema fría y guardada al lado derecho del pecho. La capucha sigue arriba. El viajero termina sin monedas y con las manos libres. Teo conserva una pequeña mancha junto a la oreja donde no llegó el trapo.
+**PROTAGONISTA**<br>¿Valdoria…?
+
+**PENSAMIENTO**<br>No. Debe ser una coincidencia.
+
+**PROTAGONISTA**<br>¿La de los siete campanarios?
+
+*Milo objeta desde el mostrador y alza una mano hacia la torre menor.*
+
+**MILO**<br>Seis y medio. El alcalde todavía nos debe medio.
+
+*La mirada del viajero vuelve al conjunto de campanarios.*
+
+**PENSAMIENTO**<br>No puede ser…
+
+### 09 · El manga · 06:17,80–07:06,80
+
+El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.
+
+*Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada.*
+
+**PENSAMIENTO**<br>Si esto es lo que creo que es, entonces en ese tejado debería haber…
+
+*Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto.*
+
+**TEO**<br>Otra vez no.
+
+**PROTAGONISTA**<br>En la primera página… había un tipo colgando de ahí.
+
+*Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro.*
+
+**NARRADOR**<br>Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo.
+
+*Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero.*
+
+*Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa.*
+
+*Regreso al color y al gesto atónito del viajero.*
+
+**PROTAGONISTA**<br>Sigue ahí…
+
+*Barrido por los campanarios, el mercado y las frutas que reconoce.*
+
+**PENSAMIENTO**<br>Valdoria… los campanarios… las frutas flotantes…
+
+*Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena.*
+
+**PENSAMIENTO**<br>¡Estoy dentro de mi manga!
+
+*El viajero abre los brazos y gira emocionado, Teo comparte su alegría.*
+
+**PENSAMIENTO**<br>¡Esto es increíble! ¡Conozco este lugar!
+
+### 10 · El hambre y la primera decisión importante · 07:06,80–08:02,80
+
+El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.
+
+*Recorre la ciudad con la mirada y cuenta tesoros con los dedos.*
+
+**PENSAMIENTO**<br>Si estoy en Valdoria, entonces sé dónde está enterrada la espada del primer rey. Y debajo del puente hay un cofre con…
+
+*El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre.*
+
+**TEO**<br>¿Eso fuiste tú?
+
+**PROTAGONISTA**<br>Estoy tratando de que no vuelva a pasar.
+
+*Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno.*
+
+**PENSAMIENTO**<br>Primero debería conseguir algo de comer.
+
+*Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior.*
+
+**PENSAMIENTO**<br>Claro… sin dinero. Qué conveniente.
+
+**PENSAMIENTO**<br>Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla.
+
+*El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto.*
+
+*Se detiene. La mirada pasa de la comida a su capa.*
+
+**PENSAMIENTO**<br>No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa.
+
+*Cierra y presiona la tela antes de apartar la mano.*
+
+**PENSAMIENTO**<br>No pienso cambiar mi única pista por un desayuno.
+
+*El vendedor se esfuerza con una caja mientras atiende a otros dos clientes.*
+
+**PENSAMIENTO**<br>Aunque… parece que a alguien le vendría bien un poco de ayuda.
+
+*Acercamiento al puesto. El viajero ofrece las manos para ayudar.*
+
+**PROTAGONISTA**<br>Señor, ¿le ayudo a descargar a cambio de algo para comer?
+
+*Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos.*
+
+**MILO**<br>¿Sabes hacer un nudo?
+
+## Parte 3 · El primer amigo
+
+**08:02,80–12:47,80**
+
+### 11 · Trabajando por comida · 08:02,80–09:04,80
+
+Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del toldo y confía en Teo.
+
+*Milo señala el cabo. El viajero alterna la mirada entre el vendedor y la cuerda.*
+
+**MILO**<br>Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.
+
+*Plano corto de la sonrisa. Antes de aceptar, examina el racimo azul.*
+
+**PENSAMIENTO**<br>¿Un pan con queso por sostener una cuerda?
+
+**PROTAGONISTA**<br>Trato hecho.
+
+*Las manos toman la cuerda. El racimo tira hacia arriba y le levanta los brazos.*
+
+**PROTAGONISTA**<br>¡¿Pero cuánto pesan estas cosas?!
+
+*Al resbalar, busca un apoyo. Paneo hacia las botas y el travesaño de la mesa.*
+
+**PENSAMIENTO**<br>¡Tengo que apoyar el pie en algo!
+
+*Ya afianzado, relaja los hombros. La mirada salta hasta el nudo.*
+
+**PENSAMIENTO**<br>Mucho mejor… Ahora entiendo por qué las amarran.
+
+*Se suelta una fruta. Intenta alcanzarla y regresa a la cuerda al notar el tirón.*
+
+**PENSAMIENTO**<br>No, no, no… ¡mi desayuno!
+
+*Plano de los dos. Teo busca la fruta y salta demasiado pronto.*
+
+**PROTAGONISTA**<br>¡Teo, la azul!
+
+**TEO**<br>¡¿Cuál de todas?!
+
+**PROTAGONISTA**<br>¡LA QUE SE VA!
+
+*Desde sus ojos, la azul se atasca bajo la lona. Mira el cordel y el cajón.*
+
+**PENSAMIENTO**<br>Espera… si inclino el toldo, puedo hacer que vaya hacia él.
+
+*Teo sube mientras el viajero engancha el cordel con el codo.*
+
+**PROTAGONISTA**<br>¡Teo, súbete a ese cajón!
+
+*Seguimiento de la fruta por la pendiente del toldo hasta las manos de Teo.*
+
+**TEO**<br>¡La tengo!
+
+*Celebran la captura. Milo aprieta el nuevo nudo y recupera el racimo.*
+
+**PROTAGONISTA**<br>¡Eso!
+
+**MILO**<br>Bueno… supongo que ninguna se escapó.
+
+### 12 · Compartiendo el desayuno · 09:04,80–09:40,80
+
+El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.
+
+*Detalle de Milo entregando el pan con queso. Las manos coinciden sobre el mostrador.*
+
+**PROTAGONISTA**<br>¡Muchas gracias!
+
+*El viajero acerca el pan a la boca. Teo recoge sus cosas y se marcha.*
+
+*Plano sobre el hombro. La mirada va del amigo al desayuno y vuelve a Teo.*
+
+**PENSAMIENTO**<br>Espera… si él no hubiera atrapado esa fruta, ni siquiera tendría esto.
+
+**PENSAMIENTO**<br>Y encima me salvó la vida.
+
+*Lo llama. Teo vuelve sobre sus pasos.*
+
+**PROTAGONISTA**<br>¡Oye, Teo! ¡Espera!
+
+*Detalle de las manos al partir el pan y sopesar las dos mitades. Le ofrece la que tiene más queso.*
+
+*Plano medio compartido. Teo acepta su parte y los dos se ríen.*
+
+**TEO**<br>Pero era tu pago.
+
+**PROTAGONISTA**<br>Y tú hiciste la mitad del trabajo.
+
+**TEO**<br>La parte difícil, además.
+
+*Cámara lateral. Caminan a los cajones junto al puesto y se sientan.*
+
+### 13 · El primer momento de nostalgia · 09:40,80–10:06,80
+
+El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.
+
+*Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria.*
+
+**PENSAMIENTO**<br>Un desayuno en otro mundo… esto sí que merece una foto.
+
+*Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío.*
+
+**PENSAMIENTO**<br>Ah… cierto.
+
+*Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá.*
+
+**PENSAMIENTO**<br>Esto se lo habría mandado a mamá.
+
+*Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza.*
+
+**PENSAMIENTO**<br>¿Ya se habrá dado cuenta de que no estoy?
+
+*Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente.*
+
+**TEO**<br>¿Agua?
+
+**PROTAGONISTA**<br>Gracias.
+
+### 14 · La Orden del Sol · 10:06,80–10:48,80
+
+La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.
+
+*Detalle del sol y la espada sobre la cantimplora. La acerca para reconocer el emblema.*
+
+**PENSAMIENTO**<br>Ese símbolo…
+
+*Abre los ojos y se vuelve hacia Teo.*
+
+**PROTAGONISTA**<br>¡Yo conozco esa espada! ¿Eres de la Orden del Sol?
+
+*Teo señala su pecho al decir que es escudero.*
+
+**TEO**<br>Escudero. Tercer año.
+
+*Reacción admirada. Pregunta por Aldren mientras deja bajar la cantimplora.*
+
+**PENSAMIENTO**<br>¡La misma orden a la que pertenece el protagonista del manga!
+
+**PROTAGONISTA**<br>¿Y has conocido a Aldren?
+
+*Plano de Teo contando el encuentro con absoluta seriedad.*
+
+**TEO**<br>Lo vi una vez. Me pidió que me hiciera a un lado.
+
+*Réplica incrédula y remate. La risa compartida rompe la solemnidad.*
+
+**PROTAGONISTA**<br>¿Te habló?
+
+**TEO**<br>Dos veces. A la primera no lo escuché.
+
+*El viajero dibuja con la mano el paso de las familias por el puente.*
+
+**PROTAGONISTA**<br>Mi parte favorita es cuando se mete solo en el puente para que crucen las familias.
+
+*Plano de ambos. Asienten al compartir el mismo recuerdo y la misma admiración.*
+
+**TEO**<br>La mía también. Por eso entré.
+
+**PENSAMIENTO**<br>Creo que este tipo y yo nos vamos a llevar bastante bien.
+
+### 15 · Los demonios · 10:48,80–11:29,80
+
+La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.
+
+*El pregonero fija un aviso. La niña deja de jugar y baja las orejas.*
+
+*El viajero advierte la reacción de la pequeña. Sigue su mirada.*
+
+**PENSAMIENTO**<br>¿Qué estará mirando?
+
+*Reencuadre desde la niña hasta la silueta con cuernos del aviso de la guardia.*
+
+**PENSAMIENTO**<br>Ah… claro. Los demonios.
+
+*Acercamiento al aviso mientras el narrador recuerda la versión del manga.*
+
+**NARRADOR**<br>En la historia que tanto disfrutabas, los demonios eran los enemigos de la humanidad. Al menos, eso era lo que siempre te habían contado sus protagonistas.
+
+*Vuelta al rostro preocupado del viajero, siempre encapuchado.*
+
+*Pregunta a Teo. El escudero le responde con naturalidad.*
+
+**PROTAGONISTA**<br>Teo… ¿hay demonios por acá?
+
+**TEO**<br>Eso dicen. Nos tienen entrenando para cazarlos desde el primer día.
+
+*El viajero mira otra vez el cartel. Teo nota su inquietud.*
+
+**PENSAMIENTO**<br>Con lo peligrosos que eran en el manga, espero no encontrarme con ninguno.
+
+*Una mano en el hombro. La promesa le devuelve la sonrisa.*
+
+**TEO**<br>Si alguna vez ves uno, tú corre hacia mí. ¿Ya?
+
+**PROTAGONISTA**<br>Ya.
+
+**PENSAMIENTO**<br>Definitivamente tuve suerte de encontrarme con él.
+
+### 16 · Una pista para regresar a casa · 11:29,80–12:47,80
+
+La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.
+
+*Teo insiste en saber su nombre. El viajero intenta presentarse.*
+
+**TEO**<br>Oye, al final no me dijiste cómo te llamas.
+
+**PROTAGONISTA**<br>Ah, cierto. Me llamo…
+
+*Vibración del bolsillo, dos pulsos bajo la tela. Se oye la primera pregunta del viajero.*
+
+**PENSAMIENTO**<br>¿Otra vez?
+
+**CRISTAL**<br>¿Dónde estoy?
+
+*Cruce de miradas. Teo confunde la repetición con una pregunta.*
+
+**TEO**<br>Ya te dije. En Valdoria.
+
+**PROTAGONISTA**<br>Esta vez no fui yo.
+
+*Mira la tela, piensa en el conocimiento local de Teo y busca la piedra.*
+
+**PENSAMIENTO**<br>Espera… Teo es de aquí. Tal vez él sepa cómo funciona esta cosa.
+
+*Detalle del cristal apenas asomado del bolsillo derecho. Teo se inclina.*
+
+**PROTAGONISTA**<br>Encontré esto cuando desperté. Parece que puede repetir cosas que escucha.
+
+*Pregunta por grabaciones anteriores. El escudero recuerda a una elfa.*
+
+**PROTAGONISTA**<br>¿Sabes si hay alguna manera de escuchar lo que grabó antes?
+
+**TEO**<br>Yo no… pero conozco a una elfa que hace hablar hasta a las sillas.
+
+*Réplica perpleja. Teo señala la calle de los Juglares.*
+
+**PROTAGONISTA**<br>¿A las sillas?
+
+**TEO**<br>Es complicado de explicar.
+
+**TEO**<br>Suele estar por la plazuela de los Juglares.
+
+*Sopesa la pista, esconde de nuevo la piedra y decide ir.*
+
+**PENSAMIENTO**<br>Si puede ayudarme a escuchar lo que pasó antes de despertar, vale la pena intentarlo.
+
+*Los dos se ponen de acuerdo, se levantan y echan a andar.*
+
+**PROTAGONISTA**<br>¿Me llevas?
+
+**TEO**<br>Claro. Vamos.
+
+*Tres golpes de madera. Por continuidad de movimiento, corte al acceso de la plazuela.*
+
+**LIRA**<br>¡Se busca actor! ¡Dos cobres por diez minutos!
+
+*Viaje de cámara por delante de los amigos. Teo reconoce a Lira.*
+
+**OTRA VOZ**<br>¿Y qué le pasó al de ayer?
+
+**LIRA**<br>¡Hoy buscamos uno que sepa caer!
+
+**TEO**<br>Ahí está.
+
+*La última duda del viajero acompaña sus pasos. El plano continúa abierto.*
+
+**PENSAMIENTO**<br>Por alguna razón, eso último no me dio mucha confianza.
+
+*Se alejan caminando. La voz de Lira todavía llega desde la plazuela.*
