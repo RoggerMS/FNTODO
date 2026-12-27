@@ -1,6 +1,6 @@
 # Valdoria · Partes 1–3
 
-El montaje de Flip Nuclear dura 12 min 47,8 s a velocidad normal, con 16 escenas, 141 planos y 171 intervenciones. Termina mientras el viajero y Teo caminan hacia la plazuela. Se conserva el motor Three.js y la edición en el navegador.
+El montaje de Flip Nuclear dura 13 min 41,8 s a velocidad normal, con 16 escenas, 158 planos y 186 intervenciones. Termina mientras el viajero y Teo caminan hacia la plazuela. Se conserva el motor Three.js y la edición en el navegador.
 
 ## Ver la animación
 
@@ -27,6 +27,7 @@ La primera orden regenera el guion de animación y el técnico a partir de los t
 | introCues.js, plazaCues.js, friendshipCues.js | Intervenciones, planos y efectos en segundos desde el inicio de cada escena, agrupados en las escenas 1–4, 5–10 y 11–16 |
 | cues.js, director.js | Reloj acumulado, partes, índice de escenas y recorrido por el callejón |
 | intro.js, plaza.js, friendship.js | Actuación, objetos y cámaras de los tres grupos de escenas |
+| solar.js | Puesto, lona, cinemática y cámaras de las frutas solares en las escenas 07 y 11 |
 | sequence.js, actor.js, market.js | Restablecimiento al saltar en el tiempo, gestos y utilería |
 | speech.js, sound.js, main.js | Voces, ambiente, efectos, subtítulos y reproducción |
 
@@ -40,3 +41,13 @@ python3 scripts/verify.py
 ```
 
 La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pausas, interrupciones y recuperación de errores. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. La síntesis local varía entre dispositivos. Los gestos y los contactos entre manos y objetos se animan de forma procedural.
+
+## Frutas solares
+
+En el montaje diurno, la escena 07 empieza en 04:48,80 y la 11 en 08:22,80. Los tiempos siguientes son locales a cada escena. La demostración va de 24,9 a 35,6 s de la primera visita. El azul pierde intensidad al agotar la luz acumulada. La magia de Milo sobre las peras y la manzana conserva su haz independiente.
+
+En la escena 11 se abre el nudo a los 34 s. El salto culmina a los 43,36 s y la fruta toca el borde a los 45,70 s. La tapa está a 0,58 m del suelo y el borde de lona plegado a 2,52 m. El apoyo de los pies se calcula en el espacio de la raíz, con la escala original de Teo de 0,97. El brazo de 0,48 m se mide del hombro a la muñeca. La altura de pie es de 1,78 m hasta el pelo y el alcance teórico de los dedos es de 1,55 m, antes del impulso de 0,36 m.
+
+El despliegue empieza a los 68,48 s. La esfera queda en sombra hacia los 69,10 s. La caída libre usa 9,81 m/s² y termina al cruzar el plano de las palmas cerca de los 73,14 s. A partir de ese contacto la posición depende del agarre de Teo. El guion técnico recoge los demás cortes y sonidos.
+
+La verificación de Chromium incluye `scripts/solarChecks.js`. Mide el alcance de los dedos, los apoyos, la descarga, la aceleración, la intercepción y la recarga, y vuelve a los mismos instantes tras visitar otra escena.

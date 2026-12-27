@@ -11,6 +11,7 @@ const stamp=n=>timecode(n).replace('.',',')
 const span=(a,b)=>stamp(a)+'–'+stamp(b)
 const who=n=>n==='Viajero'?'Protagonista':n
 const sounds={
+ drain:'Descarga solar',charge:'Recarga solar',fray:'Fibras del nudo',land:'Aterrizaje',pulley:'Polea',clap:'Aplausos',
  glitch:'Interferencia digital · 0,80 s',drop:'Gota en el rostro',slip:'Barro y deslizamiento',steps:'Pisada',step:'Paso',pocket:'Roce de la capa',tin:'Rebote del cristal',sparkle:'Destello',heat:'Calor repentino',blow:'Soplido',echo:'Resonancia del cristal',hoof:'Cascos',cloth:'Tela',splash:'Agua',magic:'Magia',portal:'Portal',paper:'Papel',stomach:'Estómago',wood:'Caja',rope:'Cuerda tirante',knock:'Golpe de madera',jump:'Salto',catch:'Captura',bread:'Pan',laugh:'Aire de la risa',bell:'Brillo del emblema',pulse:'Vibración bajo la tela'
 }
 const motives=[
@@ -20,11 +21,11 @@ const motives=[
  'Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae justo cuando debería mirar la calzada.',
  'Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al único desconocido que se ha preocupado por él.',
  'El movimiento independiente de una oreja lo distrae de su presentación. La hipótesis del disfraz empieza a fallar.',
- 'Descarta soportes e hilos. Intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.',
+ 'Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.',
  'El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.',
  'El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.',
  'El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.',
- 'Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del toldo y confía en Teo.',
+ 'Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración de Milo, extiende el toldo y confía en Teo.',
  'El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.',
  'El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.',
  'La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.',
@@ -60,5 +61,5 @@ for(const [i,s] of score.entries()){
  tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
 }
 book.push('*Se alejan caminando. La voz de Lira todavía llega desde la plazuela.*')
-tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los tres bloques de diálogos. La dirección está en `intro.js`, `plaza.js` y `friendship.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
+tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los tres bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js` y `friendship.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
 for(const [name,doc] of [['Partes_1-3',book],['Guion_Tecnico_3D_01-03',tech]])writeFileSync(join(dest,'Flip_Nuclear_Valdoria_'+name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')

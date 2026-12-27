@@ -242,24 +242,25 @@ export function city(group,blocks){
       ball(x+1.61*dx*r,(3.2+.519*Math.sin(i*3.39))*r,z+1.61*dz*r,.145,.186,.139,i%2?0xff533d:0xf6b225);
     }
   }
-  function stall(color,curios=false){
+  function stall(color,curios=false,solar=false){
+    const lift=solar?.57:0
     for(let s of sides){
       for(let z of [-.72,.75]){
-        cyl(s*1.53,1.26,z,.075,2.57,timber,6);
-        cyl(s*1.53,2.27,z,.103,.18,gold,6);
+        cyl(s*1.53,1.26+lift/2,z,.075,2.57+lift,timber,6);
+        cyl(s*1.53,2.27+lift,z,.103,.18,gold,6);
       }
-      rod([s*1.53,2.25,.77],[s*1.53,3.13,-.25],.085,timber);
-      rod([s*1.53,2.25,-.76],[s*1.53,3.13,-.25],.085,timber);
+      rod([s*1.53,2.25+lift,.77],[s*1.53,3.13+lift,-.25],.085,timber);
+      rod([s*1.53,2.25+lift,-.76],[s*1.53,3.13+lift,-.25],.085,timber);
     }
     box(0,.48,0,3.06,.94,1.4,cedar);
     for(let i=0;i<10;i++)box((i-4.5)*.304,.49,.706,.275,.91,.067,tint(cedar,1+.32*rand()));
     for(let y of [.14,.85])box(0,y,.75,3.14,.12,.11,timber);
     for(let i=0;i<9;i++){
       let x=(i-4)*.41,c=i%2?ivory:color;
-      box(x,2.79,.43,.411,.06,1.55,c,[.49,0,0]);
-      box(x,2.79,-.77,.411,.06,1.06,c,[-.77,0,0]);
-      box(x,2.34,1.106,.41,.23,.05,c);
-      cyl(x,2.257,1.106,.205,.05,c,10,1,[pi/2,0,0]);
+      box(x,2.79+lift,.43,.411,.06,1.55,c,[.49,0,0]);
+      box(x,2.79+lift,-.77,.411,.06,1.06,c,[-.77,0,0]);
+      box(x,2.34+lift,1.106,.41,.23,.05,c);
+      cyl(x,2.257+lift,1.106,.205,.05,c,10,1,[pi/2,0,0]);
     }
     if(curios){
       // Mostrador despejado y repisa trasera para pociones y animales del tendero gruñón.
@@ -328,7 +329,7 @@ export function city(group,blocks){
       if(!(s<0&&x===9.8)){
         const curios=s<0&&x===5.6;
         const col=curios?0x5c376d:s<0&&x===12.4?scarlet:c;
-        at(s*x,0,z,a,()=>{stall(col,curios);obstacle(0,0,3.3,1.7)});
+        at(s*x,0,z,a,()=>{stall(col,curios,s<0&&x===12.4);obstacle(0,0,3.3,1.7)});
       }
     }
     lantern(s*3.7,-12);lantern(s*6.7,-19.6);

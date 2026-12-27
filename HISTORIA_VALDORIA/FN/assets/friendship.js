@@ -1,6 +1,6 @@
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-import {DX,V,put,at,grip,PI,sin,cos,line,box} from './market.js'
+import {DX,V,put,at,grip,PI,sin,cos} from './market.js'
 
 export function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -8,68 +8,20 @@ export function friendship(ctx){
  const a={hood:true,headPitch:.029*breath,headYaw:.052*sway}
  const b={hood:false,headPitch:.035*sway,headYaw:-.041*breath}
  const milo={emotion:'happy',headYaw:.09*sway,headPitch:.043*breath}
- const isJob=n===11,isPay=n===12,finish=n===16
- const seated=isJob?0:isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
+ const isPay=n===12,finish=n===16
+ const seated=isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
  let x=-8.04+DX,z=-13.55,yaw=PI+.51,bx=-9.02+DX,bz=-13.55,byaw=PI-.51
  let mx=-3.54+DX,mz=-13.73,myaw=-2.22
- let rise=0,tense=0,brace=0,hook=0,climb=0
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
  let smile=0
  const walk=(person,pace,move)=>Object.assign(person,{pose:'walk',pace,move})
- // El travesaño bajo el extremo del mostrador es el apoyo de la bota.
- if(!m.base)m.base=box(m.p,0x7b3c24,-4.688+DX,.105,-13.614,.121,.21,.74)
- m.base.visible=true
  m.apple.visible=m.delivery.visible=true
  put(m.apple,-4.53+DX,1.11,-13.49)
  put(m.delivery,-3.83+DX,1.205,-13.38)
  m.seat1.visible=m.seat2.visible=true
- m.stool.visible=isJob
  prop.root.visible=false
- if(isJob){
-  const tug=W(14.13,58.85,1.36),slip=W(18.68,59.47,1.2),reach=W(29.64,33.75,.74)
-  const away=W(33,41.24,.91),call=W(46.63,50.08,.76),back=W(51,52.56,.48)
-  brace=W(22.58,59.48,1)
-  tense=tug*(.93+.07*sin(4*t))
-  hook=W(50.8,57.3,.96)
-  climb=W(49.79,57.83,1.22)
-  const hold=W(12.87,59.41,.85),zoom=E(1.8,3.1)
-  x=-5.15+DX-.087*slip+.078*brace
-  z=-14-.129*slip+.087*brace+.04*tense*sin(4*t)
-  yaw=1.02+.45*hold+.75*away-.48*reach+.87*call-.55*hook
-  bx=-6.34+DX+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
-  bz=-14.24+.45*climb+.29*E(57.8,60)
-  byaw=.92+.38*W(38,56,.9)-.4*W(53,58)
-  rise=.39*climb+.08*sin(PI*climb)
-  mx-=.14*zoom;mz-=.06*zoom
-  Object.assign(a,{
-   emotion:mood(0,'neutral',7.74,'confused',11.39,'happy',15.17,'surprised',19.22,'worried',21.65,'determined',24,'happy',28.42,'scared',33.75,'determined',40.64,'worried',43.72,'determined',54.55,'happy'),
-   headPitch:.036*breath+.41*W(1,4.16)-.39*W(7.35,10.91)-.24*hold+.74*W(19.32,24.38,.76)-.27*W(28.3,32.8)-.22*W(40.55,45)+.51*W(45,47.45),
-   headYaw:.11*sway-.62*W(7.29,10.89)-.81*W(28.48,32.8)+.93*away+.9*call+.78*W(53.77,57.5),
-   gazeY:.68*tense-1.37*W(19.03,24.26),gazeX:.63*(call+away)-.86*reach,
-   lean:-.21*tense+.09*slip*sin(5*t)+.15*reach+.14*hook,
-   rh:[-.14,.94+.264*tense+.04*back,.319-.083*tense,hold,1.02,.93],
-   lh:[.068+.157*reach+.31*hook,.874+.233*tense+.262*reach-.193*hook,.31-.13*reach-.28*hook,hold,1,.87-.76*reach],
-   footR:[-.094,.109+.16*sin(PI*brace),.235,brace]
-  })
-  if(I(18.68,20.1))Object.assign(a,{pose:'back',move:.65*W(18.68,20.1),phase:t-18.68})
-  Object.assign(b,{
-   emotion:mood(0,'neutral',14.3,'surprised',21.99,'worried',35.3,'confused',38.75,'determined',40.53,'pain',41.21,'worried',49.26,'determined',54.46,'happy'),
-   headPitch:-.45*W(27.96,54.71,1)+.56*W(47.53,50.85,.7)+.21*W(55.14,58.23),
-   headYaw:.23*sway+.7*W(33.5,37.86)-.46*W(48,51)-.3*W(54.2,56.58)
-  })
-  const lift=W(39.17,40.82,.38)+W(50.79,59.04,.67)
-  b.rh=[-.073,1.276-.315*E(54.39,55.83),.319,lift,.52,.77*E(54.27,54.77)]
-  b.lh=[.073,1.276-.315*E(54.39,55.83),.319,lift,.52,.77*E(54.27,54.77)]
-  if(I(39.23,40.65))Object.assign(b,{pose:'jump',phase:t-39.23})
-  if(I(49.79,51.01))walk(b,.46*climb,W(49.79,51.01))
-  const knot=W(53.91,60.85,1.3)
-  milo.rh=[-.16,.91+.037*sin(t*8),.37,W(.2,6.52)+W(12.2,59.41),1,.85]
-  milo.lh=[.02,.95+.071*cos(6*t),.36,knot,1,.86]
-  milo.emotion=mood(0,'neutral',15,'confused',29,'worried',54.52,'happy')
-  milo.headPitch=.42*knot-.39*W(27.82,44.1)
-  milo.lean=.16*knot
- }else if(isPay){
+ if(isPay){
   const offer=E(20.24,21.67),turn=E(5.59,7.04),gone=W(4.41,18.25,2.82)
   const split=E(18.24,19.42),weigh=W(19.02,21.08,.39)*sin((t-19)*5),bite=W(3.56,6.41,.77)
   const approach=W(15.85,30.24,2.85)
@@ -200,7 +152,7 @@ export function friendship(ctx){
  }
  a.seated=b.seated=seated
  actor(A,'Viajero',x,z,yaw,a,.315*seated)
- extra(B,true,'Teo',bx,bz,byaw,b,.315*seated+rise)
+ extra(B,true,'Teo',bx,bz,byaw,b,.315*seated)
  extra(M,!road,'Milo',mx,mz,myaw,milo)
  if(road){
   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
@@ -208,40 +160,10 @@ export function friendship(ctx){
   extra(m.elf,true,'-',-33.2,-28.8,3.02,{pose:'idle'})
   for(const [i,p] of m.porters.entries())extra(p,true,'-',-28+i*.84,-26.3+i*.71,-2.25,{pose:'idle'})
  }
- // Utilería en el espacio de los actores. Para aflojar la mano izquierda se
- // mantiene la derecha como anclaje. El cordel lateral sigue el codo izquierdo.
  const right=grip(A),left=grip(A,true),teoR=grip(B),teoL=grip(B,true)
- const fist=path(right,left,.5),caught=path(teoR,teoL,.5)
  const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5)
  const pocket=at(A.spine,-.18,.16,.148)
  const move=(g,v)=>g.position.copy(v)
- if(isJob){
-  put(m.stool,-6.84+DX,-.004,-13.79)
-  const tilt=W(51.32,56.76,.83)
-  m.flap.rotation.z=-.22*tilt
-  m.flap.rotation.x=.043*sin(t*3.3)-.39*tilt
-  const loop=at(m.flap,-.012,0,-.2)
-  const end=path(V(-5.77+DX,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
-  move(m.cord,end);line(m.loop,loop,end)
-  const anchor=path(m.peg,path(fist,right,Math.max(hook,W(29.4,34))),W(13.52,58.91,.61))
-  line(m.rope,m.peg,anchor)
-  for(const [i,g] of m.blue.entries()){
-   const start=g.position.clone()
-   start.y+=.263*tense+.031*tense*sin(t*4.1+i)
-   start.x-=.069*tense
-   if(i===11){
-    const loose=W(28.4,59.9,.29),roll=E(51.71,54.23),under=E(28.41,40.77)
-    const crumb=path(start,V(-5.14+DX-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
-    crumb.lerp(V(-6.46+DX,2.36,-13.85),roll)
-    const catchTime=E(53.68,54.43)
-    crumb.lerp(caught,catchTime)
-    crumb.lerp(start,E(57.61,59.85))
-    move(g,crumb)
-    m.ties[i].visible=loose<.5
-   }else move(g,start)
-   line(m.ties[i],anchor,g.position)
-  }
- }
  if(baked){
   const share=isPay?E(21.67,22.61):1
   // El mayor trozo viaja de la mano izquierda del viajero a la de Teo.
@@ -286,27 +208,7 @@ export function friendship(ctx){
  function detail(p,dx,dy,dz,angle=39){
   shot(p.clone().add(V(dx,dy,dz)),p,angle)
  }
- if(isJob){
-  const fruit=m.blue[11].position
-  const group=V(-4.75+DX,1.22,-13.83)
-  if(t<7.7)cam(-4.36+DX+.52*E(0,7.7),1.76,-16.87,group,44)
-  else if(t<13.35)close(eye,1.37,.88,42)
-  else if(t<18.75)cam(-5.09+DX+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
-  else if(t<24){
-   const r=E(20.79,22.81)
-   cam(-4.02+DX-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85+DX,.17,-13.83),r),42)
-  }else if(t<28)close(eye,1.48,.94,42)
-  else if(t<33.5)cam(-4.9+DX+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
-  else if(t<40.8)cam(-5.82+DX,.91,-17.84,V(-5.85+DX,1.25,-13.96),41)
-  else if(t<47.1){
-   const idea=path(fruit,m.cord.position,E(43.76,45.2))
-   own(path(idea,V(-6.84+DX,.31,-13.79),E(45.48,46.97)),69)
-  }else if(t<51.6)cam(-6.08+DX,1.59,-17.72,V(-5.74+DX,1.19,-14.01),44)
-  else if(t<55.9){
-   const focus=path(fruit,te,.24*E(53.41,54.87))
-   cam(-5.64+DX-.87*E(51.82,54.33),1.66,-16.42,focus,41)
-  }else cam(-4.73+DX,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
- }else if(isPay){
+ if(isPay){
   if(t<4.38)cam(-4.56+DX,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
   else if(t<6.62)cam(-4.01+DX,1.36,-14.97,eye,42)
   else if(t<14.84){

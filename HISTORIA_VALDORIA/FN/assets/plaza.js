@@ -99,10 +99,7 @@ export function plaza(ctx){
   m.mudHand.visible=t<30.8
  }
  if(n===7){
-  const approach=E(1.65,4.13)
-  x=-5.07+DX-.44*approach;z=-14.93+.87*approach
-  bx=-5.7+DX-.85*approach;bz=-14.1-.18*approach
-  step(a,.98*approach,W(1.65,4.13));step(b,.87*approach,W(1.65,4.13))
+  // Tras la demostración se retoma el reloj original de la magia de Milo.
   a.emotion=mood(0,'confused',4.4,'suspicious',10.57,'surprised',15.4,'confused',20.89,'surprised',27.63,'determined',35,'surprised',36.39,'happy',39.59,'confused',42.3,'shy')
   b.emotion=mood(0,'neutral',16.36,'happy',25,'neutral',40.44,'happy')
   c.emotion=mood(10,'confused',16,'neutral',37,'suspicious')
@@ -330,13 +327,6 @@ export function plaza(ctx){
    own(path(atHand,te,E(30.94,32.5)),61)
   }
  }else if(n===7){
-  const pear=m.blue[0],lift=E(20.34,21.06)-E(22.5,24.37)
-  put(pear,-5.31+DX+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
-  // La comba se consume antes del tirón. El otro extremo queda siempre en la clavija.
-  const slack=.23*(1-lift),middle=path(m.peg,pear.position,.51)
-  middle.y-=slack
-  line(m.ties[0],m.peg,middle)
-  m.rope.visible=true;line(m.rope,middle,pear.position)
   m.bag.visible=t<29
   m.pears.forEach((g,j)=>{
    const u=E(22.59+j*.65,24.39+j*.65)
@@ -351,15 +341,11 @@ export function plaza(ctx){
    m.beam.visible=true;line(m.beam,grip(M),target.position)
   }
   if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
-  if(t<4.14)cam(-4.1+DX,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
-  else if(t<10.15)cam(-4.18+DX,1.24,-13.97,path(pear.position,grip(A),.43),42)
-  else if(t<17.55)cam(-4.19+DX,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
-  else if(t<22.19)cam(-4.94+DX,1.31,-15.37,path(m.peg,pear.position,.66),39)
-  else if(t<27.21)cam(-4.11+DX+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08+DX,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
-  else if(t<33.5)cam(-4.08+DX,1.45,-14.26,path(grip(A),eye,.41),43)
+  if(t<27.21)cam(-4.11+DX+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08+DX,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
+  else if(t<33.5)cam(-4.17+DX,1.45,-13.93,path(grip(A),eye,.41),43)
   else if(t<42.05){
    const reveal=E(38.12,39.91)
-   cam(-3.75+DX-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
+   cam(-3.89+DX-.29*reveal,1.51,-13.82-3.03*reveal,path(frame(eye,0,.032,.078),mi,.17+.35*reveal),46+2*reveal)
   }else pair(2.49,.08,.77)
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)

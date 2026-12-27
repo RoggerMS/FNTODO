@@ -220,8 +220,7 @@ export function market(world){
  const towel=box(teo.right.hand,0xe6c299,0,.056,0,.21,.085,.2)
  const drops=Array.from({length:21},()=>ball(p,0x73431e,0,0,0,.026,.046,.027))
  const puddle=ball(p,0x626585,0,.012,-16.17,.73,.012,.39)
- const blue=[],ties=[]
- const peg=V(-4.07+DX,1.05,-13.36)
+ const blue=[]
  const bright=glow(0x83fffc)
  const counter=box(p,0x864226,-4.05+DX,.93,-13.33,1.22,.10,.72)
  for(let i of [-1,1])box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43)
@@ -232,13 +231,7 @@ export function market(world){
  for(let j=0;j<12;j++)ball(appleMagic,bright,.17*cos(j*PI/6),.053*sin(j),.17*sin(j*PI/6),.013)
  for(let j=0;j<12;j++){
   blue.push(fruit(p,j%2?0x197fe7:0x36b8fa,.113))
-  ties.push(cyl(p,cream,0,0,0,.006,1))
  }
- const rope=cyl(p,gold,0,0,0,.017,1),loop=cyl(p,cream,0,0,0,.012,1)
- const cord=ring(p,cream,-5.77+DX,1.29,-13.53,.095)
- const flap=group(p,-5.8+DX,2.37,-13.34)
- for(let j=-2;j<=2;j++)box(flap,j%2?0xffdcb0:0xaf3540,.4*j,0,-.28,.405,.024,.61)
- const stool=crate(p,-6.97+DX,-13.87,.39)
  const cloth=group(p)
  box(cloth,0xe6c299,0,0,0,.21,.085,.20)
  for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
@@ -382,5 +375,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {cloth,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

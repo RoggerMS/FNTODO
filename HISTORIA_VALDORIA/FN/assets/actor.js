@@ -133,6 +133,7 @@ function paint(m,t,s,skin,sleep){
   m.map.needsUpdate=true
 }
 function makeHead(a){
+  a.locks=[]
   const p=a.head,c=a.c,g=a.hood=group(p),f=a.bare=group(p)
   const geo=new T.SphereGeometry(.348,64,40)
   const {position,uv}=geo.attributes
@@ -169,6 +170,7 @@ function makeHead(a){
     if(a.options.ears){ear.scale.x=.135;ear.rotation.z=i*.48}
     for(let j=0;j<4;j++){
       const lock=oval(f,c.hair,i*(.32-.055*j),.12+j*.063,-.012-j*.032,.073,.16,.103)
+      a.locks.push(lock)
       lock.rotation.z=i*(.3+.21*j)
     }
     if(a.options.horns!==false){
@@ -490,7 +492,7 @@ function animateCloth(a,b,t,s){
   const {run,move,lying,sit,low,swing}=b
   const attach=v(0,.39,-.047).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const twist=a.spine.rotation.y,wind=(s.wind??1)*(.018+.014*move)
-  const hemY=.111+.057*move+.137*run+.017*cos(t*2.2)+.38*b.jump
+  const hemY=.111+.057*move+.137*run+.017*cos(t*2.2)+.38*b.jump+(s.flutter||0)
   const depth=-.179-.19*move-.215*run-.196*low-.23*sit
   function textile(u,h,offset=0){
     const p=(u-.5)*(4.47-1.58*h)+twist*(1-h)
@@ -599,7 +601,7 @@ export class Actor{
       magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose,gait}
     // Centro de masa y contrarrotación de las cinturas.
     const sway=(s.weight||0)+.022*gait.sway*move*sin(theta),bob=move*((run?-.032:-.019*gait.bob)*cos(theta*2)+.019*run)
-    const hipY=mix(.601+bob-.046*move*gait.stride-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
+    const hipY=(s.hipOffset||0)+mix(.601+bob-.046*move*gait.stride-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
     this.pelvis.position.set(sway,hipY,-.022*low-.139*take*low)
     this.pelvis.rotation.set(0,.126*gait.hipTwist*swing,-.033*gait.sway*move*sin(theta))
     const hit=pose==='hit'?ease(t/.12)-ease((t-.12)/.67):0
@@ -637,9 +639,11 @@ export class Actor{
       if(s.seated)pos.y-=s.seated*.285
       const foot=d.i<0?s.footR:s.footL
       if(foot)pos.lerp(v(...foot.slice(0,3)),foot[3]??1)
+      if(foot?.[4]!=null)rot.y=foot[4]
       ik(d,false,pos,kneel&&d.i<0?v(-1.04,-1,.55):v(d.i*(.14+.68*low),0,1),rot)
       animateArm(this,d,b,s,t)
     }
+    for(const lock of this.locks)lock.rotation.x=s.hairLag||0
     animateCloth(this,b,t,s)
     return this
   }
