@@ -90,8 +90,10 @@ with sync_playwright() as p:
       } finally { F.renderer.render=saved }
       return total
     }""")
+    gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
+    print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
-    frames = [0, 7.4, 19, 90.09, 203.9, 220, 311, 395, 465, 508, 553, 600, 635, 672, 730, 767.8, 203.9, 90.09]
+    frames = [0, 7.4, 19, 90.09, 203.9, 220, 311, 395, 319.8, 465, 508, 532.3, 546.16, 565.3, 575.95, 600, 635, 672, 730, 767.8, 821.8, 546.16, 203.9, 90.09]
     history = {}
     for time in frames:
         result = page.evaluate("""t=>{

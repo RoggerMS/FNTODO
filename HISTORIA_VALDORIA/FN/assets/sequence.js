@@ -1,15 +1,17 @@
 import * as T from 'three'
-import {market,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
+import {market,V,put,line,at,sin,cos} from './market.js'
 import {cueAt,score,marks} from './cues.js'
+import {solarSet,solarScene} from './solar.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
 import {friendship} from './friendship.js'
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base','scaffold','safetyL','safetyR']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','scaffold','safetyL','safetyR']
 const wardrobe=['skin','hair','cape','tunic']
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
+ const solar=solarSet(m)
  const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
  const bits=[...m.pears,...m.drops]
  function prepare(time,n,prop){
@@ -28,17 +30,8 @@ export function stage(world){
   m.mud.scale.setScalar(1)
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
-  m.flap.rotation.x=.055*sin(2.9*time)
-  m.flap.rotation.z=0; m.sheet.position.y=3.10
   const sway=sin(2.7*time)
-  m.cord.position.set(-5.77+DX,1.29,-13.53)
-  line(m.loop,V(-5.75+DX,2.32,-13.48),m.cord.position)
-  line(m.rope,m.peg,m.peg)
-  m.blue.forEach((fruit,i)=>{
-   const p=put(fruit,-5.38+DX+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
-   fruit.visible=m.ties[i].visible=true
-   line(m.ties[i],m.peg,p)
-  })
+  solar.reset(time,world.night)
   // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
   const cr=m.curios
   cr.root.visible=n>=4
@@ -47,6 +40,7 @@ export function stage(world){
   const hop=Math.max(0,sin(time*2.2))**4
   cr.frog.position.y=1.04+.065*hop;cr.frog.scale.set(1-.08*hop,1+.14*hop,1-.08*hop)
   cr.cage.rotation.z=.06*sin(time*1.9);cr.bird.position.y=-.06+.018*Math.abs(sin(time*4.5))
+  m.sheet.position.y=3.10
   m.sheet.rotation.x=.13*sway;m.sheet.position.z=6-.75*sin(m.sheet.rotation.x)
   world.layers.alley.userData.flutter?.(time)
   m.leaves.forEach((leaf,j)=>{
@@ -59,17 +53,22 @@ export function stage(world){
  }
  function direct(time,A,f,camera,prop,speaking=true){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
-  const I=(a,b)=>a<=t&&t<b,L=(a,b)=>T.MathUtils.clamp((t-a)/(b-a),0,1)
-  const E=(a,b)=>T.MathUtils.smoothstep(t,a,b),W=(a,b,d=.35)=>E(a,a+d)-E(b-d,b)
-  const mood=(...list)=>{let o='neutral';for(let i=0;i<list.length;i+=2)if(t>=list[i])o=list[i+1];return o}
-  const sp=cueAt(time)?.[3],look=f.s
+  const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
-  f.line=cueAt(time);f.scene=n;f.sceneTime=t;f.part=scene.part
+  // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
+  const local=n===7&&t>=42.19?t-20:t
+  if(n>=8||local!==t)time-=20
+  if(n>=12)time-=34
+  const I=(a,b)=>a<=local&&local<b,L=(a,b)=>T.MathUtils.clamp((local-a)/(b-a),0,1)
+  const E=(a,b)=>T.MathUtils.smoothstep(local,a,b),W=(a,b,d=.35)=>E(a,a+d)-E(b-d,b)
+  const mood=(...list)=>{let o='neutral';for(let i=0;i<list.length;i+=2)if(local>=list[i])o=list[i+1];return o}
+  const sp=cue?.[3],look=f.s
+  f.line=cue;f.scene=n;f.sceneTime=t;f.part=scene.part
   prepare(time,n,prop)
   function actor(a,name,x,z,yaw,params={},y=0){
    const {pace,phase,...state}=params
    const speed=({slow:.68,run:2.8,fear:.58,back:.74})[state.pose]||1.12
-   const local=phase??(pace!=null?pace/speed/a.root.scale.y:t)
+   const elapsed=phase??(pace!=null?pace/speed/a.root.scale.y:local)
    const beat=time+(a===A?0:a===B?.76:a===M?1.82:x*.53)
    const active=speaking&&sp===name
    const rest=state.freeze==null&&!pace&&!state.seated&&!['wake','lie','pickup','sit','jump'].includes(state.pose)
@@ -84,9 +83,9 @@ export function stage(world){
    put(a.root,x,y,z);a.root.rotation.y=yaw
    if(a===A){
     for(const k of wardrobe)opts[k]=look[k]
-    f.s=opts;f.local=local;f.yaw=yaw;f.p.copy(a.root.position)
+    f.s=opts;f.local=elapsed;f.yaw=yaw;f.p.copy(a.root.position)
    }
-   a.update(local,opts)
+   a.update(elapsed,opts)
    if(a.shadow)put(a.shadow,x,.014,z)
   }
   function extra(a,on,...args){
@@ -132,8 +131,8 @@ export function stage(world){
    m.roofer.root.updateMatrixWorld(true)
    line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
   }
-  const run=n<=4?intro:n<=10?plaza:friendship
-  run({t,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
+  const run=n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  run({t:local,solar,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
   if(m.cart.visible){
    const {x,z}=m.cart.position
    for(const w of m.wheels)w.rotation.z=-x/.55

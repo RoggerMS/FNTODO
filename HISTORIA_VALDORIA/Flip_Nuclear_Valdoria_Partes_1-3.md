@@ -2,7 +2,7 @@
 
 ## Valdoria · Guion de animación 01–03
 
-**12:47,80** de montaje base · 16 escenas · 141 planos · 171 intervenciones
+**13:41,80** de montaje base · 16 escenas · 158 planos · 186 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
@@ -228,7 +228,7 @@ Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al úni
 
 ## Parte 2 · Este mundo me resulta familiar
 
-**04:15,80–08:02,80**
+**04:15,80–08:22,80**
 
 ### 06 · El mercado · 04:15,80–04:48,80
 
@@ -264,29 +264,47 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 
 *Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara.*
 
-### 07 · Su primer contacto con la magia · 04:48,80–05:33,80
+### 07 · Su primer contacto con la magia · 04:48,80–05:53,80
 
-Descarta soportes e hilos. Intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
+Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
 
-*Baja la mirada. Un fruto azul oscila a la altura de sus ojos.*
+*Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado.*
 
-**PENSAMIENTO**<br>¿Y ahora qué? ¿Una fruta flotando?
+*Travelling corto bajo la fruta solar. El guante busca un soporte y roza la cuerda.*
 
-*Plano detalle lateral. La mano pasa por debajo de la esfera, después busca un hilo por encima.*
+**PROTAGONISTA**<br>¿Por qué están flotando esas frutas?
 
-**PENSAMIENTO**<br>No tiene nada debajo… ¿cómo se sostiene?
+*Dos perfiles. Milo señala la luz. El viajero ladea la cabeza.*
 
-*Milo lo interrumpe. La mano se retira y el viajero mira los amarres.*
+**MILO**<br>¿Nunca habías visto una fruta solar?
 
-**MILO**<br>Si vas a soltarla, cierras el puño. Que ayer perdí seis.
+**PROTAGONISTA**<br>Pues… no.
 
-**PROTAGONISTA**<br>¿Perdió seis?
+**MILO**<br>Mientras les dé el sol, flotan.
 
-*Inserto de la cuerda. La fruta asciende hasta tensarla.*
+**PROTAGONISTA**<br>¿Y cómo las recogen de los árboles?
 
-**PENSAMIENTO**<br>¿Por qué tendría que amarrar una…?
+*Pausa en la expresión perpleja de Milo antes de responder.*
 
-**PENSAMIENTO**<br>Ah.
+**MILO**<br>De noche, muchacho. ¿Cómo más?
+
+*El viajero se avergüenza y mira de reojo el toldo.*
+
+**PENSAMIENTO**<br>Ah, claro. Qué pregunta tan estúpida la mía.
+
+**PROTAGONISTA**<br>¿Y si las pongo en la sombra?
+
+*Detalle continuo. Milo desliza el cordel a la sombra. El azul se apaga, la cuerda se comba y la fruta cae en la palma.*
+
+**MILO**<br>Después de unos segundos empiezan a caer.
+
+*La mano vuelve al sol. La fruta recupera el brillo, asciende y tira del hilo.*
+
+**MILO**<br>Por eso no conviene dejarlas sueltas. Ayer perdí seis.
+
+*Reacción del viajero. Milo se vuelve hacia la bolsa.*
+
+**PENSAMIENTO**<br>En este mundo hasta comprar fruta es complicado.
 
 *La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos.*
 
@@ -312,7 +330,7 @@ Descarta soportes e hilos. Intenta repetir lo que hace Milo, confunde el resulta
 
 **PENSAMIENTO**<br>Bueno… casi.
 
-### 08 · Una ciudad conocida · 05:33,80–06:17,80
+### 08 · Una ciudad conocida · 05:53,80–06:37,80
 
 El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
 
@@ -356,7 +374,7 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 
 **PENSAMIENTO**<br>No puede ser…
 
-### 09 · El manga · 06:17,80–07:06,80
+### 09 · El manga · 06:37,80–07:26,80
 
 El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.
 
@@ -394,7 +412,7 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 
 **PENSAMIENTO**<br>¡Esto es increíble! ¡Conozco este lugar!
 
-### 10 · El hambre y la primera decisión importante · 07:06,80–08:02,80
+### 10 · El hambre y la primera decisión importante · 07:26,80–08:22,80
 
 El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.
 
@@ -442,65 +460,111 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 
 ## Parte 3 · El primer amigo
 
-**08:02,80–12:47,80**
+**08:22,80–13:41,80**
 
-### 11 · Trabajando por comida · 08:02,80–09:04,80
+### 11 · Trabajando por comida · 08:22,80–09:58,80
 
-Sujetar todas las frutas le impide atrapar una sola. Descubre el ángulo del toldo y confía en Teo.
+Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración de Milo, extiende el toldo y confía en Teo.
 
-*La cámara retrocede desde Milo hasta el cabo que señala. El viajero alterna la mirada entre el vendedor y la cuerda.*
+*Desde Milo, abrir a los tres, la cuerda, el travesaño y el cajón bajo el toldo.*
 
 **MILO**<br>Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.
 
-*Plano corto de la sonrisa. Antes de aceptar, examina el racimo azul.*
+*El viajero mira el racimo, baja al nudo y sonríe.*
 
 **PENSAMIENTO**<br>¿Un pan con queso por sostener una cuerda?
 
 **PROTAGONISTA**<br>Trato hecho.
 
-*Las manos toman la cuerda. El racimo tira hacia arriba y le levanta los brazos.*
+*Transferencia de carga. Suben las manos, resbalan las botas.*
 
-**PROTAGONISTA**<br>¡¿Pero cuánto pesan estas cosas?!
+**PROTAGONISTA**<br>¡Oye! ¡¿Pero cuántas frutas hay aquí?!
 
-*Al resbalar, busca un apoyo. Paneo hacia las botas y el travesaño de la mesa.*
+*Sigue la mirada hasta el pie derecho que busca el travesaño.*
 
 **PENSAMIENTO**<br>¡Tengo que apoyar el pie en algo!
 
-*Ya afianzado, relaja los hombros. La mirada salta hasta el nudo.*
+*Recupera el equilibrio, Milo cambia el cabo.*
 
 **PENSAMIENTO**<br>Mucho mejor… Ahora entiendo por qué las amarran.
 
-*Se suelta una fruta. Intenta alcanzarla y regresa a la cuerda al notar el tirón.*
+*Macro del lazo que cede. Se separan las hebras del extremo.*
 
-**PENSAMIENTO**<br>No, no, no… ¡mi desayuno!
+**PENSAMIENTO**<br>Espera… ¿ese nudo se está soltando?
 
-*Plano de los dos. Teo busca la fruta y salta demasiado pronto.*
+*Ojos muy abiertos. Estira la izquierda y el racimo tira de él.*
 
-**PROTAGONISTA**<br>¡Teo, la azul!
+**PROTAGONISTA**<br>¡No, no, no, no!
 
-**TEO**<br>¡¿Cuál de todas?!
+*Liberación. Seguir la azul de la lazada dorada. El cordel cae.*
+
+**PENSAMIENTO**<br>¡Mi desayuno!
+
+**PROTAGONISTA**<br>¡TEO! ¡LA AZUL!
+
+*Teo busca entre las otras once, distingue la fugitiva y arranca.*
+
+**TEO**<br>¡¿CUÁL DE TODAS?!
 
 **PROTAGONISTA**<br>¡LA QUE SE VA!
 
-*Desde sus ojos, la azul se atasca bajo la lona. Mira el cordel y el cajón.*
+*Perfil de cuerpo entero. Dos zancadas, impulso, manos abiertas en el aire y aterrizaje.*
 
-**PENSAMIENTO**<br>Espera… si inclino el toldo, puedo hacer que vaya hacia él.
+**TEO**<br>¡No llego!
 
-*Teo sube mientras el viajero engancha el cordel con el codo.*
+*La ráfaga lleva la fruta hasta la cara inferior de la lona.*
+
+*Subjetiva. Del punto de presión al toldo y la anilla. Regresa la voz de Milo.*
+
+**PENSAMIENTO**<br>Espera… ¿qué había dicho el vendedor?
+
+**MILO · RECUERDO**<br>Después de unos segundos en la sombra empiezan a caer.
+
+*Primer plano. Comprende el efecto de la sombra y busca a Teo.*
+
+**PENSAMIENTO**<br>¡La sombra!
+
+*Plano conjunto. Teo sigue la mirada hacia el cajón y vuelve a mirar arriba.*
 
 **PROTAGONISTA**<br>¡Teo, súbete a ese cajón!
 
-*Seguimiento de la fruta por la pendiente del toldo hasta las manos de Teo.*
+**TEO**<br>¿Qué?
 
-**TEO**<br>¡La tengo!
+**PROTAGONISTA**<br>¡Voy a taparle el sol! ¡Atrápala antes de que golpee el mostrador!
 
-*Celebran la captura. Milo aprieta el nuevo nudo y recupera el racimo.*
+*Botas sobre madera. El peso pasa a la primera pierna y sube la segunda.*
 
-**PROTAGONISTA**<br>¡Eso!
+*Mirada a la mano derecha. El codo izquierdo falla, vuelve y engancha el aro.*
 
-**MILO**<br>Bueno… supongo que ninguna se escapó.
+**PENSAMIENTO**<br>Si suelto esto, se van todas…
 
-### 12 · Compartiendo el desayuno · 09:04,80–09:40,80
+*El cordel tenso arrastra la polea. El brazo articulado despliega la lona.*
+
+**PROTAGONISTA**<br>¡Prepárate!
+
+*La sombra barre la esfera. Se desplaza por debajo de la tela y pierde brillo.*
+
+**TEO**<br>Vamos… vamos…
+
+*La tela deja de ceder. La fruta baja entre las palmas abiertas y Teo amortigua el peso.*
+
+**TEO**<br>¡LA TENGO!
+
+*Celebración conjunta. Milo asegura el cabo, la niña aplaude y Teo hace una reverencia.*
+
+**PROTAGONISTA**<br>¡SÍ!
+
+*Descenso en dos apoyos. Teo lleva la fruta al vendedor a la sombra.*
+
+*Detalle del relevo, Milo ajusta la lazada antes de salir al sol.*
+
+*Vuelve la luz. La fruta sube frenada por la cuerda.*
+
+*Milo concede la victoria. El viajero mira el pan con queso.*
+
+**MILO**<br>Bueno… técnicamente no se escapó ninguna.
+
+### 12 · Compartiendo el desayuno · 09:58,80–10:34,80
 
 El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.
 
@@ -532,7 +596,7 @@ El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya 
 
 *Cámara lateral. Caminan a los cajones junto al puesto y se sientan.*
 
-### 13 · El primer momento de nostalgia · 09:40,80–10:06,80
+### 13 · El primer momento de nostalgia · 10:34,80–11:00,80
 
 El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.
 
@@ -558,7 +622,7 @@ El gesto automático de buscar un teléfono lo devuelve a casa por un instante. 
 
 **PROTAGONISTA**<br>Gracias.
 
-### 14 · La Orden del Sol · 10:06,80–10:48,80
+### 14 · La Orden del Sol · 11:00,80–11:42,80
 
 La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.
 
@@ -600,7 +664,7 @@ La insignia abre una conversación. Los dos admiran al mismo caballero por haber
 
 **PENSAMIENTO**<br>Creo que este tipo y yo nos vamos a llevar bastante bien.
 
-### 15 · Los demonios · 10:48,80–11:29,80
+### 15 · Los demonios · 11:42,80–12:23,80
 
 La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.
 
@@ -638,7 +702,7 @@ La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometer
 
 **PENSAMIENTO**<br>Definitivamente tuve suerte de encontrarme con él.
 
-### 16 · Una pista para regresar a casa · 11:29,80–12:47,80
+### 16 · Una pista para regresar a casa · 12:23,80–13:41,80
 
 La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.
 

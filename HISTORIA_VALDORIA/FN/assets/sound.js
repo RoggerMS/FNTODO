@@ -110,6 +110,12 @@ export class Sound {
     case 'slip':noise(717,.59,.14);tone(172,.29,.037,90);break
     case 'step':case 'steps':noise(289,.165,.21);noise(791,.093,.055,.07);break
     case 'knock':case 'wood':tone(184,.156,.22,132);noise(831,.124,.21);break
+    case 'drain':tone(1130,1.35,.055,124,0,'sine',.24);noise(1520,1.05,.046,.1);break
+    case 'charge':tone(230,1.18,.042,1175,0,'sine',.39);break
+    case 'fray':for(let i=0;i<4;i++)noise(1650+i*230,.12,.1,i*.073);break
+    case 'land':noise(275,.32,.29);tone(128,.2,.11,49);noise(680,.16,.12,.045);break
+    case 'pulley':for(let i=0;i<7;i++){tone(192,.18,.04,307,i*.16,'triangle');noise(720,.17,.09,i*.16)}break
+    case 'clap':for(let i=0;i<6;i++)noise(1480,.12,.13,i*.32);break
     case 'rope':tone(300,.32,.037,526,0,'triangle');noise(770,.26,.072);break
     case 'bread':case 'paper':noise(2203,.37,.1);noise(1414,.27,.064,.1);break
     case 'pocket':case 'cloth':noise(1309,.37,.081);noise(722,.18,.05,.08);break
