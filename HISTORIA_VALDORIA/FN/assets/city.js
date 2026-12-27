@@ -242,7 +242,7 @@ export function city(group,blocks){
       ball(x+1.61*dx*r,(3.2+.519*Math.sin(i*3.39))*r,z+1.61*dz*r,.145,.186,.139,i%2?0xff533d:0xf6b225);
     }
   }
-  function stall(color){
+  function stall(color,curios=false){
     for(let s of sides){
       for(let z of [-.72,.75]){
         cyl(s*1.53,1.26,z,.075,2.57,timber,6);
@@ -261,28 +261,37 @@ export function city(group,blocks){
       box(x,2.34,1.106,.41,.23,.05,c);
       cyl(x,2.257,1.106,.205,.05,c,10,1,[pi/2,0,0]);
     }
-    for(let t=-1;t<=1;t++){
-      const c=pick([0xc72c48,0xffa313,0x8ec852,0x9040bf,0x18cbcf]);let x=t*.93;
-      for(let s of sides){
-        box(x+s*.44,1.05,.12,.07,.19,1,0xd99752);
-        box(x,1.05,.12+s*.47,.91,.2,.07,0xe49950);
+    if(curios){
+      // Mostrador despejado y repisa trasera para pociones y animales del tendero gruñón.
+      box(0,.965,0,3.14,.05,1.46,timber);
+      box(0,1.54,-.58,2.92,.07,.32,cedar);
+      for(let s of sides)box(s*1.36,1.24,-.58,.08,.56,.28,timber);
+      box(0,.763,.827,1.18,.26,.04,timber);
+      box(0,.766,.858,1.02,.19,.024,ivory);
+    }else{
+      for(let t=-1;t<=1;t++){
+        const c=pick([0xc72c48,0xffa313,0x8ec852,0x9040bf,0x18cbcf]);let x=t*.93;
+        for(let s of sides){
+          box(x+s*.44,1.05,.12,.07,.19,1,0xd99752);
+          box(x,1.05,.12+s*.47,.91,.2,.07,0xe49950);
+        }
+        for(let i=0;i<16;i++){
+          let f=i%4-1.5,g=(i>>2)-1.5;
+          ball(x+f*.196,1.15+.23/(f*f+g*g+1),.12+g*.21,.123,.134,.123,tint(c,.85+rand()*.42));
+        }
       }
-      for(let i=0;i<16;i++){
-        let f=i%4-1.5,g=(i>>2)-1.5;
-        ball(x+f*.196,1.15+.23/(f*f+g*g+1),.12+g*.21,.123,.134,.123,tint(c,.85+rand()*.42));
+      // Letreros, balanza y parte trasera de la frutería.
+      for(let i=0;i<3;i++){
+        const x=(i-1)*.925;
+        box(x,.763,.827,.46,.236,.04,timber);
+        box(x,.766,.858,.335,.183,.024,ivory);
+        for(let j=0;j<=i;j++)ball(x+.083*(j-.5*i),.769,.887,.038,.057,.029,bronze);
       }
-    }
-    // Letreros, balanza y parte trasera de la frutería.
-    for(let i=0;i<3;i++){
-      const x=(i-1)*.925;
-      box(x,.763,.827,.46,.236,.04,timber);
-      box(x,.766,.858,.335,.183,.024,ivory);
-      for(let j=0;j<=i;j++)ball(x+.083*(j-.5*i),.769,.887,.038,.057,.029,bronze);
     }
     box(0,2.18,-.742,3.14,.139,.151,timber);
     for(let s of sides)rod([1.54*s,1.89,.74],[1.143*s,2.489,.74],.078,timber,0);
     for(let i=0;i<7;i++)box((i-3)*.391,.481,-.728,.037,.826,.073,timber);
-    for(let j=0;j<4;j++){
+    if(!curios)for(let j=0;j<4;j++){
       cyl(-1+j*.33,1.737,-.697,.012,.756,ivory,5);
       for(let k=-1;k<=1;k++)ball(-1+j*.33+k*.061,1.34+.076*k,-.697,.11,.104,.144,j%2?0xf7bc28:0xb63b54);
     }
@@ -316,7 +325,11 @@ export function city(group,blocks){
       at(s*x,0,-20.6,0,()=>shop(5.6,5.8+rand()));
     }
     for(const [x,z,a,c] of [[5.6,-12.3,pi,scarlet],[12.4,-12.3,pi,0x3287a9],[3.6,-19.4,0,0x994394],[9.8,-19.4,0,0xc95335]]){
-      if(!(s<0&&x===9.8))at(s*x,0,z,a,()=>{stall(c);obstacle(0,0,3.3,1.7)});
+      if(!(s<0&&x===9.8)){
+        const curios=s<0&&x===5.6;
+        const col=curios?0x5c376d:s<0&&x===12.4?scarlet:c;
+        at(s*x,0,z,a,()=>{stall(col,curios);obstacle(0,0,3.3,1.7)});
+      }
     }
     lantern(s*3.7,-12);lantern(s*6.7,-19.6);
   }

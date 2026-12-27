@@ -166,8 +166,8 @@ export function bridge(camera,sky,frame,film){
  }else if((n===10&&t>54.85)||(n===11&&t<1.55)){
   // Misma óptica y mismo eje durante la réplica de Milo, de la cara al nudo.
   amount=n===10?ease(54.85,56,t):1-ease(0,1.55,t)
-  camera.position.lerp(V(-4.39,1.59,-16.46),amount)
-  camera.lookAt(frame.aim.clone().lerp(V(-3.92,1.31,-13.8),amount))
+  camera.position.lerp(V(-11.19,1.59,-16.46),amount)
+  camera.lookAt(frame.aim.clone().lerp(V(-10.72,1.31,-13.8),amount))
   camera.fov=T.MathUtils.lerp(camera.fov,43,amount)
  }else return
  camera.updateProjectionMatrix()
