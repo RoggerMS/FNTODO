@@ -68,7 +68,7 @@ export const introCues=[
    [5.8,'Macro del cristal. Reflejo turquesa sobre el adoquín húmedo y el hilo de agua.'],
    [9.34,'Plano medio. Revisa el bolsillo buscando el celular o la billetera. No encuentra nada.'],
    [17.7,'Vuelve la vista a la única pista. Primero razona y después decide recogerla.'],
-   [23.22,'Plano bajo. Baja la mano derecha, la suspende medio segundo y por fin toca la piedra. Fogonazo.'],
+   [23.22,'Plano bajo. La mano derecha se detiene medio segundo sobre el cristal. El pulgar y los dedos lo rodean. Destello al girar la palma hacia arriba.'],
    [27.51,'Abre los dedos, sopla y ladea la palma para tirarla. Antes de soltarla suena su voz.'],
    [34,'Se queda inmóvil. Gira hacia atrás, comprueba ambos lados y regresa al cristal.'],
    [38,'Espera respuesta. Al reconocer su voz acerca la piedra al oído.'],

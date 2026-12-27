@@ -3,7 +3,7 @@
 import * as T from 'three'
 const {cos,sin,sqrt,min,max,abs,PI}=Math,tau=PI*2, v=(...p)=>new T.Vector3(...p)
 const clamp=x=>min(1,max(0,x)), ease=x=>(x=clamp(x),x*x*(3-2*x)), mix=(a,b,x)=>a+(b-a)*x
-const DOWN=v(0,-1,0)
+const DOWN=v(0,-1,0),UP=v(0,1,0)
 const sphere=new T.SphereGeometry(1,24,16),drop=new T.SphereGeometry(1,12,8)
 const ink=new T.MeshBasicMaterial({color:0x241432,side:T.BackSide})
 const edge=new T.MeshBasicMaterial({color:0xffed9a})
@@ -213,6 +213,90 @@ function solve(joint,middle,end,start,goal,pole,L,B){
   end.position.set(0,-B,0)
   end.quaternion.copy(middle.quaternion).invert().multiply(joint.quaternion.clone().invert())
 }
+// En la mano +Y es la dirección de los dedos y −Z la normal de la palma.
+// El índice es siempre el primer dedo, junto al pulgar, también en la izquierda.
+const bones=new Map()
+function phalanx(parent,material,length,radius){
+  const key=length+'/'+radius
+  if(!bones.has(key))bones.set(key,new T.CapsuleGeometry(radius,length,3,10))
+  return part(parent,bones.get(key),material,0,length/2)
+}
+function makeHand(a,i,elbow,hand){
+  const c=a.c,material=a.gloved?c.glove:c.skin
+  const palm=oval(hand,material,0,.001,0,.073,.073,.041,.003)
+  const wrist=oval(elbow,material,0,-.217,0,.052,.061,.052)
+  const surface=[palm,wrist],fingers=[]
+  // Falanges distintas para permitir cerrar el puño sin perder la silueta del índice.
+  for(const [x,y,l1,l2,l3,r] of [
+    [.05,.042,.043,.031,.022,.017],
+    [.017,.046,.046,.033,.023,.018],
+    [-.017,.043,.042,.03,.021,.017],
+    [-.049,.034,.033,.023,.018,.015]
+  ]){
+    const knuckle=group(hand,i*x,y,0),middle=group(knuckle,0,l1),tip=group(middle,0,l2)
+    const pad=group(tip,0,l3)
+    surface.push(phalanx(knuckle,material,l1,r),phalanx(middle,material,l2,r*.94),phalanx(tip,material,l3,r*.89))
+    fingers.push({knuckle,middle,tip,pad,x,y})
+  }
+  const thumb=group(hand,i*.051,-.01,-.015),thumbTip=group(thumb,0,.051)
+  surface.push(phalanx(thumb,material,.051,.023),phalanx(thumbTip,material,.047,.019))
+  const pinch=group(hand),grasp=group(hand,0,.046,-.067)
+  return {fingers,thumb,thumbTip,surface,pinch,grasp,indexTip:fingers[0].pad}
+}
+function animateFingers(d,curl,point,pinch,gem,test,weapon){
+  const {i}=d
+  const close=clamp(curl),squeeze=clamp(.14+close*.91)
+  for(const [j,{knuckle,middle,tip,x,y}] of d.fingers.entries()){
+    const index=j===0
+    // En reposo, el meñique se cierra más que el índice. Al señalar se recoge
+    // el resto de los dedos, sin alterar el dedo de la otra mano.
+    const natural=clamp(close*(.89+j*.083)+j*.016)
+    const folded=mix(mix(natural,index?0:.95,point),index?0:.62,pinch)
+    const open=1-folded
+    let base=folded*1.19,mid=folded*1.54,end=folded*.91
+    let spread=-i*x*2.4*open*(1-point)*(1-pinch)
+    if(index){
+      base+=.24*pinch;mid+=1.04*pinch;end+=.77*pinch
+    }
+    if(gem){
+      // Los nudillos dejan una cavidad para la piedra en vez de atravesarla.
+      base=mix(base,squeeze*.36,gem)
+      mid=mix(mid,squeeze*(index||j===3?1.13:.99),gem)
+      end=mix(end,squeeze*.73,gem)
+      spread=mix(spread,-i*x*1.64*(1-close),gem)
+    }
+    knuckle.position.set(i*x,y,0)
+    knuckle.rotation.set(-base,0,spread,'ZXY')
+    middle.rotation.x=-mid
+    tip.rotation.x=-end
+    if(weapon){
+      knuckle.position.set(-.043,(j-1.5)*.034,.054)
+      knuckle.rotation.set(.83,0,-PI/2,'ZXY')
+      middle.rotation.x=-1.14
+      tip.rotation.x=-1.48
+    }
+  }
+  // Oposición del pulgar. El pliegue de una pinza termina sobre la yema del índice.
+  const bend=mix(close,.91,point)
+  const first=v(i*mix(.67,.17,bend),mix(.68,.47,bend),-mix(.34,.86,bend))
+  const last=v(i*mix(.28,-.92,bend),mix(.89,.38,bend),-mix(.33,.17,bend))
+  if(gem){
+    const contact=max(squeeze,test)
+    first.lerp(v(i*(.53-.39*contact),.45,-.84),gem)
+    last.lerp(v(i*(.15-.58*contact),.66,-.73),gem)
+  }
+  if(pinch){
+    first.lerp(v(i*.24,.49,-.84),pinch)
+    last.lerp(v(-i*.36,.83,-.39),pinch)
+  }
+  if(weapon){first.set(.21,.48,.85);last.set(-.26,.21,.94)}
+  d.thumb.quaternion.setFromUnitVectors(UP,first.normalize())
+  d.thumbTip.quaternion.copy(d.thumb.quaternion).invert().multiply(new T.Quaternion().setFromUnitVectors(UP,last.normalize()))
+  d.pinch.position.copy(d.thumb.position).addScaledVector(first,.051).addScaledVector(last,.047)
+  const {knuckle,middle,tip,pad}=d.fingers[0]
+  d.pinch.position.lerp(pad.position.clone().applyQuaternion(tip.quaternion).add(tip.position)
+    .applyQuaternion(middle.quaternion).add(middle.position).applyQuaternion(knuckle.quaternion).add(knuckle.position),.5)
+}
 function makeSide(a,i){
   const c=a.c,hip=group(a.pelvis,i*.097,0,0),knee=group(hip),foot=group(knee)
   const shoulder=group(a.spine,i*.225,.359,0),elbow=group(shoulder),hand=group(elbow)
@@ -228,18 +312,7 @@ function makeSide(a,i){
   oval(elbow,c.cape,0,-.093,0,.069,.155,.068,.004)
   tube(elbow,c.trim,-.144,.076,.073,.052)
   tube(elbow,c.gold,-.159,.075,.075,.009)
-  oval(hand,c.glove,0,0,0,.073,.077,.053,.004)
-  const fingers=[]
-  for(let j=-1;j<=1;j++){
-    const knuckle=group(hand,j*.04,.039,0),tip=group(knuckle,0,.048)
-    knuckle.rotation.z=-j*.11
-    oval(knuckle,c.glove,0,.019,0,.023,.045,.025)
-    oval(tip,c.glove,0,.012,0,.023,j?.032:.042,.024)
-    fingers.push({knuckle,tip})
-  }
-  const thumb=group(hand,-i*.057,.009,.014)
-  oval(thumb,c.glove,0,.021,0,.028,.049,.029)
-  return {i,hip,knee,foot,shoulder,elbow,hand,fingers,thumb}
+  return {i,hip,knee,foot,shoulder,elbow,hand,...makeHand(a,i,elbow,hand)}
 }
 let pulseMap
 function pocketMap(){
@@ -323,29 +396,25 @@ function animateArm(a,d,b,s,t){
   const u=i*swing
   const joint=d.shoulder.position.clone().applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const goal=joint.clone().add(v(.065*i,-.428+move*(run?.132:.046)+(run?.127:.046)*u,.071+(run?.289:.238)*u))
-  const rot=new T.Euler(PI+.21,0,i*.16),pole=v(i*.68,-.35,-1)
-  let curl=.76
+  const rot=new T.Euler(PI-.15,i*1.26,i*.072),pole=v(i*.68,-.35,-1)
+  let curl=.23+.16*move+.29*run
   const aim=(to,rx,ry,rz,k,close=0)=>{
     goal.lerp(to,k)
     rot.set(mix(rot.x,rx,k),mix(rot.y,ry,k),mix(rot.z,rz,k))
     curl=mix(curl,close,k)
   }
-  aim(v(i*.394,.084,-.261),1.75,i*.65,-i*.5,lying,.48)
-  aim(v(i*.395,.087,-.173),1.68,i*.35,-i*.64,getup,.28)
+  aim(v(i*.394,.084,-.261),1.75,i*2.86,-i*.5,lying,.48)
+  aim(v(i*.395,.087,-.173),1.68,i*2.93,-i*.64,getup,.28)
   aim(v(i*.193,.212,.285),1.37,0,-i*.12,sit*(1-lying)*(1-getup),.32)
   aim(joint.clone().add(v(i*.201,-.272,.148*i)),1.49,0,-i*.16,jump,.68)
   if(pose==='crouch'||pose==='kneel')aim(joint.clone().add(v(i*.084,-.328,.221)),2.44,0,-i*.32,low,.36)
   if(inspect)aim(joint.clone().add(v(i*(-.058+.022*sin(3*t)),.098+.025*sin(3.6*t+i),.425)),
-    .14+.27*cos(t*2+i),PI+i*(.21+.21*sin(t*2)),-i*.21,inspect,.25+.16*sin(t*4+i))
+    .14+.27*cos(t*2+i),i*(.21+.21*sin(t*2)),-i*.21,inspect,.25+.16*sin(t*4+i))
   if(R){
-    if(wave)aim(joint.clone().add(v(-.258+.067*sin(t*6),.23,.218)),.03,0,.27+.42*sin(t*6),wave,.07)
-    if(pose==='point')aim(joint.clone().add(v(-.054,.044,.47)),1.47,0,.06,1,.82)
-    if(holding||take){
-      const target=joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369))
-      if(take){
-        target.lerp(v(-.31,.106,.322),1-collect)
-        aim(target,mix(2.06,1.32,collect),-.12*collect,.025*collect,reach,.39+.19*collect)
-      }else aim(target,1.32,-.12,.025,1,.58)
+    if(wave)aim(joint.clone().add(v(-.258+.067*sin(t*6),.23,.218)),.03,-PI,.27+.42*sin(t*6),wave,.07)
+    if(pose==='point')aim(joint.clone().add(v(-.054,.044,.47)),PI/2,-PI/2,0,1,.82)
+    if(holding&&!take){
+      aim(joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369)),1.52,0,0,1,.45)
     }else if(weapon){
       const thrust=pose==='thrust',slash=pose==='slash'
       aim(joint.clone().add(v(-.131-.092*pull+(.24-(thrust?.15:0))*strike,
@@ -360,30 +429,51 @@ function animateArm(a,d,b,s,t){
   }else if(combat||take){
     aim(joint.clone().add(v(.101,-.224,.208-.431*strike)),2.4,-.33,-.34,1,.79)
   }
+  // Posición en el espacio del actor, peso, inclinación, cierre, giro y ladeo.
   const dest=R?s.rh:s.lh
-  if(dest)aim(v(...dest.slice(0,3)),dest[4]??1.28,0,0,dest[3]??1,dest[5]??.52)
+  if(dest)aim(v(...dest.slice(0,3)),dest[4]??1.28,dest[6]??0,dest[7]??0,clamp(dest[3]??1),dest[5]??.52)
   const arm=(R?s.armR:s.armL)||0
   if(arm){
     const vec=goal.sub(joint).applyAxisAngle(v(1,0,0),-arm)
     goal.copy(vec.add(joint))
     rot.x-=arm
   }
-  ik(d,true,goal,pole,rot)
-  for(let j=0;j<3;j++){
-    const {knuckle,tip}=d.fingers[j],bend=s.curl??(R&&pose==='point'&&j===2?.02:curl)
-    // El mango debe quedar dentro de la mano, con los tres dedos rodeando su eje.
-    if(R&&weapon){
-      knuckle.position.set(-.044,(j-1)*.042,.049)
-      knuckle.rotation.set(.86,0,-PI/2,'ZXY')
-      tip.rotation.x=-1.72
-    }else{
-      knuckle.position.set((j-1)*.04,.039,0)
-      knuckle.rotation.set(bend*1.31,0,-(j-1)*.11,'XYZ')
-      tip.rotation.x=bend*1.36
+  const aimAt=R?s.aimR:s.aimL
+  const point=clamp((R?s.pointR:s.pointL)??aimAt?.[3]??(aimAt||R&&pose==='point'?1:0))
+  const pinch=clamp((R?s.pinchR:s.pinchL)??0)
+  const pickup=take&&!dest
+  const gem=R?clamp(s.gemGrip??(holding||pickup?1:0)):0
+  let bend=s.curl??curl
+  if(R){
+    // El centro del objeto descansa sobre la palma. Al levantarlo del suelo,
+    // el antebrazo pasa de pronación a supinación sin soltarlo en el giro.
+    if(pickup){
+      const grasp=ease((t-.96)/.22),release=ease((t-1.56)/.81)
+      bend=mix(.12,.95,grasp)*(1-release)+release*(s.curl??.18)
+    }
+    a.grip.position.set(0,.035,-.108+.012*clamp(bend))
+    if(pickup){
+      const align=reach
+      const turn=ease((t-1.39)/.93)
+      rot.set(mix(PI-.15,mix(PI/2,1.52,turn),align),mix(-1.26,-PI*(1-turn),align),0)
+      const air=.114*ease((1.09-t)/.25)
+      const floor=v(-.31,.075+air,.38).sub(a.grip.position.clone().applyEuler(rot))
+      const lift=v(-.204,.978,.369)
+      goal.lerp(floor.lerp(lift,collect),align)
     }
   }
-  if(R&&weapon)d.thumb.rotation.set(1.08,0,.53)
-  else d.thumb.rotation.set(.5+.61*curl,-i*.36,i*(1.8*curl-.5))
+  if(aimAt){
+    const q=new T.Quaternion().setFromEuler(rot),aim=q.clone()
+    const delta=v(...aimAt.slice(0,3)).sub(goal)
+    for(let j=0;j<2;j++){
+      const axis=UP.clone().applyQuaternion(aim)
+      const dir=delta.clone().sub(v(i*.05,.042,0).applyQuaternion(aim)).normalize()
+      if(dir.lengthSq())aim.premultiply(new T.Quaternion().setFromUnitVectors(axis,dir))
+    }
+    rot.setFromQuaternion(q.slerp(aim,clamp(aimAt[3]??1)))
+  }
+  ik(d,true,goal,pole,rot)
+  animateFingers(d,bend,point,pinch,gem,s.thumbR??0,R&&weapon)
 }
 function animateCloth(a,b,t,s){
   const {run,move,lying,sit,low,swing}=b
@@ -449,9 +539,10 @@ export class Actor{
     this.palette=palette
     makeSuit(this)
     makeHead(this)
+    this.gloved=options.horns!==false
     this.right=makeSide(this,-1)
     this.left=makeSide(this,1)
-    this.grip=group(this.right.hand,0,.066,0)
+    this.grip=group(this.right.hand)
     this.sword=makeSword(group(this.right.hand,0,.019,.054),this.c)
     makeMagic(this)
     this.update(0,{})
@@ -506,6 +597,11 @@ export class Actor{
     this.sword.visible=!!weapon;this.magic.visible=!!magic
     this.magic.rotation.set(t*.64,t*1.23,t*.38)
     this.magic.scale.setScalar(.87+.096*sin(t*6.3))
+    const gloved=s.storyPocket??(s.role?s.role==='traveler':this.options.horns!==false)
+    if(gloved!==this.gloved){
+      this.gloved=gloved
+      for(const d of [this.right,this.left])for(const mesh of d.surface)mesh.material=gloved?this.c.glove:this.c.skin
+    }
     for(const d of [this.right,this.left]){
       const [pos,rot]=stepTarget(d.i,b)
       if(s.seated)pos.y-=s.seated*.285

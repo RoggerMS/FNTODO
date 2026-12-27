@@ -94,16 +94,19 @@ function discover({t,A,f,camera,actor,I,L,E,W,cam,shot,path}){
    blink:W(33.34,34.21,.16)||undefined}
  if(t<10.12){
   state.phase=.64+.34*E(.2,1.85)+.68*rise
-  state.rh=[-.33-.19*slip,.073,-.256+.124*slip,1-rise,1.82,.14]
+  state.rh=[-.33-.19*slip,.073,-.256+.124*slip,1-rise,1.57,.075,-PI,-.21]
  }else if(t>=47.78)state.phase=1.66+1.28*getUp
  if(think)state.rh=[-.384,.84,.16,think,.28,.31]
  if(rub)state.rh=[-.192,.84,.388,rub,.33,.16]
  if(inspect){
   const curl=.055+.73*W(36.95,37.97,.42)+.49*W(38.26,39.17,.42)
-  state.rh=[-.213,.669+.066*sin(3*t),.39,inspect,.1+.21*cos(3*t),curl]
-  state.lh=[.199,.649+.046*sin(2*t),.43,inspect,.13-.14*cos(2*t),curl]
+  state.rh=[-.213,.669+.066*sin(3*t),.39,inspect,.065+.14*cos(3*t),curl,-.28+.28*sin(2.8*t),.09]
+  state.lh=[.199,.649+.046*sin(2*t),.43,inspect,.088-.14*cos(2*t),curl,.26+.24*cos(2.8*t),-.09]
  }
- if(touch)state.lh=[.22,.422,.155,touch,1.05,.81]
+ if(touch){
+  state.lh=[.246,.422,.192,touch,.81,.49,.57]
+  state.pinchL=touch
+ }
  actor(A,'Viajero',0,0,0,state)
  function eyes(p,q,fov,roll=0){
   A.head.visible=false;f.s.first=true;shot(p,q,fov)
@@ -156,19 +159,24 @@ function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
  if(I(23.22,27.24)){
   state.pose='pickup'
   state.phase=.84*L(23.22,24.54)+.34*L(25.04,touch)+1.82*L(touch,27.24)
-  state.curl=.45-.38*heat
+  state.gemGrip=E(23.67,24.44)
  }
  if(I(27.24,84)){
   const curiosity=W(38.11,44.53,.92)+W(55.43,68.82,1.21)
-  const hand=V(-.204,.978+.016*sin(t*2.54),.369)
+  const poseTime=freeze?32.43:t
+  const hand=V(-.204,.978+.016*sin(poseTime*2.54)*E(27.24,27.95),.369)
   hand.lerp(V(-.17,1.146,.422),blow).lerp(V(-.386,.723,.24),discard)
     .lerp(V(-.223,1.087,.411),curiosity).lerp(V(-.459,1.319,.149),ear)
     .lerp(V(-.57,.92,.192),pull).lerp(V(-.16,1.08,.411),checkHeat)
-    .lerp(V(-.151,.916,.251),close*.62).lerp(V(-.18,.774,.218),putAway)
-  hand.z-=.062*press
-  state.rh=[hand.x,hand.y,hand.z,1-E(83.17,84),1.32+.71*discard-.91*ear+.78*putAway,
-    .18+.52*ear+.76*close-.58*press]
-  state.lh=[-.045,.788,.261,reach,1.51,.41]
+    .lerp(V(-.151,.916,.251),close*.62)
+    .lerp(V(-.26,.895,.293),putAway).lerp(V(-.24,.707,.247),E(80.8,81.64))
+  hand.z-=.031*press
+  state.rh=[hand.x,hand.y,hand.z,1-E(83.17,84),1.52+.58*discard-.59*ear-1.21*putAway,
+    .18+.56*ear+.77*close-.82*E(81.05,81.87),-.65*putAway-.32*ear,.14*discard]
+  state.gemGrip=1-E(81.17,81.78)
+  state.thumbR=checkHeat*(.85+.15*cos(t*6))
+  state.pinchL=reach
+  state.lh=[-.025,.756,.263,reach,.64,.42,.81,.54]
   if(blow)state.mouth=.39*blow
   if(freeze){state.phase=32.43;state.freeze=32.43;state.wind=0;state.gazeX=0;state.blink=0}
  }
@@ -177,7 +185,6 @@ function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
  // Congelar también la respiración durante el primer eco. El pulso sigue
  // viajando por la piedra, que nunca usa la boca del viajero.
  if(freeze){f.s.clock=32.43;A.update(32.43,f.s)}
- if(checkHeat)A.right.thumb.rotation.z+=checkHeat*(.46+.28*sin(t*6))
  const gem=prop.root,base=V(-.31,.075,.38)
  f.held=I(touch,inside);gem.visible=t<inside
  if(t<touch){
@@ -190,16 +197,20 @@ function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
   gem.rotation.y=2*E(0,.47)+6*E(.47,2.41)
  }else if(t<inside){
   gem.position.copy(at(A.grip))
-  gem.position.z-=.134*putAway
-  gem.rotation.y=8+.22*sin(2*t)
+  // La mano suelta la piedra solo en la boca del bolsillo. Los dedos
+  // acompañan la bajada y el forro la cubre antes de retirar el guante.
+  const release=E(81.02,inside)
+  gem.position.lerp(at(A.pocket,0,-.072,-.023),release)
+  gem.rotation.set(.38*E(25.63,26.68)-.18*discard,8+yaw-.35*ear+.27*close,.25*ear-.19*putAway)
  }
  if(gem.visible){
   const shimmer=W(6.1,6.81,.17),flash=W(49.93,50.24,.11)+W(50.34,50.71,.12)
   const echo=(W(32.4,33.89,.11)+W(50.84,53.38,.11))*(.68+.22*cos(17*t))
   const bright=.32+2.7*shimmer+3.8*W(touch,27.78,.16)+2.42*flash+1.91*echo
   const fade=(1-.89*E(66.41,68.92))*(1-E(81.09,inside))
-  m.light.position.copy(gem.position);m.light.intensity=bright*fade
-  prop.halo.material.opacity=Math.min(1,.19+bright*.42)*fade
+  m.light.position.copy(gem.position);m.light.intensity=(t<touch?.33:.11)*bright*fade
+  prop.halo.material.opacity=Math.min(.74,.13+bright*.23)*fade
+  prop.halo.scale.setScalar(.32+.073*Math.min(2,bright))
  }
  const p=at(A.head),center=at(A.spine,0,.251,.192)
  if(t<2.36){
@@ -214,8 +225,10 @@ function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
  }else if(t<23.22){
   cam(-.74+.39*E(17.7,23.22),1.08,1.92-.42*E(17.7,23.22),p,41)
  }else if(t<27.51){
-  const u=E(25.41,27.09),low=E(23.22,24.6)
-  cam(-1.04+.46*u,.64-.41*low+.91*u,2-.85*low+1.23*u,V(-.17,.92-.66*low+.68*u,.3-.22*u),48)
+  const u=E(25.43,27.14),low=E(23.22,24.51)
+  const handClose=path(V(-.17,.86,.32),V(-.31,.148,.38),low)
+  const target=path(handClose,path(gem.position,p,.43),u)
+  cam(-1.04+.35*low-.074*u,.64-.31*low+.88*u,2-1.23*low+1.17*u,target,48-5*low+6*u)
  }else if(t<34){
   cam(-.89+.29*E(27.51,32.29),1.145,1.59,path(p,gem.position,.38+.12*discard),51+4*discard)
  }else if(t<38){
@@ -231,11 +244,11 @@ function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
   const u=E(56,66.37)
   cam(-.88+.48*u,1.16+.24*u,2.38-1.16*u,path(p,gem.position,.51-.41*u),44)
  }else if(t<71.62){
-  shot(gem.position.clone().add(V(-.44,.27,.522)),gem.position,40)
+  shot(gem.position.clone().add(V(-.282,.307,.411)),gem.position,38)
  }else if(t<79.16){
   cam(.3-.79*E(71.62,79.16),1.37,2.01,path(p,gem.position,.49),43)
  }else if(t<84){
-  cam(-.68+.39*E(79.16,84),.78,1.12,at(A.spine,-.12,.223,.165),43)
+  cam(-.89+.57*E(79.16,84),1.04,.93,at(A.spine,-.16,.228,.163),41)
  }else cam(-.23,1.29,1.98,p,43)
 }
 
@@ -279,7 +292,7 @@ function departure({t,A,B,M,m,f,extra,actor,cam,own,I,E,L,W,path}){
   m.beast.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
   m.crates.position.copy(at(m.man.spine,0,.397,.511));m.crates.rotation.y=PI/2
   extra(m.elf,I(32,44.8),'-',-1.08*(t-38.1),-17.91,-PI/2,{pose:'walk',pace:1.08*(t-32),
-   rh:[-.286,.972,.412,1,1.08,.21],headYaw:.33*sin(1.2*t)})
+   gemGrip:1,rh:[-.286,.972,.412,1,1.52,.38],headYaw:.33*sin(1.2*t)})
  }
  if(t<4.43){
   cam(.22+1.86*sin(PI*turn),1.46,2.19-3.92*turn,at(A.head,0,-.161,0),48)

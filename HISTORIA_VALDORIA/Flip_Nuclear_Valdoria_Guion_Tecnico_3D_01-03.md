@@ -83,7 +83,7 @@ Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una
 | 01:16,11–01:22,20 | Pensamiento | No tengo mi celular, ni mi billetera… ni siquiera sé de dónde salió esta ropa. |
 | 01:22,50–01:28,02 | C018 | Vuelve la vista a la única pista. Primero razona y después decide recogerla. |
 | 01:23,20–01:27,90 | Pensamiento | Si esto venía conmigo, tal vez me ayude a entender qué hago aquí. |
-| 01:28,02–01:32,31 | C019 | Plano bajo. Baja la mano derecha, la suspende medio segundo y por fin toca la piedra. Fogonazo. |
+| 01:28,02–01:32,31 | C019 | Plano bajo. La mano derecha se detiene medio segundo sobre el cristal. El pulgar y los dedos lo rodean. Destello al girar la palma hacia arriba. |
 | 01:30,30–01:32,30 | Protagonista | ¡AU! ¡Está caliente! |
 | 01:32,31–01:38,80 | C020 | Abre los dedos, sopla y ladea la palma para tirarla. Antes de soltarla suena su voz. |
 | 01:33,96–01:35,93 | Protagonista | ¡Pero qué cosa es esta! |
