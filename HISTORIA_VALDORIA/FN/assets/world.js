@@ -82,7 +82,7 @@ export class World {
  light(s,pos,t){
   // Pasa un carruaje de vez en cuando (cada 45 s del reloj de escena).
   const cart=this.layers.city?.getObjectByName('carriage')
-  if(cart){const u=(t+54.1)%60;cart.position.set(-48+u*1.9,0,-17.2);cart.visible=u<50}
+  if(cart&&s.cam!=='movie'){const u=(t+54.1)%60;cart.position.set(-48+u*1.9,0,-17.2);cart.visible=u<50}
   const castle=this.mode==='palace',night=s.day==='night',dusk=s.day==='sunset'
   const f=s.light
   this.hemi.color.set(night?0x8298ef:dusk?0xffc5b8:0xffe9ec)

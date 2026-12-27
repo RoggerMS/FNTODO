@@ -133,8 +133,19 @@ export function market(world){
  for(let j=-2;j<=2;j++)box(flap,j%2?0xffdcb0:0xaf3540,.4*j,0,-.28,.405,.024,.61)
  const stool=crate(p,-6.97,-13.87,.39)
  const cloth=group(p)
+ box(cloth,0xe6c299,0,0,0,.21,.085,.20)
+ for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
+ const mudHand=group(teo.right.hand)
+ for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
+ const delivery=group(p)
+ const load=crate(delivery,0,0,.40);load.scale.set(.75,1,.65);load.position.y=-.20
+ const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
+ for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
+
  const seat1=crate(p,-8.04,-13.55),seat2=crate(p,-9.02,-13.55)
  const bread=roll(p),half=roll(p)
+ // La mitad que ofrece a Teo lleva una segunda loncha de queso.
+ box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
  const flask=group(p)
  ball(flask,0x406887,0,0,0,.145,.17,.102);cyl(flask,cedar,0,.172,0,.05,.08)
  box(flask,0x8c5027,0,.098,0,.058,.41,.05)
@@ -207,5 +218,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
+ return {cloth,delivery,mudHand,beam,spark,p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
 }

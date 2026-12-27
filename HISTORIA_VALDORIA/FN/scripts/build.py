@@ -20,7 +20,7 @@ def bundle(name):
     js=re.sub(r"""\bimport\s*([\w\s,*{}]+?)\s*from\s*['"]([^'"]+)['"];?""",dep,js)
     return 'modules["'+name+'"]=(()=>{\n'+js+'\nreturn {'+','.join(exports)+'};})();\n'
 src='/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('three.min.js')+'\n;(()=>{"use strict";const modules={};\n'
-for f in ('actor','choreography','powers','alley','city','world','cues','director','sound','market','sequence','studio','main'):src+=bundle(f)
+for f in ('actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','cues','director','speech','sound','market','intro','plaza','friendship','sequence','studio','main'):src+=bundle(f)
 src+='})();'
 html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
 p=out/'Flip_Nuclear_Valdoria_01-03.html'
@@ -28,6 +28,6 @@ p.write_text(html,encoding='utf8')
 print(p,p.stat().st_size)
 with ZipFile(out/'Valdoria_Fuentes_01-03.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
     for f in sorted(root.rglob('*')):
-        if f.is_file() and f.suffix in {'.js','.md','.css','.py','.txt','.html','.json'} and f!=p:
+        if f.is_file() and f.suffix in {'.js','.mjs','.md','.css','.py','.txt','.html','.json'} and f!=p:
             z.write(f,root.name+'/'+f.relative_to(root).as_posix())
 

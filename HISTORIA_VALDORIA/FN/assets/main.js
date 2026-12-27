@@ -1,3 +1,5 @@
+import {Narration} from './speech.js'
+import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
 import {stage} from './sequence.js'
 import * as T from 'three'
 import {Performer} from './choreography.js'
@@ -6,7 +8,7 @@ import {Powers} from './powers.js'
 import {Actor} from './actor.js'
 import {Prop,World} from './world.js'
 import {studio,el,icon,defaults,bar} from './studio.js'
-import {shot,movieCamera,cameraControl,lines,chapters} from './director.js'
+import {shot,cameraControl,chapters} from './director.js'
 import {Sound} from './sound.js'
 
 const V=(...p)=>new T.Vector3(...p),{clamp,degToRad:rad,radToDeg:degrees}=T.MathUtils
@@ -37,10 +39,11 @@ world.scene.add(actor.root)
 const camera=new T.PerspectiveCamera(42,16/9,.025,900)
 const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
-let reading=false,spoken=null,cursor=0,opening=false
+let cursor=0,opening=false
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
 let ground=null
 let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
+const narrator=new Narration(el('read'),el('voiceWarning'),()=>{dirty=true})
 const stateName=()=>s.cam==='movie'
 function changeQuality(){
  const w={low:640,medium:1280,high:1920}[s.quality]
@@ -55,13 +58,14 @@ function changeQuality(){
 }
 function playNow(value){
  if(value&&opening){seek(0);opening=false}
- if(!value)hush()
+ if(value&&stateName())narrator.start()
+ if(!value)narrator.pause()
  play=value;last=performance.now();dirty=true
  if(!play)audio.stop()
  else if(audio.on)audio.unlock()
  el('play').innerHTML=icon(play?'pause':'play')
 }
-function seek(v){opening=false;hush();t=clamp(v,0,duration);dirty=true;audio.stop()}
+function seek(v){opening=false;narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
 function setPose(name,auto=true){
  if(frame?.held&&chapter<0&&name!=='pickup'&&name!=='putdown'&&s.pose==='pickup')held=true
  if(name==='pickup'||name==='putdown'){
@@ -178,27 +182,31 @@ function rehearsal(now){
 function paint(now=performance.now()){
  dirty=false
  const film=stateName()
- frame=film?shot(opening?9.85:t):rehearsal(now)
+ const time=opening?score[1].start+11:t
+ frame=film?shot(time):rehearsal(now)
  const f=frame,state=f.s
  if(film)for(const k of ['skin','hair','cape','tunic'])state[k]=s[k]
  const scale=film?1:s.scale
  actor.root.position.copy(f.p);actor.root.rotation.y=f.yaw;actor.root.scale.setScalar(scale)
- if(!film||t<30)actor.update(f.local,state);powers.update(actor,f.local,state)
- const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),film?0:rad(s.yaw))
- if(!film)rest.add(V(s.x,s.y,s.z))
- prop.show(actor,film?'gem':s.item,f.held,t,!film&&ground?ground:rest)
- if(!film||t<30)world.light(s,f.p,t)
- else {const cart=filmSet.m.cart;cart.position.set(-48+(t+54.1)%60*1.9,0,-17.2)}
- if(film){if(t<30)movieCamera(camera,actor,f,t)}
- else cameraControl(camera,actor,world,s,t,state)
  filmSet.m.p.visible=film
- if(film)filmSet.direct(opening?9.85:t,actor,f,camera,prop)
- if(film&&t>=30){
-  world.light(s,actor.root.position,t)
-  filmSet.m.cart.visible=t<49
+ if(film){
+  powers.root.visible=false
+  prop.show(actor,'gem',false,time,V())
+  const q=cueAt(time)
+  if(play)narrator.play(q,+el('rate').value)
+  const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
+  filmSet.direct(time,actor,f,camera,prop,speaking)
+  const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
+  world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   world.blob.position.y=.029
+ }else{
+  actor.update(f.local,state);powers.root.visible=true;powers.update(actor,f.local,state)
+  const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),rad(s.yaw)).add(V(s.x,s.y,s.z))
+  prop.show(actor,s.item,f.held,t,ground||rest)
+  world.light(s,f.p,t)
+  cameraControl(camera,actor,world,s,t,state)
  }
- if(opening){f.chapter=0;f.shot=1;f.line=null}
+ if(opening){f.chapter=0;f.part=0;f.shot=1;f.line=null}
  extras.forEach(cb=>cb(t,frame))
  if(override)override(t,frame)
  world.sky.position.copy(camera.position)
@@ -207,21 +215,26 @@ function paint(now=performance.now()){
  el('tc').textContent=timecode(t)
  el('seek').value=t;bar(el('seek'))
  present(film,f)
- el('title').textContent=film?(t<60?'01  /  Callejón de los Tintoreros':t<188?'02  /  Mercado':'03  /  Camino a los Juglares'):({alley:'Callejón de Valdoria',city:'Mercado de Valdoria',palace:'Salón del trono'})[s.place]
+ el('title').textContent=film?'0'+(f.part+1)+'  /  '+parts[f.part]:({alley:'Callejón de Valdoria',city:'Mercado de Valdoria',palace:'Salón del trono'})[s.place]
  el('shot').textContent=film?chapters[f.chapter][1]:el('cam').selectedOptions[0].textContent
  if(chapter!==f.chapter){
   chapter=f.chapter
-  for(const btn of document.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',film&&+btn.dataset.part===(t<60?0:t<188?60:188))
+  for(const btn of document.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',film&&+btn.dataset.part===partStart[f.part])
   if(film){const c=el('chapters'),b=c.children[chapter];c.scrollLeft=b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2}
   ;[...el('chapters').children].forEach((e,i)=>e.classList.toggle('selected',chapter===i))
  }
- if(film&&play)audio.sample(t,+el('rate').value)
+ if(film&&play)audio.sample(t,+el('rate').value,!!f.line,f.scene,f.sceneTime)
 }
 function animate(now){
  const dt=Math.max(0,(now-last)/1000);last=now
  move(dt,now)
  if(play){
-  t+=dt*+el('rate').value
+  let target=t+dt*+el('rate').value
+  if(stateName()){
+   target=narrator.advance(t,target)
+   if(t<7.2&&target>=7.2)target=7.2
+  }
+  t=target
   if(t>=duration){t=duration;playNow(false)}
   dirty=true
  }
@@ -234,23 +247,26 @@ function interact(drop=frame?.held){
   if(frame?.held)setPose('putdown')
  }else setPose('pickup')
 }
-function toggle(){if(t>=duration)seek(0);if(opening&&!audio.on)el("audio").click();playNow(!play)}
+function toggle(){if(t>=duration)seek(0);playNow(!play)}
 function restore(){
  playNow(false);seek(0);Object.assign(s,defaults);selectActor(s.role);keys.clear();moving=0;jump=-1;held=false;ground=null
  residual.set(0,0);world.set(s.place);changeQuality();sync()
 }
 function clean(){document.body.classList.toggle('clean')}
 el('clean').onclick=clean
-el('demo').onclick=()=>{if(!audio.on)el('audio').click();movie()}
+el('demo').onclick=()=>movie()
 el('defaults').onclick=restore
 el('play').onclick=toggle
 el('pick').onclick=()=>interact(false)
 el('drop').onclick=()=>interact(true)
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 el('cc').onclick=()=>{captions=!captions;el('cc').setAttribute('aria-pressed',captions);dirty=true}
+audio.on=true
+el('audio').setAttribute('aria-pressed',true)
+el('audio').innerHTML=icon('sound')
 el('audio').onclick=()=>{
  audio.on=!audio.on
- if(audio.on)audio.unlock();else audio.stop()
+ if(audio.on&&play)audio.unlock();else audio.stop()
  el('audio').setAttribute('aria-pressed',audio.on);el('audio').innerHTML=icon(audio.on?'sound':'mute')
 }
 el('reset').onclick=()=>seek(0)
@@ -307,44 +323,32 @@ window.addEventListener('keydown',e=>{
 })
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=()=>{keys.clear();drag=null}
-window.Flip={filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
+window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
  get frame(){return frame},get time(){return t},get playing(){return play},
  cut(at){movie(at,false);paint()},seek(at){playNow(false);seek(at);paint()},
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
-const synth=window.speechSynthesis
-function hush(){if(spoken&&synth)synth.cancel();spoken=null}
-function locals(){return synth?.getVoices().filter(q=>q.localService&&/^es([_-]|$)/i.test(q.lang))||[]}
-el('read').onclick=()=>{
- if(!locals().length){el('read').textContent='Sin voz local';el('read').title='Se necesita una voz local en español. Los subtítulos siguen disponibles.';return}
- reading=!reading;hush();el('read').setAttribute('aria-pressed',reading);dirty=true
-}
-function speak(q){
- if(q===spoken)return
- hush()
- if(!q||!reading||!play)return
- const [a,b,line,n]=q,voices=locals()
- if(!voices.length)return
- const v=new SpeechSynthesisUtterance(line)
- v.voice=voices[(n==='Teo'?1:n==='Milo'?2:n==='Lira'?3:0)%voices.length]
- v.lang=v.voice.lang;v.pitch=({Teo:1.18,Cristal:1.02,Milo:.79,Narrador:.88})[n]||1.02
- v.rate=clamp(+el('rate').value*Math.max(1,line.length/(13.2*(b-a))),.65,2.65)
- v.volume=n==='Cristal'?.62:.93;spoken=q;synth.speak(v)
-}
+el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
 function present(film,f){
  const q=film?f.line:null
- if(reading&&play)speak(q)
+ const fallback=film&&narrator.fallback&&narrator.started
+ el('voiceWarning').hidden=!fallback
+ el('cc').setAttribute('aria-pressed',captions||fallback)
+ el('cc').disabled=fallback
  const sub=el('subtitle'),text=q?.[2]||''
  let words=text
- if(text.length>73){
-   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
-   words=chunks[Math.min(chunks.length-1,Math.floor((t-q[0])/(q[1]-q[0])*chunks.length))].trim()
+ if(text.length>72){
+  const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
+  const progress=(t-q[0])/(q[1]-q[0])
+  let boundary=0
+  words=(chunks.find(c=>(boundary+=c.length)>progress*text.length)||chunks.at(-1)).trim()
  }
- const glitch=film&&t>=5.6&&t<6.4
- sub.textContent=captions?(glitch&&t<5.93?'lo̷s… ▒ ░':words):''
+ const glitch=film&&t>=7.2&&t<8
+ sub.textContent=(captions||fallback)&&!glitch?words:''
  sub.dataset.voice=q?.[3]||''
- el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  49':''
- const manga=film&&t>=152&&t<153
+ el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  '+marks.length:''
+ const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
+ el('frame').classList.toggle('manga',manga)
  canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
  canvas.style.opacity=film&&!opening&&t<.48?.12+.88*t/.48:1
  noise.hidden=!glitch
@@ -364,8 +368,11 @@ el('study').onclick=()=>{
  el('study').textContent=cine?'Estudio 3D':'Volver al montaje'
  if(!cine){cursor=t;restore()}else movie(cursor,false)
 }
-for(const b of document.querySelectorAll('[data-part]'))b.onclick=()=>movie(+b.dataset.part,false)
-window.addEventListener('pagehide',hush)
+document.querySelectorAll('[data-part]').forEach((b,i)=>{
+ b.dataset.part=partStart[i]
+ b.onclick=()=>movie(partStart[i],false)
+})
+window.addEventListener('pagehide',()=>{narrator.cancel();audio.stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)playNow(false)})
 changeQuality();movie(0,false);opening=true;paint();requestAnimationFrame(animate)
 

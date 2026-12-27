@@ -109,6 +109,13 @@ body.cinema #track{margin:1px 0 4px}
 #matte{background:radial-gradient(ellipse at center,#1d192d,#090812)}
 @media(max-width:1020px){#chapbar{display:block}#parts{justify-content:center;border:0}.ep,.tag,#angle{display:none}}
 @media(max-width:700px){#study,#clean,#demo{font-size:0;gap:0;padding:0 6px}#study:after{content:'3D';font-size:12px}.actions button{padding:0 4px}.brand svg{width:24px}.brand{font-size:15px}body.cinema:not(.clean) main{padding:3px}body.cinema #deck{padding:4px}#parts button{font-size:10px;padding:0 6px}#read{font-size:10px}}
+#voiceWarning{color:#ffdf94;font-size:12px;font-weight:500}
+#cc:disabled{cursor:default}
+#frame.manga::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#130f2299 .7px,transparent 1px) 0 0/4px 4px;mix-blend-mode:multiply;box-shadow:inset 0 0 0 .52cqw #161319}
+#subtitle{z-index:1}
+#subtitle[data-voice=Narrador]{color:#e1dcff}
+#subtitle[data-voice=Milo]{color:#d8ffd7}
+@media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
 </style>
 </head>
 <body class="cinema">
@@ -122,7 +129,7 @@ body.cinema #track{margin:1px 0 4px}
 </header>
 <main>
  <section id="stage">
-  <div class="strip"><div class="scene"><i></i><span id="title">Callejón de Valdoria</span></div><span id="shot">Vista de estudio</span><div class="spacer"></div><span id="angle"></span><small>16:9</small><button id="full" title="Pantalla completa" aria-label="Pantalla completa" data-icon="full"></button></div>
+  <div class="strip"><div class="scene"><i></i><span id="title">Callejón de Valdoria</span></div><span id="shot">Vista de estudio</span><div class="spacer"></div><span id="voiceWarning" role="status" hidden></span><span id="angle"></span><small>16:9</small><button id="full" title="Pantalla completa" aria-label="Pantalla completa" data-icon="full"></button></div>
   <div id="matte"><div id="frame"><canvas id="view" aria-label="Escena tridimensional de Flip Nuclear"></canvas><canvas id="noise"></canvas><div id="subtitle"></div><div id="loading">Preparando Valdoria…</div></div></div>
   <section id="deck">
    <div class="transport">
@@ -134,10 +141,10 @@ body.cinema #track{margin:1px 0 4px}
      <button id="next" title="Fotograma siguiente" data-icon="next"></button>
      <select id="rate" aria-label="Velocidad"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
     </div>
-    <div class="actions"><button id="read" title="Voces locales en español del dispositivo" aria-pressed="false">Voces</button><button id="cc" title="Subtítulos de la secuencia" data-icon="cc"></button><button id="audio" title="Sonido de la secuencia" data-icon="mute"></button></div>
+    <div class="actions"><button id="read" title="Voces locales en español del dispositivo" aria-pressed="true">Voces</button><button id="cc" title="Subtítulos de la secuencia" data-icon="cc"></button><button id="audio" title="Ambiente y efectos" data-icon="mute"></button></div>
    </div>
    <div id="track"><input id="seek" type="range" value="0" min="0" max="30" step="0.001" aria-label="Línea de tiempo"><div id="ticks"></div></div>
-   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="60">02 · Mercado</button><button data-part="188">03 · El desayuno</button></div><div id="chapters"></div></div>
+   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="1">02 · Mercado</button><button data-part="2">03 · El primer amigo</button></div><div id="chapters"></div></div>
   </section>
  </section>
  <aside><nav><button data-icon="user" data-tab="actor" class="active">Viajero</button><button data-icon="world" data-tab="world">Escena</button><button data-icon="camera" data-tab="camera">Cámara</button></nav>
@@ -147,7 +154,7 @@ body.cinema #track{margin:1px 0 4px}
 </main>
 <dialog><div class="strip"><strong>Atajos de estudio</strong><div class="spacer"></div><button id="close" data-icon="close" aria-label="Cerrar"></button></div>
  <div id="shortcuts"></div>
- <p>Activa Voces para una lectura provisional con una voz local en español, si está instalada. El altavoz controla el ambiente. En la película, pulsa sobre la imagen para pausar y reanudar.</p><p>En el estudio, arrastra sobre la imagen para mirar alrededor. Usa la rueda para acercarte y el botón derecho para desplazar el encuadre.</p>
+ <p>Al reproducir se activan las voces locales en español. Puedes silenciarlas con Voces. El altavoz controla el ambiente. En la película, pulsa sobre la imagen para pausar y reanudar.</p><p>En el estudio, arrastra sobre la imagen para mirar alrededor. Usa la rueda para acercarte y el botón derecho para desplazar el encuadre.</p>
  <p>Los capítulos de la línea de tiempo abren el montaje. Para ensayar otra acción, elige un movimiento en Viajero.</p>
 </dialog>
 <script>/* Three.js r180
@@ -4102,8 +4109,8 @@ const moods={
 function paint(m,t,s,skin,sleep){
   const c=m.map.image.getContext('2d'),name=s.emotion,a=moods[name]||moods.neutral
   const phase=(t+1.7)%4.1,blink=max(sleep,s.blink??(phase<.175?sin(PI*phase/.175):0))
-  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=max(a[4],s.mouth||0,s.talk?.1+.66*abs(sin(t*12.5)*cos(t*6.2)):0)
-  const key=[name,opening,mouth,s.gazeX,s.gazeY,s.brows,s.pupil,skin,s.glow].join('|')
+  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=s.talk?.055+(.6+.32*a[4])*abs(sin(t*12.5)*cos(t*6.2)):max(a[4],s.mouth||0)
+  const key=[name,opening,mouth,s.gazeX,s.gazeY,s.brows,s.pupil,skin,s.glow,s.scrunch].join('|')
   if(m.userData.key===key)return
   m.userData.key=key
   c.setTransform(1,0,0,1,256,256);c.fillStyle=skin;c.fillRect(-256,-256,512,512)
@@ -4131,6 +4138,12 @@ function paint(m,t,s,skin,sleep){
       ellipse(x+w*.33,y+h*.43,w*.12,h*.105,'#fff7ef')
       if(opening<1.12)line(i*49,21-h+b*.6,i*87,6-h,i*138,19-h-b*.5,11)
     }
+  }
+  if(s.scrunch){
+    c.globalAlpha=s.scrunch*.62
+    line(-13,71,0,60,13,71,5)
+    line(-17,79,0,69,17,79,4)
+    c.globalAlpha=1
   }
   if(mouth>.11){
     const w=24+mouth*9+max(a[3],0)*20,h=mouth*33
@@ -4254,6 +4267,16 @@ function makeSide(a,i){
   oval(thumb,c.glove,0,.021,0,.028,.049,.029)
   return {i,hip,knee,foot,shoulder,elbow,hand,fingers,thumb}
 }
+let pulseMap
+function pocketMap(){
+ if(!pulseMap){
+  const c=document.createElement('canvas');c.width=c.height=64
+  const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32)
+  r.addColorStop(0,'#fff');r.addColorStop(.44,'#ffffff6b');r.addColorStop(1,'#ffffff00')
+  g.fillStyle=r;g.fillRect(0,0,64,64);pulseMap=new T.CanvasTexture(c)
+ }
+ return pulseMap
+}
 function makeSuit(a){
   const p=a.spine,c=a.c
   oval(p,c.tunic,0,.168,0,.2,.26,.145,.005)
@@ -4274,6 +4297,15 @@ function makeSuit(a){
   halo(p,edge,0,.356,.244,.053,.006)
   const stone=part(p,new T.OctahedronGeometry(.034),c.gem,0,.356,.258)
   stone.scale.set(.8,1.16,.42)
+  // Abertura interior derecha orientada hacia la mano del viajero.
+  a.pocket=group(p,-.18,.16,.148)
+  oval(a.pocket,c.liner,0,-.044,-.011,.083,.103,.028)
+  oval(a.pocket,c.cape,0,-.058,.008,.086,.086,.031)
+  arc(a.pocket,c.trim,[v(-.08,.008,.02),v(0,-.006,.047),v(.079,.01,.02)],.006)
+  const light=new T.SpriteMaterial({map:pocketMap(),color:0x51ffe9,transparent:true,depthWrite:false,blending:T.AdditiveBlending})
+  a.pocketGlow=new T.Sprite(light)
+  a.pocketGlow.position.z=.058;a.pocketGlow.scale.setScalar(.36)
+  a.pocket.add(a.pocketGlow)
   a.cloak=fabric(a.root,c.cape,44,18)
   a.hem=fabric(a.root,c.trim,44,1)
   // Una estrella de ocho puntas y sus filetes se cosen a la malla de la capa.
@@ -4390,8 +4422,9 @@ function animateCloth(a,b,t,s){
     const fold=1+.048*cos(p*8+h*1.8)+.026*sin(p*5-h*2)
     const sway=wind*h*h*sin(t*3.75-h*3.9)+.047*h*swing+.158*h*h*(s.turn||0)
     const x=mix(attach.x,0,h)+(.23+.191*h+offset)*sin(p)*fold+sway
-    const y=mix(attach.y,hemY,h)+h*h*(.022*sin(p*5+t*2)+.017*cos(p*7))-.018*cos(p)*sin(h*PI)
-    const z=mix(attach.z,depth,h)-(.187+.046*h+offset)*cos(p)*fold-.082*sin(PI*h)+.041*sin(p*6)*h*h
+    const lifted=(s.liftCape||0)*ease((u-.49)/.5)*h*h
+    const y=.32*lifted+mix(attach.y,hemY,h)+h*h*(.022*sin(p*5+t*2)+.017*cos(p*7))-.018*cos(p)*sin(h*PI)
+    const z=.14*lifted+mix(attach.z,depth,h)-(.187+.046*h+offset)*cos(p)*fold-.082*sin(PI*h)+.041*sin(p*6)*h*h
     return [x,mix(y,.032+.019*cos(p*4),lying),mix(z,-.72+.872*h+.045*cos(p*7),lying)]
   }
   a.cloak.reshape((u,h)=>textile(u,h))
@@ -4470,12 +4503,12 @@ class Actor{
     const b={phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,wave,swing,weapon,
       magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose}
     // Centro de masa y contrarrotación de las cinturas.
-    const sway=.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
+    const sway=(s.weight||0)+.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
     const hipY=mix(.601+bob-.041*move-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
     this.pelvis.position.set(sway,hipY,-.022*low-.139*take*low)
     this.pelvis.rotation.set(0,.126*swing,-.033*move*sin(theta))
     const hit=pose==='hit'?ease(t/.12)-ease((t-.12)/.67):0
-    const breath=.012*sin(t*2.7)
+    const breath=.012*sin((s.clock??t)*2.7)
     const forward=(s.lean||0)+.07*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
     this.spine.position.copy(this.pelvis.position)
     this.spine.position.y+=breath*.42
@@ -4483,7 +4516,10 @@ class Actor{
     this.neck.rotation.set(-.549*take*low+.011*cos(t*2.7),0,.011*sin(t*2))
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
-      (moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
+      (s.headRoll||0)+(moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
+    this.pocket.visible=!!s.storyPocket
+    this.pocketGlow.material.opacity=s.pulse||0
+    this.pocketGlow.visible=!!s.pulse
     this.head.visible=!s.first
     this.fold.visible=s.hood===false
     this.hood.visible=!this.fold.visible;this.bare.visible=this.fold.visible
@@ -4492,13 +4528,15 @@ class Actor{
       m.color.set(s[key]||this.palette[key])
       m.emissive.copy(m.color).multiplyScalar(.084)
     }
-    if(!s.first)paint(this.face,t,s,s.skin||this.palette.skin,isWake?1-ease((t-.22)/.5):pose==='lie'?1:0)
+    if(!s.first)paint(this.face,s.clock??t,s,s.skin||this.palette.skin,s.sleep??(isWake?1-ease((t-.22)/.5):pose==='lie'?1:0))
     this.sword.visible=!!weapon;this.magic.visible=!!magic
     this.magic.rotation.set(t*.64,t*1.23,t*.38)
     this.magic.scale.setScalar(.87+.096*sin(t*6.3))
     for(const d of [this.right,this.left]){
       const [pos,rot]=stepTarget(d.i,b)
       if(s.seated)pos.y-=s.seated*.285
+      const foot=d.i<0?s.footR:s.footL
+      if(foot)pos.lerp(v(...foot.slice(0,3)),foot[3]??1)
       ik(d,false,pos,kneel&&d.i<0?v(-1.04,-1,.55):v(d.i*(.14+.68*low),0,1),rot)
       animateArm(this,d,b,s,t)
     }
@@ -5179,6 +5217,7 @@ function alley(group, blocks) {
     finish()
   }
 
+  const folds=[]
   function clothesline(z,h,angle){
     const sag=u=>h-.89*(1-u*u/8.41);
     for(let j=0;j<21;j++){
@@ -5196,6 +5235,7 @@ function alley(group, blocks) {
         };
         for(const [a,b,col] of [[0,.81,c],[.81,.89,0xe8b572],[.89,1,c]]){
           const P=pt(u,a),Q=pt(u,b),R=pt(u+1,b),S=pt(u+1,a);
+          folds.push([batch[0].p.length,[a,a,b,a,b,b,b,b,a,b,a,a]])
           quad(P,Q,R,S,col,0,.8,1,1,.8);quad(S,R,Q,P,col,0,.8,1,1,.8);
         }
       }
@@ -5236,8 +5276,18 @@ function alley(group, blocks) {
         beam(t,.023,v,t+rnd()*.32,.021,v+rnd()*.56,.027,pick(wood));
       }
     }
+    finish();start("Telas al viento");
     clothesline(10.25,5.06,.21);clothesline(3.45,4.97,-.16);clothesline(-6.95,5.29,.32);
     finish()
+    const fabric=target.children[0].geometry,pos=fabric.attributes.position,rest=pos.array.slice()
+    group.userData.flutter=time=>{
+      for(const [i,weights] of folds)for(let j=0;j<weights.length;j++){
+        const k=i+3*j,w=weights[j],phase=3.2*time+2.1*rest[k]+rest[k+2]*.3
+        pos.array[k+2]=rest[k+2]+w*(.18*sin(phase)+.042*sin(3.1*phase))
+        pos.array[k+1]=rest[k+1]+w*.06*(1+sin(phase-.8))
+      }
+      pos.needsUpdate=true;fabric.computeVertexNormals()
+    }
   }
   // Luz polvorienta bajo el arco. El volumen se dibuja en bandas con
   // bordes de opacidad nula y recibe la iluminación del entorno.
@@ -6105,7 +6155,7 @@ class World {
  light(s,pos,t){
   // Pasa un carruaje de vez en cuando (cada 45 s del reloj de escena).
   const cart=this.layers.city?.getObjectByName('carriage')
-  if(cart){const u=(t+54.1)%60;cart.position.set(-48+u*1.9,0,-17.2);cart.visible=u<50}
+  if(cart&&s.cam!=='movie'){const u=(t+54.1)%60;cart.position.set(-48+u*1.9,0,-17.2);cart.visible=u<50}
   const castle=this.mode==='palace',night=s.day==='night',dusk=s.day==='sunset'
   const f=s.light
   this.hemi.color.set(night?0x8298ef:dusk?0xffc5b8:0xffe9ec)
@@ -6157,95 +6207,507 @@ class Prop {
 }
 
 return {World,Prop};})();
-modules["cues"]=(()=>{
-const voices=[[0.1, 5.6, "El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…", "Narrador"],
-[9.0, 10.05, "¿Dónde estoy?", "Viajero"],
-[11.2, 14.0, "Si yo estaba en mi cama… leyendo el manga.", "Pensamiento"],
-[14.2, 14.9, "¿Y eso?", "Pensamiento"],
-[15.65, 16.92, "¡Au! Está caliente.", "Viajero"],
-[19.65, 20.7, "¿Dónde estoy?", "Cristal"],
-[21.05, 22.45, "Esa es mi voz.", "Pensamiento"],
-[23.0, 26.55, "Si graba lo que oye… quizá grabó cómo llegué aquí.", "Pensamiento"],
-[26.85, 29.45, "¡Dos por un cobre! ¡Las azules, dos por un cobre!", "Milo"],
-[29.66, 30.62, "¡Ojo con la rueda!", "Bram"],
-[33.17, 35.68, "¡Que tiene cuatro ruedas, muchacho! ¡Cuatro!", "Bram"],
-[36.1, 37.06, "¿Estás entero?", "Teo"],
-[37.8, 38.7, "Creo que sí.", "Viajero"],
-[40.1, 41.6, "Tienes un poquito de…", "Viajero"],
-[43.0, 44.2, "Ah. Un poquito.", "Teo"],
-[45.7, 48.3, "A ver si tengo algo para limpiarlo.", "Pensamiento"],
-[51.1, 52.9, "No tengo ni un pañuelo. Perdón.", "Viajero"],
-[53.45, 57.4, "Hay agua en el puesto. Ven, antes de que pase otro.", "Teo"],
-[62.3, 65.5, "Oye… gracias por lo de antes. ¿Cómo te llamas?", "Viajero"],
-[66.3, 67.65, "Teo. ¿Y tú?", "Teo"],
-[70.6, 72.86, "¿Acaba de mover una sola oreja?", "Pensamiento"],
-[74.3, 75.03, "¿Hola?", "Teo"],
-[75.65, 77.1, "Perdón. Me distraje.", "Viajero"],
-[77.52, 79.36, "Sí, eso ya lo vi.", "Teo"],
-[88.25, 92.5, "Si vas a soltarla, cierras el puño. Que ayer perdí seis.", "Milo"],
-[99.1, 101.82, "A ver… hizo así con los dedos.", "Pensamiento"],
-[104.55, 105.55, "Lo hice.", "Viajero"],
-[110.05, 112.8, "¿La vas a comprar o seguimos jugando?", "Milo"],
-[125.7, 128.65, "Esas dos torres… ¿y la chiquita en medio?", "Pensamiento"],
-[129.17, 132.58, "Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad?", "Viajero"],
-[132.95, 133.76, "Valdoria.", "Teo"],
-[134.15, 135.88, "¿La de los siete campanarios?", "Viajero"],
-[136.05, 139.25, "Seis y medio. El alcalde todavía nos debe medio.", "Milo"],
-[144.1, 147.65, "En la primera página… había un tipo colgando de ahí.", "Viajero"],
-[148.5, 157.78, "Te pasaste meses leyendo Las crónicas del héroe sagrado. Y cada vez que volvías al primer capítulo te preguntabas si ese pobre tipo habría conseguido terminar el techo.", "Narrador"],
-[158.57, 159.52, "Sigue ahí.", "Viajero"],
-[161.0, 163.12, "Estoy dentro de mi manga.", "Pensamiento"],
-[166.1, 171.2, "Si esto es Valdoria… sé dónde está la espada enterrada. Y debajo del puente hay un cofre con…", "Pensamiento"],
-[171.85, 173.01, "¿Eso fuiste tú?", "Teo"],
-[173.3, 175.96, "Estoy tratando de que no vuelva a pasar.", "Viajero"],
-[176.92, 181.06, "Podría venderlo… ¿y si ahí quedó grabado cómo volver a mi casa?", "Pensamiento"],
-[181.73, 185.45, "Señor, ¿le ayudo a descargar a cambio de algo para comer?", "Viajero"],
-[186.16, 187.74, "¿Sabes hacer un nudo?", "Milo"],
-[188.94, 194.74, "Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.", "Milo"],
-[195.1, 196.92, "¿Solo sujetar esto? Trato hecho.", "Viajero"],
-[201.49, 203.43, "Ah. Por eso las amarran.", "Pensamiento"],
-[207.9, 208.98, "¡Teo, la azul!", "Viajero"],
-[209.51, 210.59, "¡¿Cuál de todas?!", "Teo"],
-[210.95, 212.05, "¡La que se va!", "Viajero"],
-[237.08, 240.13, "Si no la atrapaba, yo me quedaba sin comer.", "Pensamiento"],
-[240.48, 241.8, "Oye, Teo. Espera.", "Viajero"],
-[244.76, 245.95, "Era tu pago.", "Teo"],
-[246.24, 248.59, "Y tú hiciste la mitad del trabajo.", "Viajero"],
-[249.03, 250.65, "La parte difícil, además.", "Teo"],
-[255.16, 257.75, "Esto se lo habría mandado a mamá.", "Pensamiento"],
-[263.14, 266.85, "¡Yo conozco esa espada! ¿Eres de la Orden del Sol?", "Viajero"],
-[267.25, 268.78, "Escudero. Tercer año.", "Teo"],
-[269.26, 271.15, "¿Y has conocido a Aldren?", "Viajero"],
-[271.48, 275.47, "Lo vi una vez. Me pidió que me hiciera a un lado.", "Teo"],
-[275.81, 276.48, "¿Te habló?", "Viajero"],
-[276.65, 279.39, "Dos veces. A la primera no lo escuché.", "Teo"],
-[280.87, 286.3, "Mi parte favorita es cuando se mete solo en el puente para que crucen las familias.", "Viajero"],
-[286.83, 289.16, "La mía también. Por eso entré.", "Teo"],
-[293.44, 294.92, "¿Hay demonios por acá?", "Viajero"],
-[295.12, 299.27, "Eso dicen. Nos tienen entrenando para cazarlos desde el primer día.", "Teo"],
-[301.24, 305.39, "Si alguna vez ves uno, tú corre hacia mí. ¿Ya?", "Teo"],
-[305.97, 306.61, "Ya.", "Viajero"],
-[309.46, 312.71, "Oye, al final no me dijiste cómo te llamas.", "Teo"],
-[316.0, 317.05, "¿Dónde estoy?", "Cristal"],
-[318.62, 320.68, "Ya te dije. En Valdoria.", "Teo"],
-[321.03, 322.56, "Esta vez no fui yo.", "Viajero"],
-[323.0, 326.45, "¿Sabes cómo escuchar lo que grabó antes de eso?", "Viajero"],
-[326.98, 331.58, "Yo no. Pero conozco a una elfa que hace hablar hasta a las sillas.", "Teo"],
-[340.68, 343.37, "¡Se busca actor! ¡Dos cobres por diez minutos!", "Lira"],
-[343.63, 346.05, "¿Y qué le pasó al de ayer?", "Otra voz"],
-[346.56, 348.94, "¡Hoy buscamos uno que sepa caer!", "Lira"]]
-const scenes=[[0, "El callejón"], [8.7, "Despertar"], [14.1, "El destello"], [17.1, "La respuesta"], [26.7, "El carruaje"], [33, "Capa roja"], [60, "El mercado"], [85, "Primera magia"], [115, "Las torres"], [142, "El manga"], [166, "Hambre"], [188, "El desayuno"], [230, "El reparto"], [261, "El escudero"], [290, "La promesa"], [314, "Los juglares"]]
-const marks=[0.0, 4.6, 8.7, 11.7, 14.1, 17.1, 21.7, 26.7, 30.0, 32.0, 33.0, 39.0, 45.0, 52.0, 60.0, 85.0, 92.0, 99.0, 106.0, 115.0, 121.0, 129.0, 139.0, 142.0, 148.0, 158.0, 166.0, 171.2, 176.3, 188.0, 197.0, 205.0, 213.0, 222.0, 230.0, 237.0, 242.0, 252.0, 261.0, 267.0, 279.0, 290.0, 295.0, 301.0, 314.0, 319.0, 331.0, 337.0, 345.0]
+modules["introCues"]=(()=>{
+// Reloj en segundos relativo a cada escena. El silencio del fallo tampoco lleva texto.
+const introCues=[
+ {
+  title:'Introducción',duration:15.8,
+  lines:[
+   [.1,7.2,'El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…','Narrador'],
+   [9.55,12.3,'Mmm… cinco minutos más…','Viajero'],
+   [13.61,15.2,'¡Ah! ¿Qué…?','Viajero']
+  ],
+  shots:[
+   [0,'Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda.'],
+   [5.1,'Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s.'],
+   [8,'Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.'],
+   [12.54,'Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista.']
+  ],
+  fx:[[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
+ },
+ {
+  title:'El despertar',duration:49,
+  lines:[
+   [1.7,4.65,'¿Por qué está tan frío el piso?','Pensamiento'],
+   [6.25,8.6,'Espera… ¿qué piso?','Pensamiento'],
+   [10.3,11.75,'¿Dónde estoy?','Viajero'],
+   [17,20.3,'¿Qué rayos hago en un callejón?','Pensamiento'],
+   [21.3,29.6,'A ver… tranquilo. Lo último que recuerdo es que estaba en mi cuarto, acostado, leyendo el manga…','Pensamiento'],
+   [31,32.9,'¿Me quedé dormido?','Pensamiento'],
+   [34.95,36.94,'¿Y estos guantes?','Pensamiento'],
+   [40.44,42.74,'¿Quién me vistió así?','Viajero'],
+   [44,47.88,'Bueno… por lo menos no me dejaron desnudo.','Pensamiento']
+  ],
+  shots:[
+   [0,'Subjetiva ladeada contra las piedras mojadas. El guante busca apoyo, resbala en el barro y vuelve a afirmarse.'],
+   [4.9,'La vista sube hasta la pared. Gira la cabeza despacio al reconocer la piedra.'],
+   [8.65,'Contrapicado corto. Se incorpora de golpe y queda sentado.'],
+   [11.9,'Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha.'],
+   [15.95,'Picado inverso hacia la estrecha franja de cielo entre tejados y telas.'],
+   [20.5,'Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño.'],
+   [33,'Intenta frotarse un ojo y detiene la mano al ver el cuero.'],
+   [35,'Subjetiva. Abre y cierra los dedos ante los ojos, mira mangas y botas.'],
+   [40.4,'Reacción. Pellizca el borde de la capa. Pequeña sonrisa, pausa y último esfuerzo para ponerse de pie.']
+  ],
+  fx:[[1.15,'slip'],[9.12,'steps'],[43.5,'pocket']]
+ },
+ {
+  title:'El cristal misterioso',duration:89,
+  lines:[
+   [2.43,5.65,'¿Eh? ¿Eso se me acaba de caer a mí?','Pensamiento'],
+   [6.81,9.2,'¿Una especie de… joya?','Pensamiento'],
+   [11.31,17.4,'No tengo mi celular, ni mi billetera… ni siquiera sé de dónde salió esta ropa.','Pensamiento'],
+   [18.4,23.1,'Si esto venía conmigo, tal vez me ayude a entender qué hago aquí.','Pensamiento'],
+   [25.5,27.5,'¡AU! ¡Está caliente!','Viajero'],
+   [29.16,31.13,'¡Pero qué cosa es esta!','Viajero'],
+   [32.43,33.88,'¿Dónde estoy?','Cristal'],
+   [38.2,39.34,'¿Hola?','Viajero'],
+   [41.42,44.53,'Un momento… esa era mi voz.','Pensamiento'],
+   [46.08,48.62,'Probando… uno, dos…','Viajero'],
+   [50.84,53.38,'Probando… uno, dos…','Cristal'],
+   [54.08,55.24,'¡¿Graba?!','Viajero'],
+   [56.46,60.73,'Espera… si esta cosa puede grabar lo que escucha…','Pensamiento'],
+   [61.71,66.15,'¿Y si también grabó lo que pasó antes de que despertara?','Pensamiento'],
+   [68.8,70.51,'Ya se enfrió…','Pensamiento'],
+   [71.54,79,'Será mejor que la guarde. Por ahora es la única pista que tengo para saber cómo terminé aquí.','Pensamiento'],
+   [84.2,88.37,'Bien. Ahora necesito averiguar dónde estoy.','Viajero']
+  ],
+  shots:[
+   [0,'Detalle de la capa al terminar de levantarse. El cristal cae, rebota tres veces y rueda junto al desagüe.'],
+   [2.36,'Sigue la trayectoria con la mirada y se comprueba la ropa.'],
+   [5.8,'Macro del cristal. Reflejo turquesa sobre el adoquín húmedo y el hilo de agua.'],
+   [9.34,'Plano medio. Revisa el bolsillo buscando el celular o la billetera. No encuentra nada.'],
+   [17.7,'Vuelve la vista a la única pista. Primero razona y después decide recogerla.'],
+   [23.22,'Plano bajo. Baja la mano derecha, la suspende medio segundo y por fin toca la piedra. Fogonazo.'],
+   [27.51,'Abre los dedos, sopla y ladea la palma para tirarla. Antes de soltarla suena su voz.'],
+   [34,'Se queda inmóvil. Gira hacia atrás, comprueba ambos lados y regresa al cristal.'],
+   [38,'Espera respuesta. Al reconocer su voz acerca la piedra al oído.'],
+   [45.72,'Detalle de la prueba de voz, espera y dos pulsos de luz. El eco reproduce la frase sin movimiento de labios.'],
+   [53.4,'Retira de golpe la mano. La sorpresa deja paso a la curiosidad.'],
+   [56,'Acercamiento al rostro al comprender que quizá pueda recuperar un recuerdo anterior.'],
+   [66.37,'Baja la luz. Tantea con el pulgar, cierra la mano y decide guardar su única pista.'],
+   [79.16,'Abre el bolsillo interior derecho, mete el cristal y comprueba con la palma que sigue dentro.'],
+   [84,'Se endereza y decide averiguar dónde está. Ambas manos quedan libres.']
+  ],
+  fx:[[.47,'tin'],[.88,'tin'],[1.19,'tin'],[6.17,'sparkle'],[11.08,'pocket'],[25.29,'heat'],[28.12,'blow'],[32.43,'echo'],[49.98,'sparkle'],[50.41,'sparkle'],[50.84,'echo'],[80.54,'pocket']]
+ },
+ {
+  title:'La salida del callejón',duration:47,
+  lines:[
+   [.17,4.15,'¡Dos por un cobre! ¡Las azules, dos por un cobre!','Vendedor'],
+   [4.64,5.92,'¿Personas?','Pensamiento'],
+   [7.72,14.63,'Perfecto. Seguro que alguien puede decirme dónde estoy. Y, con suerte, prestarme un teléfono.','Pensamiento'],
+   [16.75,27.87,'Todavía estás intentando encontrarle una explicación razonable a todo esto. Una broma, un secuestro o, con algo de suerte, un sueño bastante extraño.','Narrador'],
+   [29,30.19,'¿Qué…?','Viajero'],
+   [32.38,34.7,'¿Dónde demonios estoy?','Pensamiento'],
+   [41.29,45.34,'¿Esto es algún tipo de evento medieval o qué?','Pensamiento']
+  ],
+  shots:[
+   [0,'El grito del vendedor lo hace girar hacia el arco iluminado.'],
+   [4.43,'Primeros pasos. Sopesando la posibilidad de pedir ayuda, se orienta hacia la salida.'],
+   [14.89,'Travelling de espalda. Pasa junto a una caja rota y se recoge la capa para esquivar el charco. La luz crece.'],
+   [24.22,'La cámara gana altura sobre su hombro. Se abre el mercado de Valdoria con sus toldos y torres.'],
+   [28.89,'Contraplano de asombro y pausa para asimilar lo que ve.'],
+   [34.86,'Subjetiva del cargador con cajas, la elfa y su luz. La mirada asciende a las torres.'],
+   [41,'Se pregunta si es una feria. Avanza un paso mirando arriba, sin comprobar la calzada.']
+  ],
+  fx:[[5.97,'steps'],[6.62,'steps'],[7.27,'steps'],[19.46,'pocket'],[45.93,'steps']]
+ }
+]
 
-return {voices,scenes,marks};})();
+return {introCues};})();
+modules["plazaCues"]=(()=>{
+// Tiempo local en segundos. Cada cambio de escena reinicia únicamente su propio reloj.
+const plazaCues=[
+ {
+  title:'El carruaje',duration:55,
+  lines:[
+   [.52,1.83,'¡OJO CON LA RUEDA!','Bram'],
+   [2,2.48,'¡¿EH?!','Viajero'],
+   [5.32,8.22,'Acabo de llegar y casi me atropellan…','Pensamiento'],
+   [8.62,11.57,'¡Que tiene cuatro ruedas, muchacho! ¡Cuatro!','Bram'],
+   [12.06,13.29,'¿Estás entero?','Teo'],
+   [15.15,16.49,'Creo que sí…','Viajero'],
+   [17.8,20.04,'Oye… tienes un poquito de…','Viajero'],
+   [21.91,23.45,'Ah. Un poquito.','Teo'],
+   [24.42,29.3,'Genial. El pobre acaba de salvarme la vida y terminó así por mi culpa.','Pensamiento'],
+   [30.24,32.94,'A ver si tengo algún pañuelo…','Pensamiento'],
+   [34.44,36.34,'No tengo nada. Perdón.','Viajero'],
+   [36.9,41.81,'Tranquilo. Hay agua en el puesto de allá. Ven, antes de que pase otro.','Teo'],
+   [44.17,49.68,'Bueno, parece buena persona. Además, necesito preguntarle dónde estoy.','Pensamiento'],
+   [50.28,51.51,'Sí… mejor.','Viajero']
+  ],
+  shots:[
+   [0,'Plano bajo desde la calzada. Los cascos hacen que el viajero se vuelva tarde hacia el carro de Bram.'],
+   [1.9,'Inserto de la rueda trasera al acercarse al borde del charco.'],
+   [2.49,'El guante de Teo cierra sobre la manga. Tirón hacia atrás y sacudida.'],
+   [3.12,'Las gotas de la rueda alcanzan a Teo. Silencio del susto, respiración y mirada perdida.'],
+   [5.16,'Contraplano del viajero con el carruaje alejándose por detrás.'],
+   [11.83,'Plano de dos. Teo pregunta y la mirada del viajero baja a piernas, luego manos.'],
+   [16.86,'Acercamiento a la gota de barro que baja por la nariz de Teo. El guante termina manchado.'],
+   [23.7,'El viajero ahoga la risa y se avergüenza al mirar a Teo.'],
+   [29.62,'Detalle de ambos bolsillos. La búsqueda del pañuelo termina con las palmas vacías.'],
+   [34.32,'Los amigos se miran. Teo indica el puesto con el brazo libre.'],
+   [39.51,'Contracampo hacia el puesto y la calle. El viajero comprueba ambos sentidos.'],
+   [44,'Plano a dos, cambio de peso, asentimiento y primeros pasos hacia el puesto.']
+  ],
+  fx:[[0,'hoof'],[.28,'hoof'],[.55,'hoof'],[.83,'hoof'],[1.08,'hoof'],[1.32,'hoof'],[1.56,'hoof'],[1.78,'hoof'],[2,'hoof'],[2.25,'hoof'],[2.48,'cloth'],[2.63,'hoof'],[2.86,'hoof'],[3.06,'splash'],[20.4,'cloth'],[30.3,'cloth'],[32.1,'cloth'],[52.2,'step'],[52.85,'step'],[53.5,'step'],[54.1,'step'],[54.72,'step']]
+ },
+ {
+  title:'El mercado',duration:33,
+  lines:[
+   [.46,4.09,'Oye, gracias por lo de antes. ¿Cómo te llamas?','Viajero'],
+   [4.54,5.94,'Teo. ¿Y tú?','Teo'],
+   [6.39,7.81,'Yo me llamo…','Viajero'],
+   [9.34,12.18,'¿Acaba de mover una sola oreja?','Pensamiento'],
+   [13.53,16.43,'No puede ser… ¿son de verdad?','Pensamiento'],
+   [17.06,17.88,'¿Hola?','Teo'],
+   [18.53,20.67,'Ah, perdón. Me distraje.','Viajero'],
+   [21.1,22.92,'Sí, eso ya lo vi.','Teo'],
+   [24.23,29.07,'Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso?','Pensamiento']
+  ],
+  shots:[
+   [0,'Travelling de conversación. Al caminar el protagonista mira escaparates y después a su compañero.'],
+   [6.12,'La madre liebre corta la presentación al pasar frente a ellos. La cámara sigue su oreja derecha.'],
+   [12.36,'Raccord de mirada a su hija, que mueve las dos orejas al mismo tiempo.'],
+   [16.81,'Teo reclama su atención. El viajero se vuelve y retoman la marcha.'],
+   [23.41,'Plano abierto hacia la gente del mercado. Los amigos llegan al mostrador.'],
+   [29.16,'Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara.']
+  ],
+  fx:[[.3,'step'],[.91,'step'],[1.5,'step'],[2.1,'step'],[2.7,'step'],[3.3,'step'],[3.9,'step'],[4.5,'step'],[5.1,'step'],[5.7,'step'],[6.3,'step'],[19,'step'],[19.6,'step'],[20.2,'step'],[20.8,'step'],[21.4,'step'],[22,'step'],[22.6,'step'],[30.65,'cloth'],[31.86,'cloth']]
+ },
+ {
+  title:'Su primer contacto con la magia',duration:45,
+  lines:[
+   [1,4.23,'¿Y ahora qué? ¿Una fruta flotando?','Pensamiento'],
+   [6.77,9.69,'No tiene nada debajo… ¿cómo se sostiene?','Pensamiento'],
+   [10.53,15.03,'Si vas a soltarla, cierras el puño. Que ayer perdí seis.','Milo'],
+   [15.81,17.02,'¿Perdió seis?','Viajero'],
+   [17.86,20.44,'¿Por qué tendría que amarrar una…?','Pensamiento'],
+   [21.43,22.08,'Ah.','Pensamiento'],
+   [24.99,27.1,'Espera. ¿Eso fue magia?','Pensamiento'],
+   [27.82,30.13,'¿Y si yo también puedo hacerlo?','Pensamiento'],
+   [31.42,33.92,'A ver… hizo así con los dedos.','Pensamiento'],
+   [35.12,36.37,'Lo hice…','Viajero'],
+   [36.95,38.04,'¡Lo hice!','Viajero'],
+   [39.48,42.04,'¿La vas a comprar o seguimos jugando?','Milo'],
+   [43.11,44.51,'Bueno… casi.','Pensamiento']
+  ],
+  shots:[
+   [0,'Baja la mirada. Un fruto azul oscila a la altura de sus ojos.'],
+   [4.14,'Plano detalle lateral. La mano pasa por debajo de la esfera, después busca un hilo por encima.'],
+   [10.15,'Milo lo interrumpe. La mano se retira y el viajero mira los amarres.'],
+   [17.55,'Inserto de la cuerda. La fruta asciende hasta tensarla.'],
+   [22.19,'La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos.'],
+   [27.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
+   [33.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
+   [38.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
+   [42.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
+  ],
+  fx:[[5.16,'cloth'],[20.93,'cloth'],[22.86,'magic'],[23.51,'magic'],[24.19,'magic'],[34.08,'magic'],[38.62,'magic']]
+ },
+ {
+  title:'Una ciudad conocida',duration:44,
+  lines:[
+   [10.67,14.23,'Definitivamente esto ya no parece un evento medieval.','Pensamiento'],
+   [15.65,16.83,'Un momento…','Pensamiento'],
+   [18.06,21.85,'Esas dos torres… y esa más pequeña en medio…','Pensamiento'],
+   [23.05,26.1,'¿Por qué siento que ya he visto esto antes?','Pensamiento'],
+   [27.29,31.19,'Teo, una pregunta medio rara. ¿Cómo se llama esta ciudad?','Viajero'],
+   [31.61,32.58,'Valdoria.','Teo'],
+   [33.2,34.17,'¿Valdoria…?','Viajero'],
+   [34.86,36.88,'No. Debe ser una coincidencia.','Pensamiento'],
+   [37.42,39.1,'¿La de los siete campanarios?','Viajero'],
+   [39.42,42.39,'Seis y medio. El alcalde todavía nos debe medio.','Milo'],
+   [42.91,43.88,'No puede ser…','Pensamiento']
+  ],
+  shots:[
+   [0,'El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar.'],
+   [5.64,'Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.'],
+   [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres.'],
+   [15.28,'Entrecierra los ojos y da un paso lateral para reconocer la silueta.'],
+   [18,'Contraplano con las dos torres mayores y la menor entre ellas.'],
+   [22.26,'Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.'],
+   [32.68,'La sonrisa se borra. El viajero intenta confirmar el número de campanarios.'],
+   [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre menor.'],
+   [42.54,'La mirada del viajero vuelve al conjunto de campanarios.']
+  ],
+  fx:[[1.51,'portal'],[4.93,'portal'],[5.37,'cloth'],[6.24,'portal'],[10.01,'portal'],[16.84,'step'],[17.43,'step'],[22.63,'step']]
+ },
+ {
+  title:'El manga',duration:49,
+  lines:[
+   [1.14,5.53,'Si esto es lo que creo que es, entonces en ese tejado debería haber…','Pensamiento'],
+   [6.68,7.7,'Otra vez no.','Teo'],
+   [8.46,12.15,'En la primera página… había un tipo colgando de ahí.','Viajero'],
+   [14.98,29.93,'Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo.','Narrador'],
+   [30.77,32.14,'Sigue ahí…','Viajero'],
+   [33.48,37.16,'Valdoria… los campanarios… las frutas flotantes…','Pensamiento'],
+   [38.98,41.23,'¡Estoy dentro de mi manga!','Pensamiento'],
+   [43.04,46.58,'¡Esto es increíble! ¡Conozco este lugar!','Pensamiento']
+  ],
+  shots:[
+   [0,'Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada.'],
+   [5.72,'Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto.'],
+   [11.9,'Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro.'],
+   [15.08,'Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero.'],
+   [21.12,'Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa.'],
+   [30.15,'Regreso al color y al gesto atónito del viajero.'],
+   [32.55,'Barrido por los campanarios, el mercado y las frutas que reconoce.'],
+   [37.38,'Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena.'],
+   [42.05,'El viajero abre los brazos y gira emocionado, Teo comparte su alegría.']
+  ],
+  fx:[[5.58,'step'],[6.37,'cloth'],[14.35,'paper'],[30.15,'paper'],[42.43,'step']]
+ },
+ {
+  title:'El hambre y la primera decisión importante',duration:56,
+  lines:[
+   [.35,7.66,'Si estoy en Valdoria, entonces sé dónde está enterrada la espada del primer rey. Y debajo del puente hay un cofre con…','Pensamiento'],
+   [9.18,10.65,'¿Eso fuiste tú?','Teo'],
+   [11.26,13.84,'Estoy tratando de que no vuelva a pasar.','Viajero'],
+   [16.72,19.64,'Primero debería conseguir algo de comer.','Pensamiento'],
+   [21.39,23.95,'Claro… sin dinero. Qué conveniente.','Pensamiento'],
+   [25,29.62,'Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla.','Pensamiento'],
+   [30.67,37.09,'No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa.','Pensamiento'],
+   [38.27,41.19,'No pienso cambiar mi única pista por un desayuno.','Pensamiento'],
+   [43.01,46.89,'Aunque… parece que a alguien le vendría bien un poco de ayuda.','Pensamiento'],
+   [48.33,52.68,'Señor, ¿le ayudo a descargar a cambio de algo para comer?','Viajero'],
+   [54.19,55.68,'¿Sabes hacer un nudo?','Milo']
+  ],
+  shots:[
+   [0,'Recorre la ciudad con la mirada y cuenta tesoros con los dedos.'],
+   [7.67,'El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre.'],
+   [14,'Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno.'],
+   [19.75,'Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior.'],
+   [25.05,'El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto.'],
+   [30.28,'Se detiene. La mirada pasa de la comida a su capa.'],
+   [37.23,'Cierra y presiona la tela antes de apartar la mano.'],
+   [41.34,'El vendedor se esfuerza con una caja mientras atiende a otros dos clientes.'],
+   [46.93,'Acercamiento al puesto. El viajero ofrece las manos para ayudar.'],
+   [52.7,'Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos.']
+  ],
+  fx:[[7.75,'stomach'],[20.1,'cloth'],[24.43,'cloth'],[37.58,'cloth'],[41.97,'wood'],[44.52,'wood'],[47.25,'step'],[47.82,'step']]
+ }
+]
+
+return {plazaCues};})();
+modules["friendshipCues"]=(()=>{
+// Escenas de la tercera parte. Tiempo local en segundos, incluido el silencio de reacción.
+const friendshipCues=[
+ {
+  title:'Trabajando por comida',duration:62,
+  lines:[
+   [.55,7.25,'Sujeta aquí mientras cambio la cuerda. Si no se escapa ninguna, te doy un pan con queso.','Milo'],
+   [8.35,11.43,'¿Un pan con queso por sostener una cuerda?','Pensamiento'],
+   [12.08,13.27,'Trato hecho.','Viajero'],
+   [16,18.64,'¡¿Pero cuánto pesan estas cosas?!','Viajero'],
+   [19.62,22.04,'¡Tengo que apoyar el pie en algo!','Pensamiento'],
+   [24.24,27.83,'Mucho mejor… Ahora entiendo por qué las amarran.','Pensamiento'],
+   [29.64,32.11,'No, no, no… ¡mi desayuno!','Pensamiento'],
+   [34,35.62,'¡Teo, la azul!','Viajero'],
+   [36.03,37.68,'¡¿Cuál de todas?!','Teo'],
+   [38,39.45,'¡LA QUE SE VA!','Viajero'],
+   [41.72,46.77,'Espera… si inclino el toldo, puedo hacer que vaya hacia él.','Pensamiento'],
+   [47.61,49.72,'¡Teo, súbete a ese cajón!','Viajero'],
+   [54.66,55.75,'¡La tengo!','Teo'],
+   [56.1,57,'¡Eso!','Viajero'],
+   [58,61.51,'Bueno… supongo que ninguna se escapó.','Milo']
+  ],
+  shots:[
+   [0,'Milo señala el cabo. El viajero alterna la mirada entre el vendedor y la cuerda.'],
+   [7.7,'Plano corto de la sonrisa. Antes de aceptar, examina el racimo azul.'],
+   [13.35,'Las manos toman la cuerda. El racimo tira hacia arriba y le levanta los brazos.'],
+   [18.75,'Al resbalar, busca un apoyo. Paneo hacia las botas y el travesaño de la mesa.'],
+   [24,'Ya afianzado, relaja los hombros. La mirada salta hasta el nudo.'],
+   [28,'Se suelta una fruta. Intenta alcanzarla y regresa a la cuerda al notar el tirón.'],
+   [33.5,'Plano de los dos. Teo busca la fruta y salta demasiado pronto.'],
+   [40.8,'Desde sus ojos, la azul se atasca bajo la lona. Mira el cordel y el cajón.'],
+   [47.1,'Teo sube mientras el viajero engancha el cordel con el codo.'],
+   [51.6,'Seguimiento de la fruta por la pendiente del toldo hasta las manos de Teo.'],
+   [55.9,'Celebran la captura. Milo aprieta el nuevo nudo y recupera el racimo.']
+  ],
+  fx:[[13.76,'rope'],[15.41,'rope'],[18.78,'slip'],[23.54,'knock'],[28.48,'rope'],[32.83,'rope'],[39.72,'jump'],[40.53,'knock'],[50.46,'knock'],[51.29,'rope'],[54.32,'catch'],[58.22,'rope']]
+ },
+ {
+  title:'Compartiendo el desayuno',duration:36,
+  lines:[
+   [2.58,4.08,'¡Muchas gracias!','Viajero'],
+   [6.77,11.26,'Espera… si él no hubiera atrapado esa fruta, ni siquiera tendría esto.','Pensamiento'],
+   [12.24,14.47,'Y encima me salvó la vida.','Pensamiento'],
+   [15.08,16.78,'¡Oye, Teo! ¡Espera!','Viajero'],
+   [21.8,23.54,'Pero era tu pago.','Teo'],
+   [24.05,26.31,'Y tú hiciste la mitad del trabajo.','Viajero'],
+   [26.97,28.92,'La parte difícil, además.','Teo']
+  ],
+  shots:[
+   [0,'Detalle de Milo entregando el pan con queso. Las manos coinciden sobre el mostrador.'],
+   [4.38,'El viajero acerca el pan a la boca. Teo recoge sus cosas y se marcha.'],
+   [6.62,'Plano sobre el hombro. La mirada va del amigo al desayuno y vuelve a Teo.'],
+   [14.84,'Lo llama. Teo vuelve sobre sus pasos.'],
+   [17,'Detalle de las manos al partir el pan y sopesar las dos mitades. Le ofrece la que tiene más queso.'],
+   [21.44,'Plano medio compartido. Teo acepta su parte y los dos se ríen.'],
+   [30.43,'Cámara lateral. Caminan a los cajones junto al puesto y se sientan.']
+  ],
+  fx:[[2.05,'bread'],[5.33,'cloth'],[18.38,'bread'],[29.55,'laugh'],[30.85,'steps'],[34.98,'knock']]
+ },
+ {
+  title:'El primer momento de nostalgia',duration:26,
+  lines:[
+   [.66,4.96,'Un desayuno en otro mundo… esto sí que merece una foto.','Pensamiento'],
+   [7.55,9.04,'Ah… cierto.','Pensamiento'],
+   [10.68,13.42,'Esto se lo habría mandado a mamá.','Pensamiento'],
+   [14.94,18.01,'¿Ya se habrá dado cuenta de que no estoy?','Pensamiento'],
+   [21.01,21.97,'¿Agua?','Teo'],
+   [23.82,24.95,'Gracias.','Viajero']
+  ],
+  shots:[
+   [0,'Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria.'],
+   [5,'Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío.'],
+   [9.6,'Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá.'],
+   [14.45,'Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza.'],
+   [20.35,'Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente.']
+  ],
+  fx:[[5.88,'cloth'],[22.52,'splash']]
+ },
+ {
+  title:'La Orden del Sol',duration:42,
+  lines:[
+   [.5,1.94,'Ese símbolo…','Pensamiento'],
+   [3,6.8,'¡Yo conozco esa espada! ¿Eres de la Orden del Sol?','Viajero'],
+   [7.45,9.83,'Escudero. Tercer año.','Teo'],
+   [10.58,14.59,'¡La misma orden a la que pertenece el protagonista del manga!','Pensamiento'],
+   [15.07,17.2,'¿Y has conocido a Aldren?','Viajero'],
+   [17.83,22.13,'Lo vi una vez. Me pidió que me hiciera a un lado.','Teo'],
+   [22.75,23.84,'¿Te habló?','Viajero'],
+   [24.35,27.8,'Dos veces. A la primera no lo escuché.','Teo'],
+   [29.84,35.46,'Mi parte favorita es cuando se mete solo en el puente para que crucen las familias.','Viajero'],
+   [36.04,38.31,'La mía también. Por eso entré.','Teo'],
+   [38.98,41.85,'Creo que este tipo y yo nos vamos a llevar bastante bien.','Pensamiento']
+  ],
+  shots:[
+   [0,'Detalle del sol y la espada sobre la cantimplora. La acerca para reconocer el emblema.'],
+   [2.7,'Abre los ojos y se vuelve hacia Teo.'],
+   [7.1,'Teo señala su pecho al decir que es escudero.'],
+   [10.28,'Reacción admirada. Pregunta por Aldren mientras deja bajar la cantimplora.'],
+   [17.62,'Plano de Teo contando el encuentro con absoluta seriedad.'],
+   [22.49,'Réplica incrédula y remate. La risa compartida rompe la solemnidad.'],
+   [29.61,'El viajero dibuja con la mano el paso de las familias por el puente.'],
+   [35.65,'Plano de ambos. Asienten al compartir el mismo recuerdo y la misma admiración.']
+  ],
+  fx:[[2.27,'bell'],[28.07,'laugh']]
+ },
+ {
+  title:'Los demonios',duration:41,
+  lines:[
+   [3.16,4.98,'¿Qué estará mirando?','Pensamiento'],
+   [6.52,8.86,'Ah… claro. Los demonios.','Pensamiento'],
+   [9.43,19.67,'En la historia que tanto disfrutabas, los demonios eran los enemigos de la humanidad. Al menos, eso era lo que siempre te habían contado sus protagonistas.','Narrador'],
+   [20.36,22.98,'Teo… ¿hay demonios por acá?','Viajero'],
+   [23.52,28.05,'Eso dicen. Nos tienen entrenando para cazarlos desde el primer día.','Teo'],
+   [28.66,33.45,'Con lo peligrosos que eran en el manga, espero no encontrarme con ninguno.','Pensamiento'],
+   [34.12,37.31,'Si alguna vez ves uno, tú corre hacia mí. ¿Ya?','Teo'],
+   [37.93,38.55,'Ya.','Viajero'],
+   [38.9,40.98,'Definitivamente tuve suerte de encontrarme con él.','Pensamiento']
+  ],
+  shots:[
+   [0,'El pregonero fija un aviso. La niña deja de jugar y baja las orejas.'],
+   [2.94,'El viajero advierte la reacción de la pequeña. Sigue su mirada.'],
+   [5.12,'Reencuadre desde la niña hasta la silueta con cuernos del aviso de la guardia.'],
+   [9.43,'Acercamiento al aviso mientras el narrador recuerda la versión del manga.'],
+   [14.32,'Vuelta al rostro preocupado del viajero, siempre encapuchado.'],
+   [20.03,'Pregunta a Teo. El escudero le responde con naturalidad.'],
+   [28.47,'El viajero mira otra vez el cartel. Teo nota su inquietud.'],
+   [33.62,'Una mano en el hombro. La promesa le devuelve la sonrisa.']
+  ],
+  fx:[[.87,'paper'],[1.68,'knock']]
+ },
+ {
+  title:'Una pista para regresar a casa',duration:78,
+  lines:[
+   [.34,3.93,'Oye, al final no me dijiste cómo te llamas.','Teo'],
+   [4.48,6.66,'Ah, cierto. Me llamo…','Viajero'],
+   [7.67,8.76,'¿Otra vez?','Pensamiento'],
+   [10.39,11.94,'¿Dónde estoy?','Cristal'],
+   [12.68,14.93,'Ya te dije. En Valdoria.','Teo'],
+   [15.5,17.36,'Esta vez no fui yo.','Viajero'],
+   [18.36,23.07,'Espera… Teo es de aquí. Tal vez él sepa cómo funciona esta cosa.','Pensamiento'],
+   [24.16,29.27,'Encontré esto cuando desperté. Parece que puede repetir cosas que escucha.','Viajero'],
+   [30.46,34.82,'¿Sabes si hay alguna manera de escuchar lo que grabó antes?','Viajero'],
+   [35.33,40.29,'Yo no… pero conozco a una elfa que hace hablar hasta a las sillas.','Teo'],
+   [40.83,42.11,'¿A las sillas?','Viajero'],
+   [42.65,44.9,'Es complicado de explicar.','Teo'],
+   [46.12,49.15,'Suele estar por la plazuela de los Juglares.','Teo'],
+   [49.79,54.82,'Si puede ayudarme a escuchar lo que pasó antes de despertar, vale la pena intentarlo.','Pensamiento'],
+   [55.86,57.03,'¿Me llevas?','Viajero'],
+   [57.5,58.65,'Claro. Vamos.','Teo'],
+   [64.49,67.68,'¡Se busca actor! ¡Dos cobres por diez minutos!','Lira'],
+   [68.05,70.32,'¿Y qué le pasó al de ayer?','Otra voz'],
+   [70.77,73.09,'¡Hoy buscamos uno que sepa caer!','Lira'],
+   [73.56,74.38,'Ahí está.','Teo'],
+   [74.86,77.87,'Por alguna razón, eso último no me dio mucha confianza.','Pensamiento']
+  ],
+  shots:[
+   [0,'Teo insiste en saber su nombre. El viajero intenta presentarse.'],
+   [6.63,'Vibración del bolsillo, dos pulsos bajo la tela. Se oye la primera pregunta del viajero.'],
+   [12.14,'Cruce de miradas. Teo confunde la repetición con una pregunta.'],
+   [17.89,'Mira la tela, piensa en el conocimiento local de Teo y busca la piedra.'],
+   [23.32,'Detalle del cristal apenas asomado del bolsillo derecho. Teo se inclina.'],
+   [29.86,'Pregunta por grabaciones anteriores. El escudero recuerda a una elfa.'],
+   [40.53,'Réplica perpleja. Teo señala la calle de los Juglares.'],
+   [49.49,'Sopesa la pista, esconde de nuevo la piedra y decide ir.'],
+   [55.72,'Los dos se ponen de acuerdo, se levantan y echan a andar.'],
+   [63,'Tres golpes de madera. Por continuidad de movimiento, corte al acceso de la plazuela.'],
+   [67.85,'Viaje de cámara por delante de los amigos. Teo reconoce a Lira.'],
+   [74.55,'La última duda del viajero acompaña sus pasos. El plano continúa abierto.']
+  ],
+  fx:[[6.65,'cloth'],[9.12,'pulse'],[9.76,'pulse'],[10.37,'echo'],[23.48,'cloth'],[55.25,'cloth'],[60.23,'steps'],[63.03,'knock'],[63.41,'knock'],[63.79,'knock'],[71.88,'steps']]
+ }
+]
+
+return {friendshipCues};})();
+modules["cues"]=(()=>{
+// Cada bloque usa tiempos locales. Centralizar las sumas evita que al alargar una
+// escena se desplacen entre sí las voces, las cámaras y los sonidos de las demás.
+const {introCues} = modules["introCues"];
+const {plazaCues} = modules["plazaCues"];
+const {friendshipCues} = modules["friendshipCues"];
+
+const score=[...introCues,...plazaCues,...friendshipCues]
+const scenes=[]
+const marks=[]
+const voices=[]
+const effects=[]
+const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo']
+const partStart=[]
+const precise=t=>Math.round(t*10000)/10000
+let offset=0
+for(const [index,scene] of score.entries()){
+ scene.start=offset
+ scene.part=index<5?0:index<10?1:2
+ partStart[scene.part]??=offset
+ scenes.push([offset,scene.title])
+ const clock=t=>precise(offset+t)
+ for(const [a,b,text,who] of scene.lines)voices.push([clock(a),clock(b),text,who])
+ for(const [at] of scene.shots)marks.push(clock(at))
+ for(const [at,name] of scene.fx||[])effects.push([clock(at),name])
+ offset=clock(scene.duration)
+}
+const duration=offset
+function cueAt(t){
+ return voices.find(([a,b])=>a<=t&&t<b)
+}
+function sceneAt(t){
+ return score[scenes.findLastIndex(([start])=>start<=t)]
+}
+
+return {score,scenes,marks,voices,effects,parts,partStart,duration,cueAt,sceneAt};})();
 modules["director"]=(()=>{
-const {voices,scenes} = modules["cues"];
+const {voices,scenes,duration:filmDuration} = modules["cues"];
 const T = FNLib;
-const {Actor} = modules["actor"];
 const {PI,sin,cos}=Math
-const V=(...p)=>new T.Vector3(...p), mix=T.MathUtils.lerp,rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
+const V=(...p)=>new T.Vector3(...p),rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
 const ease=(a,b,t)=>T.MathUtils.smoothstep(t,a,b)
-const duration=350
+const duration=filmDuration
 function timecode(t){
  const cs=Math.round(100*t),pad=n=>String(n).padStart(2,'0')
  return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100)
@@ -6255,41 +6717,15 @@ const lines=voices
 // Cada muestra depende sólo del tiempo de montaje, incluso después de saltar de plano.
 function shot(t){
  const chapter=chapters.findLastIndex(c=>c[0]<=t)
- const s={pose:'lie',hood:true,emotion:'tired'}
- const frame={s,chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null}
- function cam(pos,to,fov){frame.eye=V(...pos);frame.aim=V(...to);frame.fov=fov}
- if(t<4.6){
-  const k=t/4.6,z=13.65-9.1*k-2.08*ease(3.1,4.6,t),pass=ease(0,2.55,t)
-  cam([.24-1.25*pass+1.09*ease(2.6,4.6,t),1.53+.23*pass-.71*ease(2.85,4.6,t),z],
-      [-.95*(1-ease(1.35,3.4,t)),1.61-1.23*ease(1.45,4.5,t),Math.max(-.15,z-5.4)],55-10*ease(2.4,4.6,t))
- }else if(t<8.7){
-  const u=t-4.6,k=ease(0,4.1,u),a=-.03-PI*k,r=2.48-.45*sin(PI*k)
-  s.pose='wake';s.emotion=u<1.4?'tired':'confused';frame.local=Math.max(0,u-1.72)*1.7
-  cam([sin(a)*r,1.05+1.14*sin(PI*k)+.32*k,cos(a)*r],[0,.35+.65*ease(.52,3.8,u),-.19+.29*ease(.44,2,u)],45+8*k)
- }else if(t<11.7){
-  const u=t-8.7,look=-.59*ease(.04,.51,u)+1.13*ease(.92,1.62,u)-.54*ease(2.15,2.72,u)
-  Object.assign(s,{pose:'idle',emotion:u<1.5?'worried':'confused',gazeX:look,headYaw:look,headPitch:.35*ease(2.25,3,u)})
-  cam([.32-.62*u/3,1.49,1.63-.19*u/3],[0,1.39-.12*ease(2.3,3,u),0],40)
- }else if(t<14.1){
-  s.pose='hands';s.first=true;frame.local=t-11.7
-  frame.fov=70
- }else if(t<17.1){
-  const u=t-14.1,k=ease(1.36,2.9,u),low=ease(0,1,u)
-  Object.assign(s,{pose:'pickup',emotion:'surprised',gazeY:-.8,headPitch:.16})
-  frame.local=u
-  cam([-1.04+.46*k,.64-.41*low+.91*k,2-.85*low+1.23*k],[-.17,.92-.66*low+.68*k,.3-.22*k],48)
- }else{
-  const u=Math.min(t,30)-17.1,turn=ease(0,1.32,u),time=Math.max(0,u-1.15)*1.18
-  const final=ease(25.3,30,t)
-  frame.local=time;frame.yaw=PI*turn
-  s.pose=time>0?'walk':'idle';s.emotion='determined';s.holding=true
-  s.move=ease(0,.27,time);s.turn=sin(PI*turn);s.headYaw=.43*sin(PI*turn);s.headPitch=-.24*final
-  const z=frame.p.z=-time*Actor.speed.walk
-  const d=ease(0,3,u)
-  cam([-.58-.42*sin(u*.68)*d+.71*final,1.14+.09*d+.32*final,z+2.14+1.35*d+.54*final],[.03,.98+.31*d+1.77*final,z-.95*d-.94*final],45+6*d+8*final)
- }
- frame.held=t>=15.28&&t<49.5
- return frame
+ return {s:{pose:'idle',hood:true},chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null,held:false}
+}
+// La misma curva entre fachadas del plano original, dilatada de 4,6 a 8 s.
+// El avance sigue durante la interferencia anterior al corte cenital.
+function alleyTravel(t,cam){
+ const u=t*4.6/8,k=u/4.6,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
+ cam(.24-1.25*pass+1.09*ease(2.6,4.6,u),1.53+.23*pass-.71*ease(2.85,4.6,u),z,
+   V(-.95*(1-ease(1.35,3.4,u)),1.61-1.23*ease(1.45,4.5,u),Math.max(-.15,z-5.4)),
+   55-10*ease(2.4,4.6,u))
 }
 function view(camera,p,to,fov){
  camera.position.copy(p);camera.lookAt(to);camera.fov=fov;camera.updateProjectionMatrix()
@@ -6305,7 +6741,7 @@ function pov(camera,actor,yaw,pitch,fov){
 }
 function movieCamera(camera,actor,f,t){
  if(f.s.first)pov(camera,actor,.10*sin(f.local*3.2),.46+.34*ease(0,.96,f.local),f.fov)
- else view(camera,f.eye,f.aim,f.fov)
+ else if(f.eye&&f.aim)view(camera,f.eye,f.aim,f.fov)
 }
 function cameraControl(camera,actor,world,s,t,state){
  const p=actor.root.position,h=actor.root.scale.x,yaw=actor.root.rotation.y
@@ -6378,8 +6814,97 @@ class CameraTrack{
  }
 }
 
-return {duration,timecode,chapters,lines,shot,pov,movieCamera,cameraControl,CameraTrack};})();
+return {duration,timecode,chapters,lines,shot,alleyTravel,pov,movieCamera,cameraControl,CameraTrack};})();
+modules["speech"]=(()=>{
+const {voices} = modules["cues"];
+
+// Índice preferido, tono, cadencia y proyección. El eco conserva la toma vocal del viajero.
+const cast={
+ Viajero:[0,1.04,1,.98], Pensamiento:[0,1.04,.92,.76], Cristal:[0,1.04,1,.91],
+ Narrador:[1,.86,.93,1], Teo:[2,1.17,1.03,.96], Milo:[3,.77,.96,1],
+ Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.28,1.07,.75],
+ 'Otra voz':[6,.94,1.02,.67]
+}
+class Narration {
+ constructor(button,warning,refresh){
+  this.synth=window.speechSynthesis
+  this.enabled=true
+  this.button=button;this.warning=warning;this.refresh=refresh
+  this.voices=[];this.failed=false;this.active=null;this.last=null
+  this.load=()=>{
+   this.voices=(this.synth?.getVoices()||[]).filter(v=>v.localService&&/^es(?:[-_]|$)/i.test(v.lang))
+   if(this.started)this.status()
+   refresh()
+  }
+  this.synth?.addEventListener?.('voiceschanged',this.load)
+  this.load()
+ }
+ get available(){return !!(this.voices.length&&window.SpeechSynthesisUtterance&&!this.failed)}
+ get fallback(){return this.enabled&&!this.available}
+ status(){
+  this.button.setAttribute('aria-pressed',this.enabled)
+  this.warning.hidden=!this.fallback
+  this.warning.textContent=this.failed?'No se pudo reproducir la voz. Subtítulos activos.':'Sin voz local en español. Subtítulos activos.'
+ }
+ start(){
+  this.started=true;this.load()
+  if(this.active&&this.paused){this.synth.resume();this.paused=false}
+ }
+ toggle(){
+  this.cancel()
+  this.enabled=!this.enabled
+  this.failed=false
+  this.load();this.status()
+ }
+ pause(){
+  if(this.active&&!this.paused){this.synth.pause();this.paused=true}
+ }
+ cancel(){
+  const cancel=this.active
+  this.active=this.last=null
+  clearTimeout(this.timeout)
+  if(cancel)this.synth.cancel()
+  if(this.paused)this.synth.resume()
+  this.paused=false
+ }
+ // No se interrumpe una locución porque el reloj haya alcanzado el corte.
+ // Las cancelaciones se reservan para saltos explícitos, cambio de modo y salida.
+ advance(t,target){
+  if(!this.enabled||!this.available)return target
+  if(this.active)return Math.min(target,this.active[1]-.0001)
+  const next=voices.find(q=>q!==this.last&&q[1]>t&&q[0]<=target)
+  return next?Math.min(target,Math.max(t,next[0])):target
+ }
+ play(q,rate){
+  if(!this.enabled||!this.available||!q||this.last===q||this.active)return
+  this.last=this.active=q
+  const [a,b,text,person]=q
+  const [index,pitch,pace,level]=cast[person]
+  const u=this.utterance=new SpeechSynthesisUtterance(text)
+  u.voice=this.voices[index%this.voices.length];u.lang=u.voice.lang
+  u.pitch=pitch;u.rate=pace*Math.max(.72,Math.min(1.18,rate));u.volume=level
+  const finish=failed=>{
+   if(this.utterance!==u||this.active!==q)return
+   clearTimeout(this.timeout);this.active=null
+   if(failed){this.failed=true;this.status()}
+   this.refresh()
+  }
+  u.onend=()=>finish(false)
+  u.onerror=()=>finish(true)
+  // Algunos motores fallan sin emitir onerror. No congelar el montaje en ese caso.
+  const check=()=>{
+   if(!this.active||this.utterance!==u)return
+   if(this.paused||this.synth.speaking)this.timeout=setTimeout(check,2000)
+   else finish(true)
+  }
+  this.timeout=setTimeout(check,Math.max(8000,3000*(b-a)))
+  try{this.synth.speak(u)}catch{finish(true)}
+ }
+}
+
+return {Narration};})();
 modules["sound"]=(()=>{
+const {effects,score} = modules["cues"];
 // Partitura original para el montaje. Cada entrada se sincroniza con el cabezal.
 class Sound {
  constructor(){
@@ -6391,69 +6916,120 @@ class Sound {
   for(const [t,n] of [[1,74],[1.8,69],[3,67],[6,62],[8.9,70],[9.8,69],[11,65],[12.8,62],[15.31,79],[15.43,86],[16.3,81],[18,74],[19,72],[22,69],[24,76],[26.3,74],[27,79],[27.7,81],[28.47,86]]){
    add(t,n,2.48,.045,'sine',.024);add(t,n+12,1.22,.012,'sine',.012)
   }
-  for(let t=18.25;t<29.5;t+=1/(2*1.18*1.04))add(t,32,.12,.037,'triangle',.017)
-  for(let i=0;i<7;i++)for(const d of [0,12,19,28])add(23+i*.96,55+d,2.3,.025/(1+d*.06),'sine',.018)
- }
- // Efectos no musicales. Todo se evalúa sobre el mismo reloj de montaje.
- bank(){
-  this.fx=[]
-  const noise=(at,d,hz,gain,kind='bandpass')=>this.fx.push([at,d,hz,gain,kind])
-  noise(.14,.66,2900,.075)
-  for(let j=0;j<7;j++)noise(5.60+.103*j,.04+(j%3)*.031,600+j%3*1350,.16)
-  noise(6.47,.09,1930,.096)
-  for(const at of [7.25,7.74,8.35,14.35,15.35,17.51,30.57,31.24,38.18,41.55,48.31,50.52,87.15,141.67,145.8,172,190,198,213.38,214.14,216.3,222.33,225.6,226,231.6,242.94,249.36,252.17,258.9,291.68,301.39,309.25,319,332.4])noise(at,.17,501,.087)
-  for(const [a,b] of [[58,64],[73,76],[78,82],[114,116],[246,250],[332,350]])for(let j=a;j<b;j+=.48){noise(j,.129,212,.11);noise(j+.08,.087,581,.052)}
-  for(let t=23;t<39;t+=.39){const g=.28*Math.exp(-Math.abs(t-31)*.31);noise(t,.1,205,g);noise(t+.148,.085,329,g*.9);noise(t+.27,.19,720,g*.37)}
-  noise(31.78,.48,2430,.19);noise(32.1,.55,1020,.09)
-  for(let j=0;j<7;j++)noise(171.16+j*.134,.31,115+23*Math.cos(j),.42,'lowpass')
-  for(const v of [19.64,20.1,93.12,94.12,95.12,102.12,106.25,116.6,119.9,121.3,124,205,217.9,314.26,314.73,316,317])noise(v,.48,2130,.055)
-  for(let j=0;j<3;j++){noise(338.42+j*.57,.26,178,.43);noise(338.42+j*.57,.115,765,.124)}
+  // Los motivos del montaje aprobado acompañan de nuevo el hallazgo y la salida.
+  const jewel=score[2].start,street=score[3].start
+  for(const note of this.events){
+   const t=note[0]
+   if(t>=18)note[0]=street+11+(t-18)*1.7
+   else if(t>=15)note[0]=jewel+25+(t-15)
+   else if(t>=7)note[0]=score[1].start+(t-7)*2
+  }
+  for(let i=0;i<7;i++)for(const d of [0,12,19,28])add(street+22+i*.96,55+d,2.3,.025/(1+d*.06),'sine',.018)
+  this.fx=effects.slice()
+  const steps=(scene,a,b,dt)=>{for(let t=a;t<b;t+=dt)this.fx.push([score[scene-1].start+t,'step'])}
+  steps(4,14.89,26.45,.48);steps(12,31.31,34.83,.51);steps(16,60.73,78,.49)
+  for(let t=.3;t<7.1;t+=.46)this.fx.push([t,'wheels'])
+  for(const t of [1.23,2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
   this.fx.sort((a,b)=>a[0]-b[0])
- }
- ambience(t,rate){
-  const c=this.ctx,now=c.currentTime
-  if(!this.buffer){
-   this.bank()
-   this.buffer=c.createBuffer(1,c.sampleRate*3,c.sampleRate)
-   let ar=this.buffer.getChannelData(0),w=13
-   for(let i=0;i<ar.length;i++){w=w*16807%2147483647;ar[i]=2*w/2147483647-1}
-  }
-  const burst=(length,hz,amp,kind,loop=false)=>{
-   let q=c.createBufferSource(),g=c.createGain(),f=c.createBiquadFilter()
-   q.buffer=this.buffer;q.loop=loop;f.type=kind;f.frequency.value=hz;f.Q.value=loop?.43:1.9
-   q.connect(f);f.connect(g);g.connect(this.bus)
-   g.gain.value=.00001;g.gain.linearRampToValueAtTime(amp,now+(loop?.24:.014))
-   if(!loop)g.gain.exponentialRampToValueAtTime(.00001,now+length/rate)
-   q.start(now)
-   if(!loop)q.stop(now+.05+length/rate)
-   return {q,g,f}
-  }
-  if(!this.air)this.air=burst(0,380,.023,'lowpass',true)
-  this.air.f.frequency.setTargetAtTime((t<25?500:1110)+128*Math.sin(2.13*t),now,.1)
-  for(const [at,...args] of this.fx)if(at>this.prev&&at<=t)burst(...args)
+  this.loops=[]
  }
  unlock(){
   if(!this.ctx){
-   this.ctx=new AudioContext();this.bus=this.ctx.createGain();this.bus.connect(this.ctx.destination)
+   const AC=window.AudioContext||window.webkitAudioContext
+   if(!AC){this.on=false;return}
+   const c=this.ctx=new AC()
+   this.buffer=c.createBuffer(1,c.sampleRate*3,c.sampleRate)
+   const ar=this.buffer.getChannelData(0)
+   for(let i=0,w=13;i<ar.length;i++){w=w*16807%2147483647;ar[i]=2*w/2147483647-1}
+   this.resetBus()
   }
   this.ctx.resume()
  }
+ resetBus(){
+  const c=this.ctx
+  this.bus=c.createGain();this.bus.connect(c.destination)
+  this.bed=c.createGain();this.bed.connect(this.bus)
+ }
  stop(){
-  if(this.air){this.air.q.stop();this.air=null}
-  if(this.bus){this.bus.disconnect();this.bus=this.ctx.createGain();this.bus.connect(this.ctx.destination)}
+  for(const q of this.loops)q.source.stop()
+  this.loops=[]
+  if(this.bus){this.bus.disconnect();this.resetBus()}
   this.prev=-1
  }
- sample(t,rate){
+ air(){
+  const c=this.ctx
+  // Viento y bandas de resonancia vocal lejanas. Ninguna contiene palabras.
+  for(const [hz,type,q] of [[530,'lowpass',.5],[310,'bandpass',4],[685,'bandpass',6],[1310,'bandpass',8]]){
+   const source=c.createBufferSource(),gain=c.createGain(),filter=c.createBiquadFilter()
+   source.buffer=this.buffer;source.loop=true;filter.type=type;filter.frequency.value=hz;filter.Q.value=q
+   gain.gain.value=0;source.connect(filter).connect(gain).connect(this.bed)
+   source.start(0,this.loops.length*.37)
+   this.loops.push({source,gain,filter,hz})
+  }
+ }
+ sample(t,rate,talking,n,local){
   if(!this.on||!this.ctx)return
-  const ctx=this.ctx,now=ctx.currentTime
-  if(this.prev<0||t<this.prev||t-this.prev>1)this.prev=t-.035
-  this.ambience(t,rate)
-  for(const [at,n,d,a,type,rise] of this.events){
-   if(at>t||at<=this.prev)continue
-   const o=ctx.createOscillator(),g=ctx.createGain()
-   o.frequency.value=440*2**((n-69)/12);o.type=type;o.connect(g);g.connect(this.bus)
-   g.gain.setValueAtTime(0,now);g.gain.linearRampToValueAtTime(a,now+rise/rate)
-   g.gain.exponentialRampToValueAtTime(.00002,now+d/rate);o.start();o.stop(now+d/rate+.02)
+  const c=this.ctx,now=c.currentTime
+  if(!this.loops.length)this.air()
+  const busy=n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
+  const silent=n===5&&local>=3.82&&local<5.25
+  this.bus.gain.setTargetAtTime(silent?0:1,now,.016)
+  this.bed.gain.setTargetAtTime(talking?.26:t>=7.2&&t<8?.04:1,now,.055)
+  this.loops.forEach(({gain,filter,hz},i)=>{
+   const drift=Math.sin(t*(i+1)*2.37)
+   filter.frequency.setTargetAtTime(hz*(1+.14*drift),now,.14)
+   gain.gain.setTargetAtTime(i?busy*(.036+.018*drift)*(1+.4*Math.sin(t*9+i)):.052+.012*drift,now,.11)
+  })
+  if(this.prev<0||t<this.prev)this.prev=t-.05
+  const play=(source,output,delay,d,a,rise=.008,bus=this.bus)=>{
+   const g=c.createGain(),start=now+delay/rate
+   output.connect(g).connect(bus)
+   g.gain.setValueAtTime(.00001,start);g.gain.linearRampToValueAtTime(a,start+rise/rate)
+   g.gain.exponentialRampToValueAtTime(.00001,start+d/rate)
+   source.start(start);source.stop(start+d/rate+.01)
+  }
+  function tone(hz,d,a,end=hz,delay=0,type='sine',rise=.008,bus){
+   const o=c.createOscillator()
+   o.type=type;o.frequency.setValueAtTime(hz,now+delay/rate)
+   o.frequency.exponentialRampToValueAtTime(end,now+(d+delay)/rate)
+   play(o,o,delay,d,a,rise,bus)
+  }
+  const noise=(hz,d,a,delay=0,q=1.3)=>{
+   const b=c.createBufferSource(),f=c.createBiquadFilter()
+   b.buffer=this.buffer;f.type='bandpass';f.frequency.value=hz;f.Q.value=q;b.connect(f)
+   play(b,f,delay,d,a)
+  }
+  for(const [at,pitch,d,a,type,rise] of this.events)if(at>this.prev&&at<=t){
+   const hz=440*2**((pitch-69)/12)
+   tone(hz,d,a,hz,0,type,rise,this.bed)
+  }
+  for(const [at,kind] of this.fx){
+   if(at<=this.prev||at>t)continue
+   switch(kind){
+    case 'glitch':
+     for(let j=0;j<10;j++){noise(650+(j%3)*1250,.079,.27,j*.08);tone(140+43*(j%4),.079,.05,315,j*.08,'square')}
+     break
+    case 'drop':case 'drip':tone(927,.106,kind==='drop'?.13:.04,396);noise(2110,.13,.061);break
+    case 'wheels':noise(175,.48,.103);tone(107,.12,.02,87,.14);noise(810,.2,.024,.31);break
+    case 'hoof':tone(149,.19,.16,52);noise(544,.14,.32);noise(929,.12,.18,.11);break
+    case 'splash':noise(2048,.73,n===5?.29:.046);noise(867,.49,.11,.12);break
+    case 'slip':noise(717,.59,.14);tone(172,.29,.037,90);break
+    case 'step':case 'steps':noise(289,.165,.21);noise(791,.093,.055,.07);break
+    case 'knock':case 'wood':tone(184,.156,.22,132);noise(831,.124,.21);break
+    case 'rope':tone(300,.32,.037,526,0,'triangle');noise(770,.26,.072);break
+    case 'bread':case 'paper':noise(2203,.37,.1);noise(1414,.27,.064,.1);break
+    case 'pocket':case 'cloth':noise(1309,.37,.081);noise(722,.18,.05,.08);break
+    case 'jump':case 'blow':noise(810,.53,.095,0,.51);break
+    case 'stomach':for(let i=0;i<6;i++){tone(82+12*Math.sin(i),.34,.094,56,.146*i,'triangle');noise(207,.29,.15,.141*i)}break
+    case 'laugh':for(let i=0;i<3;i++)noise(491,.24,.055,i*.21,3);break
+    case 'tin':tone(1790,.44,.086);tone(2600,.17,.032);break
+    case 'pulse':tone(114,.32,.119,84);tone(433,.26,.023);break
+    case 'echo':tone(1154,.59,.034);tone(1722,.81,.017,1730,.114);break
+    case 'portal':tone(88,.97,.097,369);noise(822,.94,.089);break
+    case 'heat':noise(3236,.43,.117);tone(630,.44,.04,1180);break
+    case 'bell':case 'magic':case 'sparkle':case 'catch':
+     tone(880,.73,.045);tone(1320,.65,.023,1334,.086);break
+   }
   }
   this.prev=t
  }
@@ -6596,8 +7172,19 @@ function market(world){
  for(let j=-2;j<=2;j++)box(flap,j%2?0xffdcb0:0xaf3540,.4*j,0,-.28,.405,.024,.61)
  const stool=crate(p,-6.97,-13.87,.39)
  const cloth=group(p)
+ box(cloth,0xe6c299,0,0,0,.21,.085,.20)
+ for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
+ const mudHand=group(teo.right.hand)
+ for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
+ const delivery=group(p)
+ const load=crate(delivery,0,0,.40);load.scale.set(.75,1,.65);load.position.y=-.20
+ const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
+ for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
+
  const seat1=crate(p,-8.04,-13.55),seat2=crate(p,-9.02,-13.55)
  const bread=roll(p),half=roll(p)
+ // La mitad que ofrece a Teo lleva una segunda loncha de queso.
+ box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
  const flask=group(p)
  ball(flask,0x406887,0,0,0,.145,.17,.102);cyl(flask,cedar,0,.172,0,.05,.08)
  box(flask,0x8c5027,0,.098,0,.058,.41,.05)
@@ -6670,331 +7257,1123 @@ function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
+ return {cloth,delivery,mudHand,beam,spark,p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
 }
 
 return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,market};})();
+modules["intro"]=(()=>{
+const T = FNLib;
+const {alleyTravel} = modules["director"];
+const {V,put,at,group,ball,box,PI,sin,cos} = modules["market"];
+
+// Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
+function props(m){
+ const all=m.arrival=group(m.p),g=m.stream=group(all,-.31,0,.63)
+ box(g,0x302135,0,.016,0,.57,.018,.17)
+ box(g,0x3486a6,0,.026,0,.53,.006,.13)
+ for(let i=-2;i<=2;i++)box(g,0x66575e,.105*i,.033,0,.024,.021,.18)
+ m.ripples=Array.from({length:6},()=>ball(g,0x88d3e4,0,.031,0,.028,.003,.007))
+ const mud=new T.MeshStandardMaterial({color:0x55403c,roughness:.53})
+ ball(all,mud,-.42,.008,-.27,.29,.018,.32)
+ ball(all,0x566077,-.32,.009,.39,.42,.013,.24)
+ ball(all,0x596684,.13,.01,-6.75,.57,.019,.86)
+ for(let i=0;i<6;i++)ball(all,0x8a97a7,.36*sin(34*i),.028,-6.75+.39*sin(47*i),.066,.003,.015)
+ const broken=group(all,.94,0,-5.38)
+ for(let i=-1;i<=1;i++){
+  box(broken,0x87543a,.28,.105+.17*(i+1),0,.064,.14,.6)
+  box(broken,0xad744f,.036,.12+.07*(i+1),.3,.52,.147,.038).rotation.z=.36
+  box(broken,0x976342,.036,.105+.17*(i+1),-.3,.57,.14,.038)
+ }
+ box(broken,0xd2a062,-.19,.42,-.26,.058,.73,.068).rotation.z=.28
+ box(broken,0xb18259,-.28,.054,.33,.72,.06,.12).rotation.y=.72
+ const ears=m.beast=group(all)
+ for(const side of [-1,1]){
+  ball(ears,0x905132,side*.269,.244,.019,.117,.137,.089)
+  ball(ears,0xbd7543,side*.269,.244,.068,.08,.088,.053)
+ }
+ ball(ears,0xd89354,0,-.104,.32,.193,.118,.103)
+ ball(ears,0x381b27,0,-.075,.418,.063,.034,.032)
+ const crates=m.crates=group(all)
+ for(let j=0;j<3;j++){
+  const q=group(crates,0,.254*j,0);q.rotation.y=sin(j*3.64)*.28
+  box(q,0x9e603e,0,0,0,.57,.245,.42)
+  for(const i of [-1,1]){
+   box(q,0xe0a458,.25*i,0,0,.044,.255,.43)
+   box(q,0xd18a49,0,0,.215*i,.55,.041,.016).rotation.z=.34
+  }
+ }
+}
+
+function intro(ctx){
+ const {n,t,m,prop}=ctx
+ if(!m.arrival)props(m)
+ m.arrival.visible=true
+ m.sheet.position.y=3.26
+ m.crates.visible=m.beast.visible=false
+ m.ripples.forEach((g,j)=>{g.position.x=-.24+((t*.27+.217*j)%.48);g.position.z=.047*sin(t*3+j)})
+ prop.root.visible=false
+ if(n===1)establish(ctx)
+ if(n===2)discover(ctx)
+ if(n===3)recording(ctx)
+ if(n===4)departure(ctx)
+}
+
+function establish({t,A,m,f,actor,L,I,E,W,cam}){
+ const fall1=E(8.77,8.94),fall2=E(13.39,13.52)
+ const tense=W(8.8,9.54,.22)+W(13.38,13.92,.11)
+ const state={hood:true,pose:'lie',emotion:t<13.48?'tired':'surprised',
+  sleep:1-.78*E(9.02,9.58)+.72*E(10.55,12.05)-.94*E(13.42,13.73),
+  headYaw:-.19-.28*fall1+.19*E(9.08,10.14)+.63*fall2-.64*E(14.7,15.78),
+  headPitch:.17*tense,eyesOpen:t<13.4?.61:1.15,wind:1.6,scrunch:tense}
+ actor(A,'Viajero',0,0,0,state)
+ m.sheet.visible=true
+ m.sheet.rotation.x=.22*sin(t*2.4)
+ m.sheet.position.z=6+.16*sin(t*2.4)
+ m.leaves.forEach((g,j)=>{g.visible=t<6;put(g,.36+1.3*sin(t*.91+j*2),.082+.064*sin(t*4+j),2.2+j*2+t*1.26);g.rotation.y=3*t})
+ const face=at(A.head,0,0,.273),impact=at(A.head,t<11?-.08:.095,-.052,.345)
+ const v=t-(t<11?8.8:13.4)
+ m.drip0.visible=v>=-.62&&v<.31
+ m.drip0.position.copy(impact)
+ m.drip0.position.y+=v<0?.83*(1-((v+.62)/.62)**2):.014
+ m.drip0.scale.set(.025,.056-.043*E(t-v-.02,t-v+.05),.025)
+ if(v>0){m.drip0.position.x-=v*.29;m.drip0.position.z+=v*.15}
+ if(t<8){
+  alleyTravel(t,cam)
+ }else{
+  const u=E(8,12.54),j=E(13.4,13.67)-E(13.67,14.3),k=E(14.79,15.8)
+  cam(-.48+.67*u+.073*j-.43*k,1.92-.25*u+.126*j-.56*k,.18-.21*u-.56*k,face,48+4*j)
+ }
+}
+
+function discover({t,A,f,camera,actor,I,L,E,W,cam,shot,path}){
+ const slip=W(.84,2.45,.37),rise=E(8.64,10.12),getUp=E(47.78,49)
+ const look=.94*W(11.94,14.4,.69)-.96*W(14.37,16.44,.66)
+ const sky=W(15.78,20.38,.93),think=W(20.91,30.12,1.1),rub=W(33,35.5,.65)
+ const inspect=W(34.84,40.9,.77),down=W(38.56,44,.99),touch=W(42.54,45.93,.74)
+ const state={hood:true,pose:t<10.12||t>=47.78?'wake':'sit',
+   emotion:t<8.65?'confused':t<18?'surprised':t<29?'worried':t<36?'confused':t<44?'surprised':'happy',
+   sleep:0,headYaw:look+.38*W(4.9,8.73)+.086*cos(t*1.26)-.19*think,
+   headPitch:.14+.03*sin(1.67*t)-.78*sky+.14*think+.24*down+.13*inspect,
+   gazeY:.63*sky-.73*down,gazeX:look-.49*think,lean:.083*think-.076*sky,
+   blink:W(33.34,34.21,.16)||undefined}
+ if(t<10.12){
+  state.phase=.64+.34*E(.2,1.85)+.68*rise
+  state.rh=[-.33-.19*slip,.073,-.256+.124*slip,1-rise,1.82,.14]
+ }else if(t>=47.78)state.phase=1.66+1.28*getUp
+ if(think)state.rh=[-.384,.84,.16,think,.28,.31]
+ if(rub)state.rh=[-.192,.84,.388,rub,.33,.16]
+ if(inspect){
+  const curl=.055+.73*W(36.95,37.97,.42)+.49*W(38.26,39.17,.42)
+  state.rh=[-.213,.669+.066*sin(3*t),.39,inspect,.1+.21*cos(3*t),curl]
+  state.lh=[.199,.649+.046*sin(2*t),.43,inspect,.13-.14*cos(2*t),curl]
+ }
+ if(touch)state.lh=[.22,.422,.155,touch,1.05,.81]
+ actor(A,'Viajero',0,0,0,state)
+ function eyes(p,q,fov,roll=0){
+  A.head.visible=false;f.s.first=true;shot(p,q,fov)
+  camera.rotateZ(roll)
+ }
+ if(t<8.65){
+  const h=E(1.9,5.73)
+  eyes(V(-.304-.059*slip,.189+.34*h-.037*slip,-.695+.26*h),
+    V(-.414-2.53*h,.061+.47*h,-.244+1.06*E(5.15,8.45)),72,-.52+.39*h-.15*slip)
+ }else if(t<11.9){
+  cam(-1.39+.99*rise,.6+.28*rise,1.26+.42*rise,at(A.head,0,-.17,0),56)
+ }else if(t<20.5){
+  const pan=E(13.55,15.41),up=E(15.86,17.89)
+  const a=1.03-2.09*pan+1.37*up,b=.18-.16*pan+1.43*up
+  const p=at(A.eyes,0,.04,.119)
+  eyes(p,p.clone().add(V(sin(a)*cos(b),sin(b),cos(a)*cos(b))),70)
+ }else if(t<35){
+  const u=E(20.5,32.84)
+  cam(-.68+.99*u,.882+.23*u,1.99-.42*u,at(A.head,0,-.141,.054),44+5*(1-u))
+ }else if(t<40.4){
+  const p=at(A.eyes,0,.023,.084)
+  eyes(p,path(V(0,.628,.46),V(0,.091,.575),down),76)
+ }else{
+  cam(.56-.48*E(40.4,47.75),1.08+.39*getUp,1.95+.59*getUp,at(A.spine,0,.47,0),49)
+ }
+}
+
+// El reloj del alcance se detiene antes del contacto. El cristal permanece en
+// reposo esos 0,5 s, incluso al saltar a un instante intermedio de la duda.
+function recording({t,A,m,f,prop,actor,L,I,E,W,mood,cam,shot,path}){
+ const touch=25.29,inside=81.62,heat=W(25.32,27.81,.27),blow=W(27.36,29.49,.65)
+ const checking=W(9.66,16.9,.84),discard=W(30.86,36,.95)
+ const freeze=I(32.43,34.43),lookBack=W(34.47,36.53,.64)
+ const side=W(36.43,37.29,.22)-W(37.27,38.04,.24)
+ const test=W(44.58,53.58,.39),ear=test*E(44.54,46.03),pull=W(53.24,55.72,.24)
+ const checkHeat=W(66.51,70.42,.61),close=E(70.64,71.69)
+ const putAway=E(79.32,81.6),press=W(81.54,83.58,.47),reach=W(79.43,82.17,.71)
+ const state={hood:true,pose:'idle',emotion:mood(0,'surprised',5.67,'confused',12,'worried',19,'determined',24.41,'suspicious',
+   touch,'pain',26.67,'surprised',29,'confused',31,'angry',32.43,'scared',35.2,'worried',38,'confused',44.23,'suspicious',
+   50.85,'surprised',55.4,'happy',59.48,'confused',64.24,'worried',70,'neutral',72.34,'determined',84,'neutral'),
+   headYaw:-.22-.14*W(.4,3)+.38*checking+.95*lookBack+.98*side-.13*ear,
+   headPitch:.59-.38*E(23.19,24.79)-.29*heat-.19*lookBack-.25*ear+.15*discard-.24*W(57,67,2)+.17*putAway-.36*E(82.6,84.3),
+   gazeY:-.58+.45*W(34.6,37.89)+.76*W(58.17,66.03,.87),gazeX:-.38+.32*sin(2.4*t)+.36*side,
+   lean:.069*checking-.18*heat-.15*pull,wind:1.3}
+ if(t<1){state.pose='wake';state.phase=2.94+.98*t;state.sleep=0}
+ if(checking){
+  state.rh=[-.168,.757+.04*sin(t*5),.175,checking,2.57,.31]
+  state.lh=[.153,.745+.05*cos(t*3),.172,W(12.71,17.1,.77),2.42,.38]
+ }
+ if(I(23.22,27.24)){
+  state.pose='pickup'
+  state.phase=.84*L(23.22,24.54)+.34*L(25.04,touch)+1.82*L(touch,27.24)
+  state.curl=.45-.38*heat
+ }
+ if(I(27.24,84)){
+  const curiosity=W(38.11,44.53,.92)+W(55.43,68.82,1.21)
+  const hand=V(-.204,.978+.016*sin(t*2.54),.369)
+  hand.lerp(V(-.17,1.146,.422),blow).lerp(V(-.386,.723,.24),discard)
+    .lerp(V(-.223,1.087,.411),curiosity).lerp(V(-.459,1.319,.149),ear)
+    .lerp(V(-.57,.92,.192),pull).lerp(V(-.16,1.08,.411),checkHeat)
+    .lerp(V(-.151,.916,.251),close*.62).lerp(V(-.18,.774,.218),putAway)
+  hand.z-=.062*press
+  state.rh=[hand.x,hand.y,hand.z,1-E(83.17,84),1.32+.71*discard-.91*ear+.78*putAway,
+    .18+.52*ear+.76*close-.58*press]
+  state.lh=[-.045,.788,.261,reach,1.51,.41]
+  if(blow)state.mouth=.39*blow
+  if(freeze){state.phase=32.43;state.freeze=32.43;state.wind=0;state.gazeX=0;state.blink=0}
+ }
+ const yaw=1.29*lookBack
+ actor(A,'Viajero',0,0,yaw,state)
+ // Congelar también la respiración durante el primer eco. El pulso sigue
+ // viajando por la piedra, que nunca usa la boca del viajero.
+ if(freeze){f.s.clock=32.43;A.update(32.43,f.s)}
+ if(checkHeat)A.right.thumb.rotation.z+=checkHeat*(.46+.28*sin(t*6))
+ const gem=prop.root,base=V(-.31,.075,.38)
+ f.held=I(touch,inside);gem.visible=t<inside
+ if(t<touch){
+  const hop=(a,b,h)=>h*sin(PI*L(a,b))
+  const release=L(0,.47)
+  gem.position.copy(at(A.spine,-.184,.16,.191)).lerp(V(-.296,.075,.184),release*release)
+  if(t>=.47)gem.position.set(-.296-.086*E(.47,1.16)+.072*E(1.19,2.41),
+     .075+hop(.47,.88,.189)+hop(.88,1.19,.092)+hop(1.19,1.6,.026),.184+.196*E(.47,2.41))
+  if(t>2.41)gem.position.copy(base)
+  gem.rotation.y=2*E(0,.47)+6*E(.47,2.41)
+ }else if(t<inside){
+  gem.position.copy(at(A.grip))
+  gem.position.z-=.134*putAway
+  gem.rotation.y=8+.22*sin(2*t)
+ }
+ if(gem.visible){
+  const shimmer=W(6.1,6.81,.17),flash=W(49.93,50.24,.11)+W(50.34,50.71,.12)
+  const echo=(W(32.4,33.89,.11)+W(50.84,53.38,.11))*(.68+.22*cos(17*t))
+  const bright=.32+2.7*shimmer+3.8*W(touch,27.78,.16)+2.42*flash+1.91*echo
+  const fade=(1-.89*E(66.41,68.92))*(1-E(81.09,inside))
+  m.light.position.copy(gem.position);m.light.intensity=bright*fade
+  prop.halo.material.opacity=Math.min(1,.19+bright*.42)*fade
+ }
+ const p=at(A.head),center=at(A.spine,0,.251,.192)
+ if(t<2.36){
+  const u=E(.13,.88)
+  cam(-.84,.65-.39*u,1.22,path(V(-.184,.67,.196),gem.position,.82+.18*u),44)
+ }else if(t<5.8){
+  cam(-.56-.16*E(2.36,5.8),1.04,2.07,p.clone().add(V(0,-.178,0)),44)
+ }else if(t<9.34){
+  cam(-.94+.34*E(5.8,9.3),.39,.87,path(gem.position,V(-.31,.046,.682),.26),38)
+ }else if(t<17.7){
+  cam(.74-.98*E(9.34,17.7),1.36,1.72,path(center,p,.21),48)
+ }else if(t<23.22){
+  cam(-.74+.39*E(17.7,23.22),1.08,1.92-.42*E(17.7,23.22),p,41)
+ }else if(t<27.51){
+  const u=E(25.41,27.09),low=E(23.22,24.6)
+  cam(-1.04+.46*u,.64-.41*low+.91*u,2-.85*low+1.23*u,V(-.17,.92-.66*low+.68*u,.3-.22*u),48)
+ }else if(t<34){
+  cam(-.89+.29*E(27.51,32.29),1.145,1.59,path(p,gem.position,.38+.12*discard),51+4*discard)
+ }else if(t<38){
+  const u=E(34,38)
+  cam(-.53+1.23*u,1.36,2.58,center,47)
+ }else if(t<45.72){
+  cam(-.51,.99+.23*E(38,45.72),1.53,path(p,gem.position,.41),44)
+ }else if(t<53.4){
+  cam(-1.21+.19*E(45.72,53.4),1.58,1.27,path(p,gem.position,.56),41)
+ }else if(t<56){
+  cam(-.67,1.28,1.99,path(p,gem.position,.38),48)
+ }else if(t<66.37){
+  const u=E(56,66.37)
+  cam(-.88+.48*u,1.16+.24*u,2.38-1.16*u,path(p,gem.position,.51-.41*u),44)
+ }else if(t<71.62){
+  shot(gem.position.clone().add(V(-.44,.27,.522)),gem.position,40)
+ }else if(t<79.16){
+  cam(.3-.79*E(71.62,79.16),1.37,2.01,path(p,gem.position,.49),43)
+ }else if(t<84){
+  cam(-.68+.39*E(79.16,84),.78,1.12,at(A.spine,-.12,.223,.165),43)
+ }else cam(-.23,1.29,1.98,p,43)
+}
+
+function departure({t,A,B,M,m,f,extra,actor,cam,own,I,E,L,W,path}){
+ const turn=E(1,4.17),first=1.43*E(5.72,7.66),step=1.17*E(45.48,46.98)
+ const pace=first+12.93*L(14.89,26.45)+step
+ const x=-.81*W(17.41,21.73,1.48)
+ const look=W(34.68,37.1,.7)-W(37.1,39.58,.73)
+ const lift=W(18.25,21.21,.81)
+ const state={hood:true,pose:'walk',pace,move:W(5.72,7.66)+W(14.89,26.45)+W(45.48,46.98),
+  phase:t<5.72||I(7.66,14.89)||I(26.45,45.48)?t:undefined,
+  wind:1.33,turn:sin(PI*turn),liftCape:lift,
+  lh:[.369,.575,-.185,lift,2.82,.91],
+  emotion:t<.66?'neutral':t<5.9?'surprised':t<24?'happy':t<39?'surprised':'confused',
+  gazeX:.42*look,headYaw:.77*W(.31,3.83,.89)+.37*look+.19*W(16.39,19.47,.92)+.06*sin(t*2),
+  headPitch:-.086+.036*sin(t*2.1)+.38*W(17,21.33,.8)-.27*W(25.18,34.81,1)-.38*E(39,41)}
+ actor(A,'Viajero',x,-pace,PI*turn,state)
+ if(t>=18){
+  extra(M,true,'Vendedor',-3.19,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
+  const tstep=E(40.7,47)
+  extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'slow',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
+  extra(m.lady,I(21,33),'-',-7.81+.98*(t-21),-16,PI/2,{pose:'walk',armR:1.24})
+  for(const [j,v] of [m.mom,m.kid].entries()){
+   const b=E(21,30)
+   extra(v,true,'-',-9.36+2.81*b+.79*j,-15.25+.47*j,1.57,{pose:'slow',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
+   v.ears.forEach((ear,i)=>ear.rotation.z=(i?-.29:.29)+.05*sin(3*t))
+  }
+  // Primer carro cruza la calle comercial. El que anuncia Bram llega después.
+  m.cart.visible=I(19,35.99)||t>39
+  put(m.cart,t<36?(t-28.38)*2.72:-8.54+3.2*(t-47),0,-17.2)
+  const d=t-35.75
+  extra(m.man,I(27,46),'-',1.05*d,-17.45,PI/2,{pose:'walk',pace:1.05*(t-27),
+    rh:[-.22,.948,.34,1,1.5,.21],lh:[.22,.948,.34,1,1.5,.21]})
+  m.beast.visible=m.crates.visible=m.man.root.visible
+  m.beast.position.copy(at(m.man.head))
+  m.beast.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
+  m.crates.position.copy(at(m.man.spine,0,.396,.581));m.crates.rotation.y=PI/2
+  extra(m.elf,I(28,46),'-',-1.08*(t-38.1),-18.97,-PI/2,{pose:'walk',pace:1.08*(t-28),
+   rh:[-.286,.972,.412,1,1.08,.21],headYaw:.33*sin(1.2*t)})
+ }
+ if(t<4.43){
+  cam(.22+1.86*sin(PI*turn),1.46,2.19-3.92*turn,at(A.head,0,-.161,0),48)
+ }else if(t<14.89){
+  const u=E(4.43,14.89)
+  cam(-1.21+.98*u,1.19,-pace-2.42+.69*u,at(A.head,0,-.24,0),47)
+ }else if(t<24.22){
+  const u=E(14.89,19)
+  cam(.41-.65*u,1.29+.51*lift,-pace+3.18,V(x*.66,.94-.31*lift,-pace-.28),48+8*lift)
+ }else if(t<28.89){
+  const u=E(24.22,28.89)
+  cam(-.24+.91*u,1.29+.58*u,-pace+3.18-2.1*u,V(0,.94+3.18*u,-pace-.28-8.51*u),48+13*u)
+ }else if(t<34.86){
+  // Mantener la cámara entre el viajero y la trayectoria de las ruedas.
+  cam(-.25+.64*E(28.89,34.86),1.36,-pace-1.57,at(A.head,0,-.073,.076),46)
+ }else if(t<41){
+  const creature=at(m.man.head,0,-.12,0),elf=at(m.elf.head,0,-.08,0)
+  own(path(path(creature,elf,E(36.59,37.78)),V(-5.63,8.57,-30),E(38.92,40.86)),58)
+ }else{
+  const u=E(41,47)
+  cam(.81+1.11*u,1.23-.51*u,-pace-1.81+.61*u,at(A.head,0,-.11-.32*u,0),46+9*u)
+ }
+}
+
+return {intro};})();
+modules["plaza"]=(()=>{
+// Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
+// Las coordenadas de las manos se resuelven después de colocar los cuerpos.
+const {V,put,line,at,grip,PI,sin,cos} = modules["market"];
+
+function plaza(ctx){
+ const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
+ prop.root.visible=false
+ const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
+ const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
+ let x=-5.51,z=-14.16,yaw=1.02,bx=-6.55,bz=-14.28,byaw=1.36,mx=-3.19,mz=-13.14,myaw=-2.22
+ const step=(r,pace,move,pose='slow')=>{if(move>0)Object.assign(r,{pose,pace,move})}
+ const show=(g,p)=>{g.visible=true;g.position.copy(p);return g}
+ const pocket=(w,l,s=.76)=>[l?.194:-.18,s+.025*sin(6*t),.16,w,2.52,.61]
+ // No se reutiliza un objeto con la pose residual del plano anterior.
+ m.puddle.visible=true
+ m.apple.visible=true
+ put(m.apple,-4.53,1.11,-13.49)
+ m.man.root.scale.setScalar(1)
+ m.mud.scale.setScalar(1)
+ m.mud.visible=m.drip.visible=m.mudHand.visible=m.towel.visible=false
+ if(n===5){
+  const pull=E(2.62,3.38),touch=W(2.13,6.25,.42),wipe=W(20,21.21,.42)
+  const inspect=W(21.06,24.34,.48),check=W(13.26,16.08,.64),leaving=E(51.2,52.3)
+  const dist=1.8*L(52,55)
+  m.cart.visible=t<9
+  put(m.cart,-8.54+3.2*t,0,-17.2)
+  x=-dist-.056*W(2.47,5.94,.43)
+  z=-15.53-.15*E(.1,1.36)+1.28*pull
+  bx=-1.06+.21*W(1.05,6.75,.98)-dist
+  bz=-15.12-.45*E(1.51,2.54)+1.31*pull
+  yaw=PI+.56*W(1.14,2.68,.49)+.51*E(6.23,8)-.98*W(8.42,11.73,.74)+1.06*leaving
+  byaw=1.93-.24*W(1.83,6.23)+.45*E(6,8)+2.33*leaving
+  a.emotion=mood(0,'confused',1.75,'scared',3.76,'surprised',6.1,'worried',15,'neutral',17.4,'confused',21.86,'happy',25.46,'shy',29.9,'worried',34.2,'shy',42,'suspicious',44,'neutral',49,'happy')
+  b.emotion=mood(0,'worried',2,'determined',3.38,'pain',5,'worried',17.9,'confused',20,'surprised',22.53,'happy',28,'neutral',36,'happy')
+  a.headYaw=look+.64*W(1.21,2.51)-.78*W(8.44,11.73)+.69*W(11.75,39.1,.48)
+    +1.01*W(39,41.33)-1.03*W(41.32,42.72)+1.02*W(42.71,51.88)+.47*W(53,56)
+  a.headPitch=nod+.74*check+.42*W(21.4,23)+.31*W(24,26)+.71*W(29.44,34.45)
+    +.22*sin(6*(t-50.18))*W(50.16,51.48)
+  a.gazeX=.7*W(1,2.23)+.75*W(16.38,19.9)-.86*W(41,42.43)+.85*W(42.43,43.88)
+  a.gazeY=-.86*check-.83*W(29.3,34.5)
+  a.lean=-.23*W(2.44,4.14)+.17*check+.18*W(29.6,34.29)+.053*sin(13*t)*W(23.71,25.53)
+  a.lh=[.41,.86,-.044,touch]
+  a.rh=[-.23,.83,.25,W(2.56,5.62)]
+  if(t>12){
+   const empty=W(33.59,36.82,.48)
+   a.rh=t<29?palm(-1,check+W(17.75,20.05)+W(23.39,26),.93+.29*W(23.39,26)):pocket(W(29.8,32),false)
+   a.lh=t<29?palm(1,W(14.12,16.16)):pocket(W(31.93,33.67),true)
+   if(t>33.6){a.rh=palm(-1,empty);a.lh=palm(1,empty)}
+  }
+  b.headYaw=look+.66*W(1.15,3.23)-.64*W(5,20)-.31*W(25,38)+.85*W(38.11,41.22)-.67*W(42,51.6)
+  b.headPitch=nod+.39*inspect+.48*check
+  b.lean=.29*W(1.56,2.74)-.25*W(2.66,4)-.11*W(20,21.2)
+  if(t>=20)b.rh=[-.18+.17*wipe,.88+.36*wipe,.353,wipe+inspect,1.12,.42]
+  b.lh=[.32,1.04,.325,W(38,41.42),1.46,.1]
+  if(I(2.5,3.73)){a.pose='back';a.phase=1.6*pull;a.move=W(2.5,3.73,.18)}
+  for(const r of [a,b])step(r,dist,E(52,52.3))
+  m.mud.visible=t>=3.46;m.mud.scale.setScalar(1-.81*E(20.25,20.98))
+  m.mudHand.visible=t>20.4
+  m.drip.visible=I(3.53,20.5);m.drip.position.y=-.052-.13*E(16.84,20.2)
+  m.drops.forEach((g,i)=>{
+   const start=3.06+.013*(i%7),u=L(start,start+.47+.009*(i%5))
+   g.visible=u>0&&u<1
+   put(g,-.84*u+.33*sin(43*i)*u,.085+1.43*u+1.92*u*(1-u)+.27*sin(i*32)*u,-16.19+1.74*u)
+  })
+ }
+ if(n===6){
+  const arrive=E(23.3,28.66)
+  const d=2.58*L(0,6.56)+1.13*L(18.74,22.6)
+  x=-1.8-d+.44*arrive;z=-14.4-.53*arrive
+  bx=-2.86-d+.87*arrive;bz=-14.26+.16*arrive
+  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*arrive
+  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*arrive
+  a.emotion=mood(0,'happy',7.45,'confused',9.1,'surprised',18.24,'shy',22.41,'suspicious',30,'confused')
+  b.emotion=mood(0,'neutral',3.22,'happy',9,'confused',19.28,'happy')
+  a.headYaw=look+.52*sin(t*2)*W(.27,4.22,1)+.82*W(4.31,6.36)-.98*W(7.02,12.4,2.4)-.94*W(12.45,16.96,1.53)+.96*W(17.39,18.8)+.7*sin(t*1.7)*W(22.56,29.61)
+  a.headPitch=nod-.47*W(7.7,12,.46)+.12*W(12.4,17)+.21*W(18.4,19.66)
+  a.eyesOpen=1+.15*W(9.04,16.44)
+  b.headYaw=look+.59*W(10,16.45)+.56*W(21,25)+.43*W(26,30)
+  b.lh=palm(1,W(16.8,18.54),1.11)
+  const walk=W(-.45,6.64,.39)+W(18.61,22.66,.4)+W(23.3,28.66,1.1)
+  step(a,d+.68*arrive,walk);step(b,d+.89*arrive,walk)
+  for(const [j,v] of [m.mom,m.kid].entries()){
+   const u=Math.min(t,19)
+   extra(v,t<19,'-',-11.12+.903*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.903*u,emotion:'happy',headYaw:.44*W(8,15)})
+   v.ears.forEach((ear,i)=>{
+    const side=i?1:-1
+    ear.rotation.z=-.25*side+(j?-side*.76*W(12.82,15,.57):i?-.92*W(8.43,11,1):0)+.074*sin(4*t)
+   })
+  }
+  const handover=E(27.87,30.14)
+  mx-=1.51*handover;mz-=.65*handover
+  step(c,1.66*handover,W(27.87,30.14,.54))
+  c.rh=[-.066,.96,.425,W(29.77,31.65,.46)]
+  b.rh=[-.14,.96+.26*E(31.13,31.83),.37,E(29.47,30.39)]
+  b.headPitch=.32*W(29.46,31.58)
+  m.mud.visible=true;m.mud.scale.setScalar(.19*(1-E(31.58,33)))
+  m.mudHand.visible=t<30.8
+ }
+ if(n===7){
+  const approach=E(1.65,4.13)
+  x=-5.07-.44*approach;z=-14.93+.87*approach
+  bx=-5.7-.85*approach;bz=-14.1-.18*approach
+  step(a,.98*approach,W(1.65,4.13));step(b,.87*approach,W(1.65,4.13))
+  a.emotion=mood(0,'confused',4.4,'suspicious',10.57,'surprised',15.4,'confused',20.89,'surprised',27.63,'determined',35,'surprised',36.39,'happy',39.59,'confused',42.3,'shy')
+  b.emotion=mood(0,'neutral',16.36,'happy',25,'neutral',40.44,'happy')
+  c.emotion=mood(10,'confused',16,'neutral',37,'suspicious')
+  mx-=1.51*(1-E(.43,3.76));mz-=.65*(1-E(.43,3.76))
+  c.rh=[-.16,.99,.36,1-E(.34,1.85)]
+  b.rh=[-.17+.16*sin(3*t),1.19,.352,1-E(2.12,3.46)]
+  m.towel.visible=t<3.55
+  const test=W(4.19,11.19,.78),ownHand=W(27.38,39.95,.79)
+  const up=E(5.32,6.74)
+  a.rh=[-.24,.961+.379*up,.35-.18*W(5.12,6.61,.6),test,1.33,.12]
+  if(t>22)a.rh=[-.129,1.01+.11*W(27.41,30.73),.369,ownHand,1.43,.12+.58*W(32.36,33.94,.42)]
+  a.headYaw=look-.55*W(.6,10.43)+.47*W(10.49,17.15)-.46*W(17.23,22)+.36*W(22.11,27.13)-.45*W(27.31,30.4)+.25*W(38.53,42.24)
+  a.headPitch=nod+.28*W(4.11,5.77)-.16*W(5.87,9.93)+.41*W(17.33,20.71)-.23*W(20.8,21.92)+.33*W(24.7,33.4)-.26*W(34.8,38.76)+.36*W(42.54,44.59)
+  a.lean=.12*W(3.46,10.32)-.14*W(10.53,11.82)
+  b.headYaw=look+.48*W(6,13)+.36*W(38.44,42.51);b.lean=.095*sin(t*10)*W(41.75,44.86)
+  if(t>10){
+   c.rh=[-.114,1.04+.07*cos(t*4),.383,W(22,26.82)+W(33.08,43.88),1.42,.1+.56*(W(22.2,22.99,.33)+W(23.29,24.15,.3)+W(32.97,33.91))]
+   c.headPitch=.28*W(22.73,25.74)
+  }
+ }
+ if(n===8||n===9){
+  const pos=n===9?1:E(.51,2.6),sidestep=n===9?1:E(16.29,17.95)
+  const stop=n===9?W(5.34,8.28,.72):0
+  x-=.41*pos+.59*sidestep;z-=.47*pos+.12*sidestep+.4*stop
+  bx-=.43*pos+.53*sidestep-.13*stop;bz-=.39*pos+.06*sidestep+.35*stop
+  yaw=-.05-2.36*pos-.48*sidestep;byaw=-.05-2.44*pos-.18*sidestep
+  if(n===8){
+   yaw+=1.07*(1-pos)+1.14*W(26,42.36,1.11)
+   byaw+=1.41*(1-pos)-1.65*W(23.24,41.63,1.22)
+   a.emotion=mood(0,'confused',3.36,'surprised',7.18,'confused',14.57,'suspicious',22.43,'confused',26.84,'neutral',32.24,'surprised',35.4,'worried',39.54,'confused',42.72,'surprised')
+   b.emotion=mood(0,'happy',20,'neutral',33,'confused')
+   a.eyesOpen=1-.49*W(15.86,22.41,.72)
+   a.headPitch=nod+.37*W(4.14,11,1.48)-.52*W(13.58,25.64,1.37)-.56*E(42,43.47)
+   a.headYaw=look-.26*W(11,21)+.35*W(26.49,39.11)+.96*W(39.47,42.42)
+   b.headPitch=nod-.35*W(12.7,24.19)
+   b.headYaw=look+.48*W(26.18,40.03)
+   step(a,.62*pos+.61*sidestep,W(.51,2.6)+W(16.29,17.95))
+   step(b,.58*pos+.53*sidestep,W(.51,2.6)+W(16.29,17.95))
+   c.lh=[.362,1.24,.18,W(39.48,42.74),.42,.18]
+   const u=E(.25,4.9),grab=W(6.67,10.34,1.49)
+   extra(m.man,t<5.19,'-',-11.4+2.8*u,-16.91-.56*E(3.62,5.19),1.57,{pose:'slow',pace:2.8*u})
+   m.man.root.scale.setScalar(1-E(4.46,5.19))
+   const port=W(1.55,5.66,.76)+.49*W(6.28,10.44,.58)
+   m.portal.visible=port>0;m.portal.scale.setScalar(port);m.stars.rotation.z=t*2.8
+   m.portal.position.y=t>6?.68:1.19
+   show(m.glove,V(-8.61+.09*grab,.72-.42*grab,-17.29+.28*grab)).rotation.z=-1.1*grab
+   m.glove.scale.setScalar(grab)
+   m.cap.visible=t<10.32
+   put(m.cap,-11.4+2.8*u+.46*W(3.73,10.2,.95),2.016-1.91*E(3.73,5.44)+.62*E(8.41,10.13),-16.91-.54*E(8.4,10.15))
+   m.cap.scale.setScalar(1-E(9.35,10.22))
+  }else{
+   const frame=W(.3,5.91,.73),joy=E(39,41)
+   step(a,.4*stop,W(5.35,6.24,.24)+W(7.38,8.25,.21),'back')
+   a.emotion=mood(0,'suspicious',6.22,'determined',12,'surprised',30.28,'confused',33,'surprised',39,'happy')
+   b.emotion=mood(0,'confused',5.56,'worried',10.81,'neutral',40.83,'happy')
+   a.rh=[-.23,1.209,.351,frame,1.31,.02]
+   a.lh=[.236,1.161,.352,frame+W(5.94,7.96),1.38,.04]
+   if(t>8.24){a.pose='point';a.rh=undefined;a.armR=.44*W(8.29,12)}
+   if(t>12.13){a.pose='idle';a.armR=0}
+   a.headPitch=nod-.58*W(-1,31.8,1)+.19*W(35,37.5)
+   a.headYaw=look-.28*W(3.84,6.01)+.22*W(8.15,10.81)+.62*sin(2.1*t)*W(33,37.33)
+   a.lean=.055*sin(3.4*t)*W(37.45,39.78)-.084*joy
+   a.armL=1.81*W(42,48.25,.87);if(t>30)a.armR=1.97*W(42.19,48.64,.87)
+   yaw+=1.71*W(42.25,48.57,1.73)
+   byaw-=1.59*W(5.27,11.81,.8)+1.54*W(37.84,48.49,1.6)
+   b.headPitch=nod-.34*W(11,30)
+   const v=E(26.4,27.75)
+   m.paint.visible=I(26.4,27.75);put(m.paint,-9.07+.22*v,7-1.83*v,-28.32+.65*v)
+  }
+ }
+ if(n===10){
+  const cross=E(13.55,20.52),reach=W(24.12,39.7,.89),toward=E(46.83,48.99)
+  x=-6.51+1.36*toward;z=-14.75+.75*toward
+  bx=-7.51+1.17*toward;bz=-14.73+.49*toward
+  yaw=PI+.251-.89*W(1.94,13.86,.95)-.63*E(14.73,19.38)-1.742*E(41.91,46.49)
+  byaw=PI+.47-1.38*E(.5,6)-1.31*E(43.86,47.79)
+  step(a,1.56*toward,W(46.79,49.08));step(b,1.27*toward,W(46.79,49.08))
+  a.emotion=mood(0,'happy',7.67,'surprised',9.57,'shy',14.31,'happy',19.52,'suspicious',21.66,'confused',25.44,'neutral',30.58,'worried',37.95,'determined',43,'neutral',48.17,'happy')
+  b.emotion=mood(0,'happy',7.86,'surprised',10.8,'happy',20,'neutral')
+  a.headYaw=look+.86*W(7.93,13.46)+.96*W(14.17,16.53,.88)-.78*W(16.57,19.69,.91)-.59*W(34.62,37.56)+.62*W(41.32,43.96)
+  a.headPitch=nod+.54*W(7.69,9.98)+.26*W(14.46,19.23)+.67*W(19.39,31.42)+.35*W(37.1,39.12)
+  a.lean=.13*W(7.69,9.66)+.1*W(19.9,23.3)-.074*W(30.22,31.51)
+  b.headYaw=look-.53*W(8.06,11.7);b.headPitch=nod+.33*W(7.96,11.1)
+  a.rh=[-.106,.91+.05*sin(t*5),.384,W(.29,7.71),1.17,.45+.28*sin(3*t)]
+  if(t>7.69)a.rh=[-.025,.789,.197,W(7.69,13.68),1.36,.44]
+  if(t>19.63){
+   a.lh=pocket(W(19.76,22.6),true)
+   a.rh=pocket(W(21.14,23.74)+reach,false,.76+.06*W(28.6,37.27))
+   a.rh[5]=.68-.39*W(28.31,30.13)
+  }
+  if(t>48){a.rh=palm(-1,W(48.04,54.32));a.lh=palm(1,W(48.29,54.32))}
+  extra(m.lady,I(13.3,20.6),'-',-10.31+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
+  m.bread.visible=I(13.3,20.6);m.bread.scale.setScalar(1.32)
+  m.bread.position.copy(path(grip(m.lady),grip(m.lady,true),.5))
+  const burden=W(40.43,52.7,1.16)
+  mx-=.35*E(40.3,45.51);mz-=.59*E(40.3,45.51)
+  c.headPitch=.34*burden+.45*W(52.74,54.29)
+  c.headYaw=.57*sin(t)*W(40.43,46.98)
+  c.emotion=mood(40,'determined',51,'confused')
+  c.lean=.19*burden
+  for(let i=0;i<2;i++){
+   extra(m.porters[i],I(40.2,53.62),'-',-2.71+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
+  }
+  c.rh=[-.279,.73+.077*sin(t*5),.344,burden]
+  c.lh=[.279,.73+.077*sin(t*5),.344,burden]
+ }
+ actor(A,'Viajero',x,z,yaw,a)
+ // Teo apunta a la manga real, incluso en el segundo frenazo junto a la calzada.
+ const catchSleeve=n===5?W(2.13,6.25,.42):n===9?W(5.72,8.27,.51):0
+ const sleeve=at(A.left.elbow,0,-.097,0)
+ if(catchSleeve>0){
+  const v=sleeve.clone().sub(V(bx,0,bz)).applyAxisAngle(V(0,1,0),-byaw).divideScalar(.97)
+  b.rh=[v.x,v.y-.032,v.z-.068,catchSleeve,1.29,.8]
+ }
+ extra(B,true,'Teo',bx,bz,byaw,b)
+ extra(M,true,'Milo',mx,mz,myaw,c)
+ if(n===6){
+  const give=E(30.23,30.71)
+  if(I(29.57,30.72))show(m.cloth,path(grip(M),grip(B),give))
+  m.towel.visible=t>=30.72
+ }
+ if(n===10){
+  const drop=E(51.42,52.62)
+  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83,1.205,-13.38),drop))
+  m.delivery.visible=t>=40.2
+ }
+ function palm(s,weight,h=.83){return [.24*s,h,.38,weight,1.25,.12]}
+ const eye=at(A.head),te=at(B.head),mi=at(M.head),mid=path(eye,te,.5)
+ const frame=(p,dx=0,dy=0,dz=0)=>p.clone().add(V(dx,dy,dz))
+ const pair=(dist=2.73,h=.02,dx=0,fov=43)=>shot(frame(mid,dx,h,-dist),frame(mid,0,-.19),fov)
+ const close=(p,dx=.05,dist=1.44,dy=-.067,fov=41)=>shot(frame(p,dx,.03,-dist),frame(p,0,dy),fov)
+ const cloth=at(A.spine,-.18,.16,.15)
+ if(n===5){
+  if(t<1.9)cam(1.69,.88,-16.47,V(-1.17,1.01,-15.92),53)
+  else if(t<2.49)cam(-.28,.52,-15.42,V(m.cart.position.x-1.25,.54,-16.19),49)
+  else if(t<3.12)shot(frame(sleeve,.07,.09,-1.05),sleeve,42)
+  else if(t<5.16)close(te,.52,1.61-.23*E(3.48,4.21))
+  else if(t<11.83)pair(2.75,.13,.55*E(7.9,9.56))
+  else if(t<16.86){
+   const check=W(13.35,15.66,1.02)
+   shot(frame(mid,.19,.13,-2.74),frame(mid,.28*check,-.21-.59*check),47)
+  }else if(t<23.7){
+   const hand=W(20.58,23.7,.53)
+   shot(frame(te,.55,.045,-1.32),path(frame(te,0,-.04),grip(B),.66*hand),42)
+  }else if(t<29.62)close(eye,-.37,1.53+.39*L(23.7,29.62))
+  else if(t<34.32)shot(frame(eye,-.36,-.31,-1.23),path(cloth,at(A.spine,.20,.207,.189),W(31.52,33.64,.64)),37)
+  else if(t<39.51)pair(2.47,.124,.11-.36*L(34,39.5))
+  else if(t<44)cam(1.65,1.79,-13.16,V(-4.55,1.2,-13.68-3.49*E(40.87,42.25)),46)
+  else pair(2.41+.71*E(51.3,55),.06,-.26,47)
+ }else if(n===6){
+  if(t<6.12)pair(3.18,.19,-.57+.42*L(0,6.12),46)
+  else if(t<12.36){
+   const head=at(m.mom.head)
+   shot(frame(head,.67,.23,-2.14),frame(head,0,.24),43)
+  }else if(t<16.81){
+   const head=at(m.kid.head)
+   shot(frame(head,.69,.17,-1.56),frame(head,0,.13),40)
+  }else if(t<23.41)pair(2.74,.13,.13,47)
+  else if(t<29.16){
+   const advance=E(23.41,29.16)
+   cam(-7.23+.82*advance,1.94,-18.65+1.1*advance,V(-5.24,1.36,-14.09),52)
+  }else{
+   const atHand=path(grip(M),grip(B),E(30.23,30.81))
+   cam(-5.68,1.33,-15.49,path(atHand,te,E(30.94,32.5)),41)
+  }
+ }else if(n===7){
+  const pear=m.blue[0],lift=E(20.34,21.06)-E(22.5,24.37)
+  put(pear,-5.31+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
+  // La comba se consume antes del tirón. El otro extremo queda siempre en la clavija.
+  const slack=.23*(1-lift),middle=path(m.peg,pear.position,.51)
+  middle.y-=slack
+  line(m.ties[0],m.peg,middle)
+  m.rope.visible=true;line(m.rope,middle,pear.position)
+  m.bag.visible=t<29
+  m.pears.forEach((g,j)=>{
+   const u=E(22.59+j*.65,24.39+j*.65)
+   g.visible=u<1
+   put(g,-4.38+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
+  })
+  const rising=W(33.92,44.3,1.38)
+  put(m.apple,-4.53-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
+  if(I(22.37,25.99)||I(38.47,44.07)){
+   const target=t>30?m.apple:m.pears[Math.min(2,Math.max(0,Math.floor((t-22.59)/.65)))]
+   show(m.spark,grip(M)).rotation.y=t*3
+   m.beam.visible=true;line(m.beam,grip(M),target.position)
+  }
+  if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
+  if(t<4.14)cam(-4.1,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
+  else if(t<10.15)cam(-4.65,1.23,-14.65,path(pear.position,grip(A),.25),39)
+  else if(t<17.55)cam(-4.19,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
+  else if(t<22.19)cam(-4.94,1.31,-15.37,path(m.peg,pear.position,.66),39)
+  else if(t<27.21)cam(-4.11+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
+  else if(t<33.5)cam(-4.47,1.59,-15.29,path(grip(A),eye,.36),42)
+  else if(t<42.05){
+   const reveal=E(38.12,39.91)
+   cam(-4.87+.69*reveal,1.46,-15.77-1.08*reveal,path(eye,mi,.17+.35*reveal),42+6*reveal)
+  }else pair(2.49,.08,.77)
+ }else if(n===8){
+  if(t<5.64)cam(-9.42+.72*E(0,5.64),1.34,-14.82,V(-9.81+1.17*E(0,4.75),1.12,-17.27),58)
+  else if(t<10.56)cam(-8.14,.68,-15.68,V(-8.41,.474,-17.03),48)
+  else if(t<15.28)own(path(V(-8.46,.47,-17.19),V(-8.67,10.7,-30),E(12.24,15.14)),64-16*E(12,15))
+  else if(t<18)close(eye,-.28,1.5)
+  else if(t<22.26)cam(-8.51+.48*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),41)
+  else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
+  else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
+  else if(t<42.54)close(mi,-.64,2.17,-.11,44)
+  else cam(-8.27,1.31,-15.98,V(-8.67,10.5,-30),44)
+ }else if(n===9){
+  if(t<5.72)cam(-6.57,1.69,-16.64,frame(eye,0,-.044),46)
+  else if(t<11.9)cam(-6.31,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
+  else if(t<15.08)cam(-8.57,2.08+2.98*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.72,5.91+1.64*E(11.9,14.34),-28.7),40-14*E(12,14.35))
+  else if(t<21.12)cam(-8.27,3.91+1.7*L(15.08,21.12),-20.41-.91*L(15.08,21.12),V(-8.74,7.71,-28.55),37)
+  else if(t<30.15)cam(-8.54,6.97,-25.18,V(-8.9,7.46-1.39*W(26.34,29.7,1.22),-28.4),36)
+  else if(t<32.55)close(eye,-.18,1.49)
+  else if(t<37.38)cam(-5.78,2.01,-17.72,path(V(-8.64,9.24,-30),V(-5.15,1.54,-13.47),E(32.88,36.73)),55)
+  else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
+  else pair(3.01,.14,.29)
+ }else{
+  if(t<7.67)pair(2.63,.06,-.25+.47*L(0,7.67))
+  else if(t<14)pair(2.61,.04-.46*W(7.67,10.42,.67),.21)
+  else if(t<19.75)shot(frame(m.bread.position,-.17,.23,-1.88),path(m.bread.position,eye,.25),49)
+  else if(t<25.05)shot(frame(eye,.19,-.39,-1.06),at(A.spine,0,.171,.2),41)
+  else if(t<30.28)shot(frame(eye,.75,-.46,-.79),cloth,33)
+  else if(t<37.23)close(eye,.48,1.63-.17*L(30.28,37.23))
+  else if(t<41.34)shot(frame(eye,.65,-.23,-1.01),path(cloth,eye,.71*E(38,40.77)),43)
+  else if(t<46.93)cam(-5.19,1.44,-16.62,V(-3.47,1.13,-13.71),52)
+  else if(t<52.7)cam(-4.21,1.73,-17.67,path(mi,eye,.42),49)
+  else close(mi,-.81,2.16,-.19-.24*W(52.69,54.36,.36),40)
+ }
+}
+
+return {plaza};})();
+modules["friendship"]=(()=>{
+// La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
+// del intérprete. Cada plano es función del tiempo local, también al rebobinar.
+const {V,put,at,grip,PI,sin,cos,line,box} = modules["market"];
+
+function friendship(ctx){
+ const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
+ const sway=sin(1.68*t),breath=sin(2.39*t)
+ const a={hood:true,headPitch:.029*breath,headYaw:.052*sway}
+ const b={hood:false,headPitch:.035*sway,headYaw:-.041*breath}
+ const milo={emotion:'happy',headYaw:.09*sway,headPitch:.043*breath}
+ const isJob=n===11,isPay=n===12,finish=n===16
+ const seated=isJob?0:isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
+ const road=finish&&t>=63
+ let x=-8.04,z=-13.55,yaw=PI+.51,bx=-9.02,bz=-13.55,byaw=PI-.51
+ let mx=-3.54,mz=-13.73,myaw=-2.22
+ let rise=0,tense=0,brace=0,hook=0,climb=0
+ let baked=false,leftover=0,water=false,borrow=0,showStone=0
+ let smile=0
+ const walk=(person,pace,move)=>Object.assign(person,{pose:'walk',pace,move})
+ // El travesaño bajo el extremo del mostrador es el apoyo de la bota.
+ if(!m.base)m.base=box(m.p,0x7b3c24,-4.688,.105,-13.614,.121,.21,.74)
+ m.base.visible=true
+ m.apple.visible=m.delivery.visible=true
+ put(m.apple,-4.53,1.11,-13.49)
+ put(m.delivery,-3.83,1.205,-13.38)
+ m.seat1.visible=m.seat2.visible=true
+ m.stool.visible=isJob
+ prop.root.visible=false
+ if(isJob){
+  const tug=W(14.13,58.85,1.36),slip=W(18.68,59.47,1.2),reach=W(29.64,33.75,.74)
+  const away=W(33,41.24,.91),call=W(46.63,50.08,.76),back=W(51,52.56,.48)
+  brace=W(22.58,59.48,1)
+  tense=tug*(.93+.07*sin(4*t))
+  hook=W(50.8,57.3,.96)
+  climb=W(49.79,57.83,1.22)
+  const hold=W(12.87,59.41,.85),zoom=E(1.8,3.1)
+  x=-5.15-.087*slip+.078*brace
+  z=-14-.129*slip+.087*brace+.04*tense*sin(4*t)
+  yaw=1.02+.45*hold+.75*away-.48*reach+.87*call-.55*hook
+  bx=-6.34+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
+  bz=-14.24+.45*climb+.29*E(57.8,60)
+  byaw=.92+.38*W(38,56,.9)-.4*W(53,58)
+  rise=.39*climb+.08*sin(PI*climb)
+  mx-=.14*zoom;mz-=.06*zoom
+  Object.assign(a,{
+   emotion:mood(0,'neutral',7.74,'confused',11.39,'happy',15.17,'surprised',19.22,'worried',21.65,'determined',24,'happy',28.42,'scared',33.75,'determined',40.64,'worried',43.72,'determined',54.55,'happy'),
+   headPitch:.036*breath+.41*W(1,4.16)-.39*W(7.35,10.91)-.24*hold+.74*W(19.32,24.38,.76)-.27*W(28.3,32.8)-.22*W(40.55,45)+.51*W(45,47.45),
+   headYaw:.11*sway-.62*W(7.29,10.89)-.81*W(28.48,32.8)+.93*away+.9*call+.78*W(53.77,57.5),
+   gazeY:.68*tense-1.37*W(19.03,24.26),gazeX:.63*(call+away)-.86*reach,
+   lean:-.21*tense+.09*slip*sin(5*t)+.15*reach+.14*hook,
+   rh:[-.14,.94+.264*tense+.04*back,.319-.083*tense,hold,1.02,.93],
+   lh:[.068+.157*reach+.31*hook,.874+.233*tense+.262*reach-.193*hook,.31-.13*reach-.28*hook,hold,1,.87-.76*reach],
+   footR:[-.094,.109+.16*sin(PI*brace),.235,brace]
+  })
+  if(I(18.68,20.1))Object.assign(a,{pose:'back',move:.65*W(18.68,20.1),phase:t-18.68})
+  Object.assign(b,{
+   emotion:mood(0,'neutral',14.3,'surprised',21.99,'worried',35.3,'confused',38.75,'determined',40.53,'pain',41.21,'worried',49.26,'determined',54.46,'happy'),
+   headPitch:-.45*W(27.96,54.71,1)+.56*W(47.53,50.85,.7)+.21*W(55.14,58.23),
+   headYaw:.23*sway+.7*W(33.5,37.86)-.46*W(48,51)-.3*W(54.2,56.58)
+  })
+  const lift=W(39.17,40.82,.38)+W(50.79,59.04,.67)
+  b.rh=[-.073,1.276-.315*E(54.39,55.83),.319,lift,.52,.77*E(54.27,54.77)]
+  b.lh=[.073,1.276-.315*E(54.39,55.83),.319,lift,.52,.77*E(54.27,54.77)]
+  if(I(39.23,40.65))Object.assign(b,{pose:'jump',phase:t-39.23})
+  if(I(49.79,51.01))walk(b,.46*climb,W(49.79,51.01))
+  const knot=W(53.91,60.85,1.3)
+  milo.rh=[-.16,.91+.037*sin(t*8),.37,W(.2,6.52)+W(12.2,59.41),1,.85]
+  milo.lh=[.02,.95+.071*cos(6*t),.36,knot,1,.86]
+  milo.emotion=mood(0,'neutral',15,'confused',29,'worried',54.52,'happy')
+  milo.headPitch=.42*knot-.39*W(27.82,44.1)
+  milo.lean=.16*knot
+ }else if(isPay){
+  const offer=E(20.24,21.67),turn=E(5.59,7.04),gone=W(4.41,18.25,2.82)
+  const split=E(18.24,19.42),weigh=W(19.02,21.08,.39)*sin((t-19)*5),bite=W(3.56,6.41,.77)
+  const approach=W(15.85,30.24,2.85)
+  const stride=E(30.19,34.28),go=W(29.7,34.41,.67)
+  const distance=3.08*stride
+  x=-5.15-distance-.26*approach+ .19*stride
+  z=-14+.45*stride
+  bx=-6.63-.97*gone+.19*approach-2.39*stride
+  bz=-13.95-.45*gone+.4*stride
+  yaw=1.48+3.08*turn+.16*go-1.42*stride+.51*seated
+  byaw=1.1-2.71*W(3.44,16.89,1.1)-2.78*go+1.53*stride
+  baked=true;leftover=split
+  smile=W(28.87,30.43)
+  Object.assign(a,{
+   emotion:mood(0,'happy',5.76,'surprised',7.72,'worried',12.29,'shy',15,'determined',17.23,'happy'),
+   headYaw:.14*sway+.74*W(5.22,6.84)-.43*W(8,12.29)-.68*W(19,21.4),
+   headPitch:.28*W(.5,5.51)+.48*W(9.45,12.06)+.45*W(17,21.41)-.13*smile,
+   lean:.08*W(1.13,2.8)+.11*W(20.18,22.47)-.035*smile*sin(16*t),
+   rh:[-.085-.12*split,.96+.28*bite-.425*seated+.059*weigh,.33+.032*bite,W(.6,37,.74),1.32,.53],
+   lh:[.115+.068*split,.949-.056*weigh,.293+.111*offer,W(17,23.38,.75),1.24,.37]
+  })
+  Object.assign(b,{
+   emotion:mood(0,'happy',5.42,'neutral',15.47,'surprised',20.61,'confused',25.1,'happy'),
+   headYaw:.09*breath+.85*W(14.98,16.59)-.18*W(20.21,26),
+   headPitch:.45*W(3.8,5.3)+.29*W(20.59,24.11)-.12*smile,
+   lean:.15*W(4,5.77)-.056*smile*sin(17*t),
+   lh:[.082,.95-.407*seated,.37,W(21,37,.56),1.2,.48]
+  })
+  if(I(4,7.4)||I(16,18.35))walk(b,1.04*(t<8?gone:1-gone),.75*(W(4,7.4)+W(16,18.35)))
+  if(I(29.7,34.41)){walk(a,distance,go);walk(b,distance*.78,go)}
+  milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.47]
+  milo.headPitch=.21*W(0,2.53)
+ }else{
+  // Los objetos permanecen en la misma mano mientras cambian las miradas.
+  const phone=n===13?W(4.92,9.84,.65):0
+  const inspect=n===13?W(-.5,5.78,.8):0
+  const sip=n===14?W(-.5,6.82,1.15):0
+  const down=n===13?E(5.51,13.42):0
+  baked=n<=14;leftover=1
+  water=n>=14&&!finish||n===13&&t>=19.8
+  borrow=n===13?E(22.16,23.82):n===15?1-E(30.9,32.78):1
+  const cup=n===13?E(20.14,22.27):n===15?1-E(32,34):1
+  const food=n===13?W(-1,9.7)+W(10.3,26.4):n===14?1-E(32,36):0
+  const biteA=n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
+  const biteB=n===13?W(1,3.7,1):n===14?W(11.29,14.27,1.16)+W(31,33):0
+  a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.17,.47]
+  b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.2,.45]
+  a.lh=[.28-.08*sip,.502+.201*sip-.24*phone,.28+.092*sip-.141*phone,Math.max(phone,cup*borrow),1.29,.47]
+  b.rh=[-.43,.565,.19,cup*(1-borrow),1.28,.43]
+  if(n===13){
+   a.emotion=mood(0,'happy',5.58,'confused',8.74,'neutral',13,'sad',23.62,'shy')
+   a.headYaw=-.51+.11*sway+.32*phone+1.04*E(20.58,22.49)
+   a.headPitch=.18+.36*phone+.18*down-.31*E(20.53,22.14)
+   a.lean=.16*phone+.091*down-.09*E(21,22.35)
+   a.brows=-.16*down
+   a.gazeY=-.46*down+.59*E(20.46,22.48)
+   b.emotion=mood(0,'happy',11.6,'neutral',14.93,'worried',21.81,'shy')
+   b.headYaw=-.09-.54*E(12.42,15.37)
+   b.headPitch=.26*W(0,6)+.09*W(19.25,21)
+   b.lean=.123*cup
+  }
+  if(n===14){
+   smile=W(27.4,29.7)
+   a.emotion=mood(0,'confused',2.57,'surprised',7.6,'happy',15.1,'surprised',17.22,'happy',22.54,'surprised',25,'happy')
+   a.headPitch=.47*W(-1,3.7)-.091*smile
+   a.headYaw=.48*E(2.75,3.76)-.65*W(29.87,34.53)+.067*sway
+   b.emotion=mood(0,'neutral',7.34,'determined',10.32,'happy',17.18,'neutral',27.43,'happy',35.78,'shy')
+   b.headYaw=-.46+.077*breath
+   b.headPitch=-.071*smile+.14*W(7.91,9)
+   b.rh=[-.087,.53,.18,W(7.36,10.03),1.46,.66]
+   a.lean=-smile*.048*sin(t*15)
+   b.lean=-smile*.057*sin(t*16)
+   if(I(29.82,35.76))a.rh=[-.32+.273*E(30.3,35.01),.585,.404,W(29.82,35.76),1.29,.11]
+  }
+  if(n===15){
+   const support=W(33.22,40.76,.73)
+   a.emotion=mood(0,'happy',2.31,'confused',7.1,'neutral',14.2,'worried',37.53,'shy')
+   b.emotion=mood(0,'neutral',26,'worried',34.15,'happy')
+   a.headYaw=.083*breath+.83*W(2.14,19.98)+.48*W(20,28.25)+.79*W(28.44,33.52)+.53*E(33.5,34.88)
+   a.headPitch=.22*W(1.97,4.52)-.34*W(5.45,19.79)-.16*W(28.4,33.37)
+   b.headYaw=.58*W(4,19.63)-.56*E(19.87,20.62)
+   bx+=.18*support
+   b.lean=.12*support
+   if(t>=33)b.rh=[-.616,.51,.234,support,1.56,.32]
+   const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
+   extra(m.kid,true,'-',-10.03+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
+   for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
+   extra(m.mom,true,'-',-11.31,-14.59,1.25,{headPitch:.36-.6*scared,emotion:'worried'})
+   for(const [j,e] of m.mom.ears.entries())e.rotation.z=j?-.27:.21
+   const leave=E(2.19,8.39)
+   extra(m.herald,t<9,'-',-10.93-5.3*leave,-13.37,1.96-3.48*E(2,3),{pose:'walk',pace:leave*5.3,move:W(2.48,8.43),armR:1.97*W(.13,2.4)})
+  }
+  if(finish){
+   const pulse=W(9.03,9.5,.17)+W(9.67,10.2,.2)
+   const listen=W(6.68,11.98,.48),look=W(17.78,20.04)+W(23.32,30.24)+W(49.44,55.64)
+   const retrieve=W(22.89,55.83,.67)
+   showStone=W(23.53,55.32,.63)
+   a.emotion=mood(0,'happy',6.71,'surprised',12,'confused',18.67,'worried',22.56,'determined',32.4,'worried',39.95,'confused',46.86,'neutral',52.22,'determined',57.79,'happy',71,'confused',74.83,'worried')
+   a.headYaw=.5+.065*sway-.84*(listen+look)-.66*W(46,49.37)
+   a.headPitch=.48*(listen+look)+.055*sway
+   a.gazeY=-.83*(listen+look)
+   a.rh=[-.19,.35+.076*showStone,.194,retrieve,1.69,.57]
+   a.lh=[.055,.374,.251,retrieve,1.6,.36]
+   a.pulse=pulse
+   b.emotion=mood(0,'happy',10.14,'confused',15.71,'surprised',21.42,'neutral',37.1,'happy',42.31,'shy',46.04,'happy')
+   b.headYaw=-.57+.09*sway+.91*W(45,49.45)
+   b.headPitch=.44*W(23.68,35.52)
+   b.lean=.21*W(23.84,34.97,.95)
+   b.rh=[-.37,.65,.28,W(45.04,49.8),1.45,.09]
+   if(t>=58.7){
+    const go=E(59.42,60.43),fast=Math.max(0,t-60.04)
+    x-=1.126*fast;bx-=1.126*fast
+    z-=.64*go;bz-=.77*go
+    yaw=PI+.51+1.06*go;byaw=PI-.51+2.08*go
+    a.headYaw=-.37*go;b.headYaw=.38*go
+    walk(a,fast*1.126,go);walk(b,fast*1.126,go)
+    if(road){
+     const u=t-63,turn=E(63,65),stride=Math.max(0,u-.9)
+     x=-29.52-.79*turn;bx=-30.84-.57*turn
+     z=-13.97-stride*1.1;bz=-14-stride*1.1-.51*E(68,74)
+     yaw=byaw=-PI/2-PI/2*turn
+     a.headYaw=.59*sin(u*3.86)*W(63,65.04)+.69*W(72.86,76.16)
+     b.headYaw=-.61*W(72.89,74.72)
+     a.pace=stride*1.1+.79*turn;b.pace=stride*1.1+.57*turn+.51*E(68,74)
+    }
+   }
+  }
+ }
+ a.seated=b.seated=seated
+ actor(A,'Viajero',x,z,yaw,a,.315*seated)
+ extra(B,true,'Teo',bx,bz,byaw,b,.315*seated+rise)
+ extra(M,!road,'Milo',mx,mz,myaw,milo)
+ if(road){
+  extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
+  extra(m.herald,true,'-',-28.4,-29,-2.8,{pose:'look'})
+  extra(m.elf,true,'-',-33.2,-28.8,3.02,{pose:'idle'})
+  for(const [i,p] of m.porters.entries())extra(p,true,'-',-28+i*.84,-26.3+i*.71,-2.25,{pose:'idle'})
+ }
+ // Utilería en el espacio de los actores. Para aflojar la mano izquierda se
+ // mantiene la derecha como anclaje. El cordel lateral sigue el codo izquierdo.
+ const right=grip(A),left=grip(A,true),teoR=grip(B),teoL=grip(B,true)
+ const fist=path(right,left,.5),caught=path(teoR,teoL,.5)
+ const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5)
+ const pocket=at(A.spine,-.18,.16,.148)
+ const move=(g,v)=>g.position.copy(v)
+ if(isJob){
+  put(m.stool,-6.84,-.004,-13.79)
+  const tilt=W(51.32,56.76,.83)
+  m.flap.rotation.z=-.22*tilt
+  m.flap.rotation.x=.043*sin(t*3.3)-.39*tilt
+  const loop=at(m.flap,-.012,0,-.2)
+  const end=path(V(-5.77,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
+  move(m.cord,end);line(m.loop,loop,end)
+  const anchor=path(m.peg,path(fist,right,Math.max(hook,W(29.4,34))),W(13.52,58.91,.61))
+  line(m.rope,m.peg,anchor)
+  for(const [i,g] of m.blue.entries()){
+   const start=g.position.clone()
+   start.y+=.263*tense+.031*tense*sin(t*4.1+i)
+   start.x-=.069*tense
+   if(i===11){
+    const loose=W(28.4,59.9,.29),roll=E(51.71,54.23),under=E(28.41,40.77)
+    const crumb=path(start,V(-5.14-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
+    crumb.lerp(V(-6.46,2.36,-13.85),roll)
+    const catchTime=E(53.68,54.43)
+    crumb.lerp(caught,catchTime)
+    crumb.lerp(start,E(57.61,59.85))
+    move(g,crumb)
+    m.ties[i].visible=loose<.5
+   }else move(g,start)
+   line(m.ties[i],anchor,g.position)
+  }
+ }
+ if(baked){
+  const share=isPay?E(21.67,22.61):1
+  // El mayor trozo viaja de la mano izquierda del viajero a la de Teo.
+  const portion=isPay?1:n===13?1-.32*E(1.64,2.46):.68-.29*E(12.27,13.1)-.39*E(31.41,32.28)
+  const remain=n===14?1-.29*E(19.83,20.56)-.71*E(28.24,29.12):1
+  const toMouth=isPay?W(3.56,6.41,.77):n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
+  const lifted=path(right,at(A.head,0,-.18,.434),.79*toMouth)
+  const take=isPay?E(.55,2.46):1
+  move(m.bread,path(grip(M),lifted,take))
+  m.bread.visible=remain>.01
+  m.bread.scale.setScalar((1-.34*leftover)*remain)
+  m.half.visible=leftover>.01&&portion>.01
+  move(m.half,path(path(lifted,left,leftover),teoL,share))
+  m.half.scale.setScalar(.81*leftover*portion)
+ }
+ if(water){
+  m.flask.visible=true
+  move(m.flask,path(teoR,left,borrow))
+  m.flask.rotation.y=.108*sway
+  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21,.48,-13.36),E(32,33.34))
+ }
+ if(n>=15){
+  m.notice.position.y=1.84
+  m.notice.visible=finish||t>.65
+  m.notice.scale.y=finish?1:.07+.93*E(.65,1.74)
+ }
+ if(finish){
+  prop.root.visible=showStone>0
+  const point=at(A.spine,-.18,.16+.091*showStone,.158+.059*showStone)
+  move(prop.root,point)
+  prop.root.scale.setScalar(.77*showStone)
+  prop.halo.scale.setScalar(.22)
+  m.light.position.copy(at(A.spine,-.18,.169,.234))
+  m.light.intensity=.19*showStone+.43*a.pulse
+ }
+ function pair(dist=2.7,h=.11,aside=0,fov=43){
+  shot(mid.clone().add(V(aside,h,-dist)),mid.clone().add(V(0,-.185,0)),fov)
+ }
+ function close(p,dx=0,dz=1.56,fov=40){
+  shot(p.clone().add(V(dx,.038,-dz)),p.clone().add(V(0,-.052,0)),fov)
+ }
+ function detail(p,dx,dy,dz,angle=39){
+  shot(p.clone().add(V(dx,dy,dz)),p,angle)
+ }
+ if(isJob){
+  const fruit=m.blue[11].position
+  const group=V(-4.75,1.22,-13.83)
+  if(t<7.7)cam(-4.36+.52*E(0,7.7),1.76,-16.87,group,44)
+  else if(t<13.35)close(eye,1.37,.88,42)
+  else if(t<18.75)cam(-5.09+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
+  else if(t<24){
+   const r=E(20.79,22.81)
+   cam(-4.02-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85,.17,-13.83),r),42)
+  }else if(t<28)close(eye,1.48,.94,42)
+  else if(t<33.5)cam(-4.9+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
+  else if(t<40.8)cam(-5.82,.91,-17.84,V(-5.85,1.25,-13.96),41)
+  else if(t<47.1){
+   const idea=path(fruit,m.cord.position,E(43.76,45.2))
+   own(path(idea,V(-6.84,.31,-13.79),E(45.48,46.97)),69)
+  }else if(t<51.6)cam(-6.08,1.59,-17.72,V(-5.74,1.19,-14.01),44)
+  else if(t<55.9){
+   const focus=path(fruit,te,.24*E(53.41,54.87))
+   cam(-5.64-.87*E(51.82,54.33),1.66,-16.42,focus,41)
+  }else cam(-4.73,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
+ }else if(isPay){
+  if(t<4.38)cam(-4.56,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
+  else if(t<6.62)cam(-4.01,1.36,-14.97,eye,42)
+  else if(t<14.84){
+   const focus=path(te,m.bread.position,.91*W(9.28,12.41,1.18))
+   shot(eye.clone().add(V(.51,.21,-.79)),focus,52)
+  }else if(t<17)pair(2.77,.12,-.13,45)
+  else if(t<21.44)cam(-6,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
+  else if(t<30.43)pair(2.29,.06,.37-.73*E(21.44,30.42),47)
+  else pair(3.24,.26,.16,47)
+ }else if(n===13){
+  if(t<5)own(m.bread.position,64)
+  else if(t<9.6)detail(at(A.spine,.165,.123,.209),-.62,.041,-.85,39)
+  else if(t<14.45)shot(eye.clone().add(V(-.55,.12,-1.61)),path(eye,m.bread.position,.32),44)
+  else if(t<20.35)close(eye,-.27,1.76-.39*E(14.45,19.8),42)
+  else pair(2.33,.07,-.12,49)
+ }else if(n===14){
+  if(t<2.7)detail(m.flask.position,.09,.072,-.72,37)
+  else if(t<7.1)close(eye,-.64,1.54,45)
+  else if(t<10.28)close(te,.68,1.55,46)
+  else if(t<17.62)close(eye,-.84,1.49-.18*E(10.28,15.34),43)
+  else if(t<22.49)close(te,.84,1.39,42)
+  else if(t<29.61)pair(2.55,.09,.21,44)
+  else if(t<35.65)close(eye,-.75,1.79,49)
+  else pair(2.46,.091,-.23,45)
+ }else if(n===15){
+  if(t<2.94)cam(-10.98,1.29,-16.16,V(-10.49,1.27,-13.65),49)
+  else if(t<5.12)close(eye,-.85,1.58,42)
+  else if(t<9.43)cam(-10.67,1.34,-15.95,path(at(m.kid.head),m.notice.position,E(5.4,7.65)),44)
+  else if(t<14.32)detail(m.notice.position,.27,.04,-2.06+.29*E(9.43,14.32),41)
+  else if(t<20.03)close(eye,-1.01,1.3,43)
+  else if(t<28.47)pair(2.52,.11,.23-.45*E(20.03,28.47),44)
+  else if(t<33.62)close(eye,-1.02,1.31,41)
+  else pair(2.43-.17*E(33.62,37.3),.051,-.07,43)
+ }else{
+  if(t<6.63)pair(2.46,.08,.18-.27*E(0,6.63))
+  else if(t<12.14)detail(pocket,.29,.025,-.89,41)
+  else if(t<17.89)pair(2.33,.08,.01)
+  else if(t<23.32)close(eye,-.36,1.49,42)
+  else if(t<29.86)detail(prop.root.position,.34,.132,-.86,42)
+  else if(t<40.53)pair(2.33,.09,.21-.37*E(29.86,40.53),47)
+  else if(t<49.49)pair(2.62,.19,.38-.73*E(43,49.49),49)
+  else if(t<55.72){
+   const aim=path(eye,pocket,.86*E(53.82,55.52))
+   shot(eye.clone().add(V(.19,.07,-1.51)),aim,45)
+  }else if(t<63)pair(2.45+.79*E(57.89,60.4),.05,.32,49)
+  else if(t<67.85)shot(mid.clone().add(V(1.36-.89*E(63,66.9),.48,3.71)),mid.clone().add(V(0,-.36,0)),47)
+  else if(t<74.55)pair(2.96,.092,-.18,47)
+  else shot(mid.clone().add(V(.25,.29,3.7)),mid.clone().add(V(0,-.18,-1.2)),45)
+ }
+}
+function groupHead(a,b){return a.clone().lerp(b,.5)}
+
+return {friendship};})();
 modules["sequence"]=(()=>{
 const T = FNLib;
 const {market,V,put,line,at,grip,PI,sin,cos} = modules["market"];
-const {voices,marks} = modules["cues"];
-const mix=T.MathUtils.lerp,abs=Math.abs,clamp=T.MathUtils.clamp
+const {cueAt,score,marks} = modules["cues"];
+const {intro} = modules["intro"];
+const {plaza} = modules["plaza"];
+const {friendship} = modules["friendship"];
+
 const path=(a,b,k)=>a.clone().lerp(b,k)
-function pos(a,v){a.position.copy(v);return a}
-function walk(a,k){return Math.atan2(sin(a),cos(a))*k}
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base']
+const wardrobe=['skin','hair','cape','tunic']
 function stage(world){
  const m=market(world),{teo:B,milo:M}=m
- const H=document.getElementById('frame')
- function direct(t,A,f,camera,prop){
-  const I=(a,b)=>a<=t&&t<b,L=(a,b)=>clamp((t-a)/(b-a),0,1),E=(a,b)=>T.MathUtils.smoothstep(t,a,b),W=(a,b,d=.35)=>E(a,a+d)-E(b-d,b)
-  const voice=voices.find(([a,b])=>I(a,b)),sp=voice?.[3],k=marks.findLastIndex(x=>x<=t)+1
-  f.shot=k;f.line=voice
-  const damp=sin(1.5*t)
+ const cast=[B,M,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const bits=[...m.pears,...m.drops]
+ function prepare(time,n,prop){
+  // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
+  for(const a of cast)a.root.visible=a.shadow.visible=false
+  for(const name of hidden)if(m[name])m[name].visible=false
+  for(const bit of bits)bit.visible=false
+  m.light.intensity=0
+  m.man.root.scale.setScalar(1)
+  m.mud.scale.setScalar(1)
+  m.drip.position.y=-.09
+  m.seat1.visible=m.seat2.visible=true
+  m.flap.rotation.x=.055*sin(2.9*time)
+  m.flap.rotation.z=0; m.sheet.position.y=3.10
+  const sway=sin(2.7*time)
+  m.cord.position.set(-5.77,1.29,-13.53)
+  line(m.loop,V(-5.75,2.32,-13.48),m.cord.position)
+  line(m.rope,m.peg,m.peg)
+  m.blue.forEach((fruit,i)=>{
+   const p=put(fruit,-5.38+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
+   fruit.visible=m.ties[i].visible=true
+   line(m.ties[i],m.peg,p)
+  })
+  m.sheet.rotation.x=.13*sway;m.sheet.position.z=6-.75*sin(m.sheet.rotation.x)
+  world.layers.alley.userData.flutter?.(time)
+  m.leaves.forEach((leaf,j)=>{
+   leaf.visible=n===1
+   put(leaf,.35+1.31*sin(time*.91+j*2),.08+.06*sin(time*4+j),2+j*2+time*1.26)
+   leaf.rotation.y=3*time
+  })
+  prop.root.visible=false;prop.root.rotation.x=prop.root.rotation.z=0
+  prop.halo.scale.setScalar(.5)
+ }
+ function direct(time,A,f,camera,prop,speaking=true){
+  const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
+  const I=(a,b)=>a<=t&&t<b,L=(a,b)=>T.MathUtils.clamp((t-a)/(b-a),0,1)
+  const E=(a,b)=>T.MathUtils.smoothstep(t,a,b),W=(a,b,d=.35)=>E(a,a+d)-E(b-d,b)
   const mood=(...list)=>{let o='neutral';for(let i=0;i<list.length;i+=2)if(t>=list[i])o=list[i+1];return o}
-  function actor(a,n,x,z,yaw,s={},y=0){
-    const {pace,phase,...state}=s
-    put(a.root,x,y,z);a.root.rotation.y=yaw
-    const local=phase??(pace!=null?pace/(s.pose==='slow'?.68:1.12)/Math.max(.1,a.root.scale.y):t+a.root.id%7)
-    a.update(local,{hood:false,wind:1.28+.43*damp,headYaw:.067*sin(t*1.9+x),headPitch:.047*sin(t*2.1+z),...state,talk:sp===n})
-    if(a.shadow)put(a.shadow,x,.014,z)
+  const sp=cueAt(time)?.[3],look=f.s
+  f.shot=marks.findLastIndex(x=>x<=time)+1
+  f.line=cueAt(time);f.scene=n;f.sceneTime=t;f.part=scene.part
+  prepare(time,n,prop)
+  function actor(a,name,x,z,yaw,params={},y=0){
+   const {pace,phase,...state}=params
+   const speed=({slow:.68,run:2.8,fear:.58,back:.74})[state.pose]||1.12
+   const local=phase??(pace!=null?pace/speed/a.root.scale.y:t)
+   const beat=time+(a===A?0:a===B?.76:a===M?1.82:x*.53)
+   const active=speaking&&sp===name
+   const rest=state.freeze==null&&!pace&&!state.seated&&!['wake','lie','pickup','sit','jump'].includes(state.pose)
+   const opts={wind:1.24+.3*sin(time),headYaw:.05*sin(beat*1.4),headPitch:.035*cos(beat*2),...state,
+    clock:state.freeze??beat,weight:state.weight??(rest?.012*sin(beat*1.94):0),hood:a===A,talk:active,storyPocket:a===A}
+   if(rest){
+    opts.gazeX??=.115*sin(beat*2.9)+.08*sin(beat*.8)
+    opts.gazeY??=.076*cos(beat*2.3)
+    opts.headRoll??=.019*sin(beat*1.7)
+    if(active)opts.headPitch+=.033*sin(beat*6.2)
+   }
+   put(a.root,x,y,z);a.root.rotation.y=yaw
+   if(a===A){
+    for(const k of wardrobe)opts[k]=look[k]
+    f.s=opts;f.local=local;f.yaw=yaw;f.p.copy(a.root.position)
+   }
+   a.update(local,opts)
+   if(a.shadow)put(a.shadow,x,.014,z)
   }
   function extra(a,on,...args){
-    a.root.visible=a.shadow.visible=!!on
-    if(on)actor(a,...args);else put(a.root,0,0,0)
+   a.root.visible=a.shadow.visible=!!on
+   if(on)actor(a,...args)
   }
-  const cart=m.cart
-  cart.visible=I(20,49)
-  for(const w of m.wheels)w.rotation.z=-cart.position.x/.55
-  for(const l of m.legs)l.rotation.z=.45*sin(t*5.15)*l.userData.phase
-  m.horse.visible=cart.visible; m.horse.position.copy(cart.position);m.horse.position.y=.026*sin(t*10.3)
-  extra(m.bram,cart.visible,'Bram',cart.position.x+.22,-17.23,1.37,{pose:'sit',headYaw:.68*W(29,36),armL:1.2,armR:1.2},1.67)
-  m.bram.shadow.visible=false
-  m.drip0.visible=I(5.94,6.49);put(m.drip0,.04,3.7-3.15*L(5.94,6.49)**2,.36)
-  m.sheet.rotation.x=.14*sin(t*3.3)
-  m.leaves.forEach((g,j)=>{put(g,.36+1.3*sin(t*.91+j*2),.082+.064*sin(t*4+j),2.2+j*2+t*1.26);g.rotation.y=3*t})
-  m.light.intensity=0
-  const seat=W(249.4,333,1.35)
-  const distance=1.43*E(57.4,60.16)+1.42*E(60.16,63.6)+1.45*E(72.9,76)+1.5*E(78.2,81.6)
-  const pull=E(30.55,31.36),wipe=W(41,44),sitY=seat*.315
-  let x=-distance,z=-15.53-.19*E(30,30.5)+1.16*pull+.58*E(61,66)
-  let yaw=PI-.68*pull+1.25*E(53,58)+1*E(58,60)+1.714*E(79,82)
-  let bx=-1.06-distance+.32*W(29.9,37,.51),bz=-15.12+.86*pull+.27*E(61,66),byaw=1.93+.43*pull-3.93*E(57,60)+1.57*E(79,82)
-  const hand=W(30.12,36.4,.4)
-  yaw+=.73*pull*hand
-  bz=mix(bz,z+.045,hand)
-  bx-=.14*hand
-  let a={hood:true,emotion:mood(30,'scared',34,'surprised',37,'worried',42,'happy',46,'confused',51,'shy',56,'happy',62,'neutral',68,'surprised',74,'shy',81,'confused',92,'surprised',99,'determined',104,'happy',110,'shy',115,'surprised',124,'confused',134,'surprised',141,'determined',154,'surprised',160,'happy',171.2,'worried',174,'shy',178,'sad',182,'determined',192,'happy',198,'surprised',202,'determined',206,'scared',216,'determined',223,'happy',236,'surprised',239,'neutral',244,'shy',247,'happy',255.3,'sad',263,'surprised',269,'happy',276,'surprised',277.3,'happy',285,'neutral',291,'worried',305,'shy',314,'surprised',320,'confused',325,'worried',331,'determined',342,'confused')}
-  const b={emotion:mood(29,'worried',38,'confused',43,'happy',52,'neutral',57,'happy',70,'confused',76,'happy',90,'neutral',108,'happy',120,'neutral',143,'worried',150,'confused',171.4,'surprised',174,'happy',196,'neutral',208,'confused',212,'determined',223,'happy',236,'neutral',242,'surprised',247,'happy',257,'worried',265,'happy',271,'neutral',277,'happy',289,'neutral',300,'shy',310,'happy',316,'confused',327,'happy')}
-  if(t<30){
-   if(I(4.6,8.7))f.s.emotion=t<6.9?'tired':'confused'
-   f.s.talk=sp==='Viajero';f.s.wind=1.4
-   f.s.headPitch=(f.s.headPitch||0)+W(18,24)*.33
-   f.s.headYaw=(f.s.headYaw||0)-W(18,24)*.47
-   f.s.curl=I(15.8,20.4)?.12:undefined
-   A.update(f.local,f.s)
-   bx=-3.94+3.2*L(26.6,30);bz=-13.94-1.18*L(26.6,30)
-   b.pose='walk';b.pace=3.11*L(26.6,30)
-   if(t>=15.28)prop.root.position.copy(grip(A))
-   m.light.position.copy(prop.root.position);m.light.intensity=I(14,24)?.22+1.9*W(15.28,17)+.56*W(19.52,20.9):0
-  }else if(t<85){
-   a.rh=[-.214,.968-.28*E(46,49),.358-.164*E(46,49),1-E(49.45,50.15)]
-   a.lh=[.41,.86,-.044,W(30,36.5)+W(46,51)]
-   a.headPitch=.4*W(36.89,38.93)+.35*W(45,52)+.03*damp
-   a.headYaw=1.01*W(32,56)+.64*W(61,67)-.85*W(68,74)+.73*W(74,78)+.61*W(55.8,56.6)-.66*W(56.6,57.5)
-   a.lean=-.23*W(30.4,32)+.113*W(45,52)
-   b.rh=[-.27,.97,.36,hand];if(t>40)b.rh=[-.162,1.21,.377,wipe+W(81,84)]
-   b.headPitch=.41*W(42,44.7);b.headYaw=-.34*W(33,39)+.4*W(39,45)+.37*W(46,54)-.75*W(61,78)
-   if(I(57.4,63.6)||I(72.9,76)||I(78.2,81.6)){
-     for(const r of [a,b])Object.assign(r,{pose:'slow',pace:distance,move:Math.max(W(57.4,63.6),W(72.9,76),W(78.2,81.6))})
-   }
-   if(I(30,32)){a.pose='back';a.phase=1.28*pull;a.move=W(30,32)}
+  function shot(eye,aim,fov=44){
+   camera.position.copy(eye);camera.lookAt(aim);camera.fov=fov;camera.updateProjectionMatrix()
+   f.eye=eye.clone();f.aim=aim.clone();f.fov=fov
   }
-  if(I(82,230)){
-   const r=E(114,117),u=E(161,166),h=E(182,185),j=E(187,190)
-   x=-5.8-.84*r+.7*u+.45*h-.58*j
-   z=-13.98-.57*r+.45*u+.14*j-.32*W(142,148,1.5)
-   bx=-6.86-.9*r+.72*u+.05*E(210,213)+.02*E(215,217)
-   bz=-13.99-.45*r+.54*u
-   yaw=.6*W(84,114,1.2)-2.63*r+2.63*u+.98*W(166,188,2)-.46*E(206,210)
-   byaw=-2.49*r+2.49*u+1.27*W(163,207,3)+.38*E(208,212)
-   a.headYaw=.12*damp+.59*W(85,106)-.68*W(129,135)-.71*W(207,216)
-   a.headPitch=.07*damp-.59*W(123,159,2)+.43*W(172,181,1)-.59*W(205,224,1.4)
-   b.headYaw=.1*damp-.58*W(127,160)+.24*W(174,184)
-   b.headPitch=-.38*W(138,157)+.58*W(171,175)-.55*W(208,224)
-   if(I(158,188)){
-    yaw=PI+.21-.93*E(176,181)
-    byaw=2.38
-    a.headYaw=.15*damp-.42*W(179,187)
-    b.headYaw=-.19
-   }
-   if(I(188,230)){
-    yaw=.91+1.38*E(197,199)+1.65*E(215,217)
-    a.headYaw=.16*damp-.18*W(198,206)
-    byaw=1.88-.09*E(215,217)
-   }
-   a.rh=[-.16,.996,.408,W(85,91)+W(99,111)]
-   if(I(99,106))a.curl=.18
-   b.rh=[-.18,1.2,.348,W(85,92)+W(108,114)]
-   if(I(142,148)){a.rh=[-.237,1.222,.43,W(142,148)];a.lh=[.232,1.222,.43,W(142,148)];b.lh=[.36,.89,.372,W(143,147)]}
-   if(I(175,182))a.rh=[-.18,.745,.214,W(175,182)]
-   if(I(195,229)){
-    const tension=W(197,226,1.2)
-    a.lean=.084+.13*tension*sin(t*2)
-    a.rh=[-.11,1.02+.13*tension,.33,W(195,229)]
-    a.lh=[.127,.91+.14*tension,.32,W(195.37,229)]
-    a.curl=.9
-    if(I(213,214.3)){b.pose='jump';b.phase=t-213}
-    b.rh=[-.12,1.30-.37*E(222,224),.31,W(212.6,214.7)+W(217.2,229)]
-    b.lh=[.12,1.30-.37*E(222,224),.31,W(212.6,214.7)+W(217.2,229)]
-    b.lean=.36*W(225,227.3,.83)
-   }
-   for(const r of [[114,117],[142,143.5],[146.5,148],[161,166],[182,185],[187,190]])if(I(...r)){a.pose='slow';a.pace=.63*L(...r);a.move=W(...r)}
-  }
-  const finalwalk=t>=332,far=t>=337
-  if(t>=230){
-   const sit=E(246.2,249.9)
-   const meet=W(239,248,2)
-   x=-5.01-3.03*sit-.38*meet; z=-13.96+.41*sit
-   bx=-6.37-2.65*sit+.11*meet-.66*W(236,244,1.5);bz=z-.18*W(236,244)
-   yaw=1.62+2.88*E(234,242)-1.36*sit+.44*seat
-   byaw=1.4+1.74*sit-.45*seat
-   a.seated=b.seated=seat
-   const bread=W(233,289,1),off=E(241,245),hold=1-E(245,246)
-   a.headYaw=.63*seat-.6*W(256,262)+.15*damp
-   b.headYaw=-.59*seat+.1*damp
-   a.headPitch=.33*W(233,239)+.41*W(252,264)+.49*W(314,330)+.054*damp
-   b.headPitch=.36*W(316,327)+.059*damp
-   a.rh=[-.18,.96-.44*seat+.29*(W(234,237)+W(254,256)+W(272,274)+W(281,283)),.338,bread]
-   a.lh=[.12,.96-.04*off,.31+.105*off,W(233,246)]
-   b.rh=[.05-.40*seat,.93-.41*seat+.28*(W(251,254)+W(276,278)),.37-.19*seat,W(243,289)]
-   b.lh=[.18,.67,.31,W(259,262)]
-   if(I(259,310)){a.lh=[.157,.408+.18*W(262,268),.31,W(259,310)];b.rh=[-.49,.56,.151,W(300,306)];bx+=.122*W(299,306)}
-   if(I(314,332)){a.rh=[-.18,.62,.263,W(314,332)];a.lh=[.111,.629,.235,W(319,332)];b.lean=.18*W(317,326);b.armL=1.87*W(328,331)}
-   if(I(246.45,249.88)){
-    a.pose=b.pose='walk';a.pace=b.pace=3.02*sit;a.move=b.move=W(246.45,249.88)
-    yaw=-1.57-1.57*E(249,249.88);byaw=yaw
-   }
-   if(finalwalk){
-    const d=t-332
-    if(far){
-     const v=t-337,step=Math.max(0,v-1.05)
-     x=-29.51-.78*E(337,339);bx=-30.71-.59*E(337,339)
-     z=-13.97-step*1.1;bz=-14-step*1.1-1.18*E(343,348)
-     yaw=byaw=-PI/2-PI/2*E(337,339)
-     a.headYaw=b.headYaw=.68*sin(v*4)*W(337,339)
-     a.pace=step*1.1;b.pace=step*1.1+1.18*E(343,348)
-    }else{
-     x-=Math.max(0,d-1.3)*1.12;bx-=Math.max(0,d-.75)*1.12
-     z-=.64*E(333,334);bz=z-.21
-     yaw=byaw=-PI+PI/2*E(332.7,333.68)
-     a.pace=Math.max(0,d-1.3)*1.12;b.pace=Math.max(0,d-.75)*1.12
-    }
-    a.pose=b.pose='walk';a.move=b.move=E(332.8,333.7)
-   }
-  }
-  if(t>=30){
-   for(const key of ['skin','hair','cape','tunic'])a[key]=f.s[key]
-   actor(A,'Viajero',x,z,yaw,a,sitY);f.s=a;f.local=t;f.p.copy(A.root.position);f.yaw=yaw
-   prop.root.visible=t<49.5||I(321,330.8)
-   if(prop.root.visible)pos(prop.root,grip(A))
-   m.light.position.copy(grip(A));m.light.intensity=.43*(W(314,314.54,.19)+W(314.54,315.13,.19)+W(321,330.8))
-  }
-  if(I(143.05,147.34)){
-   const on=W(143.05,147.34,.38)
-   bx+=.083*on
-   bz-=.31*on
-   const v=grip(A,true).sub(V(bx,0,bz)).applyAxisAngle(V(0,1,0),-byaw).divideScalar(.97)
-   b.rh=[v.x,v.y-.08,v.z-.06,on]
-   b.lh=undefined
-  }
-  if(hand>0){
-   const v=grip(A,true).sub(V(bx,0,bz)).applyAxisAngle(V(0,1,0),-byaw).divideScalar(.97)
-   b.rh=[v.x,v.y-.02,v.z-.064,hand]
-  }
-  extra(B,t>=25.1,'Teo',bx,bz,byaw,b,sitY+.39*W(215,225,1.27))
-  m.mud.visible=I(31.97,87);m.mud.scale.setScalar(1-.87*E(42,43.6));m.drip.visible=I(32,42);m.drip.position.y=-.069-.128*E(36,41.4)
-  m.towel.visible=I(81,95)||I(107,115)
-  for(const [j,g] of m.drops.entries()){
-    const u=L(31.52,32.52);g.visible=I(31.52,32.00)
-    put(g,-.91*u+.36*sin(43*j)*u,.1+1.44*sin(u*2.5)+.28*sin(j*32)*u,-16.19+2.16*u)
-  }
-  // Reparto del mercado y tráfico
-  const jolt=W(186,230,2)
-  extra(M,I(23,332),'Milo',-3.19-.18*jolt,-13.14-.57*jolt,-2.22,{emotion:mood(88,'confused',95,'neutral',109,'suspicious',115,'neutral',185,'confused',191,'determined',226,'happy'),headYaw:.16*damp,armR:1.78*(W(92,99)+W(102,114)+W(190,198)+W(224,236)),armL:1.34*W(187,197)})
-  const travel=E(63,73),returning=E(75,87)
-  for(const [j,v] of [m.mom,m.kid].entries()){
-   const u=travel,r=returning
-   extra(v,I(62,329),'-',-6.55+5.34*u-8.84*r+.79*j-.48*W(290,315,3),-15.25+.47*j-.16*u+1.91*r-1.36*W(291,312,3),1.57-3.14*r+4.8*E(88,92)-2.95*W(291,312,3),{pose:I(63,73)||I(75,87)?'slow':'idle',pace:5.34*u+8.84*r,emotion:'happy',armL:j?1.95*W(206,212)+1.42*W(225,227):0,headYaw:.37*sin(t)})
-   v.ears.forEach((ear,i)=>ear.rotation.z=(i?-.29:.29)+(i?.92*W(67,74):.1*sin(3*t)))
-  }
-  for(let j=0;j<2;j++)extra(m.porters[j],I(49,83),'-',-19+1.08*(t-49)+j*2.24,-17.71,1.57,{pose:'walk',armR:2.69})
-  m.plank.visible=I(49,83);put(m.plank,-17.88+1.08*(t-49),1.14,-17.38)
-  extra(m.elf,I(112,128),'-',-13+1.14*(t-112),-16.44,PI/2,{pose:'walk',armL:1.15,armR:1.42})
-  m.man.root.scale.setScalar(1)
-  extra(m.man,I(113,119.4),'-',-11.4+2.8*E(115,119),-16.91-.56*E(118,119.4),1.57,{pose:'walk',pace:2.8*E(115,119)})
-  extra(m.lady,I(77,113)||I(170,188),'-',t<114?-1.54-1.63*E(77,86)+6*E(100,112):-15+1.13*(t-170),t<114?-14.6:-15.76,t<114?1.4*E(100,104):1.57,{pose:I(86,100)?'idle':'walk',armR:1.2})
-  extra(m.herald,I(286,318),'-',-11.58-5*(1-E(286,291))-6*E(296,308),-13.56,1.3-2.85*E(296,298),{pose:I(291,296)?'idle':'walk',armR:1.58*W(291,294)})
-  m.notice.position.y=1.84;m.notice.visible=t>=291;m.notice.scale.y=.1+.9*E(291,293)
-  const port=W(116.6,120.3,.7)+.49*W(120.78,124.33,.5)
-  m.portal.visible=port>0;m.portal.scale.setScalar(port);m.stars.rotation.z=t*2.8
-  m.portal.position.y=t>120.5?.68:1.19;m.man.root.scale.setScalar(1-E(118.85,119.4))
-  const grab=W(121,124.3,1.37)
-  put(m.glove,-8.61+.09*grab,.72-.42*grab,-17.29+.28*grab);m.glove.rotation.z=-1.1*grab;m.glove.scale.setScalar(grab)
-  m.cap.visible=I(113,124.28)
-  put(m.cap,-11.4+2.8*E(115,119)+.46*W(117,124,.95),2.016-1.91*E(117.76,119.64)+.62*E(122.39,124),-16.91-.54*E(122.39,124))
-  m.cap.scale.setScalar(1-E(123.48,124.23))
-  const sway=sin(t*2.92)
-  extra(m.roofer,I(23,338),'-',-8.67+.26*sway,-28.51,.32,{pose:'sit',armL:2.77,headPitch:.4},7.06+.07*damp)
-  m.roofer.shadow.visible=false
-  put(m.bucket,-9.19+.23*sway,7.12,-28.34);m.bucket.rotation.z=.36*sway
-  line(m.safety,V(-8.67,10.12,-28.6),V(-8.67+.26*sway,7.26,-28.48))
-  m.paint.visible=I(154.55,158.1)
-  put(m.paint,-9.07+.22*E(154.55,156),7-1.83*E(154.55,156),-28.32+.65*E(154.55,156))
-  const lift=W(102,114.8,2.48)
-  put(m.apple,-4.53+.39*sin((t-106)*2.8)*W(106,113),1.11+.59*lift,-13.49)
-  m.appleMagic.visible=lift>0;pos(m.appleMagic,m.apple.position);m.appleMagic.rotation.y=t*3
-  m.bag.visible=t<100
-  m.pears.forEach((g,i)=>{
-   const u=E(92.6+i,96+i);g.visible=t<100;put(g,-4.38+.21*i+(.66-.21*i)*u,1.1+.74*sin(PI*u)+.12*u,-13.15-.26*u)
-  })
-  const caught=path(grip(B),grip(B,true),.5)
-  m.stool.visible=I(189,229)
-  const squeeze=W(217.7,225,1.45)
-  m.flap.rotation.x=.059*sin(3*t)-.85*squeeze
-  const cord=path(V(-5.77,1.38,-13.53),at(A.left.hand,0,0,-.08),I(217,226)?squeeze:0)
-  pos(m.cord,cord);line(m.loop,V(-5.75,2.32,-13.48),cord)
-  const fist=path(grip(A),grip(A,true),.5)
-  const knot=path(m.peg,fist,W(196.3,227))
-  line(m.rope,m.peg,knot)
-  for(const [i,g] of m.blue.entries()){
-   const fall=i===11&&I(205,229.01)
-   const start=V(-5.38+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*t+i),-13.26-.204*(i%2))
-   const aim=fall?path(path(start,V(-5.2,2.31,-13.46),E(205,213)),V(-6.58,2.17,-13.91),E(217,222)):start
-   if(fall)aim.lerp(caught,E(221,222.52)*(1-E(227.5,229))).lerp(start,E(227.5,229))
-   pos(g,aim);m.ties[i].visible=!fall;line(m.ties[i],knot,aim)
-  }
-  const receive=grip(A),gift=grip(A,true),other=grip(B)
-  const tray=V(-4,1.09,-13.52)
-  const bun=path(tray,receive,E(231.4,233.65))
-  const small=W(241,290),bite=1-.27*E(254,258)-.28*E(271,275)-.45*E(285,289)
-  pos(m.bread,bun);m.bread.visible=I(230,289);m.bread.scale.setScalar((1-small*.32)*bite)
-  m.half.visible=I(242,289);pos(m.half,path(path(bun,gift,E(242,243.76)),other,E(244.55,245.2)))
-  m.half.scale.setScalar(.81*(1-.46*E(252,255)-.54*E(284,289)))
-  m.flask.visible=I(258.9,309.6)
-  pos(m.flask,path(grip(B,true),gift,W(259,309,1.74)))
-  m.flask.rotation.y=.1*damp
-  m.seat1.visible=m.seat2.visible=t>=158
-  if(t>=337){
-   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
-   extra(m.herald,true,'-',-28.4,-29,-2.8,{pose:'look'})
-   extra(m.elf,true,'-',-33.2,-28.8,3.02,{pose:'idle'})
-   for(let i=0;i<2;i++)extra(m.porters[i],true,'-',-28+i*.84,-26.3+i*.71,-2.25,{pose:'idle'})
-  }
-  // Composición de cada tramo de la cámara
-  if(t<30)return
-  const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5),eyeM=at(M.head)
-  const u=E(marks[k-1],marks[k]||350)
-  function cam(x,y,z,v,fov=44){
-   camera.position.set(x,y,z);camera.lookAt(v);camera.fov=fov;camera.updateProjectionMatrix()
-   f.eye=camera.position.clone();f.aim=v;f.fov=fov
-  }
-  function shot(p,v,z){cam(...p.toArray(),v,z)}
-  function pair(dist=2.65,y=.08,off=.12,fov=42){
-   shot(mid.clone().add(V(off,y,-dist)),mid.clone().add(V(0,-.18,0)),fov)
-  }
-  function close(p,offset,dist=1.33,fov=39){
-   shot(p.clone().add(V(offset,.034,-dist)),p.clone().add(V(0,-.045,0)),fov)
-  }
+  function cam(x,y,z,v,fov){shot(V(x,y,z),v,fov)}
   function own(target,angle=62){
    f.s.first=true;A.head.visible=false
-   const P=at(A.eyes,0,.03,.115)
-   shot(P,target,angle)
+   shot(at(A.eyes,0,.03,.115),target,angle)
   }
-  switch(k){
-   case 9:cam(1.48,.57,-13.54,V(-.17,.467,-15.93),46);break
-   case 10:close(te,.33,1.41);break
-   case 11:pair(2.42+u*.42,.11,.07-.16*u,45);break
-   case 12:close(te,.36,1.41,40);break
-   case 13:shot(eye.clone().add(V(-1,.01,-1)),path(receive,at(A.spine,0,.242,.17),E(47,50)),41);break
-   case 14:pair(2.54,.13,.63-u*1.24,46);break
-   case 15:{
-    const e=W(66,72,2)
-    shot(mid.clone().add(V(-1.9+1.95*E(60,68),.41,-2.57-e*1.29)),path(mid.clone().add(V(0,-.21,0)),at(m.mom.head,0,.28,0),.62*e),49);break}
-   case 16:cam(-5.1+.57*u,1.68,-15.43,V(-4.72,1.52,-13.43),43);break
-   case 17:cam(-4.46+.41*u,1.88,-15.44,V(-3.78,1.44,-13.36),43);break
-   case 18:cam(-5.52,1.73,-15.18,path(V(-4.8,1.28,-13.57),m.apple.position,.86),40);break
-   case 19:cam(-5.52+1.34*E(106,110),1.73,-15.18-1.58*E(106,110),V(-4.69,1.39,-13.57),44);break
-   case 20:cam(-8.6+.43*u,1.47,-15.02,V(-9.17+.51*u,1.15,-17.28),55);break
-   case 21:own(path(V(-8.46,.41,-17.19),V(-8.67,9.32,-30),E(123.45,126.78)),63-17*u);break
-   case 22:pair(2.98,.34,-.29+u*.58,44);break
-   case 23:cam(-8.51,1.72,-15.6,V(-8.66,9.78,-30),34);break
-   case 24:cam(-6.31,1.47,-17.59,V(-7.09,1.21,-14.89),42);break
-   case 25:if(t<154.55)cam(-8.57,2.08+u*3,-18.12-u*3.6,V(-8.72,8.36-u,-28.7),40-17*E(148,151))
-     else cam(-8.54,6.05,-25.25,V(-8.9,6.68-1.57*E(154.45,156.5),-28),36);break
-   case 26:close(eye,.16,1.56-.16*u,38);break
-   case 27:cam(-5.65-.61*u,1.55,-15.68,eye,41);break
-   case 28:pair(2.62,.06-.44*W(171.45,173.7),.24,45);break
-   case 29:if(t<181)shot(eye.clone().add(V(1,.02,-.89)),at(A.spine,0,.236,.21),39);else cam(-5.25,1.61,-16.38,V(-4.29,1.31,-13.66),46);break
-   case 30:cam(-4.32,1.75,-15.72,V(-3.6-.77*u,1.5-.27*u,-13.4),45);break
-   case 31:cam(-5.17,.78,-16.78,eye.clone().add(V(0,-.55-.65*W(199,201,.92),0)),49);break
-   case 32:cam(-5.45,1.48,-17.19,V(-5.86-.31*u,1.26,-13.61),47);break
-   case 33:cam(-6.37,1.38,-17.25,V(-6.19,1.22+.37*u,-13.64),49);break
-   case 34:cam(-6.53-1.2*u,1.92,-15.86-1.62*u,path(caught,V(-7.34,1.24,-13.81),E(223,226)),47);break
-   case 35:cam(-4.02,1.73,-15.72,V(-4.07-.56*u,1.29,-13.7),44);break
-   case 36:pair(2.52,.12,.52,43);break
-   case 37:if(t<246)cam(-5.93,1.35,-15.68,path(bun,m.half.position,.47),43);else pair(2.34,.08,.13,42);break
-   case 38:if(t<254.22)own(bun,61);else close(eye,-.49,1.39);break
-   case 39:if(t<263.78)shot(m.flask.position.clone().add(V(.06,.11,-.63)),m.flask.position,35);else close(eye,-.43,1.51);break
-   case 40:close(te,.59,1.56,42);break
-   case 41:pair(2.5-u*.2,.06,-.18);break
-   case 42:cam(-10.73-u*.48,1.83,-15.94,path(at(m.kid.head),m.notice.position,E(291,293.1)),41);break
-   case 43:close(te,.49,1.45,39);break
-   case 44:pair(2.19,.084,-.05,43);break
-   case 45:shot(eye.clone().add(V(-.11,.008,-1.14)),at(A.spine,0,.217,.211),42);break
-   case 46:pair(2.21,.123,-.49+.43*u);break
-   case 47:shot(mid.clone().add(V(.16+2.45*u,.23+.26*u,-2.35+1.59*u)),mid.clone().add(V(0,-.18,0)),52);break
-   case 48:case 49:shot(mid.clone().add(V(1.38*(1-E(337,343)),.57,3.67)),mid.clone().add(V(0,-.34,0)),49);break
+  const sway=sin(time*2.92)
+  extra(m.roofer,n>=4,'-',-8.67+.26*sway,-28.51,.32,{pose:'sit',armL:2.77,headPitch:.4},7.06+.07*sin(time*1.5))
+  m.roofer.shadow.visible=false;m.bucket.visible=m.safety.visible=n>=4
+  put(m.bucket,-9.19+.23*sway,7.12,-28.34);m.bucket.rotation.z=.36*sway
+  line(m.safety,V(-8.67,10.12,-28.6),V(-8.67+.26*sway,7.26,-28.48))
+  const run=n<=4?intro:n<=10?plaza:friendship
+  run({t,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
+  if(m.cart.visible){
+   const {x,z}=m.cart.position
+   for(const w of m.wheels)w.rotation.z=-x/.55
+   for(const leg of m.legs)leg.rotation.z=.51*sin(x*3.42)*leg.userData.phase
+   m.horse.visible=true;put(m.horse,x,.026*sin(x*6.84),z)
+   extra(m.bram,true,'Bram',x+.22,z,1.37,{pose:'sit',emotion:'worried',headYaw:n===5?-.88:0,armL:1.2,armR:1.2},1.67)
+   m.bram.shadow.visible=false
   }
+  if(n===5&&I(2.5,3.25)){
+   const j=.079*W(2.5,3.25,.09)
+   camera.translateY(j*sin(t*64));camera.translateX(j*cos(t*38));camera.rotateZ(j*sin(t*29))
+  }
+  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16)
  }
  return {m,direct}
 }
@@ -7104,6 +8483,8 @@ function studio(s,edit,goto){
 
 return {el,icon,defaults,bar,studio};})();
 modules["main"]=(()=>{
+const {Narration} = modules["speech"];
+const {partStart,parts,marks,score,voices,cueAt} = modules["cues"];
 const {stage} = modules["sequence"];
 const T = FNLib;
 const {Performer} = modules["choreography"];
@@ -7112,7 +8493,7 @@ const {Powers} = modules["powers"];
 const {Actor} = modules["actor"];
 const {Prop,World} = modules["world"];
 const {studio,el,icon,defaults,bar} = modules["studio"];
-const {shot,movieCamera,cameraControl,lines,chapters} = modules["director"];
+const {shot,cameraControl,chapters} = modules["director"];
 const {Sound} = modules["sound"];
 
 const V=(...p)=>new T.Vector3(...p),{clamp,degToRad:rad,radToDeg:degrees}=T.MathUtils
@@ -7143,10 +8524,11 @@ world.scene.add(actor.root)
 const camera=new T.PerspectiveCamera(42,16/9,.025,900)
 const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
-let reading=false,spoken=null,cursor=0,opening=false
+let cursor=0,opening=false
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
 let ground=null
 let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
+const narrator=new Narration(el('read'),el('voiceWarning'),()=>{dirty=true})
 const stateName=()=>s.cam==='movie'
 function changeQuality(){
  const w={low:640,medium:1280,high:1920}[s.quality]
@@ -7161,13 +8543,14 @@ function changeQuality(){
 }
 function playNow(value){
  if(value&&opening){seek(0);opening=false}
- if(!value)hush()
+ if(value&&stateName())narrator.start()
+ if(!value)narrator.pause()
  play=value;last=performance.now();dirty=true
  if(!play)audio.stop()
  else if(audio.on)audio.unlock()
  el('play').innerHTML=icon(play?'pause':'play')
 }
-function seek(v){opening=false;hush();t=clamp(v,0,duration);dirty=true;audio.stop()}
+function seek(v){opening=false;narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
 function setPose(name,auto=true){
  if(frame?.held&&chapter<0&&name!=='pickup'&&name!=='putdown'&&s.pose==='pickup')held=true
  if(name==='pickup'||name==='putdown'){
@@ -7284,27 +8667,31 @@ function rehearsal(now){
 function paint(now=performance.now()){
  dirty=false
  const film=stateName()
- frame=film?shot(opening?9.85:t):rehearsal(now)
+ const time=opening?score[1].start+11:t
+ frame=film?shot(time):rehearsal(now)
  const f=frame,state=f.s
  if(film)for(const k of ['skin','hair','cape','tunic'])state[k]=s[k]
  const scale=film?1:s.scale
  actor.root.position.copy(f.p);actor.root.rotation.y=f.yaw;actor.root.scale.setScalar(scale)
- if(!film||t<30)actor.update(f.local,state);powers.update(actor,f.local,state)
- const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),film?0:rad(s.yaw))
- if(!film)rest.add(V(s.x,s.y,s.z))
- prop.show(actor,film?'gem':s.item,f.held,t,!film&&ground?ground:rest)
- if(!film||t<30)world.light(s,f.p,t)
- else {const cart=filmSet.m.cart;cart.position.set(-48+(t+54.1)%60*1.9,0,-17.2)}
- if(film){if(t<30)movieCamera(camera,actor,f,t)}
- else cameraControl(camera,actor,world,s,t,state)
  filmSet.m.p.visible=film
- if(film)filmSet.direct(opening?9.85:t,actor,f,camera,prop)
- if(film&&t>=30){
-  world.light(s,actor.root.position,t)
-  filmSet.m.cart.visible=t<49
+ if(film){
+  powers.root.visible=false
+  prop.show(actor,'gem',false,time,V())
+  const q=cueAt(time)
+  if(play)narrator.play(q,+el('rate').value)
+  const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
+  filmSet.direct(time,actor,f,camera,prop,speaking)
+  const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
+  world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   world.blob.position.y=.029
+ }else{
+  actor.update(f.local,state);powers.root.visible=true;powers.update(actor,f.local,state)
+  const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),rad(s.yaw)).add(V(s.x,s.y,s.z))
+  prop.show(actor,s.item,f.held,t,ground||rest)
+  world.light(s,f.p,t)
+  cameraControl(camera,actor,world,s,t,state)
  }
- if(opening){f.chapter=0;f.shot=1;f.line=null}
+ if(opening){f.chapter=0;f.part=0;f.shot=1;f.line=null}
  extras.forEach(cb=>cb(t,frame))
  if(override)override(t,frame)
  world.sky.position.copy(camera.position)
@@ -7313,21 +8700,26 @@ function paint(now=performance.now()){
  el('tc').textContent=timecode(t)
  el('seek').value=t;bar(el('seek'))
  present(film,f)
- el('title').textContent=film?(t<60?'01  /  Callejón de los Tintoreros':t<188?'02  /  Mercado':'03  /  Camino a los Juglares'):({alley:'Callejón de Valdoria',city:'Mercado de Valdoria',palace:'Salón del trono'})[s.place]
+ el('title').textContent=film?'0'+(f.part+1)+'  /  '+parts[f.part]:({alley:'Callejón de Valdoria',city:'Mercado de Valdoria',palace:'Salón del trono'})[s.place]
  el('shot').textContent=film?chapters[f.chapter][1]:el('cam').selectedOptions[0].textContent
  if(chapter!==f.chapter){
   chapter=f.chapter
-  for(const btn of document.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',film&&+btn.dataset.part===(t<60?0:t<188?60:188))
+  for(const btn of document.querySelectorAll('[data-part]'))btn.setAttribute('aria-pressed',film&&+btn.dataset.part===partStart[f.part])
   if(film){const c=el('chapters'),b=c.children[chapter];c.scrollLeft=b.offsetLeft-c.offsetLeft-c.clientWidth/2+b.offsetWidth/2}
   ;[...el('chapters').children].forEach((e,i)=>e.classList.toggle('selected',chapter===i))
  }
- if(film&&play)audio.sample(t,+el('rate').value)
+ if(film&&play)audio.sample(t,+el('rate').value,!!f.line,f.scene,f.sceneTime)
 }
 function animate(now){
  const dt=Math.max(0,(now-last)/1000);last=now
  move(dt,now)
  if(play){
-  t+=dt*+el('rate').value
+  let target=t+dt*+el('rate').value
+  if(stateName()){
+   target=narrator.advance(t,target)
+   if(t<7.2&&target>=7.2)target=7.2
+  }
+  t=target
   if(t>=duration){t=duration;playNow(false)}
   dirty=true
  }
@@ -7340,23 +8732,26 @@ function interact(drop=frame?.held){
   if(frame?.held)setPose('putdown')
  }else setPose('pickup')
 }
-function toggle(){if(t>=duration)seek(0);if(opening&&!audio.on)el("audio").click();playNow(!play)}
+function toggle(){if(t>=duration)seek(0);playNow(!play)}
 function restore(){
  playNow(false);seek(0);Object.assign(s,defaults);selectActor(s.role);keys.clear();moving=0;jump=-1;held=false;ground=null
  residual.set(0,0);world.set(s.place);changeQuality();sync()
 }
 function clean(){document.body.classList.toggle('clean')}
 el('clean').onclick=clean
-el('demo').onclick=()=>{if(!audio.on)el('audio').click();movie()}
+el('demo').onclick=()=>movie()
 el('defaults').onclick=restore
 el('play').onclick=toggle
 el('pick').onclick=()=>interact(false)
 el('drop').onclick=()=>interact(true)
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 el('cc').onclick=()=>{captions=!captions;el('cc').setAttribute('aria-pressed',captions);dirty=true}
+audio.on=true
+el('audio').setAttribute('aria-pressed',true)
+el('audio').innerHTML=icon('sound')
 el('audio').onclick=()=>{
  audio.on=!audio.on
- if(audio.on)audio.unlock();else audio.stop()
+ if(audio.on&&play)audio.unlock();else audio.stop()
  el('audio').setAttribute('aria-pressed',audio.on);el('audio').innerHTML=icon(audio.on?'sound':'mute')
 }
 el('reset').onclick=()=>seek(0)
@@ -7413,44 +8808,32 @@ window.addEventListener('keydown',e=>{
 })
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=()=>{keys.clear();drag=null}
-window.Flip={filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
+window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
  get frame(){return frame},get time(){return t},get playing(){return play},
  cut(at){movie(at,false);paint()},seek(at){playNow(false);seek(at);paint()},
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
-const synth=window.speechSynthesis
-function hush(){if(spoken&&synth)synth.cancel();spoken=null}
-function locals(){return synth?.getVoices().filter(q=>q.localService&&/^es([_-]|$)/i.test(q.lang))||[]}
-el('read').onclick=()=>{
- if(!locals().length){el('read').textContent='Sin voz local';el('read').title='Se necesita una voz local en español. Los subtítulos siguen disponibles.';return}
- reading=!reading;hush();el('read').setAttribute('aria-pressed',reading);dirty=true
-}
-function speak(q){
- if(q===spoken)return
- hush()
- if(!q||!reading||!play)return
- const [a,b,line,n]=q,voices=locals()
- if(!voices.length)return
- const v=new SpeechSynthesisUtterance(line)
- v.voice=voices[(n==='Teo'?1:n==='Milo'?2:n==='Lira'?3:0)%voices.length]
- v.lang=v.voice.lang;v.pitch=({Teo:1.18,Cristal:1.02,Milo:.79,Narrador:.88})[n]||1.02
- v.rate=clamp(+el('rate').value*Math.max(1,line.length/(13.2*(b-a))),.65,2.65)
- v.volume=n==='Cristal'?.62:.93;spoken=q;synth.speak(v)
-}
+el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
 function present(film,f){
  const q=film?f.line:null
- if(reading&&play)speak(q)
+ const fallback=film&&narrator.fallback&&narrator.started
+ el('voiceWarning').hidden=!fallback
+ el('cc').setAttribute('aria-pressed',captions||fallback)
+ el('cc').disabled=fallback
  const sub=el('subtitle'),text=q?.[2]||''
  let words=text
- if(text.length>73){
-   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
-   words=chunks[Math.min(chunks.length-1,Math.floor((t-q[0])/(q[1]-q[0])*chunks.length))].trim()
+ if(text.length>72){
+  const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
+  const progress=(t-q[0])/(q[1]-q[0])
+  let boundary=0
+  words=(chunks.find(c=>(boundary+=c.length)>progress*text.length)||chunks.at(-1)).trim()
  }
- const glitch=film&&t>=5.6&&t<6.4
- sub.textContent=captions?(glitch&&t<5.93?'lo̷s… ▒ ░':words):''
+ const glitch=film&&t>=7.2&&t<8
+ sub.textContent=(captions||fallback)&&!glitch?words:''
  sub.dataset.voice=q?.[3]||''
- el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  49':''
- const manga=film&&t>=152&&t<153
+ el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  '+marks.length:''
+ const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
+ el('frame').classList.toggle('manga',manga)
  canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
  canvas.style.opacity=film&&!opening&&t<.48?.12+.88*t/.48:1
  noise.hidden=!glitch
@@ -7470,8 +8853,11 @@ el('study').onclick=()=>{
  el('study').textContent=cine?'Estudio 3D':'Volver al montaje'
  if(!cine){cursor=t;restore()}else movie(cursor,false)
 }
-for(const b of document.querySelectorAll('[data-part]'))b.onclick=()=>movie(+b.dataset.part,false)
-window.addEventListener('pagehide',hush)
+document.querySelectorAll('[data-part]').forEach((b,i)=>{
+ b.dataset.part=partStart[i]
+ b.onclick=()=>movie(partStart[i],false)
+})
+window.addEventListener('pagehide',()=>{narrator.cancel();audio.stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)playNow(false)})
 changeQuality();movie(0,false);opening=true;paint();requestAnimationFrame(animate)
 

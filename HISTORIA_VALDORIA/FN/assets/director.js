@@ -1,10 +1,9 @@
-import {voices,scenes} from './cues.js'
+import {voices,scenes,duration as filmDuration} from './cues.js'
 import * as T from 'three'
-import {Actor} from './actor.js'
 const {PI,sin,cos}=Math
-const V=(...p)=>new T.Vector3(...p), mix=T.MathUtils.lerp,rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
+const V=(...p)=>new T.Vector3(...p),rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
 const ease=(a,b,t)=>T.MathUtils.smoothstep(t,a,b)
-export const duration=350
+export const duration=filmDuration
 export function timecode(t){
  const cs=Math.round(100*t),pad=n=>String(n).padStart(2,'0')
  return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100)
@@ -14,41 +13,15 @@ export const lines=voices
 // Cada muestra depende sólo del tiempo de montaje, incluso después de saltar de plano.
 export function shot(t){
  const chapter=chapters.findLastIndex(c=>c[0]<=t)
- const s={pose:'lie',hood:true,emotion:'tired'}
- const frame={s,chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null}
- function cam(pos,to,fov){frame.eye=V(...pos);frame.aim=V(...to);frame.fov=fov}
- if(t<4.6){
-  const k=t/4.6,z=13.65-9.1*k-2.08*ease(3.1,4.6,t),pass=ease(0,2.55,t)
-  cam([.24-1.25*pass+1.09*ease(2.6,4.6,t),1.53+.23*pass-.71*ease(2.85,4.6,t),z],
-      [-.95*(1-ease(1.35,3.4,t)),1.61-1.23*ease(1.45,4.5,t),Math.max(-.15,z-5.4)],55-10*ease(2.4,4.6,t))
- }else if(t<8.7){
-  const u=t-4.6,k=ease(0,4.1,u),a=-.03-PI*k,r=2.48-.45*sin(PI*k)
-  s.pose='wake';s.emotion=u<1.4?'tired':'confused';frame.local=Math.max(0,u-1.72)*1.7
-  cam([sin(a)*r,1.05+1.14*sin(PI*k)+.32*k,cos(a)*r],[0,.35+.65*ease(.52,3.8,u),-.19+.29*ease(.44,2,u)],45+8*k)
- }else if(t<11.7){
-  const u=t-8.7,look=-.59*ease(.04,.51,u)+1.13*ease(.92,1.62,u)-.54*ease(2.15,2.72,u)
-  Object.assign(s,{pose:'idle',emotion:u<1.5?'worried':'confused',gazeX:look,headYaw:look,headPitch:.35*ease(2.25,3,u)})
-  cam([.32-.62*u/3,1.49,1.63-.19*u/3],[0,1.39-.12*ease(2.3,3,u),0],40)
- }else if(t<14.1){
-  s.pose='hands';s.first=true;frame.local=t-11.7
-  frame.fov=70
- }else if(t<17.1){
-  const u=t-14.1,k=ease(1.36,2.9,u),low=ease(0,1,u)
-  Object.assign(s,{pose:'pickup',emotion:'surprised',gazeY:-.8,headPitch:.16})
-  frame.local=u
-  cam([-1.04+.46*k,.64-.41*low+.91*k,2-.85*low+1.23*k],[-.17,.92-.66*low+.68*k,.3-.22*k],48)
- }else{
-  const u=Math.min(t,30)-17.1,turn=ease(0,1.32,u),time=Math.max(0,u-1.15)*1.18
-  const final=ease(25.3,30,t)
-  frame.local=time;frame.yaw=PI*turn
-  s.pose=time>0?'walk':'idle';s.emotion='determined';s.holding=true
-  s.move=ease(0,.27,time);s.turn=sin(PI*turn);s.headYaw=.43*sin(PI*turn);s.headPitch=-.24*final
-  const z=frame.p.z=-time*Actor.speed.walk
-  const d=ease(0,3,u)
-  cam([-.58-.42*sin(u*.68)*d+.71*final,1.14+.09*d+.32*final,z+2.14+1.35*d+.54*final],[.03,.98+.31*d+1.77*final,z-.95*d-.94*final],45+6*d+8*final)
- }
- frame.held=t>=15.28&&t<49.5
- return frame
+ return {s:{pose:'idle',hood:true},chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null,held:false}
+}
+// La misma curva entre fachadas del plano original, dilatada de 4,6 a 8 s.
+// El avance sigue durante la interferencia anterior al corte cenital.
+export function alleyTravel(t,cam){
+ const u=t*4.6/8,k=u/4.6,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
+ cam(.24-1.25*pass+1.09*ease(2.6,4.6,u),1.53+.23*pass-.71*ease(2.85,4.6,u),z,
+   V(-.95*(1-ease(1.35,3.4,u)),1.61-1.23*ease(1.45,4.5,u),Math.max(-.15,z-5.4)),
+   55-10*ease(2.4,4.6,u))
 }
 function view(camera,p,to,fov){
  camera.position.copy(p);camera.lookAt(to);camera.fov=fov;camera.updateProjectionMatrix()
@@ -64,7 +37,7 @@ export function pov(camera,actor,yaw,pitch,fov){
 }
 export function movieCamera(camera,actor,f,t){
  if(f.s.first)pov(camera,actor,.10*sin(f.local*3.2),.46+.34*ease(0,.96,f.local),f.fov)
- else view(camera,f.eye,f.aim,f.fov)
+ else if(f.eye&&f.aim)view(camera,f.eye,f.aim,f.fov)
 }
 export function cameraControl(camera,actor,world,s,t,state){
  const p=actor.root.position,h=actor.root.scale.x,yaw=actor.root.rotation.y
