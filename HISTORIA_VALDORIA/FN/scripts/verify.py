@@ -1,49 +1,96 @@
-"""Prueba del HTML local en Chromium con Playwright. El reproductor funciona sin Python."""
+"""Comprueba el HTML autónomo en Chromium sin acceso a la red."""
 from pathlib import Path
+import shutil
+import sys
+
 from playwright.sync_api import sync_playwright
-import sys,shutil
-src=Path(sys.argv[1]).resolve()
-assert src.exists()
+
+src = Path(sys.argv[1]) if len(sys.argv) > 1 else (
+    Path(__file__).resolve().parents[2] / "Flip_Nuclear_Valdoria_01-03.html"
+)
+errors = []
 with sync_playwright() as p:
-    opts={'args':['--enable-unsafe-swiftshader']}
-    exe=shutil.which('chromium')
-    if exe:opts['executable_path']=exe
-    b=p.chromium.launch(**opts)
-    page=b.new_page(offline=True,viewport={'width':1366,'height':800})
-    errors=[]
-    page.on('pageerror',lambda e:errors.append(str(e)))
-    page.on('request',lambda r:errors.append(r.url) if r.url.startswith(('http:','https:')) else None)
-    page.goto(src.as_uri())
-    page.wait_for_function('window.Flip && Flip.duration===350',timeout=60000)
-    page.evaluate("Flip.state.quality='low';Flip.edit('quality')")
-    assert page.locator('#chapters button').count()==16
-    page.click('#demo')
-    page.wait_for_function('Flip.time>0 && Flip.playing')
-    page.keyboard.press('p')
-    page.wait_for_function('!Flip.playing')
-    page.keyboard.press('Tab')
-    assert not page.locator('header').is_visible()
-    page.keyboard.press('Tab')
-    tests=[0,5.58,5.65,6.42,8.7,13,15.27,15.28,16.3,19.65,23,29.65,30.65,31.5,31.82,32.4,48,50,59,61,87,105,110,122,133.3,145,153,161,187.9,188.1,201,208,216,224,229,245,258,263,298,304,316,325,336.97,337.03,349.97,350,349,15,320,31,100,0,115]
-    history={}
-    for t in tests:
-        result=page.evaluate("""t=>{
-         const F=Flip;F.cut(t)
-         let ok=!F.renderer.getContext().isContextLost()&&F.renderer.info.render.triangles>10000
-         F.world.scene.traverseVisible(o=>{if(!o.matrixWorld.elements.every(Number.isFinite))ok=false})
-         return [ok,F.camera.position.toArray(),F.camera.quaternion.toArray(),F.frame.shot,F.actor.head.visible,F.prop.root.visible,document.querySelector('#subtitle').textContent]
-        }""",t)
-        assert result[0],(t,result)
-        if t in history:assert result==history[t]
-        history[t]=result
-        if t==13:assert not result[4]
-        if 50<=t<320:assert not result[5]
-        if t<132.95:assert 'Valdoria' not in result[6]
-        if t==133.3:assert 'Valdoria' in result[6]
-    page.click('#study')
+    opts = {"args": ["--enable-unsafe-swiftshader"]}
+    exe = shutil.which("chromium")
+    if exe:
+        opts["executable_path"] = exe
+    browser = p.chromium.launch(**opts)
+    page = browser.new_page(offline=True, viewport={"width": 1366, "height": 800})
+    page.set_default_timeout(120000)
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
+    page.set_content(src.read_text(encoding="utf8"))
+    page.wait_for_function("!!window.Flip")
+    assert page.locator("#chapters button").count() == 16
+    page.evaluate("Flip.state.quality='low'; Flip.state.shadows=false; Flip.edit('quality')")
+    page.click("#demo")
+    page.wait_for_function("Flip.time>0 && Flip.playing")
+    page.keyboard.press("p")
+    page.wait_for_function("!Flip.playing")
+    page.keyboard.press("Tab")
+    assert not page.locator("header").is_visible()
+    page.keyboard.press("Tab")
+
+    # La muestra de actuación usa la escena real y omite solo el dibujo de la GPU.
+    samples = page.evaluate("""() => {
+      const F=Flip, saved=F.renderer.render, el=id=>document.getElementById(id)
+      let total=0
+      try {
+        F.renderer.render=()=>{}
+        for(const [n,s] of F.score.entries()){
+          const times=[...s.shots.map(([t])=>t+.01),...s.lines.map(([a,b])=>(a+b)/2),0,s.duration-.01]
+          for(const local of times){
+            F.cut(Math.round((s.start+local)*10000)/10000)
+            const {s:state,scene,sceneTime:t,line,eye,held}=F.frame
+            const check=(valid,what)=>{if(!valid)throw Error(what+' en '+scene+' / '+t)}
+            check(eye && scene===n+1,'Escena')
+            check(F.actor.hood.visible && !F.actor.bare.visible,'Capucha')
+            const gem=(scene===3 && t<81.62)||(scene===16 && t>23.53 && t<55.32)
+            check(F.prop.root.visible===gem,'Cristal')
+            check(held===(gem && (scene===16 || t>=25.29)),'Mano')
+            check(state.talk===(line?.[3]==='Viajero'),'Boca')
+            check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
+            check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
+            total++
+          }
+        }
+        for(const t of [7.19,7.2,7.99,8]){
+          F.cut(t)
+          const glitch=t>=7.2 && t<8
+          if(el('noise').hidden===glitch || (glitch && el('subtitle').textContent))throw Error('Glitch en '+t)
+        }
+        const on=id=>el(id).getAttribute('aria-pressed')==='true'
+        if(!on('read')||!on('audio')||!on('cc'))throw Error('Inicio sin audio o subtítulos')
+        if(!el('voiceWarning').hidden&&!el('cc').disabled)throw Error('Subtítulos de respaldo')
+        el('read').click(); F.cut(1)
+        el('cc').click(); F.cut(1)
+        if(on('read')||!on('audio')||on('cc')||el('subtitle').textContent)throw Error('Controles')
+        el('audio').click(); el('cc').click(); F.cut(1)
+        if(on('read')||on('audio')||!on('cc')||!el('subtitle').textContent)throw Error('Subtítulos')
+        el('read').click(); el('audio').click()
+      } finally { F.renderer.render=saved }
+      return total
+    }""")
+    # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
+    frames = [0, 7.4, 19, 90.09, 203.9, 220, 311, 395, 465, 508, 553, 600, 635, 672, 730, 767.8, 203.9, 90.09]
+    history = {}
+    for time in frames:
+        result = page.evaluate("""t=>{
+          const F=Flip; F.cut(t)
+          if(F.renderer.getContext().isContextLost()||F.renderer.info.render.triangles<10000)throw Error('WebGL')
+          F.world.scene.traverseVisible(o=>{
+            if(!o.matrixWorld.elements.every(Number.isFinite))throw Error('Geometría en '+t)
+          })
+          return [F.camera.position.toArray(),F.camera.quaternion.toArray(),F.frame.shot,
+                  F.actor.head.visible,F.prop.root.visible,document.querySelector('#subtitle').textContent]
+        }""", time)
+        if time in history:
+            assert history[time] == result, (time, result, history[time])
+        history[time] = result
+    page.click("#study")
     page.wait_for_function("Flip.state.cam==='manual'")
-    page.click('#study')
+    page.click("#study")
     page.wait_for_function("Flip.state.cam==='movie'")
-    assert not errors,errors
-    print('OK',len(tests),'muestras')
-    b.close()
+    assert not errors, errors
+    browser.close()
+    print(f"OK · {samples} muestras de actuación y {len(frames)} renders WebGL sin red")
