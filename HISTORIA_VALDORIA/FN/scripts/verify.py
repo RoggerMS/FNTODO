@@ -73,6 +73,26 @@ with sync_playwright() as p:
           cut(3,t)
           if(point(hero.grip).distanceTo(F.prop.root.position)>.001)throw Error('Piedra fuera de la palma en '+t)
         }
+        // Comprobar que al llegar al puesto y entregar el trapo húmedo nadie golpea ni atraviesa el poste ni la mesa.
+        const hitsBox=(p,x0,x1,z0,z1,r=.17)=>p.x>x0-r&&p.x<x1+r&&p.z>z0-r&&p.z<z1+r
+        for(let t=22.5;t<=48.9;t+=.2){
+          cut(6,+t.toFixed(2))
+          for(const [who,root] of [['Viajero',hero.root],['Teo',F.filmSet.m.teo.root],['Milo',F.filmSet.m.milo.root]]){
+            if(hitsBox(root.position,-11.59,-11.43,-14.22,-13.55,.18))throw Error(who+' golpea el poste delantero en 6/'+t.toFixed(2))
+            if(hitsBox(root.position,-11.46,-10.24,-13.69,-12.97,.14))throw Error(who+' atraviesa la mesa lateral en 6/'+t.toFixed(2))
+          }
+        }
+        for(let t=0;t<=2.85;t+=.15){
+          cut(7,+t.toFixed(2))
+          for(const [who,root] of [['Viajero',hero.root],['Teo',F.filmSet.m.teo.root],['Milo',F.filmSet.m.milo.root]]){
+            if(hitsBox(root.position,-11.59,-11.43,-14.22,-13.55,.18))throw Error(who+' golpea el poste delantero en 7/'+t.toFixed(2))
+            if(hitsBox(root.position,-11.46,-10.24,-13.69,-12.97,.14))throw Error(who+' atraviesa la mesa lateral en 7/'+t.toFixed(2))
+          }
+        }
+        cut(6,44.8)
+        if(!F.filmSet.m.cloth.visible||!F.filmSet.m.washTub.visible)throw Error('Falta el trapo húmedo o la cubeta')
+        cut(6,46.5)
+        if(!F.filmSet.m.towel.visible)throw Error('Falta el trapo húmedo en la mano de Teo')
         for(const t of [7.19,7.2,7.99,8]){
           F.cut(t)
           const glitch=t>=7.2 && t<8
@@ -93,7 +113,7 @@ with sync_playwright() as p:
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
-    frames = [0, 7.4, 19, 90.09, 203.9, 220, 311, 395, 319.8, 465, 508, 532.3, 546.16, 565.3, 575.95, 600, 635, 672, 730, 767.8, 821.8, 546.16, 203.9, 90.09]
+    frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3, 562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 562.16, 203.9, 90.09]
     history = {}
     for time in frames:
         result = page.evaluate("""t=>{

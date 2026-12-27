@@ -1,6 +1,6 @@
 # Valdoria · Partes 1–3
 
-El montaje de Flip Nuclear dura 13 min 41,8 s a velocidad normal, con 16 escenas, 158 planos y 186 intervenciones. Termina mientras el viajero y Teo caminan hacia la plazuela. Se conserva el motor Three.js y la edición en el navegador.
+El montaje de Flip Nuclear dura 13 min 57,8 s a velocidad normal, con 16 escenas, 161 planos y 190 intervenciones. Termina mientras el viajero y Teo caminan hacia la plazuela. Se conserva el motor Three.js y la edición en el navegador.
 
 ## Ver la animación
 
@@ -44,7 +44,7 @@ La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pau
 
 ## Frutas solares
 
-En el montaje diurno, la escena 07 empieza en 04:48,80 y la 11 en 08:22,80. Los tiempos siguientes son locales a cada escena. La demostración va de 24,9 a 35,6 s de la primera visita. El azul pierde intensidad al agotar la luz acumulada. La magia de Milo sobre las peras y la manzana conserva su haz independiente.
+En el montaje diurno, la escena 07 empieza en 05:04,80 y la 11 en 08:38,80. Los tiempos siguientes son locales a cada escena. La demostración va de 24,9 a 35,6 s de la primera visita. El azul pierde intensidad al agotar la luz acumulada. La magia de Milo sobre las peras y la manzana conserva su haz independiente.
 
 En la escena 11 se abre el nudo a los 34 s. El salto culmina a los 43,36 s y la fruta toca el borde a los 45,70 s. La tapa está a 0,58 m del suelo y el borde de lona plegado a 2,52 m. El apoyo de los pies se calcula en el espacio de la raíz, con la escala original de Teo de 0,97. El brazo de 0,48 m se mide del hombro a la muñeca. La altura de pie es de 1,78 m hasta el pelo y el alcance teórico de los dedos es de 1,55 m, antes del impulso de 0,36 m.
 

@@ -259,13 +259,13 @@ function visit(ctx){
   headRoll:.136*W(16.25,18.6),lean:.065*take,
   lh:[.14,.88,.38,take,1.24,.85],rh:[-.145,1.016,.479,W(28.3,36.6,.84),PI/2,.13+.21*hold],
   pointL:W(11.1,13.78),armL:1.76*W(11.1,13.78)}
- const go=E(.4,3.5),demo=W(23.64,39.63,1.75)
- const act=place(ctx,A,.13-.203*near-.54*retreat+.303*leave,-.93+.781*near-.008*leave,1.02+.53*near-.53*leave,a)
- const friend=place(ctx,B,-.5-.94*near+.09*leave,-.1-.44*near+.26*leave,1.21+.15*near,b)
- const merchant=place(ctx,M,.5+.76*go-.25*demo-.41*shift+.75*leave+.047*demo,.21-.65*go+.25*demo+1.3*leave+.44*W(.21,2.85,.86),-2.22+.64*go-.64*leave,c)
- walk(a,.58*near+.54*retreat+.33*leave,W(.84,2.87)+W(23.4,25.9)+W(36.6,42.19))
- walk(b,1.04*near,W(.84,2.87))
- walk(c,go+1.5*leave,W(.4,3.5)+W(36.6,42.19))
+ const go=E(.25,2.78),nearB=E(.12,2.78),demo=W(23.64,39.63,1.75)
+ const act=place(ctx,A,2.15-2.223*near-.54*retreat+.303*leave,-1.75+1.601*near-.24*sin(PI*near)-.008*leave,-.28+1.83*near-.53*leave,a)
+ const friend=place(ctx,B,1.04-2.48*nearB+.09*leave,-.56+.02*nearB-.28*sin(PI*nearB)+.26*leave,.96+.4*nearB-2.25*W(.12,2.75,.55),b)
+ const merchant=place(ctx,M,1.88-.62*go-.25*demo-.41*shift+.75*leave+.047*demo,.02-.46*go-.1*sin(PI*go)+.25*demo+1.3*leave,-2.16+.58*go-.64*leave,c)
+ walk(a,2.62*near+.54*retreat+.33*leave,W(.84,2.87)+W(23.4,25.9)+W(36.6,42.19))
+ walk(b,2.5*nearB,W(.12,2.78))
+ walk(c,.78*go+1.5*leave,W(.25,2.78)+W(36.6,42.19))
  m.towel.visible=t<4.5
  m.mud.visible=t<2.22;m.mud.scale.setScalar(.16*(1-E(0,2.22)))
  m.apple.visible=true;m.apple.position.copy(P(.67,1.11,.51))
@@ -287,7 +287,7 @@ function visit(ctx){
  a.headPitch+=.38*W(20,23.42)
  act();friend()
  const eye=at(A.head),mi=at(M.head)
- if(t<2.8)shot(P(-1.61,1.68,-3.71-.51*near),P(-.43,1.27,.05),44)
+ if(t<2.8)shot(P(-.25-1.36*near,1.68,-3.71-.51*near),P(.62-1.05*near,1.27,-.18+.23*near),44)
  else if(t<6.7)shot(P(.84,1.34,-1.93+.16*probe),lerp(eye,p,.77).add(V(0,-.22,0)),37)
  else if(t<14.1)shot(P(.6,1.39,-3.45),lerp(eye,mi,.51),39)
  else if(t<20.2)shot(add(mi,-1.22,.06,-1.56),add(mi,0,-.08,0),38)

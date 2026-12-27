@@ -35,7 +35,7 @@ export const plazaCues=[
   fx:[[0,'hoof'],[.28,'hoof'],[.55,'hoof'],[.83,'hoof'],[1.08,'hoof'],[1.32,'hoof'],[1.56,'hoof'],[1.78,'hoof'],[2,'hoof'],[2.25,'hoof'],[2.48,'cloth'],[2.63,'hoof'],[2.86,'hoof'],[3.06,'splash'],[20.4,'cloth'],[30.3,'cloth'],[32.1,'cloth'],[52.2,'step'],[52.85,'step'],[53.5,'step'],[54.1,'step'],[54.72,'step']]
  },
  {
-  title:'El mercado',duration:33,
+  title:'El mercado',duration:49,
   lines:[
    [.46,4.09,'Oye, gracias por lo de antes. ¿Cómo te llamas?','Viajero'],
    [4.54,5.94,'Teo. ¿Y tú?','Teo'],
@@ -45,17 +45,24 @@ export const plazaCues=[
    [17.06,17.88,'¿Hola?','Teo'],
    [18.53,20.67,'Ah, perdón. Me distraje.','Viajero'],
    [21.1,22.92,'Sí, eso ya lo vi.','Teo'],
-   [24.23,29.07,'Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso?','Pensamiento']
+   [24.23,29.07,'Primero pensé que eran disfraces, pero… ¿cómo se supone que hacen eso?','Pensamiento'],
+   [29.35,34.8,'Mientras intentas entender lo de las orejas, llegan al puesto de frutas.','Narrador'],
+   [35.2,40.5,'Buenas, señor. ¿Tendrá algo de agua o un trapo para quitarme este barro?','Teo'],
+   [40.9,46.1,'Vaya baño te dio el carro. Toma este trapo húmedo, recién escurrido.','Milo'],
+   [46.5,48.7,'Uf, muchas gracias. Me salvó.','Teo']
   ],
   shots:[
    [0,'Travelling de conversación. Al caminar el protagonista mira escaparates y después a su compañero.'],
    [6.12,'La madre liebre corta la presentación al pasar frente a ellos. La cámara sigue su oreja derecha.'],
    [12.36,'Raccord de mirada a su hija, que mueve las dos orejas al mismo tiempo.'],
    [16.81,'Teo reclama su atención. El viajero se vuelve y retoman la marcha.'],
-   [23.41,'Plano abierto hacia la gente del mercado. Los amigos llegan al mostrador.'],
-   [29.16,'Milo extiende un trapo húmedo. Teo lo toma y empieza a limpiarse la cara.']
+   [23.41,'Plano abierto del mercado. Los amigos se detienen al costado libre del puesto de Milo.'],
+   [29.16,'Plano de tres junto al mostrador y la cubeta de agua mientras el narrador cierra la llegada.'],
+   [35,'Teo señala el barro de su mejilla y pide agua o un trapo al vendedor.'],
+   [40.7,'Milo escurre un paño húmedo sobre la cubeta, rodea la mesa sin rozar la madera y lo entrega.'],
+   [45.4,'Teo agradece el gesto y empieza a limpiarse la cara con el trapo húmedo.']
   ],
-  fx:[[.3,'step'],[.91,'step'],[1.5,'step'],[2.1,'step'],[2.7,'step'],[3.3,'step'],[3.9,'step'],[4.5,'step'],[5.1,'step'],[5.7,'step'],[6.3,'step'],[19,'step'],[19.6,'step'],[20.2,'step'],[20.8,'step'],[21.4,'step'],[22,'step'],[22.6,'step'],[30.65,'cloth'],[31.86,'cloth']]
+  fx:[[.3,'step'],[.91,'step'],[1.5,'step'],[2.1,'step'],[2.7,'step'],[3.3,'step'],[3.9,'step'],[4.5,'step'],[5.1,'step'],[5.7,'step'],[6.3,'step'],[19,'step'],[19.6,'step'],[20.2,'step'],[20.8,'step'],[21.4,'step'],[22,'step'],[22.6,'step'],[41.55,'splash'],[43.1,'step'],[43.75,'step'],[45.1,'cloth'],[46.9,'cloth']]
  },
  {
   title:'Su primer contacto con la magia',duration:65,

@@ -7,13 +7,13 @@ import {plaza} from './plaza.js'
 import {friendship} from './friendship.js'
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','scaffold','safetyL','safetyR']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','scaffold','safetyL','safetyR']
 const wardrobe=['skin','hair','cape','tunic']
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m)
  const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
- const bits=[...m.pears,...m.drops]
+ const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
   for(const a of cast)a.root.visible=a.shadow.visible=false
@@ -27,6 +27,8 @@ export function stage(world){
   m.cap.scale.setScalar(1);m.cap.rotation.set(0,0,0)
   m.glove.scale.setScalar(1);m.glove.rotation.set(0,0,0)
   m.portal.rotation.set(0,0,0)
+  m.cloth.rotation.set(0,0,0);m.cloth.userData.shape?.(0,0)
+  m.washTub.visible=n>=4
   m.mud.scale.setScalar(1)
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
@@ -57,6 +59,7 @@ export function stage(world){
   f.shot=marks.findLastIndex(x=>x<=time)+1
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
   const local=n===7&&t>=42.19?t-20:t
+  if(n>=7)time-=16
   if(n>=8||local!==t)time-=20
   if(n>=12)time-=34
   const I=(a,b)=>a<=local&&local<b,L=(a,b)=>T.MathUtils.clamp((local-a)/(b-a),0,1)
