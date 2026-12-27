@@ -5,7 +5,7 @@ import * as T from 'three'
 import {Performer} from './choreography.js'
 import {CameraTrack,duration,timecode,bridge} from './director.js'
 import {Powers} from './powers.js'
-import {Actor} from './actor.js'
+import {Actor,liraDesign} from './actor.js'
 import {Prop,World} from './world.js'
 import {studio,el,icon,defaults,bar} from './studio.js'
 import {shot,cameraControl,chapters} from './director.js'
@@ -24,7 +24,8 @@ renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const world=new World(),prop=new Prop(world.scene),audio=new Sound(),powers=new Powers(world.scene)
 const roles={
- traveler:{gait:'hero'},elf:{horns:false,ears:true,gait:'graceful',skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
+ lira:liraDesign,
+ traveler:{gait:'hero'},elf:{horns:false,ears:true,feminine:true,styleHair:'elf',outfit:'vest',gait:'graceful',skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
  squire:{horns:false,gait:'squire',skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
 }
 const cast={traveler:new Actor()}
@@ -34,6 +35,10 @@ function selectActor(name){
  actor=cast[name]??=new Actor(roles[name]);world.scene.add(actor.root)
  for(const k of ['hair','cape','tunic','skin'])s[k]=roles[name][k]||defaults[k]
  s.hood=name==='traveler'
+ if(name==='lira'){
+  s.item='none';s.magic=false;s.sword=false
+  s.focusY=.97;s.distance=3.18;s.pan=0;s.tilt=0
+ }
  sync()
 }
 world.scene.add(actor.root)
@@ -178,6 +183,23 @@ function rehearsal(now){
  if(state.pose==='putdown'){state.pose=local<3?'pickup':'idle';elapsed=local<3?3-local:local-3}
  const got=moving?manualHeld:held||s.pose==='pickup'&&local>=1.18||s.pose==='putdown'&&local<=1.82
  state.holding=got
+ if(['bow','listen','expect','conjure'].includes(state.pose)){
+  const u=local%4,beat=(lo,hi)=>T.MathUtils.smoothstep(u,lo,hi)
+  const k=beat(0,.85)-beat(2.6,3.83)
+  if(state.pose==='bow'){
+   state.lean=.73*k;state.headPitch=.18*k
+   state.rh=[-.046,.89,.322,k,.64,.31,-.17,.92];state.armL=1.35*k
+  }else if(state.pose==='expect'){
+   for(const side of [-1,1])state[side<0?'rh':'lh']=[.224*side,.717,.053,k,2.95,.37,1.35*side]
+   state.weight=.068*k;state.browLift=k;state.headRoll=.15*k
+  }else if(state.pose==='listen'){
+   state.earFlick=k;state.browLift=.8*k;state.headRoll=.18*k
+   state.headYaw=.66*k;state.turnLag=.22*(beat(.09,.55)-beat(.57,1.39)-beat(2.58,3.14)+beat(3.19,4))
+  }else{
+   state.charm=k;state.rh=[-.26+.112*Math.cos(u*5),1.19+.128*Math.sin(u*5),.351,k,.82,.36];state.pointR=k
+  }
+  state.pose='idle'
+ }
  return {chapter:-1,p,yaw,s:state,local:elapsed,held:got}
 }
 function paint(now=performance.now()){
