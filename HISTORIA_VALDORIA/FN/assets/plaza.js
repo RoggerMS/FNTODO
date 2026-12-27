@@ -235,8 +235,12 @@ export function plaza(ctx){
  const cloth=at(A.spine,-.18,.16,.15)
  if(n===5){
   if(t<1.9)cam(1.69,.88,-16.47,V(-1.17,1.01,-15.92),53)
-  else if(t<2.49)cam(-.28,.52,-15.42,V(m.cart.position.x-1.25,.54,-16.19),49)
-  else if(t<3.12)shot(frame(sleeve,.07,.09,-1.05),sleeve,42)
+  else if(t<2.49){
+   // Acompañar el eje trasero sin cruzar al viajero ni la rueda delantera.
+   const axle=m.cart.position.x-1.25,r=E(1.9,2.49)
+   cam(axle+.52-.3*r,.39,-14.87-.37*r,V(axle,.54,-16.19),48)
+  }
+  else if(t<3.12)shot(frame(sleeve,-.32,.16,.87),sleeve,44)
   else if(t<5.16)close(te,.52,1.61-.23*E(3.48,4.21))
   else if(t<11.83)pair(2.75,.13,.55*E(7.9,9.56))
   else if(t<16.86){
@@ -264,7 +268,7 @@ export function plaza(ctx){
    cam(-7.23+.82*advance,1.94,-18.65+1.1*advance,V(-5.24,1.36,-14.09),52)
   }else{
    const atHand=path(grip(M),grip(B),E(30.23,30.81))
-   cam(-5.68,1.33,-15.49,path(atHand,te,E(30.94,32.5)),41)
+   own(path(atHand,te,E(30.94,32.5)),61)
   }
  }else if(n===7){
   const pear=m.blue[0],lift=E(20.34,21.06)-E(22.5,24.37)
@@ -289,14 +293,14 @@ export function plaza(ctx){
   }
   if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
   if(t<4.14)cam(-4.1,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
-  else if(t<10.15)cam(-4.65,1.23,-14.65,path(pear.position,grip(A),.25),39)
+  else if(t<10.15)cam(-4.18,1.24,-13.97,path(pear.position,grip(A),.43),42)
   else if(t<17.55)cam(-4.19,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
   else if(t<22.19)cam(-4.94,1.31,-15.37,path(m.peg,pear.position,.66),39)
   else if(t<27.21)cam(-4.11+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
-  else if(t<33.5)cam(-4.47,1.59,-15.29,path(grip(A),eye,.36),42)
+  else if(t<33.5)cam(-4.08,1.45,-14.26,path(grip(A),eye,.41),43)
   else if(t<42.05){
    const reveal=E(38.12,39.91)
-   cam(-4.87+.69*reveal,1.46,-15.77-1.08*reveal,path(eye,mi,.17+.35*reveal),42+6*reveal)
+   cam(-3.75-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
   }else pair(2.49,.08,.77)
  }else if(n===8){
   if(t<5.64)cam(-9.42+.72*E(0,5.64),1.34,-14.82,V(-9.81+1.17*E(0,4.75),1.12,-17.27),58)

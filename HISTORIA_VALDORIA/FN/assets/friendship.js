@@ -352,7 +352,7 @@ export function friendship(ctx){
    const aim=path(eye,pocket,.86*E(53.82,55.52))
    shot(eye.clone().add(V(.19,.07,-1.51)),aim,45)
   }else if(t<63)pair(2.45+.79*E(57.89,60.4),.05,.32,49)
-  else if(t<67.85)shot(mid.clone().add(V(1.36-.89*E(63,66.9),.48,3.71)),mid.clone().add(V(0,-.36,0)),47)
+  else if(t<67.85)shot(mid.clone().add(V(-2.68+2.29*E(63,66.9),.48,-2.42-.96*E(63,66.9))),mid.clone().add(V(0,-.36,0)),47)
   else if(t<74.55)pair(2.96,.092,-.18,47)
   else shot(mid.clone().add(V(.25,.29,3.7)),mid.clone().add(V(0,-.18,-1.2)),45)
  }
