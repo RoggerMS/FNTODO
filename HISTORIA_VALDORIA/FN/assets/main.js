@@ -19,12 +19,13 @@ if(!gl){
  throw new Error('WebGL 2 no disponible')
 }
 const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
+renderer.localClippingEnabled=true
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const world=new World(),prop=new Prop(world.scene),audio=new Sound(),powers=new Powers(world.scene)
 const roles={
- traveler:{},elf:{horns:false,ears:true,skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
- squire:{horns:false,skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
+ traveler:{gait:'hero'},elf:{horns:false,ears:true,gait:'graceful',skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
+ squire:{horns:false,gait:'squire',skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
 }
 const cast={traveler:new Actor()}
 let actor=cast.traveler

@@ -1,16 +1,16 @@
 import * as T from 'three'
-import {market,V,put,line,at,grip,PI,sin,cos} from './market.js'
+import {market,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 import {cueAt,score,marks} from './cues.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
 import {friendship} from './friendship.js'
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base','scaffold','safetyL','safetyR']
 const wardrobe=['skin','hair','cape','tunic']
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
- const cast=[B,M,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
  const bits=[...m.pears,...m.drops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
@@ -19,20 +19,34 @@ export function stage(world){
   for(const bit of bits)bit.visible=false
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
+  m.man.setClipPlane(null)
+  if(m.cap.userData.mats)for(const mt of m.cap.userData.mats)mt.clippingPlanes=[]
+  if(m.glove.userData.mats)for(const mt of m.glove.userData.mats)mt.clippingPlanes=[]
+  m.cap.scale.setScalar(1);m.cap.rotation.set(0,0,0)
+  m.glove.scale.setScalar(1);m.glove.rotation.set(0,0,0)
+  m.portal.rotation.set(0,0,0)
   m.mud.scale.setScalar(1)
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
   m.flap.rotation.x=.055*sin(2.9*time)
   m.flap.rotation.z=0; m.sheet.position.y=3.10
   const sway=sin(2.7*time)
-  m.cord.position.set(-5.77,1.29,-13.53)
-  line(m.loop,V(-5.75,2.32,-13.48),m.cord.position)
+  m.cord.position.set(-5.77+DX,1.29,-13.53)
+  line(m.loop,V(-5.75+DX,2.32,-13.48),m.cord.position)
   line(m.rope,m.peg,m.peg)
   m.blue.forEach((fruit,i)=>{
-   const p=put(fruit,-5.38+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
+   const p=put(fruit,-5.38+DX+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
    fruit.visible=m.ties[i].visible=true
    line(m.ties[i],m.peg,p)
   })
+  // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
+  const cr=m.curios
+  cr.root.visible=n>=4
+  cr.owlHead.rotation.y=.38*sin(time*1.35);cr.owlHead.rotation.z=.12*sin(time*2.1)
+  cr.catHead.rotation.y=.26*sin(time*1.7+1);cr.catTail.rotation.z=.32*sin(time*3.4)
+  const hop=Math.max(0,sin(time*2.2))**4
+  cr.frog.position.y=1.04+.065*hop;cr.frog.scale.set(1-.08*hop,1+.14*hop,1-.08*hop)
+  cr.cage.rotation.z=.06*sin(time*1.9);cr.bird.position.y=-.06+.018*Math.abs(sin(time*4.5))
   m.sheet.rotation.x=.13*sway;m.sheet.position.z=6-.75*sin(m.sheet.rotation.x)
   world.layers.alley.userData.flutter?.(time)
   m.leaves.forEach((leaf,j)=>{
@@ -88,11 +102,36 @@ export function stage(world){
    f.s.first=true;A.head.visible=false
    shot(at(A.eyes,0,.03,.115),target,angle)
   }
-  const sway=sin(time*2.92)
-  extra(m.roofer,n>=4,'-',-8.67+.26*sway,-28.51,.32,{pose:'sit',armL:2.77,headPitch:.4},7.06+.07*sin(time*1.5))
-  m.roofer.shadow.visible=false;m.bucket.visible=m.safety.visible=n>=4
-  put(m.bucket,-9.19+.23*sway,7.12,-28.34);m.bucket.rotation.z=.36*sway
-  line(m.safety,V(-8.67,10.12,-28.6),V(-8.67+.26*sway,7.26,-28.48))
+  // Tendero gruñón en el primer puesto (pociones y animales), visible al salir del callejón y caminar por el mercado.
+  const showGrumpy=(n===4&&t>=18)||(n>=5&&!(n===16&&t>=63))
+  extra(m.grumpy,showGrumpy,'-',-3.68,-12.92,-2.45,{
+   emotion:'angry',lean:.06,headYaw:-.24+.28*sin(time*.85),headPitch:.08+.06*cos(time*1.3),
+   rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
+   lh:[.26,.88,.18,1,1.85,.65]
+  })
+  // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
+  const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
+  const showRoofer=n>=4
+  m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
+  if(showRoofer){
+   put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
+   m.scaffold.rotation.set(0,0,tilt)
+   m.scaffold.updateMatrixWorld(true)
+   const leftRing=at(m.scaffold,-.86,.11,0),rightRing=at(m.scaffold,.86,.11,0)
+   line(m.safetyL,V(-8.67-.86,9.44,-28.04),leftRing)
+   line(m.safetyR,V(-8.67+.86,9.44,-28.04),rightRing)
+   const bucketPos=at(m.scaffold,-.62,.042,0)
+   m.bucket.position.copy(bucketPos);m.bucket.rotation.set(0,0,tilt)
+   const workerBase=at(m.scaffold,.22,.042,.02)
+   extra(m.roofer,true,'-',workerBase.x,workerBase.z,-.32+.12*sin(time*1.2),{
+    emotion:'worried',lean:-.06+.08*reach,headPitch:-.48-.12*reach,headYaw:-.12+.14*sin(time*1.1),
+    rh:[-.24+.06*sin(time*2.8),1.26+.24*reach,.22,1,.32-.18*reach,.88],
+    lh:[.48,.98+.08*sway,.05,1,.85,.82]
+   },workerBase.y)
+   m.roofer.shadow.visible=false
+   m.roofer.root.updateMatrixWorld(true)
+   line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
+  }
   const run=n<=4?intro:n<=10?plaza:friendship
   run({t,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
   if(m.cart.visible){

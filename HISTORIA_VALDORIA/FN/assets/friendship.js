@@ -1,6 +1,6 @@
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-import {V,put,at,grip,PI,sin,cos,line,box} from './market.js'
+import {DX,V,put,at,grip,PI,sin,cos,line,box} from './market.js'
 
 export function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -11,18 +11,18 @@ export function friendship(ctx){
  const isJob=n===11,isPay=n===12,finish=n===16
  const seated=isJob?0:isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
- let x=-8.04,z=-13.55,yaw=PI+.51,bx=-9.02,bz=-13.55,byaw=PI-.51
- let mx=-3.54,mz=-13.73,myaw=-2.22
+ let x=-8.04+DX,z=-13.55,yaw=PI+.51,bx=-9.02+DX,bz=-13.55,byaw=PI-.51
+ let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let rise=0,tense=0,brace=0,hook=0,climb=0
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
  let smile=0
  const walk=(person,pace,move)=>Object.assign(person,{pose:'walk',pace,move})
  // El travesaño bajo el extremo del mostrador es el apoyo de la bota.
- if(!m.base)m.base=box(m.p,0x7b3c24,-4.688,.105,-13.614,.121,.21,.74)
+ if(!m.base)m.base=box(m.p,0x7b3c24,-4.688+DX,.105,-13.614,.121,.21,.74)
  m.base.visible=true
  m.apple.visible=m.delivery.visible=true
- put(m.apple,-4.53,1.11,-13.49)
- put(m.delivery,-3.83,1.205,-13.38)
+ put(m.apple,-4.53+DX,1.11,-13.49)
+ put(m.delivery,-3.83+DX,1.205,-13.38)
  m.seat1.visible=m.seat2.visible=true
  m.stool.visible=isJob
  prop.root.visible=false
@@ -34,10 +34,10 @@ export function friendship(ctx){
   hook=W(50.8,57.3,.96)
   climb=W(49.79,57.83,1.22)
   const hold=W(12.87,59.41,.85),zoom=E(1.8,3.1)
-  x=-5.15-.087*slip+.078*brace
+  x=-5.15+DX-.087*slip+.078*brace
   z=-14-.129*slip+.087*brace+.04*tense*sin(4*t)
   yaw=1.02+.45*hold+.75*away-.48*reach+.87*call-.55*hook
-  bx=-6.34+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
+  bx=-6.34+DX+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
   bz=-14.24+.45*climb+.29*E(57.8,60)
   byaw=.92+.38*W(38,56,.9)-.4*W(53,58)
   rise=.39*climb+.08*sin(PI*climb)
@@ -75,9 +75,9 @@ export function friendship(ctx){
   const approach=W(15.85,30.24,2.85)
   const stride=E(30.19,34.28),go=W(29.7,34.41,.67)
   const distance=3.08*stride
-  x=-5.15-distance-.26*approach+ .19*stride
+  x=-5.15+DX-distance-.26*approach+ .19*stride
   z=-14+.45*stride
-  bx=-6.63-.97*gone+.19*approach-2.39*stride
+  bx=-6.63+DX-.97*gone+.19*approach-2.39*stride
   bz=-13.95-.45*gone+.4*stride
   yaw=1.48+3.08*turn+.16*go-1.42*stride+.51*seated
   byaw=1.1-2.71*W(3.44,16.89,1.1)-2.78*go+1.53*stride
@@ -155,12 +155,12 @@ export function friendship(ctx){
    b.lean=.12*support
    if(t>=33)b.rh=[-.616,.51,.234,support,1.56,.32]
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
-   extra(m.kid,true,'-',-10.03+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
+   extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
-   extra(m.mom,true,'-',-11.31,-14.59,1.25,{headPitch:.36-.6*scared,emotion:'worried'})
+   extra(m.mom,true,'-',-11.31+DX,-14.59,1.25,{headPitch:.36-.6*scared,emotion:'worried'})
    for(const [j,e] of m.mom.ears.entries())e.rotation.z=j?-.27:.21
    const leave=E(2.19,8.39)
-   extra(m.herald,t<9,'-',-10.93-5.3*leave,-13.37,1.96-3.48*E(2,3),{pose:'walk',pace:leave*5.3,move:W(2.48,8.43),armR:1.97*W(.13,2.4)})
+   extra(m.herald,t<9,'-',-10.93+DX-5.3*leave,-13.37,1.96-3.48*E(2,3),{pose:'walk',pace:leave*5.3,move:W(2.48,8.43),armR:1.97*W(.13,2.4)})
   }
   if(finish){
    const pulse=W(9.03,9.5,.17)+W(9.67,10.2,.2)
@@ -216,12 +216,12 @@ export function friendship(ctx){
  const pocket=at(A.spine,-.18,.16,.148)
  const move=(g,v)=>g.position.copy(v)
  if(isJob){
-  put(m.stool,-6.84,-.004,-13.79)
+  put(m.stool,-6.84+DX,-.004,-13.79)
   const tilt=W(51.32,56.76,.83)
   m.flap.rotation.z=-.22*tilt
   m.flap.rotation.x=.043*sin(t*3.3)-.39*tilt
   const loop=at(m.flap,-.012,0,-.2)
-  const end=path(V(-5.77,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
+  const end=path(V(-5.77+DX,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
   move(m.cord,end);line(m.loop,loop,end)
   const anchor=path(m.peg,path(fist,right,Math.max(hook,W(29.4,34))),W(13.52,58.91,.61))
   line(m.rope,m.peg,anchor)
@@ -231,8 +231,8 @@ export function friendship(ctx){
    start.x-=.069*tense
    if(i===11){
     const loose=W(28.4,59.9,.29),roll=E(51.71,54.23),under=E(28.41,40.77)
-    const crumb=path(start,V(-5.14-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
-    crumb.lerp(V(-6.46,2.36,-13.85),roll)
+    const crumb=path(start,V(-5.14+DX-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
+    crumb.lerp(V(-6.46+DX,2.36,-13.85),roll)
     const catchTime=E(53.68,54.43)
     crumb.lerp(caught,catchTime)
     crumb.lerp(start,E(57.61,59.85))
@@ -261,7 +261,7 @@ export function friendship(ctx){
   m.flask.visible=true
   move(m.flask,path(teoR,left,borrow))
   m.flask.rotation.y=.108*sway
-  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21,.48,-13.36),E(32,33.34))
+  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21+DX,.48,-13.36),E(32,33.34))
  }
  if(n>=15){
   m.notice.position.y=1.84
@@ -288,32 +288,32 @@ export function friendship(ctx){
  }
  if(isJob){
   const fruit=m.blue[11].position
-  const group=V(-4.75,1.22,-13.83)
-  if(t<7.7)cam(-4.36+.52*E(0,7.7),1.76,-16.87,group,44)
+  const group=V(-4.75+DX,1.22,-13.83)
+  if(t<7.7)cam(-4.36+DX+.52*E(0,7.7),1.76,-16.87,group,44)
   else if(t<13.35)close(eye,1.37,.88,42)
-  else if(t<18.75)cam(-5.09+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
+  else if(t<18.75)cam(-5.09+DX+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
   else if(t<24){
    const r=E(20.79,22.81)
-   cam(-4.02-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85,.17,-13.83),r),42)
+   cam(-4.02+DX-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85+DX,.17,-13.83),r),42)
   }else if(t<28)close(eye,1.48,.94,42)
-  else if(t<33.5)cam(-4.9+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
-  else if(t<40.8)cam(-5.82,.91,-17.84,V(-5.85,1.25,-13.96),41)
+  else if(t<33.5)cam(-4.9+DX+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
+  else if(t<40.8)cam(-5.82+DX,.91,-17.84,V(-5.85+DX,1.25,-13.96),41)
   else if(t<47.1){
    const idea=path(fruit,m.cord.position,E(43.76,45.2))
-   own(path(idea,V(-6.84,.31,-13.79),E(45.48,46.97)),69)
-  }else if(t<51.6)cam(-6.08,1.59,-17.72,V(-5.74,1.19,-14.01),44)
+   own(path(idea,V(-6.84+DX,.31,-13.79),E(45.48,46.97)),69)
+  }else if(t<51.6)cam(-6.08+DX,1.59,-17.72,V(-5.74+DX,1.19,-14.01),44)
   else if(t<55.9){
    const focus=path(fruit,te,.24*E(53.41,54.87))
-   cam(-5.64-.87*E(51.82,54.33),1.66,-16.42,focus,41)
-  }else cam(-4.73,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
+   cam(-5.64+DX-.87*E(51.82,54.33),1.66,-16.42,focus,41)
+  }else cam(-4.73+DX,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
  }else if(isPay){
-  if(t<4.38)cam(-4.56,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
-  else if(t<6.62)cam(-4.01,1.36,-14.97,eye,42)
+  if(t<4.38)cam(-4.56+DX,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
+  else if(t<6.62)cam(-4.01+DX,1.36,-14.97,eye,42)
   else if(t<14.84){
    const focus=path(te,m.bread.position,.91*W(9.28,12.41,1.18))
    shot(eye.clone().add(V(.51,.21,-.79)),focus,52)
   }else if(t<17)pair(2.77,.12,-.13,45)
-  else if(t<21.44)cam(-6,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
+  else if(t<21.44)cam(-6+DX,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
   else if(t<30.43)pair(2.29,.06,.37-.73*E(21.44,30.42),47)
   else pair(3.24,.26,.16,47)
  }else if(n===13){
@@ -332,9 +332,9 @@ export function friendship(ctx){
   else if(t<35.65)close(eye,-.75,1.79,49)
   else pair(2.46,.091,-.23,45)
  }else if(n===15){
-  if(t<2.94)cam(-10.98,1.29,-16.16,V(-10.49,1.27,-13.65),49)
+  if(t<2.94)cam(-10.98+DX,1.29,-16.16,V(-10.49+DX,1.27,-13.65),49)
   else if(t<5.12)close(eye,-.85,1.58,42)
-  else if(t<9.43)cam(-10.67,1.34,-15.95,path(at(m.kid.head),m.notice.position,E(5.4,7.65)),44)
+  else if(t<9.43)cam(-10.67+DX,1.34,-15.95,path(at(m.kid.head),m.notice.position,E(5.4,7.65)),44)
   else if(t<14.32)detail(m.notice.position,.27,.04,-2.06+.29*E(9.43,14.32),41)
   else if(t<20.03)close(eye,-1.01,1.3,43)
   else if(t<28.47)pair(2.52,.11,.23-.45*E(20.03,28.47),44)

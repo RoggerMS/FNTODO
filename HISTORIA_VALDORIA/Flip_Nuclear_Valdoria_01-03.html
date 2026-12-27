@@ -4395,20 +4395,30 @@ function ik(side,isArm,goal,pole,rotation){
   solve(...chain,chain[0].position,goal.clone().sub(base.position).applyQuaternion(qi),pole.applyQuaternion(qi),...(isArm?[.239,.255]:[.305,.301]))
   chain[2].quaternion.multiply(qi).multiply(new T.Quaternion().setFromEuler(rotation))
 }
+// Estilos de marcha por personaje para diferenciar amplitud, ritmo y porte sin alterar al viajero.
+const gaits={
+  hero:{stride:1.1,lift:1.18,armZ:.29,armY:.072,armOut:.065,elbow:.14,bob:1.06,sway:1.06,hipTwist:1.08,spineTwist:1.08,lean:.075,stance:.111,cadence:1.08,offset:0},
+  squire:{stride:1.26,lift:1.48,armZ:.41,armY:.135,armOut:.085,elbow:.22,bob:1.58,sway:1.28,hipTwist:1.45,spineTwist:1.48,lean:.045,stance:.122,cadence:1.26,offset:.37},
+  merchant:{stride:1.2,lift:1.26,armZ:.35,armY:.095,armOut:.116,elbow:.16,bob:1.22,sway:2.05,hipTwist:1.38,spineTwist:1.4,lean:.085,stance:.144,cadence:1.16,offset:.19},
+  bunny:{stride:1.24,lift:1.68,armZ:.35,armY:.145,armOut:.072,elbow:.26,bob:2.25,sway:1.18,hipTwist:1.22,spineTwist:1.22,lean:.09,stance:.094,cadence:1.36,offset:.28},
+  graceful:{stride:1.26,lift:1.18,armZ:.32,armY:.08,armOut:.076,elbow:.08,bob:.56,sway:1.36,hipTwist:1.52,spineTwist:1.15,lean:.025,stance:.086,cadence:1.18,offset:.61},
+  brisk:{stride:1.28,lift:1.44,armZ:.43,armY:.14,armOut:.076,elbow:.2,bob:1.45,sway:1.32,hipTwist:1.46,spineTwist:1.52,lean:.11,stance:.115,cadence:1.32,offset:.52}
+}
 function stepTarget(i,b){
-  const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump}=b
+  const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,gait:g}=b
   const u=(phase+(i<0?.5:0))%1,plant=run?.35:.59
   const swing=(u-plant)/(1-plant),S=clamp(swing)
-  const span=speed*plant/frequency/2
+  const baseSpan=max(abs(speed),speed?0.94:0)*plant/frequency/2
+  const span=baseSpan*(run?1.08:g.stride)*(speed<0?-1:1)
   const stride=u<plant?span*(1-2*u/plant):-span*cos(PI*S)-speed*(1-plant)/frequency/tau*sin(tau*S)
   // Compensar la rotación de la suela alrededor del talón o de la puntera.
-  const roll=move*(u<plant?-.21*(1-ease(u/.12))+.42*ease((u-plant+.12)/.12):
-    .42*cos(S*PI)+.21*ease(S)+(run?.66:.27)*sin(S*tau))*(back?-1:1)
+  const roll=move*(u<plant?-.21*(1-ease(u/.12))+.44*ease((u-plant+.12)/.12):
+    .44*cos(S*PI)+.21*ease(S)+(run?.66:.3*g.lift)*sin(S*tau))*(back?-1:1)
   const toe=roll>0?.178:-.088
   const heel=toe*sin(roll)+.091*(cos(roll)-1)
-  const lift=move*(run?.207:.106)*sin(S*PI)**2
+  const lift=move*(run?.207:.108*g.lift)*sin(S*PI)**2
   const z=mix(-i*.1*combat,stride+toe*(1-cos(roll))+.09*sin(roll),move)
-  const pos=v(i*(.111-.023*move+.039*combat+.049*low),.091+heel+lift,z)
+  const pos=v(i*(g.stance-.022*move+.039*combat+.049*low),.091+heel+lift,z)
   pos.lerp(v(.129*i,.126,.56),sit)
   if(i<0)pos.lerp(v(-.136,.189,-.31),kneel)
   else pos.lerp(v(.136,.091,.28),kneel)
@@ -4418,11 +4428,12 @@ function stepTarget(i,b){
 }
 function animateArm(a,d,b,s,t){
   const {i}=d,R=i===-1
-  const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump}=b
+  const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump,gait:g}=b
   const u=i*swing
   const joint=d.shoulder.position.clone().applyQuaternion(a.spine.quaternion).add(a.spine.position)
-  const goal=joint.clone().add(v(.065*i,-.428+move*(run?.132:.046)+(run?.127:.046)*u,.071+(run?.289:.238)*u))
-  const rot=new T.Euler(PI-.15,i*1.26,i*.072),pole=v(i*.68,-.35,-1)
+  const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
+  const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
+  const rot=new T.Euler(PI-.15-move*(.24*u+g.elbow*.32),i*1.26,i*(.072+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
   let curl=.23+.16*move+.29*run
   const aim=(to,rx,ry,rz,k,close=0)=>{
     goal.lerp(to,k)
@@ -4573,10 +4584,29 @@ class Actor{
     makeMagic(this)
     this.update(0,{})
   }
+  setClipPlane(plane){
+    if(!this._clipMats){
+      this._clipMats=new Set()
+      const clones=new Map()
+      this.root.traverse(o=>{
+        if(!o.isMesh)return
+        if(o.material===ink||o.material===edge){
+          if(!clones.has(o.material))clones.set(o.material,o.material.clone())
+          o.material=clones.get(o.material)
+        }
+        this._clipMats.add(o.material)
+      })
+    }
+    const list=plane?[plane]:[]
+    for(const m of this._clipMats)m.clippingPlanes=list
+  }
   update(t,s={}){
     const pose=s.pose||'idle',speed=Actor.speed[pose]||0,run=pose==='run'?1:0,back=pose==='back'
-    const move=speed?(s.move??1):0,frequency=run?1.63:pose==='walk'?1.04:pose==='fear'?.81:.84
-    const phase=(t*frequency)%1,theta=tau*phase,swing=move*cos(theta-.16)*(back?-1:1)
+    const gait=gaits[s.gait||this.options.gait||'hero']||gaits.hero
+    const move=speed?(s.move??1):0
+    const frequency=(run?1.63:pose==='walk'?1.12:pose==='fear'?.85:.96)*(run?1:gait.cadence)
+    const offset=s.phaseOffset??this.options.phaseOffset??gait.offset
+    const phase=(((t*frequency)+(move?offset:0))%1+1)%1,theta=tau*phase,swing=move*cos(theta-.16)*(back?-1:1)
     const isWake=pose==='wake',isPickup=pose==='pickup',kneel=pose==='kneel'?1:0
     const lying=pose==='lie'?1:isWake?1-ease((t-.37)/1.38):0
     const sit=s.seated??(pose==='lie'||pose==='sit'?1:isWake?1-ease((t-1.67)/.91):0)
@@ -4592,18 +4622,18 @@ class Actor{
     const holding=s.holding,weapon=!take&&!holding&&!inspect&&(combat||s.sword)
     const magic=!weapon&&!holding&&!take&&!inspect&&(s.magic||pose==='cast')
     const b={phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,wave,swing,weapon,
-      magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose}
+      magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose,gait}
     // Centro de masa y contrarrotación de las cinturas.
-    const sway=(s.weight||0)+.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
-    const hipY=mix(.601+bob-.041*move-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
+    const sway=(s.weight||0)+.022*gait.sway*move*sin(theta),bob=move*((run?-.032:-.019*gait.bob)*cos(theta*2)+.019*run)
+    const hipY=mix(.601+bob-.046*move*gait.stride-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
     this.pelvis.position.set(sway,hipY,-.022*low-.139*take*low)
-    this.pelvis.rotation.set(0,.126*swing,-.033*move*sin(theta))
+    this.pelvis.rotation.set(0,.126*gait.hipTwist*swing,-.033*gait.sway*move*sin(theta))
     const hit=pose==='hit'?ease(t/.12)-ease((t-.12)/.67):0
     const breath=.012*sin((s.clock??t)*2.7)
-    const forward=(s.lean||0)+.07*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
+    const forward=(s.lean||0)+gait.lean*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
     this.spine.position.copy(this.pelvis.position)
     this.spine.position.y+=breath*.42
-    this.spine.rotation.set(mix(forward,-1.24,lying),-.147*swing-.39*pull+.52*strike,-.035*move*sin(theta+.7),'YXZ')
+    this.spine.rotation.set(mix(forward,-1.24,lying),-.147*gait.spineTwist*swing-.39*pull+.52*strike,-.035*gait.sway*move*sin(theta+.7),'YXZ')
     this.neck.rotation.set(-.549*take*low+.011*cos(t*2.7),0,.011*sin(t*2))
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
@@ -5693,7 +5723,7 @@ function city(group,blocks){
       ball(x+1.61*dx*r,(3.2+.519*Math.sin(i*3.39))*r,z+1.61*dz*r,.145,.186,.139,i%2?0xff533d:0xf6b225);
     }
   }
-  function stall(color){
+  function stall(color,curios=false){
     for(let s of sides){
       for(let z of [-.72,.75]){
         cyl(s*1.53,1.26,z,.075,2.57,timber,6);
@@ -5712,28 +5742,37 @@ function city(group,blocks){
       box(x,2.34,1.106,.41,.23,.05,c);
       cyl(x,2.257,1.106,.205,.05,c,10,1,[pi/2,0,0]);
     }
-    for(let t=-1;t<=1;t++){
-      const c=pick([0xc72c48,0xffa313,0x8ec852,0x9040bf,0x18cbcf]);let x=t*.93;
-      for(let s of sides){
-        box(x+s*.44,1.05,.12,.07,.19,1,0xd99752);
-        box(x,1.05,.12+s*.47,.91,.2,.07,0xe49950);
+    if(curios){
+      // Mostrador despejado y repisa trasera para pociones y animales del tendero gruñón.
+      box(0,.965,0,3.14,.05,1.46,timber);
+      box(0,1.54,-.58,2.92,.07,.32,cedar);
+      for(let s of sides)box(s*1.36,1.24,-.58,.08,.56,.28,timber);
+      box(0,.763,.827,1.18,.26,.04,timber);
+      box(0,.766,.858,1.02,.19,.024,ivory);
+    }else{
+      for(let t=-1;t<=1;t++){
+        const c=pick([0xc72c48,0xffa313,0x8ec852,0x9040bf,0x18cbcf]);let x=t*.93;
+        for(let s of sides){
+          box(x+s*.44,1.05,.12,.07,.19,1,0xd99752);
+          box(x,1.05,.12+s*.47,.91,.2,.07,0xe49950);
+        }
+        for(let i=0;i<16;i++){
+          let f=i%4-1.5,g=(i>>2)-1.5;
+          ball(x+f*.196,1.15+.23/(f*f+g*g+1),.12+g*.21,.123,.134,.123,tint(c,.85+rand()*.42));
+        }
       }
-      for(let i=0;i<16;i++){
-        let f=i%4-1.5,g=(i>>2)-1.5;
-        ball(x+f*.196,1.15+.23/(f*f+g*g+1),.12+g*.21,.123,.134,.123,tint(c,.85+rand()*.42));
+      // Letreros, balanza y parte trasera de la frutería.
+      for(let i=0;i<3;i++){
+        const x=(i-1)*.925;
+        box(x,.763,.827,.46,.236,.04,timber);
+        box(x,.766,.858,.335,.183,.024,ivory);
+        for(let j=0;j<=i;j++)ball(x+.083*(j-.5*i),.769,.887,.038,.057,.029,bronze);
       }
-    }
-    // Letreros, balanza y parte trasera de la frutería.
-    for(let i=0;i<3;i++){
-      const x=(i-1)*.925;
-      box(x,.763,.827,.46,.236,.04,timber);
-      box(x,.766,.858,.335,.183,.024,ivory);
-      for(let j=0;j<=i;j++)ball(x+.083*(j-.5*i),.769,.887,.038,.057,.029,bronze);
     }
     box(0,2.18,-.742,3.14,.139,.151,timber);
     for(let s of sides)rod([1.54*s,1.89,.74],[1.143*s,2.489,.74],.078,timber,0);
     for(let i=0;i<7;i++)box((i-3)*.391,.481,-.728,.037,.826,.073,timber);
-    for(let j=0;j<4;j++){
+    if(!curios)for(let j=0;j<4;j++){
       cyl(-1+j*.33,1.737,-.697,.012,.756,ivory,5);
       for(let k=-1;k<=1;k++)ball(-1+j*.33+k*.061,1.34+.076*k,-.697,.11,.104,.144,j%2?0xf7bc28:0xb63b54);
     }
@@ -5767,7 +5806,11 @@ function city(group,blocks){
       at(s*x,0,-20.6,0,()=>shop(5.6,5.8+rand()));
     }
     for(const [x,z,a,c] of [[5.6,-12.3,pi,scarlet],[12.4,-12.3,pi,0x3287a9],[3.6,-19.4,0,0x994394],[9.8,-19.4,0,0xc95335]]){
-      if(!(s<0&&x===9.8))at(s*x,0,z,a,()=>{stall(c);obstacle(0,0,3.3,1.7)});
+      if(!(s<0&&x===9.8)){
+        const curios=s<0&&x===5.6;
+        const col=curios?0x5c376d:s<0&&x===12.4?scarlet:c;
+        at(s*x,0,z,a,()=>{stall(col,curios);obstacle(0,0,3.3,1.7)});
+      }
     }
     lantern(s*3.7,-12);lantern(s*6.7,-19.6);
   }
@@ -6981,8 +7024,8 @@ function bridge(camera,sky,frame,film){
  }else if((n===10&&t>54.85)||(n===11&&t<1.55)){
   // Misma óptica y mismo eje durante la réplica de Milo, de la cara al nudo.
   amount=n===10?ease(54.85,56,t):1-ease(0,1.55,t)
-  camera.position.lerp(V(-4.39,1.59,-16.46),amount)
-  camera.lookAt(frame.aim.clone().lerp(V(-3.92,1.31,-13.8),amount))
+  camera.position.lerp(V(-11.19,1.59,-16.46),amount)
+  camera.lookAt(frame.aim.clone().lerp(V(-10.72,1.31,-13.8),amount))
   camera.fov=T.MathUtils.lerp(camera.fov,43,amount)
  }else return
  camera.updateProjectionMatrix()
@@ -7247,9 +7290,13 @@ function barrel(p,x,y,z,w=.29){
  for(let i of [-1,1])cyl(g,0x633036,0,i*w*.32,0,1.02*w,.035)
  return g
 }
-function hat(p,c){
- const h=group(p,0,.355,0)
- cyl(h,c,0,0,0,.48,.046);cyl(h,c,0,.11,0,.315,.21);cyl(h,gold,0,.046,0,.322,.046)
+const DX=-6.8
+function hat(p,c,clip=false){
+ const h=group(p,0,.295,0)
+ const m1=clip?new T.MeshStandardMaterial({color:c,roughness:.88}):c
+ const m2=clip?new T.MeshStandardMaterial({color:gold,roughness:.88}):gold
+ cyl(h,m1,0,0,0,.47,.044);cyl(h,m1,0,.11,0,.315,.21);cyl(h,m2,0,.046,0,.324,.044)
+ if(clip)h.userData.mats=[m1,m2]
  return h
 }
 function fruit(p,color=0x2584f5,r=.105){
@@ -7274,8 +7321,8 @@ function roll(p){
  for(let i of [-1,0,1])ball(g,0xffcb72,.073*i,.118-.013*Math.abs(i),0,.014,.009,.038).rotation.y=.49
  return g
 }
-function figure(p,skin,hair,cape,tunic,size=1,ears=false){
- const a=new Actor({horns:false,skin,hair,cape,tunic,ears})
+function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset){
+ const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset})
  a.root.scale.setScalar(size);p.add(a.root)
  a.shadow=ball(p,new T.MeshBasicMaterial({color:0x301930,transparent:true,opacity:.32,depthWrite:false}),0,.012,0,.44*size,.012,.3*size)
  return a
@@ -7287,31 +7334,134 @@ function bunny(a){
   ball(e,0xffdbba,0,.235,0,.114,.34,.076);ball(e,0xe68289,0,.246,.034,.078,.258,.051)
  }
 }
-function moustache(a){
- for(let s of [-1,1])ball(a.head,0x542534,s*.08,-.09,.375,.1,.043,.045).rotation.z=-s*.26
+function moustache(a,col=0x542534){
+ for(let s of [-1,1])ball(a.head,col,s*.08,-.09,.375,.1,.043,.045).rotation.z=-s*.26
+}
+function beard(a,col=0x4a434a){
+ moustache(a,col)
+ ball(a.head,col,0,-.22,.335,.155,.145,.082)
+ for(let s of [-1,1])ball(a.head,col,s*.115,-.18,.315,.082,.095,.068)
+}
+function potion(p,x,y,z,col,h=.22,r=.095){
+ const g=group(p,x,y,z)
+ const glass=new T.MeshStandardMaterial({color:0xdcf7ff,roughness:.18,transparent:true,opacity:.48})
+ const liquid=new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,roughness:.3})
+ ball(g,liquid,0,r*.92,0,r*.88,r*.95,r*.88)
+ ball(g,glass,0,r,0,r*1.04,r*1.08,r*1.04)
+ cyl(g,glass,0,r*1.95+h*.28,0,r*.36,h*.55)
+ cyl(g,0xc68b52,0,r*1.95+h*.58,0,r*.32,.055)
+ ring(g,gold,0,r*1.92,0,r*.4)
+ return g
+}
+function curiosStall(p){
+ const root=group(p)
+ // Pociones sobre el mostrador (z=-12.9..-12.3) y en la repisa trasera (y=1.575, z=-11.72).
+ const frontPotions=[
+  [-4.72,.99,-12.78,0x3df28a,.22,.095],[-5.02,.99,-12.64,0xff4769,.26,.085],
+  [-5.26,.99,-12.82,0x45b8ff,.2,.08],[-4.5,.99,-12.55,0xc66cff,.24,.09],
+  [-5.5,.99,-12.6,0xffc83b,.22,.082],[-6.08,.99,-12.86,0x57fff2,.19,.076]
+ ]
+ for(const [x,y,z,c,h,r] of frontPotions)potion(root,x,y,z,c,h,r)
+ const shelfPotions=[
+  [-4.55,1.58,-11.72,0xff5a78,.24,.088],[-4.95,1.58,-11.72,0x49f29c,.28,.092],
+  [-5.35,1.58,-11.72,0x58c2ff,.2,.078],[-5.95,1.58,-11.72,0xd378ff,.26,.09],
+  [-6.35,1.58,-11.72,0xffbe42,.22,.082],[-6.7,1.58,-11.72,0x3ff5e8,.25,.085]
+ ]
+ for(const [x,y,z,c,h,r] of shelfPotions)potion(root,x,y,z,c,h,r)
+ // Caldero pequeño con brillo verdoso en la repisa.
+ const pot=group(root,-5.65,1.69,-11.72)
+ ball(pot,0x382d3f,0,0,0,.19,.15,.19);ring(pot,0x50455a,0,.11,0,.145)
+ ball(pot,glow(0x6aff8f),0,.11,0,.13,.035,.13)
+ // Percha y búho mágico en el extremo izquierdo del puesto.
+ cyl(root,cedar,-4.26,1.22,-12.88,.026,.48)
+ cyl(root,cedar,-4.26,1.45,-12.88,.024,.34).rotation.z=PI/2
+ const owl=group(root,-4.26,1.47,-12.88)
+ ball(owl,0x9d6b43,0,.16,0,.135,.165,.125)
+ ball(owl,0xf3dfc0,0,.13,-.065,.092,.11,.08)
+ const owlHead=group(owl,0,.34,0)
+ ball(owlHead,0xa67349,0,0,0,.12,.11,.11)
+ for(const s of [-1,1]){
+  ball(owlHead,0xf7e8c8,s*.048,.01,-.088,.044,.044,.025)
+  ball(owlHead,0xffc738,s*.048,.01,-.102,.03,.03,.02)
+  ball(owlHead,0x1d1324,s*.048,.01,-.112,.018,.018,.015)
+  obj(owlHead,new T.ConeGeometry(.032,.08,5),0x7c4e2d,s*.085,.095,-.01,1,1,1).rotation.z=-s*.35
+  ball(owl,0x7c4e2d,s*.135,.16,.01,.045,.12,.085).rotation.z=s*.15
+ }
+ obj(owlHead,new T.ConeGeometry(.028,.065,4),0xf29a2e,0,-.022,-.115,1,1,1).rotation.x=-PI/2
+ // Zorrito/gato mágico en una cesta sobre la esquina derecha del mostrador.
+ const basket=group(root,-6.58,1.08,-12.56)
+ cyl(basket,0xb97b42,0,0,0,.31,.19);ring(basket,0x8b5328,0,.095,0,.31)
+ const cat=group(basket,0,.08,0)
+ ball(cat,0xe2833c,0,.13,.04,.16,.13,.2)
+ ball(cat,0xffead0,0,.11,-.12,.1,.09,.08)
+ const catHead=group(cat,0,.27,-.13)
+ ball(catHead,0xe98c42,0,0,0,.135,.12,.125)
+ ball(catHead,0xffead0,0,-.025,-.095,.075,.052,.055)
+ ball(catHead,0xe6657c,0,-.012,-.142,.024,.018,.018)
+ for(const s of [-1,1]){
+  ball(catHead,0x22142a,s*.055,.02,-.105,.026,.032,.02)
+  ball(catHead,0xffffff,s*.061,.03,-.122,.01,.012,.008)
+  const ear=obj(catHead,new T.ConeGeometry(.052,.13,4),0xd97631,s*.082,.115,-.01,1,1,1)
+  ear.rotation.z=-s*.25
+  obj(catHead,new T.ConeGeometry(.028,.085,4),0xf4a8aa,s*.082,.11,-.032,1,1,1).rotation.z=-s*.25
+ }
+ const catTail=group(cat,0,.15,.2)
+ ball(catTail,0xe98c42,0,.09,.09,.065,.13,.065).rotation.x=.55
+ ball(catTail,0xffead0,0,.16,.14,.05,.065,.05)
+ // Sapito verde mágico en un cojín de musgo en el mostrador.
+ cyl(root,0x497d3f,-5.76,1.015,-12.78,.17,.045)
+ const frog=group(root,-5.76,1.04,-12.78)
+ ball(frog,0x58b847,0,.075,0,.12,.085,.13)
+ ball(frog,0xc2f078,0,.05,-.055,.085,.055,.08)
+ for(const s of [-1,1]){
+  ball(frog,0x58b847,s*.065,.14,-.055,.046)
+  ball(frog,0xffe455,s*.065,.145,-.088,.03)
+  ball(frog,0x1d1324,s*.065,.145,-.108,.016)
+  ball(frog,0x489c3b,s*.11,.045,.04,.05,.04,.07)
+ }
+ // Jaulita de latón colgada con pajarito azul.
+ const cage=group(root,-6.78,1.98,-12.88)
+ cyl(cage,brass,0,.32,0,.014,.36)
+ ring(cage,gold,0,-.15,0,.17);ring(cage,gold,0,.14,0,.17)
+ cyl(cage,cedar,0,-.16,0,.17,.03)
+ for(let j=0;j<6;j++){
+  const a=j*PI/3
+  cyl(cage,gold,.165*cos(a),-.005,.165*sin(a),.008,.3)
+ }
+ const bird=group(cage,0,-.06,0)
+ ball(bird,0x47b9ff,0,0,0,.068,.058,.082)
+ ball(bird,0xffdf59,0,.045,-.06,.048)
+ obj(bird,new T.ConeGeometry(.016,.045,4),0xf29a2e,0,.04,-.115,1,1,1).rotation.x=-PI/2
+ return {root,owl,owlHead,cat,catHead,catTail,frog,cage,bird}
 }
 function market(world){
  const p=group(world.scene);p.name='Rodaje'
- const teo=figure(p,'#f1b981','#a55023','#9e2a46','#394e76',.97)
- const milo=figure(p,'#c57a47','#49202a','#774423','#fcdf9c',1.02)
+ const teo=figure(p,'#f1b981','#a55023','#9e2a46','#394e76',.97,false,'squire',.37)
+ const milo=figure(p,'#c57a47','#49202a','#774423','#fcdf9c',1.02,false,'merchant',.19)
  moustache(milo);milo.root.scale.x=1.19;hat(milo.head,0x63744b)
  box(milo.spine,0x384f49,0,.137,.172,.43,.53,.08)
- const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94)
- const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61)
+ // Tendero gruñón del primer puesto (pociones y animales), distinto a Milo.
+ const grumpy=figure(p,'#c98c63','#49424b','#4b2a3c','#596444',.94,false,'merchant',.41)
+ grumpy.root.scale.x=1.14;beard(grumpy,0x49424b);hat(grumpy.head,0x3b2c49)
+ box(grumpy.spine,0x664030,0,.12,.175,.39,.48,.075)
+ potion(grumpy.right.hand,0,.075,-.065,0x44f58f,.16,.065)
+ const curios=curiosStall(p)
+ const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14)
+ const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62)
  bunny(mom);bunny(kid)
  const basket=barrel(mom.left.hand,.055,-.104,.04,.216)
  ring(basket,brass,0,.127,0,.15)
  for(let j=-1;j<=1;j++)ball(basket,0xe7a342,j*.092,.107,0,.06,.165,.07).rotation.z=-j*.28
- const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true)
+ const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61)
  ball(elf.right.hand,glow(0xb4ffff),0,.22,0,.101)
  ball(elf.left.hand,cedar,0,-.131,0,.21,.19,.11)
- const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad')
- const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77)
+ const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad',1,false,'brisk',.52)
+ const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77,false,'merchant',.1)
  moustache(bram);hat(bram.head,0x633339)
- const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92)
- const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076')
+ const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23)
+ const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076',1,false,'brisk',.11)
  hat(herald.head,0x46477a)
- const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940'))
+ const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940',1,false,'brisk',i?.7:.2))
  const plank=box(p,0xb06d41,0,0,0,3.38,.147,.215)
  const cart=world.layers.city.getObjectByName('carriage'),legs=[],wheels=[]
  cart.traverse(g=>{if(g.name==='hoof')legs.push(g);if(g.name==='wheel')wheels.push(g)})
@@ -7330,11 +7480,11 @@ function market(world){
  const drops=Array.from({length:21},()=>ball(p,0x73431e,0,0,0,.026,.046,.027))
  const puddle=ball(p,0x626585,0,.012,-16.17,.73,.012,.39)
  const blue=[],ties=[]
- const peg=V(-4.07,1.05,-13.36)
+ const peg=V(-4.07+DX,1.05,-13.36)
  const bright=glow(0x83fffc)
- const counter=box(p,0x864226,-4.05,.93,-13.33,1.22,.10,.72)
- for(let i of [-1,1])box(p,cedar,-4.05+i*.52,.47,-13.29,.09,.94,.43)
- const bag=barrel(p,-3.72,1.13,-13.43,.207)
+ const counter=box(p,0x864226,-4.05+DX,.93,-13.33,1.22,.10,.72)
+ for(let i of [-1,1])box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43)
+ const bag=barrel(p,-3.72+DX,1.13,-13.43,.207)
  const apple=fruit(p,0xe62135,.12)
  const pears=Array.from({length:3},()=>fruit(p,0xa3c238,.095))
  const appleMagic=group(p)
@@ -7344,10 +7494,10 @@ function market(world){
   ties.push(cyl(p,cream,0,0,0,.006,1))
  }
  const rope=cyl(p,gold,0,0,0,.017,1),loop=cyl(p,cream,0,0,0,.012,1)
- const cord=ring(p,cream,-5.77,1.29,-13.53,.095)
- const flap=group(p,-5.8,2.37,-13.34)
+ const cord=ring(p,cream,-5.77+DX,1.29,-13.53,.095)
+ const flap=group(p,-5.8+DX,2.37,-13.34)
  for(let j=-2;j<=2;j++)box(flap,j%2?0xffdcb0:0xaf3540,.4*j,0,-.28,.405,.024,.61)
- const stool=crate(p,-6.97,-13.87,.39)
+ const stool=crate(p,-6.97+DX,-13.87,.39)
  const cloth=group(p)
  box(cloth,0xe6c299,0,0,0,.21,.085,.20)
  for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
@@ -7358,7 +7508,7 @@ function market(world){
  const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
  for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
 
- const seat1=crate(p,-8.04,-13.55),seat2=crate(p,-9.02,-13.55)
+ const seat1=crate(p,-8.04+DX,-13.55),seat2=crate(p,-9.02+DX,-13.55)
  const bread=roll(p),half=roll(p)
  // La mitad que ofrece a Teo lleva una segunda loncha de queso.
  box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
@@ -7371,7 +7521,7 @@ function market(world){
   box(flask,cream,0,0,s*.126,.016,.18,.011)
   box(flask,cream,0,-.048,s*.128,.092,.02,.016)
  }
- const notice=group(p,-10.47,1.49,-12.99)
+ const notice=group(p,-10.47+DX,1.49,-12.99)
  box(notice,0x6d3027,0,-.53,0,.095,2,.08)
  box(notice,dark,0,0,0,.84,1.16,.064)
  box(notice,cream,0,0,-.04,.75,1.054,.017)
@@ -7381,14 +7531,47 @@ function market(world){
   ball(notice,0xfa7d42,.102*s,.03,-.092,.059,.02,.014).rotation.z=s*.32
  }
  for(let j=0;j<3;j++)box(notice,dark,0,-.326-j*.054,-.062,.55-j*.099,.018,.02)
- const portal=group(p,-8.6,1.19,-17.46)
- const iris=ball(portal,glow(0x403180),0,0,0,.83,1.15,.058)
- for(let j=0;j<3;j++){const r=ring(portal,glow([0x7555ff,0x53e9fe,0xfffaff][j]),0,0,.04+j*.021,.85-.042*j);r.scale.y*=1.36}
+ // Portal dimensional con profundidad, vórtice animado y borde luminoso (para atravesar sin encoger).
+ const portal=group(p,-10.35,1.12,-17.35)
+ const portalVoid=new T.MeshBasicMaterial({color:0x140d33,side:T.DoubleSide})
+ const portalDepth=new T.MeshBasicMaterial({color:0x2c1b68,transparent:true,opacity:.85,side:T.DoubleSide})
+ const portalRimA=new T.MeshBasicMaterial({color:0x7850ff})
+ const portalRimB=new T.MeshBasicMaterial({color:0x4ceeff})
+ const portalRimC=new T.MeshBasicMaterial({color:0xf3fbff})
+ const iris=obj(portal,new T.CircleGeometry(1,36),portalVoid,0,0,-.03,.82,1.18,1)
+ obj(portal,new T.CircleGeometry(1,36),portalDepth,0,0,-.01,.74,1.07,1)
+ for(let j=0;j<3;j++){
+  const r=ring(portal,[portalRimA,portalRimB,portalRimC][j],0,0,.015-j*.018,.86-.05*j)
+  r.scale.set(.86-.05*j,1.22-.07*j,.65)
+ }
+ const vortex=group(portal,0,0,.008)
+ for(let j=0;j<6;j++){
+  const a=j*PI/3
+  const arc=ring(vortex,j%2?portalRimB:portalRimA,.06*cos(a),.08*sin(a),-.005*(j%3),.56-.07*j)
+  arc.scale.set(.58-.06*j,.84-.08*j,.35)
+  arc.rotation.z=a
+ }
+ for(let j=0;j<14;j++){
+  const a=j*.95,r=.22+.48*(j/14)
+  ball(vortex,j%2?portalRimC:portalRimB,r*cos(a),r*1.4*sin(a),.015,.022,.022,.022)
+ }
  const stars=group(portal)
- for(let j=0;j<22;j++)ball(stars,bright,.91*cos(j),1.21*sin(j),.1,.029)
- const cap=hat(p,0x483866)
+ for(let j=0;j<22;j++)ball(stars,bright,.92*cos(j),1.26*sin(j),.06*sin(j*3),.026)
+ const cap=hat(p,0x483866,true)
+ // Brazo articulado con manga del hombre del portal que sale a recoger su sombrero.
  const glove=group(p)
- ball(glove,0x753a32,.17,0,0,.24,.069,.065);ball(glove,0xe4ae70,.4,0,0,.087,.09,.064)
+ const sleeveMat=new T.MeshStandardMaterial({color:0x37437b,roughness:.8})
+ const trimMat=new T.MeshStandardMaterial({color:0x8087ee,roughness:.75})
+ const cuffMat=new T.MeshStandardMaterial({color:0xffc148,roughness:.6})
+ const handMat=new T.MeshStandardMaterial({color:0xa36a4c,roughness:.82})
+ cyl(glove,sleeveMat,-.24,0,0,.076,.44).rotation.z=PI/2
+ cyl(glove,trimMat,-.01,0,0,.083,.058).rotation.z=PI/2
+ cyl(glove,cuffMat,.02,0,0,.085,.018).rotation.z=PI/2
+ ball(glove,handMat,.095,0,0,.072,.048,.068)
+ for(let j=-1.5;j<=1.5;j++)ball(glove,handMat,.178,-.01,.026*j,.045,.017,.016).rotation.z=-.24
+ ball(glove,handMat,.125,-.03,.065,.038,.018,.017).rotation.y=-.45
+ glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
+ const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
  const towers=group(p,-8.67,0,-30)
  for(let i of [-1,0,1]){
   const h=i===0?9.6:13+sin(i)
@@ -7401,10 +7584,34 @@ function market(world){
   cyl(g,gold,0,h-1.75,1.06,.42,.107)
   obj(g,new T.ConeGeometry(1.78,i?4:.85,4),i?0x35658c:0x9d5331,0,h+(i?2:.425),0,1,1,1).rotation.y=PI/4
   if(i)ball(g,gold,0,h+4,0,.123)
+  // Vigas salientes en el alero de la torre central para colgar el andamio del pintor.
+  if(i===0)for(const s of [-1,1])box(g,cedar,s*.86,h-.16,1.46,.14,.14,1.1)
  }
- const roofer=figure(p,'#da965b','#733222','#577678','#994733',.68)
- const bucket=barrel(p,0,0,0,.21),safety=cyl(p,dark,0,0,0,.022,1)
- const paint=ball(p,0xffffff,0,0,0,.045,.084,.046)
+ // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
+ const roofer=figure(p,'#da965b','#6d3422','#547278','#b15a37',.84,false,'brisk',.25)
+ const brush=group(roofer.right.hand,0,.095,-.02)
+ cyl(brush,0xa86432,0,.09,0,.018,.24)
+ box(brush,0x999fa8,0,.22,0,.065,.045,.028)
+ box(brush,0xe9dcc2,0,.275,0,.072,.08,.03)
+ box(brush,0xffffff,0,.305,0,.075,.045,.034)
+ const scaffold=group(p)
+ box(scaffold,0xb06c3c,0,0,0,1.96,.085,.44)
+ for(const s of [-1,1]){
+  box(scaffold,0x7a4224,s*.86,.03,0,.12,.14,.48)
+  ring(scaffold,dark,s*.86,.11,0,.055)
+ }
+ const bucket=group(p)
+ obj(bucket,new T.CylinderGeometry(.175,.135,.28,14),0x6c727c,0,.14,0,1,1,1)
+ ring(bucket,0x3c414a,0,.275,0,.175).rotation.x=PI/2
+ cyl(bucket,0xffffff,0,.262,0,.156,.02)
+ for(let j=0;j<4;j++){
+  const a=-.5+j*.38
+  box(bucket,0xffffff,.162*sin(a),.2-.035*(j%2),.162*cos(a),.032,.11+.03*(j%2),.02)
+ }
+ const bail=new T.Mesh(new T.TorusGeometry(.18,.011,6,18,PI),new T.MeshStandardMaterial({color:0x2d3038,roughness:.5}))
+ bail.position.y=.27;bucket.add(bail)
+ const safetyL=cyl(p,dark,0,0,0,.022,1),safetyR=cyl(p,dark,0,0,0,.022,1),safety=cyl(p,0x7e4d2c,0,0,0,.018,1)
+ const paint=ball(p,0xffffff,0,0,0,.042,.082,.042)
  const bust=group(p,-8.85,4,-28.1)
  cyl(bust,0xada5a8,0,-2,0,.44,4);box(bust,0xd4cab3,0,0,0,1.33,.34,1.33)
  ball(bust,0xd4cab3,0,.54,0,.61,.4,.4);ball(bust,0xffdaaa,0,1.13,0,.42)
@@ -7434,14 +7641,14 @@ function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,delivery,mudHand,beam,spark,p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
+ return {cloth,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }
 
-return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,market};})();
+return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,DX,market};})();
 modules["intro"]=(()=>{
 const T = FNLib;
 const {alleyTravel} = modules["director"];
-const {V,put,at,group,ball,box,PI,sin,cos} = modules["market"];
+const {DX,V,put,at,group,ball,box,PI,sin,cos} = modules["market"];
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
@@ -7708,16 +7915,16 @@ function departure({t,A,B,M,m,f,extra,actor,cam,own,I,E,L,W,path}){
   headPitch:-.086+.036*sin(t*2.1)+.38*W(17,21.33,.8)-.27*W(25.18,34.81,1)-.38*E(39,41)}
  actor(A,'Viajero',x,-pace,PI*turn,state)
  if(t>=18){
-  extra(M,true,'Vendedor',-3.19,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
+  extra(M,true,'Vendedor',-3.19+DX,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
   const tstep=E(40.7,47)
-  extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'slow',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
+  extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'walk',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
   // La calle se recorre en franjas. Los tenderetes ocupan hasta -13.15
   // y desde -18.55. Nadie cruza el carril de las ruedas mientras pasa Bram.
-  const passer=.98*(t-21)
+  const passer=1.18*(t-21)
   extra(m.lady,I(21,33),'-',-7.81+passer,-15.57,PI/2,{pose:'walk',armR:1.24,pace:passer})
   for(const [j,v] of [m.mom,m.kid].entries()){
    const b=E(21,30)
-   extra(v,true,'-',-9.36+2.81*b+.86*j,-14.53+.29*j,1.57,{pose:'slow',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
+   extra(v,true,'-',-9.36+2.81*b+.86*j,-14.53+.29*j,1.57,{pose:'walk',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
    v.ears.forEach((ear,i)=>ear.rotation.z=(i?-.29:.29)+.05*sin(3*t))
   }
   // Primer carro cruza la calle comercial. El que anuncia Bram llega después.
@@ -7762,28 +7969,29 @@ return {intro};})();
 modules["plaza"]=(()=>{
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
-const {V,put,line,at,grip,PI,sin,cos} = modules["market"];
+const T = FNLib;
+const {DX,V,put,line,at,grip,PI,sin,cos} = modules["market"];
 
 function plaza(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
- let x=-5.51,z=-14.16,yaw=1.02,bx=-6.55,bz=-14.28,byaw=1.36,mx=-3.19,mz=-13.14,myaw=-2.22
- const step=(r,pace,move,pose='slow')=>{if(move>0)Object.assign(r,{pose,pace,move})}
+ let x=-5.51+DX,z=-14.16,yaw=1.02,bx=-6.55+DX,bz=-14.28,byaw=1.36,mx=-3.19+DX,mz=-13.14,myaw=-2.22
+ const step=(r,pace,move,pose='walk')=>{if(move>0)Object.assign(r,{pose,pace,move})}
  const show=(g,p)=>{g.visible=true;g.position.copy(p);return g}
  const pocket=(w,l,s=.76)=>[l?.194:-.18,s+.025*sin(6*t),.16,w,2.52,.61]
  // No se reutiliza un objeto con la pose residual del plano anterior.
  m.puddle.visible=true
  m.apple.visible=true
- put(m.apple,-4.53,1.11,-13.49)
+ put(m.apple,-4.53+DX,1.11,-13.49)
  m.man.root.scale.setScalar(1)
  m.mud.scale.setScalar(1)
  m.mud.visible=m.drip.visible=m.mudHand.visible=m.towel.visible=false
  if(n===5){
   const pull=E(2.62,3.38),touch=W(2.13,6.25,.42),wipe=W(20,21.21,.42)
   const inspect=W(21.06,24.34,.48),check=W(13.26,16.08,.64),leaving=E(51.2,52.3)
-  const dist=1.8*L(52,55)
+  const dist=2.4*L(52,55)
   m.cart.visible=t<9
   put(m.cart,-8.54+3.2*t,0,-17.2)
   x=-dist-.056*W(2.47,5.94,.43)
@@ -7826,12 +8034,13 @@ function plaza(ctx){
   })
  }
  if(n===6){
-  const arrive=E(23.3,28.66)
-  const d=2.58*L(0,6.56)+1.13*L(18.74,22.6)
-  x=-1.8-d+.44*arrive;z=-14.4-.53*arrive
-  bx=-2.86-d+.87*arrive;bz=-14.26+.16*arrive
-  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*arrive
-  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*arrive
+  // Pasan primero frente al puesto del tendero gruñón (pociones y animales),
+  // se detienen en el mismo punto por las liebres y luego avanzan hasta el segundo puesto (Milo).
+  const walk1=3.55*L(0,6.56),walk2=2.85*L(18.74,22.8),arrive=E(22.8,28.66)
+  x=-2.4-walk1-walk2-3.07*arrive;z=-14.4-.53*arrive
+  bx=-3.46-walk1-walk2-2.64*arrive;bz=-14.26+.16*arrive
+  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*E(26.2,28.8)
+  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*E(26.2,28.8)
   a.emotion=mood(0,'happy',7.45,'confused',9.1,'surprised',18.24,'shy',22.41,'suspicious',30,'confused')
   b.emotion=mood(0,'neutral',3.22,'happy',9,'confused',19.28,'happy')
   a.headYaw=look+.52*sin(t*2)*W(.27,4.22,1)+.82*W(4.31,6.36)-.98*W(7.02,12.4,2.4)-.94*W(12.45,16.96,1.53)+.96*W(17.39,18.8)+.7*sin(t*1.7)*W(22.56,29.61)
@@ -7839,11 +8048,11 @@ function plaza(ctx){
   a.eyesOpen=1+.15*W(9.04,16.44)
   b.headYaw=look+.59*W(10,16.45)+.56*W(21,25)+.43*W(26,30)
   b.lh=palm(1,W(16.8,18.54),1.11)
-  const walk=W(-.45,6.64,.39)+W(18.61,22.66,.4)+W(23.3,28.66,1.1)
-  step(a,d+.68*arrive,walk);step(b,d+.89*arrive,walk)
+  const walk=W(-.45,6.64,.39)+W(18.61,28.75,.48)
+  step(a,walk1+walk2+3.12*arrive,walk);step(b,walk1+walk2+2.65*arrive,walk)
   for(const [j,v] of [m.mom,m.kid].entries()){
    const u=Math.min(t,19)
-   extra(v,t<19,'-',-11.12+.903*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.903*u,emotion:'happy',headYaw:.44*W(8,15)})
+   extra(v,t<19,'-',-12.55+.96*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.96*u,emotion:'happy',headYaw:.44*W(8,15)})
    v.ears.forEach((ear,i)=>{
     const side=i?1:-1
     ear.rotation.z=-.25*side+(j?-side*.76*W(12.82,15,.57):i?-.92*W(8.43,11,1):0)+.074*sin(4*t)
@@ -7860,8 +8069,8 @@ function plaza(ctx){
  }
  if(n===7){
   const approach=E(1.65,4.13)
-  x=-5.07-.44*approach;z=-14.93+.87*approach
-  bx=-5.7-.85*approach;bz=-14.1-.18*approach
+  x=-5.07+DX-.44*approach;z=-14.93+.87*approach
+  bx=-5.7+DX-.85*approach;bz=-14.1-.18*approach
   step(a,.98*approach,W(1.65,4.13));step(b,.87*approach,W(1.65,4.13))
   a.emotion=mood(0,'confused',4.4,'suspicious',10.57,'surprised',15.4,'confused',20.89,'surprised',27.63,'determined',35,'surprised',36.39,'happy',39.59,'confused',42.3,'shy')
   b.emotion=mood(0,'neutral',16.36,'happy',25,'neutral',40.44,'happy')
@@ -7902,17 +8111,68 @@ function plaza(ctx){
    step(a,.62*pos+.61*sidestep,W(.51,2.6)+W(16.29,17.95))
    step(b,.58*pos+.53*sidestep,W(.51,2.6)+W(16.29,17.95))
    c.lh=[.362,1.24,.18,W(39.48,42.74),.42,.18]
-   const u=E(.25,4.9),grab=W(6.67,10.34,1.49)
-   extra(m.man,t<5.19,'-',-11.4+2.8*u,-16.91-.56*E(3.62,5.19),1.57,{pose:'slow',pace:2.8*u})
-   m.man.root.scale.setScalar(1-E(4.46,5.19))
-   const port=W(1.55,5.66,.76)+.49*W(6.28,10.44,.58)
-   m.portal.visible=port>0;m.portal.scale.setScalar(port);m.stars.rotation.z=t*2.8
-   m.portal.position.y=t>6?.68:1.19
-   show(m.glove,V(-8.61+.09*grab,.72-.42*grab,-17.29+.28*grab)).rotation.z=-1.1*grab
-   m.glove.scale.setScalar(grab)
-   m.cap.visible=t<10.32
-   put(m.cap,-11.4+2.8*u+.46*W(3.73,10.2,.95),2.016-1.91*E(3.73,5.44)+.62*E(8.41,10.13),-16.91-.54*E(8.4,10.15))
-   m.cap.scale.setScalar(1-E(9.35,10.22))
+   // Portal en ángulo de 3/4 con plano de recorte real: el hombre y luego su brazo/sombrero
+   // atraviesan el umbral del portal a escala completa sin encogerse jamás.
+   const pYaw=-.92,nx=sin(pYaw),nz=cos(pYaw),normal=V(nx,0,nz)
+   const lowMode=t>6
+   const pCenter=V(-10.35,lowMode?.52:1.12,-17.35)
+   const open1=W(1.4,5.68,.72),open2=W(6.28,10.44,.55)
+   const port=lowMode?.54*open2:open1
+   m.portal.visible=port>0
+   m.portal.position.copy(pCenter)
+   m.portal.rotation.set(0,pYaw,0)
+   m.portal.scale.setScalar(Math.max(.001,port))
+   m.vortex.rotation.z=-t*2.4
+   m.stars.rotation.z=t*2.9
+   m.portalPlane.setFromNormalAndCoplanarPoint(normal,pCenter)
+   const walkIn=L(.2,5.18)
+   const dist=2.85-3.65*walkIn
+   const walkYaw=Math.atan2(-nx,-nz)
+   const manPos=pCenter.clone().addScaledVector(normal,dist)
+   const manShow=t<5.22
+   extra(m.man,manShow,'-',manPos.x,manPos.z,walkYaw,{pose:'walk',pace:3.65*walkIn})
+   m.man.root.scale.setScalar(1)
+   m.man.setClipPlane(open1>0?m.portalPlane:null)
+   if(dist<.32)m.man.shadow.visible=false
+   // Sombrero apoyado sobre la cabeza real hasta tocar el borde del portal, luego cae y es recogido.
+   const landPos=pCenter.clone().addScaledVector(normal,.78);landPos.y=.032
+   const reach=W(6.72,10.12,1.15)
+   const pullBack=E(8.42,10.02)
+   const capShow=t<10.18
+   m.cap.visible=capShow
+   m.cap.scale.setScalar(1)
+   if(capShow){
+    if(t<3.75){
+     m.man.root.updateMatrixWorld(true)
+     m.cap.position.copy(at(m.man.head,0,.295,0))
+     m.cap.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
+    }else if(t<8.42){
+     const fall=E(3.75,5.08)
+     const startPos=pCenter.clone().addScaledVector(normal,.45);startPos.y=1.66
+     m.cap.position.copy(startPos).lerp(landPos,fall)
+     m.cap.position.y+=.26*sin(PI*fall)
+     m.cap.rotation.set(.45*sin(PI*fall),pYaw,-.28*sin(PI*fall))
+    }else{
+     const pullPos=landPos.clone().addScaledVector(normal,-1.32*pullBack)
+     pullPos.y=.032+.36*sin(PI*.5*pullBack)
+     m.cap.position.copy(pullPos)
+     m.cap.rotation.set(.32*pullBack,pYaw,.22*pullBack)
+    }
+    const capClip=t>=6.28?[m.portalPlane]:[]
+    if(m.cap.userData.mats)for(const mt of m.cap.userData.mats)mt.clippingPlanes=capClip
+   }
+   // Brazo con manga que sale del portal inferior a escala 1, toma el sombrero y vuelve a entrar.
+   const armShow=t>=6.55&&t<=10.22&&reach>0
+   m.glove.visible=armShow
+   if(armShow){
+    const out=-.32+.96*reach
+    const armPos=pCenter.clone().addScaledVector(normal,out)
+    armPos.y=.48-.21*reach+.2*pullBack
+    m.glove.position.copy(armPos)
+    m.glove.rotation.set(0,Math.atan2(-nz,nx),-.24*reach+.2*pullBack)
+    m.glove.scale.setScalar(1)
+    if(m.glove.userData.mats)for(const mt of m.glove.userData.mats)mt.clippingPlanes=[m.portalPlane]
+   }
   }else{
    const frame=W(.3,5.91,.73),joy=E(39,41)
    step(a,.4*stop,W(5.35,6.24,.24)+W(7.38,8.25,.21),'back')
@@ -7929,14 +8189,20 @@ function plaza(ctx){
    yaw+=1.71*W(42.25,48.57,1.73)
    byaw-=1.59*W(5.27,11.81,.8)+1.54*W(37.84,48.49,1.6)
    b.headPitch=nod-.34*W(11,30)
+   // Gota de pintura blanca que se escapa directamente del borde del balde en el andamio.
    const v=E(26.4,27.75)
-   m.paint.visible=I(26.4,27.75);put(m.paint,-9.07+.22*v,7-1.83*v,-28.32+.65*v)
+   m.paint.visible=I(26.4,27.75)
+   if(m.paint.visible){
+    m.bucket.updateMatrixWorld(true)
+    const rim=at(m.bucket,-.12,.25,.14)
+    put(m.paint,rim.x,rim.y-1.75*v*v,rim.z)
+   }
   }
  }
  if(n===10){
   const cross=E(13.55,20.52),reach=W(24.12,39.7,.89),toward=E(46.83,48.99)
-  x=-6.51+1.36*toward;z=-14.75+.75*toward
-  bx=-7.51+1.17*toward;bz=-14.73+.49*toward
+  x=-6.51+DX+1.36*toward;z=-14.75+.75*toward
+  bx=-7.51+DX+1.17*toward;bz=-14.73+.49*toward
   yaw=PI+.251-.89*W(1.94,13.86,.95)-.63*E(14.73,19.38)-1.742*E(41.91,46.49)
   byaw=PI+.47-1.38*E(.5,6)-1.31*E(43.86,47.79)
   step(a,1.56*toward,W(46.79,49.08));step(b,1.27*toward,W(46.79,49.08))
@@ -7954,7 +8220,7 @@ function plaza(ctx){
    a.rh[5]=.68-.39*W(28.31,30.13)
   }
   if(t>48){a.rh=palm(-1,W(48.04,54.32));a.lh=palm(1,W(48.29,54.32))}
-  extra(m.lady,I(13.3,20.6),'-',-10.31+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
+  extra(m.lady,I(13.3,20.6),'-',-10.31+DX+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
   m.bread.visible=I(13.3,20.6);m.bread.scale.setScalar(1.32)
   m.bread.position.copy(path(grip(m.lady),grip(m.lady,true),.5))
   const burden=W(40.43,52.7,1.16)
@@ -7964,7 +8230,7 @@ function plaza(ctx){
   c.emotion=mood(40,'determined',51,'confused')
   c.lean=.19*burden
   for(let i=0;i<2;i++){
-   extra(m.porters[i],I(40.2,53.62),'-',-2.71+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
+   extra(m.porters[i],I(40.2,53.62),'-',-2.71+DX+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
   }
   c.rh=[-.279,.73+.077*sin(t*5),.344,burden]
   c.lh=[.279,.73+.077*sin(t*5),.344,burden]
@@ -7986,7 +8252,7 @@ function plaza(ctx){
  }
  if(n===10){
   const drop=E(51.42,52.62)
-  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83,1.205,-13.38),drop))
+  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83+DX,1.205,-13.38),drop))
   m.delivery.visible=t>=40.2
  }
  function palm(s,weight,h=.83){return [.24*s,h,.38,weight,1.25,.12]}
@@ -8014,27 +8280,27 @@ function plaza(ctx){
   }else if(t<29.62)close(eye,-.37,1.53+.39*L(23.7,29.62))
   else if(t<34.32)shot(frame(eye,-.36,-.31,-1.23),path(cloth,at(A.spine,.20,.207,.189),W(31.52,33.64,.64)),37)
   else if(t<39.51)pair(2.47,.124,.11-.36*L(34,39.5))
-  else if(t<44)cam(1.65,1.79,-13.16,V(-4.55,1.2,-13.68-3.49*E(40.87,42.25)),46)
+  else if(t<44)cam(1.65,1.79,-13.16,V(-6.5,1.2,-13.68-3.49*E(40.87,42.25)),46)
   else pair(2.41+.71*E(51.3,55),.06,-.26,47)
  }else if(n===6){
-  if(t<6.12)pair(3.18,.19,-.57+.42*L(0,6.12),46)
+  if(t<6.12)pair(3.38,.22,-.52+.42*L(0,6.12),48)
   else if(t<12.36){
    const head=at(m.mom.head)
    shot(frame(head,.67,.23,-2.14),frame(head,0,.24),43)
   }else if(t<16.81){
    const head=at(m.kid.head)
    shot(frame(head,.69,.17,-1.56),frame(head,0,.13),40)
-  }else if(t<23.41)pair(2.74,.13,.13,47)
+  }else if(t<23.41)pair(2.85,.14,.13,47)
   else if(t<29.16){
    const advance=E(23.41,29.16)
-   cam(-7.23+.82*advance,1.94,-18.65+1.1*advance,V(-5.24,1.36,-14.09),52)
+   cam(-7.23+DX+.82*advance,1.94,-18.65+1.1*advance,V(-5.24+DX,1.36,-14.09),52)
   }else{
    const atHand=path(grip(M),grip(B),E(30.23,30.81))
    own(path(atHand,te,E(30.94,32.5)),61)
   }
  }else if(n===7){
   const pear=m.blue[0],lift=E(20.34,21.06)-E(22.5,24.37)
-  put(pear,-5.31+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
+  put(pear,-5.31+DX+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
   // La comba se consume antes del tirón. El otro extremo queda siempre en la clavija.
   const slack=.23*(1-lift),middle=path(m.peg,pear.position,.51)
   middle.y-=slack
@@ -8044,44 +8310,44 @@ function plaza(ctx){
   m.pears.forEach((g,j)=>{
    const u=E(22.59+j*.65,24.39+j*.65)
    g.visible=u<1
-   put(g,-4.38+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
+   put(g,-4.38+DX+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
   })
   const rising=W(33.92,44.3,1.38)
-  put(m.apple,-4.53-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
+  put(m.apple,-4.53+DX-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
   if(I(22.37,25.99)||I(38.47,44.07)){
    const target=t>30?m.apple:m.pears[Math.min(2,Math.max(0,Math.floor((t-22.59)/.65)))]
    show(m.spark,grip(M)).rotation.y=t*3
    m.beam.visible=true;line(m.beam,grip(M),target.position)
   }
   if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
-  if(t<4.14)cam(-4.1,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
-  else if(t<10.15)cam(-4.18,1.24,-13.97,path(pear.position,grip(A),.43),42)
-  else if(t<17.55)cam(-4.19,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
-  else if(t<22.19)cam(-4.94,1.31,-15.37,path(m.peg,pear.position,.66),39)
-  else if(t<27.21)cam(-4.11+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
-  else if(t<33.5)cam(-4.08,1.45,-14.26,path(grip(A),eye,.41),43)
+  if(t<4.14)cam(-4.1+DX,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
+  else if(t<10.15)cam(-4.18+DX,1.24,-13.97,path(pear.position,grip(A),.43),42)
+  else if(t<17.55)cam(-4.19+DX,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
+  else if(t<22.19)cam(-4.94+DX,1.31,-15.37,path(m.peg,pear.position,.66),39)
+  else if(t<27.21)cam(-4.11+DX+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08+DX,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
+  else if(t<33.5)cam(-4.08+DX,1.45,-14.26,path(grip(A),eye,.41),43)
   else if(t<42.05){
    const reveal=E(38.12,39.91)
-   cam(-3.75-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
+   cam(-3.75+DX-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
   }else pair(2.49,.08,.77)
  }else if(n===8){
-  if(t<5.64)cam(-9.42+.72*E(0,5.64),1.34,-14.82,V(-9.81+1.17*E(0,4.75),1.12,-17.27),58)
-  else if(t<10.56)cam(-8.14,.68,-15.68,V(-8.41,.474,-17.03),48)
-  else if(t<15.28)own(path(V(-8.46,.47,-17.19),V(-8.67,10.7,-30),E(12.24,15.14)),64-16*E(12,15))
+  if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
+  else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,10.5,-30),E(12.24,15.14)),64-16*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-8.51+.48*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),41)
+  else if(t<22.26)cam(-10.95+.85*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),42)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.27,1.31,-15.98,V(-8.67,10.5,-30),44)
+  else cam(-10.45,1.35,-15.98,V(-8.67,10.5,-30),44)
  }else if(n===9){
-  if(t<5.72)cam(-6.57,1.69,-16.64,frame(eye,0,-.044),46)
-  else if(t<11.9)cam(-6.31,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
-  else if(t<15.08)cam(-8.57,2.08+2.98*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.72,5.91+1.64*E(11.9,14.34),-28.7),40-14*E(12,14.35))
-  else if(t<21.12)cam(-8.27,3.91+1.7*L(15.08,21.12),-20.41-.91*L(15.08,21.12),V(-8.74,7.71,-28.55),37)
-  else if(t<30.15)cam(-8.54,6.97,-25.18,V(-8.9,7.46-1.39*W(26.34,29.7,1.22),-28.4),36)
+  if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
+  else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
+  else if(t<15.08)cam(-8.57,2.08+2.65*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.67,5.5+1.35*E(11.9,14.34),-28.2),40-10*E(12,14.35))
+  else if(t<21.12)cam(-8.25,4.45+1.55*L(15.08,21.12),-20.5-.9*L(15.08,21.12),V(-8.67,6.75,-28.2),40)
+  else if(t<30.15)cam(-8.55,6.08,-24.55,V(-8.78,6.25-1.1*W(26.34,29.7,1.22),-28.05),37)
   else if(t<32.55)close(eye,-.18,1.49)
-  else if(t<37.38)cam(-5.78,2.01,-17.72,path(V(-8.64,9.24,-30),V(-5.15,1.54,-13.47),E(32.88,36.73)),55)
+  else if(t<37.38)cam(-5.78+DX,2.01,-17.72,path(V(-8.64,7.6,-29),V(-5.15+DX,1.54,-13.47),E(32.88,36.73)),55)
   else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
   else pair(3.01,.14,.29)
  }else{
@@ -8092,8 +8358,8 @@ function plaza(ctx){
   else if(t<30.28)shot(frame(eye,.75,-.46,-.79),cloth,33)
   else if(t<37.23)close(eye,.48,1.63-.17*L(30.28,37.23))
   else if(t<41.34)shot(frame(eye,.65,-.23,-1.01),path(cloth,eye,.71*E(38,40.77)),43)
-  else if(t<46.93)cam(-5.19,1.44,-16.62,V(-3.47,1.13,-13.71),52)
-  else if(t<52.7)cam(-4.21,1.73,-17.67,path(mi,eye,.42),49)
+  else if(t<46.93)cam(-5.19+DX,1.44,-16.62,V(-3.47+DX,1.13,-13.71),52)
+  else if(t<52.7)cam(-4.21+DX,1.73,-17.67,path(mi,eye,.42),49)
   else close(mi,-.81,2.16,-.19-.24*W(52.69,54.36,.36),40)
  }
 }
@@ -8102,7 +8368,7 @@ return {plaza};})();
 modules["friendship"]=(()=>{
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-const {V,put,at,grip,PI,sin,cos,line,box} = modules["market"];
+const {DX,V,put,at,grip,PI,sin,cos,line,box} = modules["market"];
 
 function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -8113,18 +8379,18 @@ function friendship(ctx){
  const isJob=n===11,isPay=n===12,finish=n===16
  const seated=isJob?0:isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
- let x=-8.04,z=-13.55,yaw=PI+.51,bx=-9.02,bz=-13.55,byaw=PI-.51
- let mx=-3.54,mz=-13.73,myaw=-2.22
+ let x=-8.04+DX,z=-13.55,yaw=PI+.51,bx=-9.02+DX,bz=-13.55,byaw=PI-.51
+ let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let rise=0,tense=0,brace=0,hook=0,climb=0
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
  let smile=0
  const walk=(person,pace,move)=>Object.assign(person,{pose:'walk',pace,move})
  // El travesaño bajo el extremo del mostrador es el apoyo de la bota.
- if(!m.base)m.base=box(m.p,0x7b3c24,-4.688,.105,-13.614,.121,.21,.74)
+ if(!m.base)m.base=box(m.p,0x7b3c24,-4.688+DX,.105,-13.614,.121,.21,.74)
  m.base.visible=true
  m.apple.visible=m.delivery.visible=true
- put(m.apple,-4.53,1.11,-13.49)
- put(m.delivery,-3.83,1.205,-13.38)
+ put(m.apple,-4.53+DX,1.11,-13.49)
+ put(m.delivery,-3.83+DX,1.205,-13.38)
  m.seat1.visible=m.seat2.visible=true
  m.stool.visible=isJob
  prop.root.visible=false
@@ -8136,10 +8402,10 @@ function friendship(ctx){
   hook=W(50.8,57.3,.96)
   climb=W(49.79,57.83,1.22)
   const hold=W(12.87,59.41,.85),zoom=E(1.8,3.1)
-  x=-5.15-.087*slip+.078*brace
+  x=-5.15+DX-.087*slip+.078*brace
   z=-14-.129*slip+.087*brace+.04*tense*sin(4*t)
   yaw=1.02+.45*hold+.75*away-.48*reach+.87*call-.55*hook
-  bx=-6.34+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
+  bx=-6.34+DX+.51*W(38.26,41.31,.9)-.5*climb-.29*E(57.8,60)
   bz=-14.24+.45*climb+.29*E(57.8,60)
   byaw=.92+.38*W(38,56,.9)-.4*W(53,58)
   rise=.39*climb+.08*sin(PI*climb)
@@ -8177,9 +8443,9 @@ function friendship(ctx){
   const approach=W(15.85,30.24,2.85)
   const stride=E(30.19,34.28),go=W(29.7,34.41,.67)
   const distance=3.08*stride
-  x=-5.15-distance-.26*approach+ .19*stride
+  x=-5.15+DX-distance-.26*approach+ .19*stride
   z=-14+.45*stride
-  bx=-6.63-.97*gone+.19*approach-2.39*stride
+  bx=-6.63+DX-.97*gone+.19*approach-2.39*stride
   bz=-13.95-.45*gone+.4*stride
   yaw=1.48+3.08*turn+.16*go-1.42*stride+.51*seated
   byaw=1.1-2.71*W(3.44,16.89,1.1)-2.78*go+1.53*stride
@@ -8257,12 +8523,12 @@ function friendship(ctx){
    b.lean=.12*support
    if(t>=33)b.rh=[-.616,.51,.234,support,1.56,.32]
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
-   extra(m.kid,true,'-',-10.03+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
+   extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
-   extra(m.mom,true,'-',-11.31,-14.59,1.25,{headPitch:.36-.6*scared,emotion:'worried'})
+   extra(m.mom,true,'-',-11.31+DX,-14.59,1.25,{headPitch:.36-.6*scared,emotion:'worried'})
    for(const [j,e] of m.mom.ears.entries())e.rotation.z=j?-.27:.21
    const leave=E(2.19,8.39)
-   extra(m.herald,t<9,'-',-10.93-5.3*leave,-13.37,1.96-3.48*E(2,3),{pose:'walk',pace:leave*5.3,move:W(2.48,8.43),armR:1.97*W(.13,2.4)})
+   extra(m.herald,t<9,'-',-10.93+DX-5.3*leave,-13.37,1.96-3.48*E(2,3),{pose:'walk',pace:leave*5.3,move:W(2.48,8.43),armR:1.97*W(.13,2.4)})
   }
   if(finish){
    const pulse=W(9.03,9.5,.17)+W(9.67,10.2,.2)
@@ -8318,12 +8584,12 @@ function friendship(ctx){
  const pocket=at(A.spine,-.18,.16,.148)
  const move=(g,v)=>g.position.copy(v)
  if(isJob){
-  put(m.stool,-6.84,-.004,-13.79)
+  put(m.stool,-6.84+DX,-.004,-13.79)
   const tilt=W(51.32,56.76,.83)
   m.flap.rotation.z=-.22*tilt
   m.flap.rotation.x=.043*sin(t*3.3)-.39*tilt
   const loop=at(m.flap,-.012,0,-.2)
-  const end=path(V(-5.77,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
+  const end=path(V(-5.77+DX,1.32,-13.56),at(A.left.elbow,.019,-.025,-.031),hook)
   move(m.cord,end);line(m.loop,loop,end)
   const anchor=path(m.peg,path(fist,right,Math.max(hook,W(29.4,34))),W(13.52,58.91,.61))
   line(m.rope,m.peg,anchor)
@@ -8333,8 +8599,8 @@ function friendship(ctx){
    start.x-=.069*tense
    if(i===11){
     const loose=W(28.4,59.9,.29),roll=E(51.71,54.23),under=E(28.41,40.77)
-    const crumb=path(start,V(-5.14-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
-    crumb.lerp(V(-6.46,2.36,-13.85),roll)
+    const crumb=path(start,V(-5.14+DX-.19*under,2.207+.03*sin(t*2),-13.63),E(28.41,33.92))
+    crumb.lerp(V(-6.46+DX,2.36,-13.85),roll)
     const catchTime=E(53.68,54.43)
     crumb.lerp(caught,catchTime)
     crumb.lerp(start,E(57.61,59.85))
@@ -8363,7 +8629,7 @@ function friendship(ctx){
   m.flask.visible=true
   move(m.flask,path(teoR,left,borrow))
   m.flask.rotation.y=.108*sway
-  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21,.48,-13.36),E(32,33.34))
+  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21+DX,.48,-13.36),E(32,33.34))
  }
  if(n>=15){
   m.notice.position.y=1.84
@@ -8390,32 +8656,32 @@ function friendship(ctx){
  }
  if(isJob){
   const fruit=m.blue[11].position
-  const group=V(-4.75,1.22,-13.83)
-  if(t<7.7)cam(-4.36+.52*E(0,7.7),1.76,-16.87,group,44)
+  const group=V(-4.75+DX,1.22,-13.83)
+  if(t<7.7)cam(-4.36+DX+.52*E(0,7.7),1.76,-16.87,group,44)
   else if(t<13.35)close(eye,1.37,.88,42)
-  else if(t<18.75)cam(-5.09+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
+  else if(t<18.75)cam(-5.09+DX+.48*E(13.35,17),1.13,-16.12,path(fist,eye,.42),49)
   else if(t<24){
    const r=E(20.79,22.81)
-   cam(-4.02-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85,.17,-13.83),r),42)
+   cam(-4.02+DX-.06*r,1.15-.88*r,-15.94+.92*r,path(eye,V(-4.85+DX,.17,-13.83),r),42)
   }else if(t<28)close(eye,1.48,.94,42)
-  else if(t<33.5)cam(-4.9+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
-  else if(t<40.8)cam(-5.82,.91,-17.84,V(-5.85,1.25,-13.96),41)
+  else if(t<33.5)cam(-4.9+DX+.31*E(28,32),1.57,-16.28,path(fruit,fist,.41),46)
+  else if(t<40.8)cam(-5.82+DX,.91,-17.84,V(-5.85+DX,1.25,-13.96),41)
   else if(t<47.1){
    const idea=path(fruit,m.cord.position,E(43.76,45.2))
-   own(path(idea,V(-6.84,.31,-13.79),E(45.48,46.97)),69)
-  }else if(t<51.6)cam(-6.08,1.59,-17.72,V(-5.74,1.19,-14.01),44)
+   own(path(idea,V(-6.84+DX,.31,-13.79),E(45.48,46.97)),69)
+  }else if(t<51.6)cam(-6.08+DX,1.59,-17.72,V(-5.74+DX,1.19,-14.01),44)
   else if(t<55.9){
    const focus=path(fruit,te,.24*E(53.41,54.87))
-   cam(-5.64-.87*E(51.82,54.33),1.66,-16.42,focus,41)
-  }else cam(-4.73,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
+   cam(-5.64+DX-.87*E(51.82,54.33),1.66,-16.42,focus,41)
+  }else cam(-4.73+DX,1.67,-17.46,path(mid,at(M.head),.52*E(56.36,58.72)),49)
  }else if(isPay){
-  if(t<4.38)cam(-4.56,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
-  else if(t<6.62)cam(-4.01,1.36,-14.97,eye,42)
+  if(t<4.38)cam(-4.56+DX,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
+  else if(t<6.62)cam(-4.01+DX,1.36,-14.97,eye,42)
   else if(t<14.84){
    const focus=path(te,m.bread.position,.91*W(9.28,12.41,1.18))
    shot(eye.clone().add(V(.51,.21,-.79)),focus,52)
   }else if(t<17)pair(2.77,.12,-.13,45)
-  else if(t<21.44)cam(-6,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
+  else if(t<21.44)cam(-6+DX,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
   else if(t<30.43)pair(2.29,.06,.37-.73*E(21.44,30.42),47)
   else pair(3.24,.26,.16,47)
  }else if(n===13){
@@ -8434,9 +8700,9 @@ function friendship(ctx){
   else if(t<35.65)close(eye,-.75,1.79,49)
   else pair(2.46,.091,-.23,45)
  }else if(n===15){
-  if(t<2.94)cam(-10.98,1.29,-16.16,V(-10.49,1.27,-13.65),49)
+  if(t<2.94)cam(-10.98+DX,1.29,-16.16,V(-10.49+DX,1.27,-13.65),49)
   else if(t<5.12)close(eye,-.85,1.58,42)
-  else if(t<9.43)cam(-10.67,1.34,-15.95,path(at(m.kid.head),m.notice.position,E(5.4,7.65)),44)
+  else if(t<9.43)cam(-10.67+DX,1.34,-15.95,path(at(m.kid.head),m.notice.position,E(5.4,7.65)),44)
   else if(t<14.32)detail(m.notice.position,.27,.04,-2.06+.29*E(9.43,14.32),41)
   else if(t<20.03)close(eye,-1.01,1.3,43)
   else if(t<28.47)pair(2.52,.11,.23-.45*E(20.03,28.47),44)
@@ -8464,18 +8730,18 @@ function groupHead(a,b){return a.clone().lerp(b,.5)}
 return {friendship};})();
 modules["sequence"]=(()=>{
 const T = FNLib;
-const {market,V,put,line,at,grip,PI,sin,cos} = modules["market"];
+const {market,DX,V,put,line,at,grip,PI,sin,cos} = modules["market"];
 const {cueAt,score,marks} = modules["cues"];
 const {intro} = modules["intro"];
 const {plaza} = modules["plaza"];
 const {friendship} = modules["friendship"];
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','delivery','beam','spark','apple','appleMagic','bag','stool','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','base','scaffold','safetyL','safetyR']
 const wardrobe=['skin','hair','cape','tunic']
 function stage(world){
  const m=market(world),{teo:B,milo:M}=m
- const cast=[B,M,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
  const bits=[...m.pears,...m.drops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
@@ -8484,20 +8750,34 @@ function stage(world){
   for(const bit of bits)bit.visible=false
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
+  m.man.setClipPlane(null)
+  if(m.cap.userData.mats)for(const mt of m.cap.userData.mats)mt.clippingPlanes=[]
+  if(m.glove.userData.mats)for(const mt of m.glove.userData.mats)mt.clippingPlanes=[]
+  m.cap.scale.setScalar(1);m.cap.rotation.set(0,0,0)
+  m.glove.scale.setScalar(1);m.glove.rotation.set(0,0,0)
+  m.portal.rotation.set(0,0,0)
   m.mud.scale.setScalar(1)
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
   m.flap.rotation.x=.055*sin(2.9*time)
   m.flap.rotation.z=0; m.sheet.position.y=3.10
   const sway=sin(2.7*time)
-  m.cord.position.set(-5.77,1.29,-13.53)
-  line(m.loop,V(-5.75,2.32,-13.48),m.cord.position)
+  m.cord.position.set(-5.77+DX,1.29,-13.53)
+  line(m.loop,V(-5.75+DX,2.32,-13.48),m.cord.position)
   line(m.rope,m.peg,m.peg)
   m.blue.forEach((fruit,i)=>{
-   const p=put(fruit,-5.38+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
+   const p=put(fruit,-5.38+DX+.258*(i%4),1.35+.26*Math.floor(i/4)+.034*sin(3*time+i),-13.26-.204*(i%2)).position
    fruit.visible=m.ties[i].visible=true
    line(m.ties[i],m.peg,p)
   })
+  // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
+  const cr=m.curios
+  cr.root.visible=n>=4
+  cr.owlHead.rotation.y=.38*sin(time*1.35);cr.owlHead.rotation.z=.12*sin(time*2.1)
+  cr.catHead.rotation.y=.26*sin(time*1.7+1);cr.catTail.rotation.z=.32*sin(time*3.4)
+  const hop=Math.max(0,sin(time*2.2))**4
+  cr.frog.position.y=1.04+.065*hop;cr.frog.scale.set(1-.08*hop,1+.14*hop,1-.08*hop)
+  cr.cage.rotation.z=.06*sin(time*1.9);cr.bird.position.y=-.06+.018*Math.abs(sin(time*4.5))
   m.sheet.rotation.x=.13*sway;m.sheet.position.z=6-.75*sin(m.sheet.rotation.x)
   world.layers.alley.userData.flutter?.(time)
   m.leaves.forEach((leaf,j)=>{
@@ -8553,11 +8833,36 @@ function stage(world){
    f.s.first=true;A.head.visible=false
    shot(at(A.eyes,0,.03,.115),target,angle)
   }
-  const sway=sin(time*2.92)
-  extra(m.roofer,n>=4,'-',-8.67+.26*sway,-28.51,.32,{pose:'sit',armL:2.77,headPitch:.4},7.06+.07*sin(time*1.5))
-  m.roofer.shadow.visible=false;m.bucket.visible=m.safety.visible=n>=4
-  put(m.bucket,-9.19+.23*sway,7.12,-28.34);m.bucket.rotation.z=.36*sway
-  line(m.safety,V(-8.67,10.12,-28.6),V(-8.67+.26*sway,7.26,-28.48))
+  // Tendero gruñón en el primer puesto (pociones y animales), visible al salir del callejón y caminar por el mercado.
+  const showGrumpy=(n===4&&t>=18)||(n>=5&&!(n===16&&t>=63))
+  extra(m.grumpy,showGrumpy,'-',-3.68,-12.92,-2.45,{
+   emotion:'angry',lean:.06,headYaw:-.24+.28*sin(time*.85),headPitch:.08+.06*cos(time*1.3),
+   rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
+   lh:[.26,.88,.18,1,1.85,.65]
+  })
+  // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
+  const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
+  const showRoofer=n>=4
+  m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
+  if(showRoofer){
+   put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
+   m.scaffold.rotation.set(0,0,tilt)
+   m.scaffold.updateMatrixWorld(true)
+   const leftRing=at(m.scaffold,-.86,.11,0),rightRing=at(m.scaffold,.86,.11,0)
+   line(m.safetyL,V(-8.67-.86,9.44,-28.04),leftRing)
+   line(m.safetyR,V(-8.67+.86,9.44,-28.04),rightRing)
+   const bucketPos=at(m.scaffold,-.62,.042,0)
+   m.bucket.position.copy(bucketPos);m.bucket.rotation.set(0,0,tilt)
+   const workerBase=at(m.scaffold,.22,.042,.02)
+   extra(m.roofer,true,'-',workerBase.x,workerBase.z,-.32+.12*sin(time*1.2),{
+    emotion:'worried',lean:-.06+.08*reach,headPitch:-.48-.12*reach,headYaw:-.12+.14*sin(time*1.1),
+    rh:[-.24+.06*sin(time*2.8),1.26+.24*reach,.22,1,.32-.18*reach,.88],
+    lh:[.48,.98+.08*sway,.05,1,.85,.82]
+   },workerBase.y)
+   m.roofer.shadow.visible=false
+   m.roofer.root.updateMatrixWorld(true)
+   line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
+  }
   const run=n<=4?intro:n<=10?plaza:friendship
   run({t,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
   if(m.cart.visible){
@@ -8703,12 +9008,13 @@ if(!gl){
  throw new Error('WebGL 2 no disponible')
 }
 const renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true})
+renderer.localClippingEnabled=true
 renderer.shadowMap.enabled=true
 renderer.shadowMap.type=T.PCFSoftShadowMap
 const world=new World(),prop=new Prop(world.scene),audio=new Sound(),powers=new Powers(world.scene)
 const roles={
- traveler:{},elf:{horns:false,ears:true,skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
- squire:{horns:false,skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
+ traveler:{gait:'hero'},elf:{horns:false,ears:true,gait:'graceful',skin:'#bc7950',hair:'#732e24',cape:'#166454',tunic:'#784033'},
+ squire:{horns:false,gait:'squire',skin:'#f1b981',hair:'#a55023',cape:'#9e2a46',tunic:'#394e76'}
 }
 const cast={traveler:new Actor()}
 let actor=cast.traveler

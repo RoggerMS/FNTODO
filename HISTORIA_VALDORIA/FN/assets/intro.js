@@ -1,6 +1,6 @@
 import * as T from 'three'
 import {alleyTravel} from './director.js'
-import {V,put,at,group,ball,box,PI,sin,cos} from './market.js'
+import {DX,V,put,at,group,ball,box,PI,sin,cos} from './market.js'
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
@@ -267,16 +267,16 @@ function departure({t,A,B,M,m,f,extra,actor,cam,own,I,E,L,W,path}){
   headPitch:-.086+.036*sin(t*2.1)+.38*W(17,21.33,.8)-.27*W(25.18,34.81,1)-.38*E(39,41)}
  actor(A,'Viajero',x,-pace,PI*turn,state)
  if(t>=18){
-  extra(M,true,'Vendedor',-3.19,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
+  extra(M,true,'Vendedor',-3.19+DX,-13.14,-2.22,{pose:'wave',emotion:'happy',headYaw:.23*cos(t)})
   const tstep=E(40.7,47)
-  extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'slow',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
+  extra(B,true,'Teo',-4.76+3.7*tstep,-14.36-.76*tstep,1.72+.21*tstep,{pose:'walk',pace:3.78*tstep,move:W(40.7,47),headYaw:.08+.23*sin(t)})
   // La calle se recorre en franjas. Los tenderetes ocupan hasta -13.15
   // y desde -18.55. Nadie cruza el carril de las ruedas mientras pasa Bram.
-  const passer=.98*(t-21)
+  const passer=1.18*(t-21)
   extra(m.lady,I(21,33),'-',-7.81+passer,-15.57,PI/2,{pose:'walk',armR:1.24,pace:passer})
   for(const [j,v] of [m.mom,m.kid].entries()){
    const b=E(21,30)
-   extra(v,true,'-',-9.36+2.81*b+.86*j,-14.53+.29*j,1.57,{pose:'slow',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
+   extra(v,true,'-',-9.36+2.81*b+.86*j,-14.53+.29*j,1.57,{pose:'walk',move:W(21,30),pace:2.81*b,headYaw:.46*cos(t+j)})
    v.ears.forEach((ear,i)=>ear.rotation.z=(i?-.29:.29)+.05*sin(3*t))
   }
   // Primer carro cruza la calle comercial. El que anuncia Bram llega después.

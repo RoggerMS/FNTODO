@@ -31,9 +31,13 @@ function barrel(p,x,y,z,w=.29){
  for(let i of [-1,1])cyl(g,0x633036,0,i*w*.32,0,1.02*w,.035)
  return g
 }
-function hat(p,c){
- const h=group(p,0,.355,0)
- cyl(h,c,0,0,0,.48,.046);cyl(h,c,0,.11,0,.315,.21);cyl(h,gold,0,.046,0,.322,.046)
+export const DX=-6.8
+function hat(p,c,clip=false){
+ const h=group(p,0,.295,0)
+ const m1=clip?new T.MeshStandardMaterial({color:c,roughness:.88}):c
+ const m2=clip?new T.MeshStandardMaterial({color:gold,roughness:.88}):gold
+ cyl(h,m1,0,0,0,.47,.044);cyl(h,m1,0,.11,0,.315,.21);cyl(h,m2,0,.046,0,.324,.044)
+ if(clip)h.userData.mats=[m1,m2]
  return h
 }
 function fruit(p,color=0x2584f5,r=.105){
@@ -58,8 +62,8 @@ function roll(p){
  for(let i of [-1,0,1])ball(g,0xffcb72,.073*i,.118-.013*Math.abs(i),0,.014,.009,.038).rotation.y=.49
  return g
 }
-function figure(p,skin,hair,cape,tunic,size=1,ears=false){
- const a=new Actor({horns:false,skin,hair,cape,tunic,ears})
+function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset){
+ const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset})
  a.root.scale.setScalar(size);p.add(a.root)
  a.shadow=ball(p,new T.MeshBasicMaterial({color:0x301930,transparent:true,opacity:.32,depthWrite:false}),0,.012,0,.44*size,.012,.3*size)
  return a
@@ -71,31 +75,134 @@ function bunny(a){
   ball(e,0xffdbba,0,.235,0,.114,.34,.076);ball(e,0xe68289,0,.246,.034,.078,.258,.051)
  }
 }
-function moustache(a){
- for(let s of [-1,1])ball(a.head,0x542534,s*.08,-.09,.375,.1,.043,.045).rotation.z=-s*.26
+function moustache(a,col=0x542534){
+ for(let s of [-1,1])ball(a.head,col,s*.08,-.09,.375,.1,.043,.045).rotation.z=-s*.26
+}
+function beard(a,col=0x4a434a){
+ moustache(a,col)
+ ball(a.head,col,0,-.22,.335,.155,.145,.082)
+ for(let s of [-1,1])ball(a.head,col,s*.115,-.18,.315,.082,.095,.068)
+}
+function potion(p,x,y,z,col,h=.22,r=.095){
+ const g=group(p,x,y,z)
+ const glass=new T.MeshStandardMaterial({color:0xdcf7ff,roughness:.18,transparent:true,opacity:.48})
+ const liquid=new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.45,roughness:.3})
+ ball(g,liquid,0,r*.92,0,r*.88,r*.95,r*.88)
+ ball(g,glass,0,r,0,r*1.04,r*1.08,r*1.04)
+ cyl(g,glass,0,r*1.95+h*.28,0,r*.36,h*.55)
+ cyl(g,0xc68b52,0,r*1.95+h*.58,0,r*.32,.055)
+ ring(g,gold,0,r*1.92,0,r*.4)
+ return g
+}
+function curiosStall(p){
+ const root=group(p)
+ // Pociones sobre el mostrador (z=-12.9..-12.3) y en la repisa trasera (y=1.575, z=-11.72).
+ const frontPotions=[
+  [-4.72,.99,-12.78,0x3df28a,.22,.095],[-5.02,.99,-12.64,0xff4769,.26,.085],
+  [-5.26,.99,-12.82,0x45b8ff,.2,.08],[-4.5,.99,-12.55,0xc66cff,.24,.09],
+  [-5.5,.99,-12.6,0xffc83b,.22,.082],[-6.08,.99,-12.86,0x57fff2,.19,.076]
+ ]
+ for(const [x,y,z,c,h,r] of frontPotions)potion(root,x,y,z,c,h,r)
+ const shelfPotions=[
+  [-4.55,1.58,-11.72,0xff5a78,.24,.088],[-4.95,1.58,-11.72,0x49f29c,.28,.092],
+  [-5.35,1.58,-11.72,0x58c2ff,.2,.078],[-5.95,1.58,-11.72,0xd378ff,.26,.09],
+  [-6.35,1.58,-11.72,0xffbe42,.22,.082],[-6.7,1.58,-11.72,0x3ff5e8,.25,.085]
+ ]
+ for(const [x,y,z,c,h,r] of shelfPotions)potion(root,x,y,z,c,h,r)
+ // Caldero pequeño con brillo verdoso en la repisa.
+ const pot=group(root,-5.65,1.69,-11.72)
+ ball(pot,0x382d3f,0,0,0,.19,.15,.19);ring(pot,0x50455a,0,.11,0,.145)
+ ball(pot,glow(0x6aff8f),0,.11,0,.13,.035,.13)
+ // Percha y búho mágico en el extremo izquierdo del puesto.
+ cyl(root,cedar,-4.26,1.22,-12.88,.026,.48)
+ cyl(root,cedar,-4.26,1.45,-12.88,.024,.34).rotation.z=PI/2
+ const owl=group(root,-4.26,1.47,-12.88)
+ ball(owl,0x9d6b43,0,.16,0,.135,.165,.125)
+ ball(owl,0xf3dfc0,0,.13,-.065,.092,.11,.08)
+ const owlHead=group(owl,0,.34,0)
+ ball(owlHead,0xa67349,0,0,0,.12,.11,.11)
+ for(const s of [-1,1]){
+  ball(owlHead,0xf7e8c8,s*.048,.01,-.088,.044,.044,.025)
+  ball(owlHead,0xffc738,s*.048,.01,-.102,.03,.03,.02)
+  ball(owlHead,0x1d1324,s*.048,.01,-.112,.018,.018,.015)
+  obj(owlHead,new T.ConeGeometry(.032,.08,5),0x7c4e2d,s*.085,.095,-.01,1,1,1).rotation.z=-s*.35
+  ball(owl,0x7c4e2d,s*.135,.16,.01,.045,.12,.085).rotation.z=s*.15
+ }
+ obj(owlHead,new T.ConeGeometry(.028,.065,4),0xf29a2e,0,-.022,-.115,1,1,1).rotation.x=-PI/2
+ // Zorrito/gato mágico en una cesta sobre la esquina derecha del mostrador.
+ const basket=group(root,-6.58,1.08,-12.56)
+ cyl(basket,0xb97b42,0,0,0,.31,.19);ring(basket,0x8b5328,0,.095,0,.31)
+ const cat=group(basket,0,.08,0)
+ ball(cat,0xe2833c,0,.13,.04,.16,.13,.2)
+ ball(cat,0xffead0,0,.11,-.12,.1,.09,.08)
+ const catHead=group(cat,0,.27,-.13)
+ ball(catHead,0xe98c42,0,0,0,.135,.12,.125)
+ ball(catHead,0xffead0,0,-.025,-.095,.075,.052,.055)
+ ball(catHead,0xe6657c,0,-.012,-.142,.024,.018,.018)
+ for(const s of [-1,1]){
+  ball(catHead,0x22142a,s*.055,.02,-.105,.026,.032,.02)
+  ball(catHead,0xffffff,s*.061,.03,-.122,.01,.012,.008)
+  const ear=obj(catHead,new T.ConeGeometry(.052,.13,4),0xd97631,s*.082,.115,-.01,1,1,1)
+  ear.rotation.z=-s*.25
+  obj(catHead,new T.ConeGeometry(.028,.085,4),0xf4a8aa,s*.082,.11,-.032,1,1,1).rotation.z=-s*.25
+ }
+ const catTail=group(cat,0,.15,.2)
+ ball(catTail,0xe98c42,0,.09,.09,.065,.13,.065).rotation.x=.55
+ ball(catTail,0xffead0,0,.16,.14,.05,.065,.05)
+ // Sapito verde mágico en un cojín de musgo en el mostrador.
+ cyl(root,0x497d3f,-5.76,1.015,-12.78,.17,.045)
+ const frog=group(root,-5.76,1.04,-12.78)
+ ball(frog,0x58b847,0,.075,0,.12,.085,.13)
+ ball(frog,0xc2f078,0,.05,-.055,.085,.055,.08)
+ for(const s of [-1,1]){
+  ball(frog,0x58b847,s*.065,.14,-.055,.046)
+  ball(frog,0xffe455,s*.065,.145,-.088,.03)
+  ball(frog,0x1d1324,s*.065,.145,-.108,.016)
+  ball(frog,0x489c3b,s*.11,.045,.04,.05,.04,.07)
+ }
+ // Jaulita de latón colgada con pajarito azul.
+ const cage=group(root,-6.78,1.98,-12.88)
+ cyl(cage,brass,0,.32,0,.014,.36)
+ ring(cage,gold,0,-.15,0,.17);ring(cage,gold,0,.14,0,.17)
+ cyl(cage,cedar,0,-.16,0,.17,.03)
+ for(let j=0;j<6;j++){
+  const a=j*PI/3
+  cyl(cage,gold,.165*cos(a),-.005,.165*sin(a),.008,.3)
+ }
+ const bird=group(cage,0,-.06,0)
+ ball(bird,0x47b9ff,0,0,0,.068,.058,.082)
+ ball(bird,0xffdf59,0,.045,-.06,.048)
+ obj(bird,new T.ConeGeometry(.016,.045,4),0xf29a2e,0,.04,-.115,1,1,1).rotation.x=-PI/2
+ return {root,owl,owlHead,cat,catHead,catTail,frog,cage,bird}
 }
 export function market(world){
  const p=group(world.scene);p.name='Rodaje'
- const teo=figure(p,'#f1b981','#a55023','#9e2a46','#394e76',.97)
- const milo=figure(p,'#c57a47','#49202a','#774423','#fcdf9c',1.02)
+ const teo=figure(p,'#f1b981','#a55023','#9e2a46','#394e76',.97,false,'squire',.37)
+ const milo=figure(p,'#c57a47','#49202a','#774423','#fcdf9c',1.02,false,'merchant',.19)
  moustache(milo);milo.root.scale.x=1.19;hat(milo.head,0x63744b)
  box(milo.spine,0x384f49,0,.137,.172,.43,.53,.08)
- const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94)
- const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61)
+ // Tendero gruñón del primer puesto (pociones y animales), distinto a Milo.
+ const grumpy=figure(p,'#c98c63','#49424b','#4b2a3c','#596444',.94,false,'merchant',.41)
+ grumpy.root.scale.x=1.14;beard(grumpy,0x49424b);hat(grumpy.head,0x3b2c49)
+ box(grumpy.spine,0x664030,0,.12,.175,.39,.48,.075)
+ potion(grumpy.right.hand,0,.075,-.065,0x44f58f,.16,.065)
+ const curios=curiosStall(p)
+ const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14)
+ const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62)
  bunny(mom);bunny(kid)
  const basket=barrel(mom.left.hand,.055,-.104,.04,.216)
  ring(basket,brass,0,.127,0,.15)
  for(let j=-1;j<=1;j++)ball(basket,0xe7a342,j*.092,.107,0,.06,.165,.07).rotation.z=-j*.28
- const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true)
+ const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61)
  ball(elf.right.hand,glow(0xb4ffff),0,.22,0,.101)
  ball(elf.left.hand,cedar,0,-.131,0,.21,.19,.11)
- const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad')
- const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77)
+ const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad',1,false,'brisk',.52)
+ const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77,false,'merchant',.1)
  moustache(bram);hat(bram.head,0x633339)
- const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92)
- const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076')
+ const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23)
+ const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076',1,false,'brisk',.11)
  hat(herald.head,0x46477a)
- const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940'))
+ const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940',1,false,'brisk',i?.7:.2))
  const plank=box(p,0xb06d41,0,0,0,3.38,.147,.215)
  const cart=world.layers.city.getObjectByName('carriage'),legs=[],wheels=[]
  cart.traverse(g=>{if(g.name==='hoof')legs.push(g);if(g.name==='wheel')wheels.push(g)})
@@ -114,11 +221,11 @@ export function market(world){
  const drops=Array.from({length:21},()=>ball(p,0x73431e,0,0,0,.026,.046,.027))
  const puddle=ball(p,0x626585,0,.012,-16.17,.73,.012,.39)
  const blue=[],ties=[]
- const peg=V(-4.07,1.05,-13.36)
+ const peg=V(-4.07+DX,1.05,-13.36)
  const bright=glow(0x83fffc)
- const counter=box(p,0x864226,-4.05,.93,-13.33,1.22,.10,.72)
- for(let i of [-1,1])box(p,cedar,-4.05+i*.52,.47,-13.29,.09,.94,.43)
- const bag=barrel(p,-3.72,1.13,-13.43,.207)
+ const counter=box(p,0x864226,-4.05+DX,.93,-13.33,1.22,.10,.72)
+ for(let i of [-1,1])box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43)
+ const bag=barrel(p,-3.72+DX,1.13,-13.43,.207)
  const apple=fruit(p,0xe62135,.12)
  const pears=Array.from({length:3},()=>fruit(p,0xa3c238,.095))
  const appleMagic=group(p)
@@ -128,10 +235,10 @@ export function market(world){
   ties.push(cyl(p,cream,0,0,0,.006,1))
  }
  const rope=cyl(p,gold,0,0,0,.017,1),loop=cyl(p,cream,0,0,0,.012,1)
- const cord=ring(p,cream,-5.77,1.29,-13.53,.095)
- const flap=group(p,-5.8,2.37,-13.34)
+ const cord=ring(p,cream,-5.77+DX,1.29,-13.53,.095)
+ const flap=group(p,-5.8+DX,2.37,-13.34)
  for(let j=-2;j<=2;j++)box(flap,j%2?0xffdcb0:0xaf3540,.4*j,0,-.28,.405,.024,.61)
- const stool=crate(p,-6.97,-13.87,.39)
+ const stool=crate(p,-6.97+DX,-13.87,.39)
  const cloth=group(p)
  box(cloth,0xe6c299,0,0,0,.21,.085,.20)
  for(const side of [-1,1])box(cloth,0x629b9e,side*.076,0,0,.012,.088,.201)
@@ -142,7 +249,7 @@ export function market(world){
  const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
  for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
 
- const seat1=crate(p,-8.04,-13.55),seat2=crate(p,-9.02,-13.55)
+ const seat1=crate(p,-8.04+DX,-13.55),seat2=crate(p,-9.02+DX,-13.55)
  const bread=roll(p),half=roll(p)
  // La mitad que ofrece a Teo lleva una segunda loncha de queso.
  box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
@@ -155,7 +262,7 @@ export function market(world){
   box(flask,cream,0,0,s*.126,.016,.18,.011)
   box(flask,cream,0,-.048,s*.128,.092,.02,.016)
  }
- const notice=group(p,-10.47,1.49,-12.99)
+ const notice=group(p,-10.47+DX,1.49,-12.99)
  box(notice,0x6d3027,0,-.53,0,.095,2,.08)
  box(notice,dark,0,0,0,.84,1.16,.064)
  box(notice,cream,0,0,-.04,.75,1.054,.017)
@@ -165,14 +272,47 @@ export function market(world){
   ball(notice,0xfa7d42,.102*s,.03,-.092,.059,.02,.014).rotation.z=s*.32
  }
  for(let j=0;j<3;j++)box(notice,dark,0,-.326-j*.054,-.062,.55-j*.099,.018,.02)
- const portal=group(p,-8.6,1.19,-17.46)
- const iris=ball(portal,glow(0x403180),0,0,0,.83,1.15,.058)
- for(let j=0;j<3;j++){const r=ring(portal,glow([0x7555ff,0x53e9fe,0xfffaff][j]),0,0,.04+j*.021,.85-.042*j);r.scale.y*=1.36}
+ // Portal dimensional con profundidad, vórtice animado y borde luminoso (para atravesar sin encoger).
+ const portal=group(p,-10.35,1.12,-17.35)
+ const portalVoid=new T.MeshBasicMaterial({color:0x140d33,side:T.DoubleSide})
+ const portalDepth=new T.MeshBasicMaterial({color:0x2c1b68,transparent:true,opacity:.85,side:T.DoubleSide})
+ const portalRimA=new T.MeshBasicMaterial({color:0x7850ff})
+ const portalRimB=new T.MeshBasicMaterial({color:0x4ceeff})
+ const portalRimC=new T.MeshBasicMaterial({color:0xf3fbff})
+ const iris=obj(portal,new T.CircleGeometry(1,36),portalVoid,0,0,-.03,.82,1.18,1)
+ obj(portal,new T.CircleGeometry(1,36),portalDepth,0,0,-.01,.74,1.07,1)
+ for(let j=0;j<3;j++){
+  const r=ring(portal,[portalRimA,portalRimB,portalRimC][j],0,0,.015-j*.018,.86-.05*j)
+  r.scale.set(.86-.05*j,1.22-.07*j,.65)
+ }
+ const vortex=group(portal,0,0,.008)
+ for(let j=0;j<6;j++){
+  const a=j*PI/3
+  const arc=ring(vortex,j%2?portalRimB:portalRimA,.06*cos(a),.08*sin(a),-.005*(j%3),.56-.07*j)
+  arc.scale.set(.58-.06*j,.84-.08*j,.35)
+  arc.rotation.z=a
+ }
+ for(let j=0;j<14;j++){
+  const a=j*.95,r=.22+.48*(j/14)
+  ball(vortex,j%2?portalRimC:portalRimB,r*cos(a),r*1.4*sin(a),.015,.022,.022,.022)
+ }
  const stars=group(portal)
- for(let j=0;j<22;j++)ball(stars,bright,.91*cos(j),1.21*sin(j),.1,.029)
- const cap=hat(p,0x483866)
+ for(let j=0;j<22;j++)ball(stars,bright,.92*cos(j),1.26*sin(j),.06*sin(j*3),.026)
+ const cap=hat(p,0x483866,true)
+ // Brazo articulado con manga del hombre del portal que sale a recoger su sombrero.
  const glove=group(p)
- ball(glove,0x753a32,.17,0,0,.24,.069,.065);ball(glove,0xe4ae70,.4,0,0,.087,.09,.064)
+ const sleeveMat=new T.MeshStandardMaterial({color:0x37437b,roughness:.8})
+ const trimMat=new T.MeshStandardMaterial({color:0x8087ee,roughness:.75})
+ const cuffMat=new T.MeshStandardMaterial({color:0xffc148,roughness:.6})
+ const handMat=new T.MeshStandardMaterial({color:0xa36a4c,roughness:.82})
+ cyl(glove,sleeveMat,-.24,0,0,.076,.44).rotation.z=PI/2
+ cyl(glove,trimMat,-.01,0,0,.083,.058).rotation.z=PI/2
+ cyl(glove,cuffMat,.02,0,0,.085,.018).rotation.z=PI/2
+ ball(glove,handMat,.095,0,0,.072,.048,.068)
+ for(let j=-1.5;j<=1.5;j++)ball(glove,handMat,.178,-.01,.026*j,.045,.017,.016).rotation.z=-.24
+ ball(glove,handMat,.125,-.03,.065,.038,.018,.017).rotation.y=-.45
+ glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
+ const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
  const towers=group(p,-8.67,0,-30)
  for(let i of [-1,0,1]){
   const h=i===0?9.6:13+sin(i)
@@ -185,10 +325,34 @@ export function market(world){
   cyl(g,gold,0,h-1.75,1.06,.42,.107)
   obj(g,new T.ConeGeometry(1.78,i?4:.85,4),i?0x35658c:0x9d5331,0,h+(i?2:.425),0,1,1,1).rotation.y=PI/4
   if(i)ball(g,gold,0,h+4,0,.123)
+  // Vigas salientes en el alero de la torre central para colgar el andamio del pintor.
+  if(i===0)for(const s of [-1,1])box(g,cedar,s*.86,h-.16,1.46,.14,.14,1.1)
  }
- const roofer=figure(p,'#da965b','#733222','#577678','#994733',.68)
- const bucket=barrel(p,0,0,0,.21),safety=cyl(p,dark,0,0,0,.022,1)
- const paint=ball(p,0xffffff,0,0,0,.045,.084,.046)
+ // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
+ const roofer=figure(p,'#da965b','#6d3422','#547278','#b15a37',.84,false,'brisk',.25)
+ const brush=group(roofer.right.hand,0,.095,-.02)
+ cyl(brush,0xa86432,0,.09,0,.018,.24)
+ box(brush,0x999fa8,0,.22,0,.065,.045,.028)
+ box(brush,0xe9dcc2,0,.275,0,.072,.08,.03)
+ box(brush,0xffffff,0,.305,0,.075,.045,.034)
+ const scaffold=group(p)
+ box(scaffold,0xb06c3c,0,0,0,1.96,.085,.44)
+ for(const s of [-1,1]){
+  box(scaffold,0x7a4224,s*.86,.03,0,.12,.14,.48)
+  ring(scaffold,dark,s*.86,.11,0,.055)
+ }
+ const bucket=group(p)
+ obj(bucket,new T.CylinderGeometry(.175,.135,.28,14),0x6c727c,0,.14,0,1,1,1)
+ ring(bucket,0x3c414a,0,.275,0,.175).rotation.x=PI/2
+ cyl(bucket,0xffffff,0,.262,0,.156,.02)
+ for(let j=0;j<4;j++){
+  const a=-.5+j*.38
+  box(bucket,0xffffff,.162*sin(a),.2-.035*(j%2),.162*cos(a),.032,.11+.03*(j%2),.02)
+ }
+ const bail=new T.Mesh(new T.TorusGeometry(.18,.011,6,18,PI),new T.MeshStandardMaterial({color:0x2d3038,roughness:.5}))
+ bail.position.y=.27;bucket.add(bail)
+ const safetyL=cyl(p,dark,0,0,0,.022,1),safetyR=cyl(p,dark,0,0,0,.022,1),safety=cyl(p,0x7e4d2c,0,0,0,.018,1)
+ const paint=ball(p,0xffffff,0,0,0,.042,.082,.042)
  const bust=group(p,-8.85,4,-28.1)
  cyl(bust,0xada5a8,0,-2,0,.44,4);box(bust,0xd4cab3,0,0,0,1.33,.34,1.33)
  ball(bust,0xd4cab3,0,.54,0,.61,.4,.4);ball(bust,0xffdaaa,0,1.13,0,.42)
@@ -218,5 +382,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,delivery,mudHand,beam,spark,p,teo,milo,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,stars,cap,glove,roofer,bucket,safety,paint,drip0,sheet,leaves,light}
+ return {cloth,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,ties,peg,apple,pears,bag,appleMagic,rope,loop,cord,flap,stool,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

@@ -1,27 +1,28 @@
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
-import {V,put,line,at,grip,PI,sin,cos} from './market.js'
+import * as T from 'three'
+import {DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 
 export function plaza(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
- let x=-5.51,z=-14.16,yaw=1.02,bx=-6.55,bz=-14.28,byaw=1.36,mx=-3.19,mz=-13.14,myaw=-2.22
- const step=(r,pace,move,pose='slow')=>{if(move>0)Object.assign(r,{pose,pace,move})}
+ let x=-5.51+DX,z=-14.16,yaw=1.02,bx=-6.55+DX,bz=-14.28,byaw=1.36,mx=-3.19+DX,mz=-13.14,myaw=-2.22
+ const step=(r,pace,move,pose='walk')=>{if(move>0)Object.assign(r,{pose,pace,move})}
  const show=(g,p)=>{g.visible=true;g.position.copy(p);return g}
  const pocket=(w,l,s=.76)=>[l?.194:-.18,s+.025*sin(6*t),.16,w,2.52,.61]
  // No se reutiliza un objeto con la pose residual del plano anterior.
  m.puddle.visible=true
  m.apple.visible=true
- put(m.apple,-4.53,1.11,-13.49)
+ put(m.apple,-4.53+DX,1.11,-13.49)
  m.man.root.scale.setScalar(1)
  m.mud.scale.setScalar(1)
  m.mud.visible=m.drip.visible=m.mudHand.visible=m.towel.visible=false
  if(n===5){
   const pull=E(2.62,3.38),touch=W(2.13,6.25,.42),wipe=W(20,21.21,.42)
   const inspect=W(21.06,24.34,.48),check=W(13.26,16.08,.64),leaving=E(51.2,52.3)
-  const dist=1.8*L(52,55)
+  const dist=2.4*L(52,55)
   m.cart.visible=t<9
   put(m.cart,-8.54+3.2*t,0,-17.2)
   x=-dist-.056*W(2.47,5.94,.43)
@@ -64,12 +65,13 @@ export function plaza(ctx){
   })
  }
  if(n===6){
-  const arrive=E(23.3,28.66)
-  const d=2.58*L(0,6.56)+1.13*L(18.74,22.6)
-  x=-1.8-d+.44*arrive;z=-14.4-.53*arrive
-  bx=-2.86-d+.87*arrive;bz=-14.26+.16*arrive
-  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*arrive
-  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*arrive
+  // Pasan primero frente al puesto del tendero gruñón (pociones y animales),
+  // se detienen en el mismo punto por las liebres y luego avanzan hasta el segundo puesto (Milo).
+  const walk1=3.55*L(0,6.56),walk2=2.85*L(18.74,22.8),arrive=E(22.8,28.66)
+  x=-2.4-walk1-walk2-3.07*arrive;z=-14.4-.53*arrive
+  bx=-3.46-walk1-walk2-2.64*arrive;bz=-14.26+.16*arrive
+  yaw=-PI/2+.41*W(.7,5.2)-1.35*W(6.32,18.76,1.27)+2.56*E(26.2,28.8)
+  byaw=-PI/2-2.86*W(3.42,19.28,2.16)+2.78*E(26.2,28.8)
   a.emotion=mood(0,'happy',7.45,'confused',9.1,'surprised',18.24,'shy',22.41,'suspicious',30,'confused')
   b.emotion=mood(0,'neutral',3.22,'happy',9,'confused',19.28,'happy')
   a.headYaw=look+.52*sin(t*2)*W(.27,4.22,1)+.82*W(4.31,6.36)-.98*W(7.02,12.4,2.4)-.94*W(12.45,16.96,1.53)+.96*W(17.39,18.8)+.7*sin(t*1.7)*W(22.56,29.61)
@@ -77,11 +79,11 @@ export function plaza(ctx){
   a.eyesOpen=1+.15*W(9.04,16.44)
   b.headYaw=look+.59*W(10,16.45)+.56*W(21,25)+.43*W(26,30)
   b.lh=palm(1,W(16.8,18.54),1.11)
-  const walk=W(-.45,6.64,.39)+W(18.61,22.66,.4)+W(23.3,28.66,1.1)
-  step(a,d+.68*arrive,walk);step(b,d+.89*arrive,walk)
+  const walk=W(-.45,6.64,.39)+W(18.61,28.75,.48)
+  step(a,walk1+walk2+3.12*arrive,walk);step(b,walk1+walk2+2.65*arrive,walk)
   for(const [j,v] of [m.mom,m.kid].entries()){
    const u=Math.min(t,19)
-   extra(v,t<19,'-',-11.12+.903*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.903*u,emotion:'happy',headYaw:.44*W(8,15)})
+   extra(v,t<19,'-',-12.55+.96*u-1.16*j,-15.52-.21*j,1.57,{pose:'walk',pace:.96*u,emotion:'happy',headYaw:.44*W(8,15)})
    v.ears.forEach((ear,i)=>{
     const side=i?1:-1
     ear.rotation.z=-.25*side+(j?-side*.76*W(12.82,15,.57):i?-.92*W(8.43,11,1):0)+.074*sin(4*t)
@@ -98,8 +100,8 @@ export function plaza(ctx){
  }
  if(n===7){
   const approach=E(1.65,4.13)
-  x=-5.07-.44*approach;z=-14.93+.87*approach
-  bx=-5.7-.85*approach;bz=-14.1-.18*approach
+  x=-5.07+DX-.44*approach;z=-14.93+.87*approach
+  bx=-5.7+DX-.85*approach;bz=-14.1-.18*approach
   step(a,.98*approach,W(1.65,4.13));step(b,.87*approach,W(1.65,4.13))
   a.emotion=mood(0,'confused',4.4,'suspicious',10.57,'surprised',15.4,'confused',20.89,'surprised',27.63,'determined',35,'surprised',36.39,'happy',39.59,'confused',42.3,'shy')
   b.emotion=mood(0,'neutral',16.36,'happy',25,'neutral',40.44,'happy')
@@ -140,17 +142,68 @@ export function plaza(ctx){
    step(a,.62*pos+.61*sidestep,W(.51,2.6)+W(16.29,17.95))
    step(b,.58*pos+.53*sidestep,W(.51,2.6)+W(16.29,17.95))
    c.lh=[.362,1.24,.18,W(39.48,42.74),.42,.18]
-   const u=E(.25,4.9),grab=W(6.67,10.34,1.49)
-   extra(m.man,t<5.19,'-',-11.4+2.8*u,-16.91-.56*E(3.62,5.19),1.57,{pose:'slow',pace:2.8*u})
-   m.man.root.scale.setScalar(1-E(4.46,5.19))
-   const port=W(1.55,5.66,.76)+.49*W(6.28,10.44,.58)
-   m.portal.visible=port>0;m.portal.scale.setScalar(port);m.stars.rotation.z=t*2.8
-   m.portal.position.y=t>6?.68:1.19
-   show(m.glove,V(-8.61+.09*grab,.72-.42*grab,-17.29+.28*grab)).rotation.z=-1.1*grab
-   m.glove.scale.setScalar(grab)
-   m.cap.visible=t<10.32
-   put(m.cap,-11.4+2.8*u+.46*W(3.73,10.2,.95),2.016-1.91*E(3.73,5.44)+.62*E(8.41,10.13),-16.91-.54*E(8.4,10.15))
-   m.cap.scale.setScalar(1-E(9.35,10.22))
+   // Portal en ángulo de 3/4 con plano de recorte real: el hombre y luego su brazo/sombrero
+   // atraviesan el umbral del portal a escala completa sin encogerse jamás.
+   const pYaw=-.92,nx=sin(pYaw),nz=cos(pYaw),normal=V(nx,0,nz)
+   const lowMode=t>6
+   const pCenter=V(-10.35,lowMode?.52:1.12,-17.35)
+   const open1=W(1.4,5.68,.72),open2=W(6.28,10.44,.55)
+   const port=lowMode?.54*open2:open1
+   m.portal.visible=port>0
+   m.portal.position.copy(pCenter)
+   m.portal.rotation.set(0,pYaw,0)
+   m.portal.scale.setScalar(Math.max(.001,port))
+   m.vortex.rotation.z=-t*2.4
+   m.stars.rotation.z=t*2.9
+   m.portalPlane.setFromNormalAndCoplanarPoint(normal,pCenter)
+   const walkIn=L(.2,5.18)
+   const dist=2.85-3.65*walkIn
+   const walkYaw=Math.atan2(-nx,-nz)
+   const manPos=pCenter.clone().addScaledVector(normal,dist)
+   const manShow=t<5.22
+   extra(m.man,manShow,'-',manPos.x,manPos.z,walkYaw,{pose:'walk',pace:3.65*walkIn})
+   m.man.root.scale.setScalar(1)
+   m.man.setClipPlane(open1>0?m.portalPlane:null)
+   if(dist<.32)m.man.shadow.visible=false
+   // Sombrero apoyado sobre la cabeza real hasta tocar el borde del portal, luego cae y es recogido.
+   const landPos=pCenter.clone().addScaledVector(normal,.78);landPos.y=.032
+   const reach=W(6.72,10.12,1.15)
+   const pullBack=E(8.42,10.02)
+   const capShow=t<10.18
+   m.cap.visible=capShow
+   m.cap.scale.setScalar(1)
+   if(capShow){
+    if(t<3.75){
+     m.man.root.updateMatrixWorld(true)
+     m.cap.position.copy(at(m.man.head,0,.295,0))
+     m.cap.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
+    }else if(t<8.42){
+     const fall=E(3.75,5.08)
+     const startPos=pCenter.clone().addScaledVector(normal,.45);startPos.y=1.66
+     m.cap.position.copy(startPos).lerp(landPos,fall)
+     m.cap.position.y+=.26*sin(PI*fall)
+     m.cap.rotation.set(.45*sin(PI*fall),pYaw,-.28*sin(PI*fall))
+    }else{
+     const pullPos=landPos.clone().addScaledVector(normal,-1.32*pullBack)
+     pullPos.y=.032+.36*sin(PI*.5*pullBack)
+     m.cap.position.copy(pullPos)
+     m.cap.rotation.set(.32*pullBack,pYaw,.22*pullBack)
+    }
+    const capClip=t>=6.28?[m.portalPlane]:[]
+    if(m.cap.userData.mats)for(const mt of m.cap.userData.mats)mt.clippingPlanes=capClip
+   }
+   // Brazo con manga que sale del portal inferior a escala 1, toma el sombrero y vuelve a entrar.
+   const armShow=t>=6.55&&t<=10.22&&reach>0
+   m.glove.visible=armShow
+   if(armShow){
+    const out=-.32+.96*reach
+    const armPos=pCenter.clone().addScaledVector(normal,out)
+    armPos.y=.48-.21*reach+.2*pullBack
+    m.glove.position.copy(armPos)
+    m.glove.rotation.set(0,Math.atan2(-nz,nx),-.24*reach+.2*pullBack)
+    m.glove.scale.setScalar(1)
+    if(m.glove.userData.mats)for(const mt of m.glove.userData.mats)mt.clippingPlanes=[m.portalPlane]
+   }
   }else{
    const frame=W(.3,5.91,.73),joy=E(39,41)
    step(a,.4*stop,W(5.35,6.24,.24)+W(7.38,8.25,.21),'back')
@@ -167,14 +220,20 @@ export function plaza(ctx){
    yaw+=1.71*W(42.25,48.57,1.73)
    byaw-=1.59*W(5.27,11.81,.8)+1.54*W(37.84,48.49,1.6)
    b.headPitch=nod-.34*W(11,30)
+   // Gota de pintura blanca que se escapa directamente del borde del balde en el andamio.
    const v=E(26.4,27.75)
-   m.paint.visible=I(26.4,27.75);put(m.paint,-9.07+.22*v,7-1.83*v,-28.32+.65*v)
+   m.paint.visible=I(26.4,27.75)
+   if(m.paint.visible){
+    m.bucket.updateMatrixWorld(true)
+    const rim=at(m.bucket,-.12,.25,.14)
+    put(m.paint,rim.x,rim.y-1.75*v*v,rim.z)
+   }
   }
  }
  if(n===10){
   const cross=E(13.55,20.52),reach=W(24.12,39.7,.89),toward=E(46.83,48.99)
-  x=-6.51+1.36*toward;z=-14.75+.75*toward
-  bx=-7.51+1.17*toward;bz=-14.73+.49*toward
+  x=-6.51+DX+1.36*toward;z=-14.75+.75*toward
+  bx=-7.51+DX+1.17*toward;bz=-14.73+.49*toward
   yaw=PI+.251-.89*W(1.94,13.86,.95)-.63*E(14.73,19.38)-1.742*E(41.91,46.49)
   byaw=PI+.47-1.38*E(.5,6)-1.31*E(43.86,47.79)
   step(a,1.56*toward,W(46.79,49.08));step(b,1.27*toward,W(46.79,49.08))
@@ -192,7 +251,7 @@ export function plaza(ctx){
    a.rh[5]=.68-.39*W(28.31,30.13)
   }
   if(t>48){a.rh=palm(-1,W(48.04,54.32));a.lh=palm(1,W(48.29,54.32))}
-  extra(m.lady,I(13.3,20.6),'-',-10.31+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
+  extra(m.lady,I(13.3,20.6),'-',-10.31+DX+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
   m.bread.visible=I(13.3,20.6);m.bread.scale.setScalar(1.32)
   m.bread.position.copy(path(grip(m.lady),grip(m.lady,true),.5))
   const burden=W(40.43,52.7,1.16)
@@ -202,7 +261,7 @@ export function plaza(ctx){
   c.emotion=mood(40,'determined',51,'confused')
   c.lean=.19*burden
   for(let i=0;i<2;i++){
-   extra(m.porters[i],I(40.2,53.62),'-',-2.71+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
+   extra(m.porters[i],I(40.2,53.62),'-',-2.71+DX+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
   }
   c.rh=[-.279,.73+.077*sin(t*5),.344,burden]
   c.lh=[.279,.73+.077*sin(t*5),.344,burden]
@@ -224,7 +283,7 @@ export function plaza(ctx){
  }
  if(n===10){
   const drop=E(51.42,52.62)
-  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83,1.205,-13.38),drop))
+  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83+DX,1.205,-13.38),drop))
   m.delivery.visible=t>=40.2
  }
  function palm(s,weight,h=.83){return [.24*s,h,.38,weight,1.25,.12]}
@@ -252,27 +311,27 @@ export function plaza(ctx){
   }else if(t<29.62)close(eye,-.37,1.53+.39*L(23.7,29.62))
   else if(t<34.32)shot(frame(eye,-.36,-.31,-1.23),path(cloth,at(A.spine,.20,.207,.189),W(31.52,33.64,.64)),37)
   else if(t<39.51)pair(2.47,.124,.11-.36*L(34,39.5))
-  else if(t<44)cam(1.65,1.79,-13.16,V(-4.55,1.2,-13.68-3.49*E(40.87,42.25)),46)
+  else if(t<44)cam(1.65,1.79,-13.16,V(-6.5,1.2,-13.68-3.49*E(40.87,42.25)),46)
   else pair(2.41+.71*E(51.3,55),.06,-.26,47)
  }else if(n===6){
-  if(t<6.12)pair(3.18,.19,-.57+.42*L(0,6.12),46)
+  if(t<6.12)pair(3.38,.22,-.52+.42*L(0,6.12),48)
   else if(t<12.36){
    const head=at(m.mom.head)
    shot(frame(head,.67,.23,-2.14),frame(head,0,.24),43)
   }else if(t<16.81){
    const head=at(m.kid.head)
    shot(frame(head,.69,.17,-1.56),frame(head,0,.13),40)
-  }else if(t<23.41)pair(2.74,.13,.13,47)
+  }else if(t<23.41)pair(2.85,.14,.13,47)
   else if(t<29.16){
    const advance=E(23.41,29.16)
-   cam(-7.23+.82*advance,1.94,-18.65+1.1*advance,V(-5.24,1.36,-14.09),52)
+   cam(-7.23+DX+.82*advance,1.94,-18.65+1.1*advance,V(-5.24+DX,1.36,-14.09),52)
   }else{
    const atHand=path(grip(M),grip(B),E(30.23,30.81))
    own(path(atHand,te,E(30.94,32.5)),61)
   }
  }else if(n===7){
   const pear=m.blue[0],lift=E(20.34,21.06)-E(22.5,24.37)
-  put(pear,-5.31+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
+  put(pear,-5.31+DX+.035*sin(t*3),1.204+.032*cos(t*2)+.531*lift,-13.475)
   // La comba se consume antes del tirón. El otro extremo queda siempre en la clavija.
   const slack=.23*(1-lift),middle=path(m.peg,pear.position,.51)
   middle.y-=slack
@@ -282,44 +341,44 @@ export function plaza(ctx){
   m.pears.forEach((g,j)=>{
    const u=E(22.59+j*.65,24.39+j*.65)
    g.visible=u<1
-   put(g,-4.38+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
+   put(g,-4.38+DX+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
   })
   const rising=W(33.92,44.3,1.38)
-  put(m.apple,-4.53-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
+  put(m.apple,-4.53+DX-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
   if(I(22.37,25.99)||I(38.47,44.07)){
    const target=t>30?m.apple:m.pears[Math.min(2,Math.max(0,Math.floor((t-22.59)/.65)))]
    show(m.spark,grip(M)).rotation.y=t*3
    m.beam.visible=true;line(m.beam,grip(M),target.position)
   }
   if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
-  if(t<4.14)cam(-4.1,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
-  else if(t<10.15)cam(-4.18,1.24,-13.97,path(pear.position,grip(A),.43),42)
-  else if(t<17.55)cam(-4.19,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
-  else if(t<22.19)cam(-4.94,1.31,-15.37,path(m.peg,pear.position,.66),39)
-  else if(t<27.21)cam(-4.11+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
-  else if(t<33.5)cam(-4.08,1.45,-14.26,path(grip(A),eye,.41),43)
+  if(t<4.14)cam(-4.1+DX,1.33,-16.19,path(eye,pear.position,.29+.19*E(1.5,4)),46)
+  else if(t<10.15)cam(-4.18+DX,1.24,-13.97,path(pear.position,grip(A),.43),42)
+  else if(t<17.55)cam(-4.19+DX,1.53,-16.78,path(mi,eye,.36+.29*E(14.89,16)),48)
+  else if(t<22.19)cam(-4.94+DX,1.31,-15.37,path(m.peg,pear.position,.66),39)
+  else if(t<27.21)cam(-4.11+DX+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08+DX,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
+  else if(t<33.5)cam(-4.08+DX,1.45,-14.26,path(grip(A),eye,.41),43)
   else if(t<42.05){
    const reveal=E(38.12,39.91)
-   cam(-3.75-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
+   cam(-3.75+DX-.43*reveal,1.46,-14.32-2.53*reveal,path(eye,mi,.17+.35*reveal),45+3*reveal)
   }else pair(2.49,.08,.77)
  }else if(n===8){
-  if(t<5.64)cam(-9.42+.72*E(0,5.64),1.34,-14.82,V(-9.81+1.17*E(0,4.75),1.12,-17.27),58)
-  else if(t<10.56)cam(-8.14,.68,-15.68,V(-8.41,.474,-17.03),48)
-  else if(t<15.28)own(path(V(-8.46,.47,-17.19),V(-8.67,10.7,-30),E(12.24,15.14)),64-16*E(12,15))
+  if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
+  else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,10.5,-30),E(12.24,15.14)),64-16*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-8.51+.48*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),41)
+  else if(t<22.26)cam(-10.95+.85*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),42)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.27,1.31,-15.98,V(-8.67,10.5,-30),44)
+  else cam(-10.45,1.35,-15.98,V(-8.67,10.5,-30),44)
  }else if(n===9){
-  if(t<5.72)cam(-6.57,1.69,-16.64,frame(eye,0,-.044),46)
-  else if(t<11.9)cam(-6.31,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
-  else if(t<15.08)cam(-8.57,2.08+2.98*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.72,5.91+1.64*E(11.9,14.34),-28.7),40-14*E(12,14.35))
-  else if(t<21.12)cam(-8.27,3.91+1.7*L(15.08,21.12),-20.41-.91*L(15.08,21.12),V(-8.74,7.71,-28.55),37)
-  else if(t<30.15)cam(-8.54,6.97,-25.18,V(-8.9,7.46-1.39*W(26.34,29.7,1.22),-28.4),36)
+  if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
+  else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
+  else if(t<15.08)cam(-8.57,2.08+2.65*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.67,5.5+1.35*E(11.9,14.34),-28.2),40-10*E(12,14.35))
+  else if(t<21.12)cam(-8.25,4.45+1.55*L(15.08,21.12),-20.5-.9*L(15.08,21.12),V(-8.67,6.75,-28.2),40)
+  else if(t<30.15)cam(-8.55,6.08,-24.55,V(-8.78,6.25-1.1*W(26.34,29.7,1.22),-28.05),37)
   else if(t<32.55)close(eye,-.18,1.49)
-  else if(t<37.38)cam(-5.78,2.01,-17.72,path(V(-8.64,9.24,-30),V(-5.15,1.54,-13.47),E(32.88,36.73)),55)
+  else if(t<37.38)cam(-5.78+DX,2.01,-17.72,path(V(-8.64,7.6,-29),V(-5.15+DX,1.54,-13.47),E(32.88,36.73)),55)
   else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
   else pair(3.01,.14,.29)
  }else{
@@ -330,8 +389,8 @@ export function plaza(ctx){
   else if(t<30.28)shot(frame(eye,.75,-.46,-.79),cloth,33)
   else if(t<37.23)close(eye,.48,1.63-.17*L(30.28,37.23))
   else if(t<41.34)shot(frame(eye,.65,-.23,-1.01),path(cloth,eye,.71*E(38,40.77)),43)
-  else if(t<46.93)cam(-5.19,1.44,-16.62,V(-3.47,1.13,-13.71),52)
-  else if(t<52.7)cam(-4.21,1.73,-17.67,path(mi,eye,.42),49)
+  else if(t<46.93)cam(-5.19+DX,1.44,-16.62,V(-3.47+DX,1.13,-13.71),52)
+  else if(t<52.7)cam(-4.21+DX,1.73,-17.67,path(mi,eye,.42),49)
   else close(mi,-.81,2.16,-.19-.24*W(52.69,54.36,.36),40)
  }
 }

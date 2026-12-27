@@ -369,20 +369,30 @@ function ik(side,isArm,goal,pole,rotation){
   solve(...chain,chain[0].position,goal.clone().sub(base.position).applyQuaternion(qi),pole.applyQuaternion(qi),...(isArm?[.239,.255]:[.305,.301]))
   chain[2].quaternion.multiply(qi).multiply(new T.Quaternion().setFromEuler(rotation))
 }
+// Estilos de marcha por personaje para diferenciar amplitud, ritmo y porte sin alterar al viajero.
+const gaits={
+  hero:{stride:1.1,lift:1.18,armZ:.29,armY:.072,armOut:.065,elbow:.14,bob:1.06,sway:1.06,hipTwist:1.08,spineTwist:1.08,lean:.075,stance:.111,cadence:1.08,offset:0},
+  squire:{stride:1.26,lift:1.48,armZ:.41,armY:.135,armOut:.085,elbow:.22,bob:1.58,sway:1.28,hipTwist:1.45,spineTwist:1.48,lean:.045,stance:.122,cadence:1.26,offset:.37},
+  merchant:{stride:1.2,lift:1.26,armZ:.35,armY:.095,armOut:.116,elbow:.16,bob:1.22,sway:2.05,hipTwist:1.38,spineTwist:1.4,lean:.085,stance:.144,cadence:1.16,offset:.19},
+  bunny:{stride:1.24,lift:1.68,armZ:.35,armY:.145,armOut:.072,elbow:.26,bob:2.25,sway:1.18,hipTwist:1.22,spineTwist:1.22,lean:.09,stance:.094,cadence:1.36,offset:.28},
+  graceful:{stride:1.26,lift:1.18,armZ:.32,armY:.08,armOut:.076,elbow:.08,bob:.56,sway:1.36,hipTwist:1.52,spineTwist:1.15,lean:.025,stance:.086,cadence:1.18,offset:.61},
+  brisk:{stride:1.28,lift:1.44,armZ:.43,armY:.14,armOut:.076,elbow:.2,bob:1.45,sway:1.32,hipTwist:1.46,spineTwist:1.52,lean:.11,stance:.115,cadence:1.32,offset:.52}
+}
 function stepTarget(i,b){
-  const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump}=b
+  const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,gait:g}=b
   const u=(phase+(i<0?.5:0))%1,plant=run?.35:.59
   const swing=(u-plant)/(1-plant),S=clamp(swing)
-  const span=speed*plant/frequency/2
+  const baseSpan=max(abs(speed),speed?0.94:0)*plant/frequency/2
+  const span=baseSpan*(run?1.08:g.stride)*(speed<0?-1:1)
   const stride=u<plant?span*(1-2*u/plant):-span*cos(PI*S)-speed*(1-plant)/frequency/tau*sin(tau*S)
   // Compensar la rotación de la suela alrededor del talón o de la puntera.
-  const roll=move*(u<plant?-.21*(1-ease(u/.12))+.42*ease((u-plant+.12)/.12):
-    .42*cos(S*PI)+.21*ease(S)+(run?.66:.27)*sin(S*tau))*(back?-1:1)
+  const roll=move*(u<plant?-.21*(1-ease(u/.12))+.44*ease((u-plant+.12)/.12):
+    .44*cos(S*PI)+.21*ease(S)+(run?.66:.3*g.lift)*sin(S*tau))*(back?-1:1)
   const toe=roll>0?.178:-.088
   const heel=toe*sin(roll)+.091*(cos(roll)-1)
-  const lift=move*(run?.207:.106)*sin(S*PI)**2
+  const lift=move*(run?.207:.108*g.lift)*sin(S*PI)**2
   const z=mix(-i*.1*combat,stride+toe*(1-cos(roll))+.09*sin(roll),move)
-  const pos=v(i*(.111-.023*move+.039*combat+.049*low),.091+heel+lift,z)
+  const pos=v(i*(g.stance-.022*move+.039*combat+.049*low),.091+heel+lift,z)
   pos.lerp(v(.129*i,.126,.56),sit)
   if(i<0)pos.lerp(v(-.136,.189,-.31),kneel)
   else pos.lerp(v(.136,.091,.28),kneel)
@@ -392,11 +402,12 @@ function stepTarget(i,b){
 }
 function animateArm(a,d,b,s,t){
   const {i}=d,R=i===-1
-  const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump}=b
+  const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump,gait:g}=b
   const u=i*swing
   const joint=d.shoulder.position.clone().applyQuaternion(a.spine.quaternion).add(a.spine.position)
-  const goal=joint.clone().add(v(.065*i,-.428+move*(run?.132:.046)+(run?.127:.046)*u,.071+(run?.289:.238)*u))
-  const rot=new T.Euler(PI-.15,i*1.26,i*.072),pole=v(i*.68,-.35,-1)
+  const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
+  const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
+  const rot=new T.Euler(PI-.15-move*(.24*u+g.elbow*.32),i*1.26,i*(.072+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
   let curl=.23+.16*move+.29*run
   const aim=(to,rx,ry,rz,k,close=0)=>{
     goal.lerp(to,k)
@@ -547,10 +558,29 @@ export class Actor{
     makeMagic(this)
     this.update(0,{})
   }
+  setClipPlane(plane){
+    if(!this._clipMats){
+      this._clipMats=new Set()
+      const clones=new Map()
+      this.root.traverse(o=>{
+        if(!o.isMesh)return
+        if(o.material===ink||o.material===edge){
+          if(!clones.has(o.material))clones.set(o.material,o.material.clone())
+          o.material=clones.get(o.material)
+        }
+        this._clipMats.add(o.material)
+      })
+    }
+    const list=plane?[plane]:[]
+    for(const m of this._clipMats)m.clippingPlanes=list
+  }
   update(t,s={}){
     const pose=s.pose||'idle',speed=Actor.speed[pose]||0,run=pose==='run'?1:0,back=pose==='back'
-    const move=speed?(s.move??1):0,frequency=run?1.63:pose==='walk'?1.04:pose==='fear'?.81:.84
-    const phase=(t*frequency)%1,theta=tau*phase,swing=move*cos(theta-.16)*(back?-1:1)
+    const gait=gaits[s.gait||this.options.gait||'hero']||gaits.hero
+    const move=speed?(s.move??1):0
+    const frequency=(run?1.63:pose==='walk'?1.12:pose==='fear'?.85:.96)*(run?1:gait.cadence)
+    const offset=s.phaseOffset??this.options.phaseOffset??gait.offset
+    const phase=(((t*frequency)+(move?offset:0))%1+1)%1,theta=tau*phase,swing=move*cos(theta-.16)*(back?-1:1)
     const isWake=pose==='wake',isPickup=pose==='pickup',kneel=pose==='kneel'?1:0
     const lying=pose==='lie'?1:isWake?1-ease((t-.37)/1.38):0
     const sit=s.seated??(pose==='lie'||pose==='sit'?1:isWake?1-ease((t-1.67)/.91):0)
@@ -566,18 +596,18 @@ export class Actor{
     const holding=s.holding,weapon=!take&&!holding&&!inspect&&(combat||s.sword)
     const magic=!weapon&&!holding&&!take&&!inspect&&(s.magic||pose==='cast')
     const b={phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,wave,swing,weapon,
-      magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose}
+      magic,holding,take,reach,collect,inspect,strike,pull,lying,getup,pose,gait}
     // Centro de masa y contrarrotación de las cinturas.
-    const sway=(s.weight||0)+.022*move*sin(theta),bob=move*((run?-.032:-.018)*cos(theta*2)+.019*run)
-    const hipY=mix(.601+bob-.041*move-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
+    const sway=(s.weight||0)+.022*gait.sway*move*sin(theta),bob=move*((run?-.032:-.019*gait.bob)*cos(theta*2)+.019*run)
+    const hipY=mix(.601+bob-.046*move*gait.stride-.279*low-.078*take*low-.042*combat-load+.371*jump,.139+.058*lying,sit)
     this.pelvis.position.set(sway,hipY,-.022*low-.139*take*low)
-    this.pelvis.rotation.set(0,.126*swing,-.033*move*sin(theta))
+    this.pelvis.rotation.set(0,.126*gait.hipTwist*swing,-.033*gait.sway*move*sin(theta))
     const hit=pose==='hit'?ease(t/.12)-ease((t-.12)/.67):0
     const breath=.012*sin((s.clock??t)*2.7)
-    const forward=(s.lean||0)+.07*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
+    const forward=(s.lean||0)+gait.lean*move+.243*run+(.78-.58*kneel-(pose==='crouch'?.36:0))*low+.17*strike-.36*hit+.14*inspect+.16*getup
     this.spine.position.copy(this.pelvis.position)
     this.spine.position.y+=breath*.42
-    this.spine.rotation.set(mix(forward,-1.24,lying),-.147*swing-.39*pull+.52*strike,-.035*move*sin(theta+.7),'YXZ')
+    this.spine.rotation.set(mix(forward,-1.24,lying),-.147*gait.spineTwist*swing-.39*pull+.52*strike,-.035*gait.sway*move*sin(theta+.7),'YXZ')
     this.neck.rotation.set(-.549*take*low+.011*cos(t*2.7),0,.011*sin(t*2))
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
