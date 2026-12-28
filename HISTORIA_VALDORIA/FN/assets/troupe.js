@@ -95,7 +95,7 @@ export function troupe(parent,kit){
  batch(fabric)
  const strap=group(root)
  for(let i=0;i<9;i++)box(strap,red,0,-.054*i,.019*sin(i),.087,.066,.029)
- const knot=group(kit.band,0,-.19,-.636)
+ const knot=group(kit.band,0,-.19,-.685)
  for(const s of [-1,1]){
   ball(knot,red,.074*s,0,0,.096,.057,.042).rotation.z=s*.29
  }
