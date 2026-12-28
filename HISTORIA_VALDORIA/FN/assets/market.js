@@ -68,7 +68,7 @@ export function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',pha
  a.shadow=ball(p,new T.MeshBasicMaterial({color:0x301930,transparent:true,opacity:.32,depthWrite:false}),0,.012,0,.44*size,.012,.3*size)
  return a
 }
-function bunny(a){
+export function bunny(a){
  a.ears=[]
  for(let s of [-1,1]){
   const e=group(a.head,.162*s,.29,0);a.ears.push(e)
@@ -303,7 +303,7 @@ export function market(world){
  for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
  const delivery=group(p)
  const load=crate(delivery,0,0,.40);load.scale.set(.75,1,.65);load.position.y=-.20
- const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
+ const beam=cyl(p,bright,0,0,0,.011,1),spark=group(p)
  for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
 
  const seat1=crate(p,-8.04+DX,-13.55),seat2=crate(p,-9.02+DX,-13.55)
@@ -328,6 +328,11 @@ export function market(world){
   obj(notice,new T.ConeGeometry(.096,.365,8),dark,.19*s,.247,-.063,1,1,1).rotation.z=-s*.39
   ball(notice,0xfa7d42,.102*s,.03,-.092,.059,.02,.014).rotation.z=s*.32
  }
+ // Apunte de la guardia al margen, en tinta violeta.
+ const detail=group(notice,-.284,-.17,-.084)
+ detail.rotation.z=-.32
+ obj(detail,new T.ConeGeometry(.055,.207,12),0x482450,0,.044,0,1,1,1)
+ for(let i=0;i<3;i++)cyl(detail,0xdf98ff,0,-.038+i*.029,0,.052-i*.007,.013)
  for(let j=0;j<3;j++)box(notice,dark,0,-.326-j*.054,-.062,.55-j*.099,.018,.02)
  // Portal dimensional con profundidad, vórtice animado y borde luminoso (para atravesar sin encoger).
  const portal=group(p,-10.35,1.12,-17.35)
@@ -370,30 +375,15 @@ export function market(world){
  ball(glove,handMat,.125,-.03,.065,.038,.018,.017).rotation.y=-.45
  glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
  const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
- const towers=group(p,-8.67,0,-30)
- for(let i of [-1,0,1]){
-  const h=i===0?9.6:13+sin(i)
-  const g=group(towers,i*2.7,0,0)
-  box(g,0xe5ad74,0,h/2,0,2,h,2)
-  for(let j of [-1,1])box(g,cedar,j*.92,h/2,1,.14,h,.14)
-  for(let j of [h-2.4,h-.35,h])box(g,0x7e4332,0,j,0,2.32,.18,2.28)
-  box(g,0x482b4e,0,h-1.42,1.01,1.02,1.55,.04)
-  cyl(g,gold,0,h-1.4,1.06,.328,.68)
-  cyl(g,gold,0,h-1.75,1.06,.42,.107)
-  obj(g,new T.ConeGeometry(1.78,i?4:.85,4),i?0x35658c:0x9d5331,0,h+(i?2:.425),0,1,1,1).rotation.y=PI/4
-  if(i)ball(g,gold,0,h+4,0,.123)
-  // Vigas salientes en el alero de la torre central para colgar el andamio del pintor.
-  if(i===0)for(const s of [-1,1])box(g,cedar,s*.86,h-.16,1.46,.14,.14,1.1)
- }
  // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
- const roofer=figure(p,'#da965b','#6d3422','#547278','#b15a37',.84,false,'brisk',.25)
- const brush=group(roofer.right.hand,0,.095,-.02)
+ const roofer=figure(p,'#da965b','#6d3422','#74422e','#f1d59f',.84,false,'brisk',.25,{styleHair:'crop',outfit:'work'})
+ const brush=group(p)
  cyl(brush,0xa86432,0,.09,0,.018,.24)
  box(brush,0x999fa8,0,.22,0,.065,.045,.028)
  box(brush,0xe9dcc2,0,.275,0,.072,.08,.03)
  box(brush,0xffffff,0,.305,0,.075,.045,.034)
  const scaffold=group(p)
- box(scaffold,0xb06c3c,0,0,0,1.96,.085,.44)
+ for(let j=-1;j<=1;j++)box(scaffold,j?0xb06c3c:0xce9154,0,0,.205*j,1.96,.085,.195)
  for(const s of [-1,1]){
   box(scaffold,0x7a4224,s*.86,.03,0,.12,.14,.48)
   ring(scaffold,dark,s*.86,.11,0,.055)
@@ -410,7 +400,7 @@ export function market(world){
  bail.position.y=.27;bucket.add(bail)
  const safetyL=cyl(p,dark,0,0,0,.022,1),safetyR=cyl(p,dark,0,0,0,.022,1),safety=cyl(p,0x7e4d2c,0,0,0,.018,1)
  const paint=ball(p,0xffffff,0,0,0,.042,.082,.042)
- const bust=group(p,-8.85,4,-28.1)
+ const bust=group(p,-9.33,4,-27.96)
  cyl(bust,0xada5a8,0,-2,0,.44,4);box(bust,0xd4cab3,0,0,0,1.33,.34,1.33)
  ball(bust,0xd4cab3,0,.54,0,.61,.4,.4);ball(bust,0xffdaaa,0,1.13,0,.42)
  ball(bust,0xf8d69d,0,1.12,.42,.113)
@@ -442,5 +432,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {brush,bust,pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

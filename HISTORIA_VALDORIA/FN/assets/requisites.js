@@ -56,6 +56,7 @@ export function requisites(m){
   rod(band,arc(i),arc(i+1),.029,i%3?dark:wood)
  }
  for(const side of [-1,1]){
+  ring(band,brass,side*.295,.018,.026,.039)
   const base=group(band,side*.206,.146,0)
   base.rotation.z=-side*.4
   cyl(base,brass,0,.027,0,.107,.05)

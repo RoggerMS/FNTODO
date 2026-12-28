@@ -1,12 +1,12 @@
 # Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?
 
-## Valdoria · Guion de animación 01–04
+## Valdoria · Guion de animación 01–05
 
-**18:44,80** de montaje base · 22 escenas · 233 planos · 260 intervenciones
+**23:57,80** de montaje base · 30 escenas · 328 planos · 320 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
-El viajero cree ser humano. La capucha permanece puesta. La amistad de Teo es sincera y los dos ignoran el peligro que encierra su promesa.
+Hasta el espejo, el viajero cree ser humano. Solo él ve las franjas violetas. La voz recordada de Teo conserva las palabras de la escena 15.
 
 ## Parte 1 · ¿Dónde estoy?
 
@@ -228,7 +228,7 @@ Teo se ensucia al salvarlo. El viajero busca un pañuelo y decide seguir al úni
 
 ## Parte 2 · Este mundo me resulta familiar
 
-**04:15,80–08:38,80**
+**04:15,80–08:51,80**
 
 ### 06 · El mercado · 04:15,80–05:04,80
 
@@ -278,7 +278,7 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 
 **TEO**<br>Uf, muchas gracias. Me salvó.
 
-### 07 · Su primer contacto con la magia · 05:04,80–06:09,80
+### 07 · Su primer contacto con la magia · 05:04,80–06:22,80
 
 Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
 
@@ -324,9 +324,15 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 **PENSAMIENTO**<br>Espera. ¿Eso fue magia?
 
-*El viajero examina su palma, elige la manzana roja e imita el gesto.*
+*Milo explica cómo empezó su hija. El viajero compara ambas manos.*
 
-**PENSAMIENTO**<br>¿Y si yo también puedo hacerlo?
+**PROTAGONISTA**<br>¿Eso se aprende?
+
+**MILO**<br>Claro. Mi hija empezó a los seis con una arveja.
+
+**PENSAMIENTO**<br>Bueno… si una niña puede, a ver qué tal me sale.
+
+*El viajero examina su palma, elige la manzana roja e imita el gesto.*
 
 **PENSAMIENTO**<br>A ver… hizo así con los dedos.
 
@@ -334,17 +340,19 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 **PROTAGONISTA**<br>Lo hice…
 
-**PROTAGONISTA**<br>¡Lo hice!
+**PROTAGONISTA**<br>¡LO HICE!
 
 *Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.*
 
-**MILO**<br>¿La vas a comprar o seguimos jugando?
+**PROTAGONISTA**<br>Espera… ¿la estás moviendo tú?
+
+**MILO**<br>Desde el principio. ¿La vas a comprar o seguimos jugando?
 
 *Teo se ríe y el viajero deja caer los brazos, avergonzado.*
 
 **PENSAMIENTO**<br>Bueno… casi.
 
-### 08 · Una ciudad conocida · 06:09,80–06:53,80
+### 08 · Una ciudad conocida · 06:22,80–07:06,80
 
 El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
 
@@ -388,7 +396,7 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 
 **PENSAMIENTO**<br>No puede ser…
 
-### 09 · El manga · 06:53,80–07:42,80
+### 09 · El manga · 07:06,80–07:55,80
 
 El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta y encuentra al trabajador, todavía colgado.
 
@@ -426,7 +434,7 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 
 **PENSAMIENTO**<br>¡Esto es increíble! ¡Conozco este lugar!
 
-### 10 · El hambre y la primera decisión importante · 07:42,80–08:38,80
+### 10 · El hambre y la primera decisión importante · 07:55,80–08:51,80
 
 El hambre le hace considerar vender la piedra. Conservar la posibilidad de volver a casa pesa más. Detecta una tarea por la que pedir comida.
 
@@ -474,9 +482,9 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 
 ## Parte 3 · El primer amigo
 
-**08:38,80–13:57,80**
+**08:51,80–14:10,80**
 
-### 11 · Trabajando por comida · 08:38,80–10:14,80
+### 11 · Trabajando por comida · 08:51,80–10:27,80
 
 Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración de Milo, extiende el toldo y confía en Teo.
 
@@ -578,7 +586,7 @@ Sujetar todas las frutas le impide atrapar una sola. Recuerda la demostración d
 
 **MILO**<br>Bueno… técnicamente no se escapó ninguna.
 
-### 12 · Compartiendo el desayuno · 10:14,80–10:50,80
+### 12 · Compartiendo el desayuno · 10:27,80–11:03,80
 
 El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya y le reserva más queso.
 
@@ -610,7 +618,7 @@ El desayuno existe gracias a ambos. El viajero llama a Teo antes de que se vaya 
 
 *Cámara lateral. Caminan a los cajones junto al puesto y se sientan.*
 
-### 13 · El primer momento de nostalgia · 10:50,80–11:16,80
+### 13 · El primer momento de nostalgia · 11:03,80–11:29,80
 
 El gesto automático de buscar un teléfono lo devuelve a casa por un instante. Teo le ofrece agua sin exigir explicaciones.
 
@@ -636,7 +644,7 @@ El gesto automático de buscar un teléfono lo devuelve a casa por un instante. 
 
 **PROTAGONISTA**<br>Gracias.
 
-### 14 · La Orden del Sol · 11:16,80–11:58,80
+### 14 · La Orden del Sol · 11:29,80–12:11,80
 
 La insignia abre una conversación. Los dos admiran al mismo caballero por haber protegido a las familias.
 
@@ -678,7 +686,7 @@ La insignia abre una conversación. Los dos admiran al mismo caballero por haber
 
 **PENSAMIENTO**<br>Creo que este tipo y yo nos vamos a llevar bastante bien.
 
-### 15 · Los demonios · 11:58,80–12:39,80
+### 15 · Los demonios · 12:11,80–12:52,80
 
 La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometerle que lo defenderá.
 
@@ -716,7 +724,7 @@ La niña dirige la mirada al aviso. Teo cree tranquilizar a un amigo al prometer
 
 **PENSAMIENTO**<br>Definitivamente tuve suerte de encontrarme con él.
 
-### 16 · Una pista para regresar a casa · 12:39,80–13:57,80
+### 16 · Una pista para regresar a casa · 12:52,80–14:10,80
 
 La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce a alguien que podría descifrarla y el viajero decide ir con él.
 
@@ -788,9 +796,9 @@ La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce 
 
 ## Parte 4 · Se busca un demonio
 
-**13:57,80–18:44,80**
+**14:10,80–18:57,80**
 
-### 17 · La plazuela de los Juglares · 13:57,80–14:05,80
+### 17 · La plazuela de los Juglares · 14:10,80–14:18,80
 
 Teo reconoce a Lira. El viajero se abre paso entre los espectadores para ver qué sucede en la tarima.
 
@@ -802,7 +810,7 @@ Teo reconoce a Lira. El viajero se abre paso entre los espectadores para ver qu�
 
 **TEO**<br>Es ella.
 
-### 18 · Primera aparición de Lira · 14:05,80–14:48,80
+### 18 · Primera aparición de Lira · 14:18,80–15:01,80
 
 Al viajero le fascina ver a una elfa de cerca. Lira se da cuenta y bromea con él para romper el hielo.
 
@@ -852,7 +860,7 @@ Al viajero le fascina ver a una elfa de cerca. Lira se da cuenta y bromea con é
 
 *Lira vuelve al baúl y apoya la espada entre los disfraces.*
 
-### 19 · La silla que habla · 14:48,80–15:52,80
+### 19 · La silla que habla · 15:01,80–16:05,80
 
 Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capacidad que tiene el cristal.
 
@@ -916,7 +924,7 @@ Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capaci
 
 **PENSAMIENTO**<br>¡Eso es exactamente lo que hace mi cristal!
 
-### 20 · El cristal misterioso · 15:52,80–17:07,80
+### 20 · El cristal misterioso · 16:05,80–17:20,80
 
 La piedra es su única pista. El asentimiento de Teo lo anima a prestársela a Lira. Hay más sonidos, pero ella necesita sus herramientas para recuperarlos.
 
@@ -996,7 +1004,7 @@ La piedra es su única pista. El asentimiento de Teo lo anima a prestársela a L
 
 **LIRA**<br>Podríamos llegar a un acuerdo.
 
-### 21 · Una oferta inesperada · 17:07,80–17:58,80
+### 21 · Una oferta inesperada · 17:20,80–18:11,80
 
 El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la visita al taller de Lira.
 
@@ -1050,7 +1058,7 @@ El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la 
 
 *Corre hasta los escalones laterales y sube al tablado. Los amigos se acercan al borde.*
 
-### 22 · El papel perfecto · 17:58,80–18:44,80
+### 22 · El papel perfecto · 18:11,80–18:57,80
 
 Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.
 
@@ -1098,4 +1106,342 @@ Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los
 
 **PENSAMIENTO**<br>Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo.
 
-*La cámara retrocede mientras Lira acerca los cuernos de madera y explica el papel. La función aún no ha comenzado.*
+## Parte 5 · Al otro lado del puente
+
+**18:57,80–23:57,80**
+
+### 23 · Dos palabras · 18:57,80–19:31,80
+
+La diadema cambia de mano. Se sabe de memoria el libreto del puente, igual que el niño de las gradas.
+
+*Prosigue el retroceso y Lira baja la diadema*
+
+**LIRA**<br>¿Te sabes la del puente de Aldren?
+
+*El guante izquierdo recibe el aro y la otra mano compensa el peso*
+
+*Entusiasmo entre los amigos*
+
+**PROTAGONISTA**<br>¿La del puente? ¡Me la sé de memoria!
+
+*La raya de tiza junto a las barandas plegadas*
+
+**LIRA**<br>Entonces es fácil. Aldren te pregunta qué buscas al otro lado. ¿Y tú qué dices?
+
+*Lira señala el otro lado*
+
+*El niño se adelanta al gruñido del viajero*
+
+**PROTAGONISTA**<br>¡Mi cena!
+
+*Ríen juntos*
+
+*Dos dedos y el colchón*
+
+**LIRA**<br>Dos palabras. Y esta vez trajimos colchón.
+
+*Le tiembla una rodilla*
+
+**PROTAGONISTA**<br>Un momento. Antes de salir… ¿puedo ir al baño?
+
+*La cortina descubre la galería*
+
+**LIRA**<br>Puerta azul. Ahí hay espejo, aprovecha y póntelos.
+
+### 24 · La puerta azul · 19:31,80–19:57,80
+
+La madre y el niño se han apartado del público. Sus palabras todavía tranquilizan al viajero.
+
+*Travelling lateral continuo. La elfa hace sitio, el hijo señala y su madre le baja la mano*
+
+**NIÑO**<br>Mamá, ¿y si un día viene uno de verdad?
+
+**MADRE**<br>Llamas a la guardia. Que lo maten antes de que se acerque.
+
+*El pulgar de Teo detrás de la cortina*
+
+**PENSAMIENTO**<br>Por suerte tengo a Teo.
+
+*La hoja azul gira y el viajero cruza*
+
+*Desde dentro, cierre y pestillo*
+
+*El aro golpea la repisa dos veces*
+
+*Elipsis sobre el agua, enjuague y paño*
+
+**PENSAMIENTO**<br>Mi cena. Dos palabras. Hasta yo puedo hacer eso.
+
+### 25 · Los de madera · 19:57,80–20:35,80
+
+El espejo le muestra algo que no coincide con los cuernos de la repisa. Las tres marcas ya estaban en el cartel.
+
+*El aro resbala sobre la tela y vuelve a la madera*
+
+**PENSAMIENTO**<br>Mejor me quito esto. Con tanta tela se resbala.
+
+*Los pulgares separan el borde. La cabeza se inclina*
+
+*El pelo sale y la tela baja hasta los hombros*
+
+*La mirada sube. Dos puntas violetas en el metal, dos rojas en la madera*
+
+**PROTAGONISTA**<br>¿Qué…?
+
+*Las yemas buscan el aro*
+
+**PENSAMIENTO**<br>Pero si todavía no me los he puesto.
+
+*Los cuernos se mueven con él*
+
+*Busca la diadema en la nuca*
+
+*Sigue la raíz y tira. Dolor contenido*
+
+**PROTAGONISTA**<br>¡Au!
+
+*Inserto de las franjas*
+
+**PENSAMIENTO**<br>Esas marcas… Las del cartel.
+
+*Recuerdo del aviso*
+
+*El mismo reflejo*
+
+*Retrocede contra la puerta*
+
+**PENSAMIENTO**<br>Soy un demonio.
+
+### 26 · ¿A quién le cuento? · 20:35,80–21:19,80
+
+La primera persona en quien confía es también la que más teme. Al otro lado de la puerta, Teo solo quiere ayudar.
+
+*Gira y busca la salida*
+
+**PROTAGONISTA**<br>Teo…
+
+*Detalle del pulgar en el cerrojo*
+
+*Recuerdo del sol bordado*
+
+**TEO · RECUERDO**<br>Si alguna vez ves uno, tú corre hacia mí. ¿Ya?
+
+*La mano de Teo en el hombro*
+
+*Suelta el metal*
+
+**NARRADOR**<br>Y tu primer impulso fue contárselo a Teo.
+
+*Respiración entrecortada*
+
+*Teo cruza la galería con la cinta*
+
+**PENSAMIENTO**<br>Humanos, elfos, gente bestia… Todos nos odian. Hasta yo quería que Aldren nos matara.
+
+*El viajero escucha*
+
+*Dos golpes. Las manos cubren las puntas*
+
+**TEO**<br>Oye, ¿todo bien ahí?
+
+*Baja la voz mirando al espejo*
+
+**PROTAGONISTA**<br>Sí… Es que tengo un problema con los cuernos.
+
+*Teo examina la cinta*
+
+**TEO**<br>Ya decía yo. Lira se olvidó de darte la cinta.
+
+*La introduce bajo la puerta*
+
+**TEO**<br>Pásala por los dos ojales. Te espero aquí.
+
+*El extremo avanza por las baldosas*
+
+*Los guantes se cierran sobre la cinta*
+
+**PENSAMIENTO**<br>¿Y ahora qué hago?
+
+### 27 · Cuatro cuernos · 21:19,80–21:57,80
+
+El color del atrezo lo obliga a vestirse exactamente como espera Lira. Las puntas violetas quedan ocultas.
+
+*Se incorpora y vuelve al lavabo*
+
+**PENSAMIENTO**<br>¿Y si salgo así? Todos están esperando a un demonio.
+
+*Compara los dos pares*
+
+*Clavijas frente a franjas*
+
+**PENSAMIENTO**<br>No. Lira me dio unos rojos. ¿Cómo le explico estos?
+
+*Las botas esperan fuera*
+
+*Mira el ventanuco*
+
+**PENSAMIENTO**<br>Si me voy, ¿cómo voy a escuchar lo que grabó la piedra?
+
+*El cristal bajo la tela*
+
+*Mira la puerta*
+
+*Aparta el pelo y se recompone*
+
+**PENSAMIENTO**<br>Con la capucha nadie se dio cuenta. Salgo igual.
+
+*Recoge y abre la capucha por detrás*
+
+*Ajusta el borde y gira de perfil*
+
+*La cinta pasa por los ojales*
+
+**PENSAMIENTO**<br>Diez minutos. Hago la obra, cobro y me voy con Lira al taller.
+
+*El aro sube sobre la tela*
+
+*Nudo torpe en la nuca*
+
+*Ensayo ante el espejo*
+
+**PROTAGONISTA**<br>Que no se caigan.
+
+*Descorre el cerrojo*
+
+### 28 · Una cinta suelta · 21:57,80–22:33,80
+
+Teo nota el nudo suelto y los nervios de su amigo. Cree que es miedo al escenario.
+
+*La puerta azul se abre y Teo se aparta*
+
+**TEO**<br>Espera. Se te ve.
+
+*El viajero tapa los cuernos*
+
+**PROTAGONISTA**<br>¿Qué se me ve?
+
+*Un cabo sobresale detrás de la oreja*
+
+**TEO**<br>La cinta. ¿Te la acomodo?
+
+*Asiente y sostiene la diadema*
+
+*Teo ajusta el lazo*
+
+**TEO**<br>Listo. Ahora sí das miedo.
+
+*Intenta reír y aún le tiembla el guante*
+
+**TEO**<br>¿Es la primera vez que sales?
+
+*Siguen la galería hacia las gradas*
+
+**PROTAGONISTA**<br>¿Y si se dan cuenta?
+
+*Dos golpecitos y la capa roja*
+
+**TEO**<br>¿De que eres nuevo? Busca mi capa roja. Yo te soplo la frase.
+
+### 29 · El papel de Aldren · 22:33,80–23:11,80
+
+Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al público.
+
+*Teo rodea los escalones. Lira examina la tela*
+
+**LIRA**<br>¿Con capucha y todo?
+
+*El viajero ensaya su excusa*
+
+**PROTAGONISTA**<br>Así ven primero los cuernos. La cara la guardo para el susto.
+
+*Lira mira desde abajo*
+
+**LIRA**<br>Me gusta. Sales de la sombra.
+
+*Daro ofrece la mano*
+
+**DARO**<br>Soy Daro. Tú pisa la raya blanca. De aquí a aquí llega mi espada.
+
+*El guante encuentra la mano de Daro*
+
+*El último escalón*
+
+*Una bota prueba la raya y la espada marca el límite*
+
+**PROTAGONISTA**<br>¿Y si se me olvida caer?
+
+*El escudo descubre el colchón*
+
+**DARO**<br>Tranquilo. Yo sé improvisar.
+
+*Daro se coloca en el centro. Lira lo presenta*
+
+**LIRA**<br>¡Y en el puente solo quedó un hombre!
+
+*El niño se levanta, Teo aplaude*
+
+**PÚBLICO**<br>¡Aldren!
+
+*Dos dedos dan la entrada*
+
+### 30 · Al otro lado · 23:11,80–23:57,80
+
+Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de buscar el teléfono se repite. Daro se prepara para improvisar.
+
+*Lira mueve las varillas detrás del puente*
+
+**NARRADOR**<br>Habías leído esa página tantas veces que hasta sabías en qué mano llevaba la espada.
+
+*El héroe se interpone entre las familias y la sombra*
+
+*Desde el hombro del actor*
+
+**NARRADOR**<br>Nunca habías visto el puente desde este lado.
+
+*La misma página desde los ojos del enemigo*
+
+*Entra en la marca*
+
+*El niño lo descubre*
+
+**NIÑO**<br>¡Ahí está!
+
+*Una elfa se suma*
+
+**ELFA**<br>¡No lo dejes cruzar!
+
+*El vecino de orejas largas grita*
+
+**ESPECTADOR**<br>¡Mátalo, Aldren!
+
+*La niña imita la espada*
+
+**PENSAMIENTO**<br>Estoy rodeado. Y si se cae la capucha…
+
+*La capucha pesa*
+
+*Daro planta el escudo y levanta la espada*
+
+**DARO**<br>¡Demonio! ¿Qué buscas al otro lado del puente?
+
+*Teo señala su boca y articula dos palabras sin sonido*
+
+**PENSAMIENTO**<br>Mi cena. Vamos. Dilo.
+
+*La madre acomoda a su hijo en el cuello*
+
+*El guante busca el teléfono y encuentra el cristal apagado*
+
+*Daro le sopla la pregunta*
+
+**DARO**<br>¿Qué buscas?
+
+*La respuesta en su voz natural*
+
+**PROTAGONISTA**<br>A mi mamá.
+
+*Silencio en la primera fila*
+
+*Daro baja la espada e inspira*
+
+*Solo quedan el roce de la tela y una inhalación.*

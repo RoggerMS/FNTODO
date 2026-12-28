@@ -65,7 +65,7 @@ export const plazaCues=[
   fx:[[.3,'step'],[.91,'step'],[1.5,'step'],[2.1,'step'],[2.7,'step'],[3.3,'step'],[3.9,'step'],[4.5,'step'],[5.1,'step'],[5.7,'step'],[6.3,'step'],[19,'step'],[19.6,'step'],[20.2,'step'],[20.8,'step'],[21.4,'step'],[22,'step'],[22.6,'step'],[41.55,'splash'],[43.1,'step'],[43.75,'step'],[45.1,'cloth'],[46.9,'cloth']]
  },
  {
-  title:'Su primer contacto con la magia',duration:65,
+  title:'Su primer contacto con la magia',duration:78,
   lines:[
    [3.8,6.4,'¿Por qué están flotando esas frutas?','Viajero'],
    [6.8,9.2,'¿Nunca habías visto una fruta solar?','Milo'],
@@ -79,12 +79,15 @@ export const plazaCues=[
    [35.4,38.9,'Por eso no conviene dejarlas sueltas. Ayer perdí seis.','Milo'],
    [39.2,42.1,'En este mundo hasta comprar fruta es complicado.','Pensamiento'],
    [44.99,47.1,'Espera. ¿Eso fue magia?','Pensamiento'],
-   [47.82,50.13,'¿Y si yo también puedo hacerlo?','Pensamiento'],
-   [51.42,53.92,'A ver… hizo así con los dedos.','Pensamiento'],
-   [55.12,56.37,'Lo hice…','Viajero'],
-   [56.95,58.04,'¡Lo hice!','Viajero'],
-   [59.48,62.04,'¿La vas a comprar o seguimos jugando?','Milo'],
-   [63.11,64.51,'Bueno… casi.','Pensamiento']
+   [47.52,48.91,'¿Eso se aprende?','Viajero'],
+   [49.16,52.82,'Claro. Mi hija empezó a los seis con una arveja.','Milo'],
+   [53.18,56.98,'Bueno… si una niña puede, a ver qué tal me sale.','Pensamiento'],
+   [58.42,60.92,'A ver… hizo así con los dedos.','Pensamiento'],
+   [62.12,63.37,'Lo hice…','Viajero'],
+   [63.95,65.04,'¡LO HICE!','Viajero'],
+   [69.12,71.7,'Espera… ¿la estás moviendo tú?','Viajero'],
+   [72.1,75.93,'Desde el principio. ¿La vas a comprar o seguimos jugando?','Milo'],
+   [76.31,77.54,'Bueno… casi.','Pensamiento']
   ],
   shots:[
    [0.0,'Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado.'],
@@ -96,12 +99,13 @@ export const plazaCues=[
    [31.8,'La mano vuelve al sol. La fruta recupera el brillo, asciende y tira del hilo.'],
    [35.6,'Reacción del viajero. Milo se vuelve hacia la bolsa.'],
    [42.19,'La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos.'],
-   [47.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
-   [53.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
-   [58.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
-   [62.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
+   [47.21,'Milo explica cómo empezó su hija. El viajero compara ambas manos.'],
+   [54.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
+   [60.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
+   [65.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
+   [75.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
   ],
-  fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[54.08,'magic'],[58.62,'magic']]
+  fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[61.08,'magic'],[66.9,'magic'],[75.75,'laugh']]
  },
  {
   title:'Una ciudad conocida',duration:44,

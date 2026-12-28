@@ -4,11 +4,16 @@ import {voices, score, cueAt, duration, parts, partStart} from '../assets/cues.j
 import {Narration} from '../assets/speech.js'
 import {Sound} from '../assets/sound.js'
 
-assert.equal(parts.length,4)
-assert.equal(score.length,22)
+assert.equal(parts.length,5)
+assert.equal(score.length,30)
 assert.equal(partStart[3],score[16].start)
-assert.ok(score.slice(16).every(scene=>scene.part===3))
+assert.ok(score.slice(16,22).every(scene=>scene.part===3))
 
+assert.equal(partStart[4],score[22].start)
+assert.ok(score.slice(22).every(s=>s.part===4))
+assert.equal(voices.at(-1)[2],'A mi mamá.')
+assert.ok(duration-voices.at(-1)[1]>=3)
+assert.equal(voices.find(q=>q[3]==='Teo · recuerdo')[2],score[14].lines.find(q=>q[2].includes('corre hacia mí'))[2])
 const locals=Array.from({length:7},(_,n)=>({name:'voz '+n,lang:'es-ES',localService:true}))
 let available=[], current, paused=false, cancelled=0
 globalThis.window=globalThis
@@ -40,6 +45,9 @@ for(const q of voices){
  n.play(q,1)
  assert.equal(current.text,text)
  assert.ok(locals.includes(current.voice))
+ if(q[4]?.volume)assert.equal(current.volume,q[4].volume)
+ if(q[4]?.pitch)assert.equal(current.pitch,q[4].pitch)
+ if(q[4]?.pace)assert.equal(current.rate,q[4].pace)
  if(role==='Cristal')assert.ok(voices.some(v=>v[3]==='Viajero'&&v[2]===text&&v[1]<start))
  roles.set(role,current)
  n.pause()

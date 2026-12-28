@@ -1,13 +1,13 @@
 // Plazuela de los Juglares. La tarima de la ciudad se conserva en y=.40.
 import * as T from 'three'
-import {V,group,box,cyl,ring,line,ball,at,figure,sin,cos,PI} from './market.js'
+import {bunny,V,group,box,cyl,ring,line,ball,at,figure,sin,cos,PI} from './market.js'
 const cedar=0x9d5735,oak=0xd89049,walnut=0x522b2e,gold=0xf7c852,brass=0xb77828
 const scarlet=0xb52840,velvet=0x711834,cream=0xffe6a3,indigo=0x28345e
 const ease=(t,a,b)=>T.MathUtils.smoothstep(t,a,b)
 
 // Cada conjunto rígido se dibuja por lotes, con una instancia por pieza.
 const paint=new T.MeshStandardMaterial({roughness:.86})
-function batch(root){
+export function batch(root){
  root.updateWorldMatrix(true,true)
  const inverse=root.matrixWorld.clone().invert(),parts=new Map()
  root.traverse(q=>{
@@ -254,6 +254,8 @@ function company(root,m){
  const niece=figure(root,'#fac792','#994830','#b14962','#fcd368',.57,false,'bunny',.92,{feminine:true,styleHair:'ponytail',outfit:'skirt',freckles:true})
  const gran=figure(root,'#a96f50','#ddcebe','#725167','#f1cca6',.82,false,'merchant',.68,{feminine:true,styleHair:'short',outfit:'apron'})
  gran.root.scale.x*=1.09
+ bunny(heckler)
+ for(const [i,e] of heckler.ears.entries())e.rotation.z=i?-.24:.24
  const all=[kid,heckler,mother,son,friend,niece,gran]
  // Parte del reparto puede actuar en el mercado antes de llegar a la plazuela.
  const ensemble=[...all,m.lady,m.herald,m.elf,...m.porters]
@@ -264,6 +266,7 @@ function company(root,m){
    marketLife({n,t,time,extra,mother,friend,gran,m})
    return
   }
+  if(n>=23)return
   const when=(a,b,d=.42)=>ease(t,a,a+d)-ease(t,b-d,b)
   const laugh=n===17?when(.84,2.33):n===18?when(14.68,16.35)+when(35.63,37.49):n===19?when(42.35,46.64)+when(49.93,51.94):0
   const waiting=n===16?0:n===17?ease(t,.48,3.2):1

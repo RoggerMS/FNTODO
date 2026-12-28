@@ -65,7 +65,8 @@ export class Sound {
   if(!this.on||!this.ctx)return
   const c=this.ctx,now=c.currentTime
   if(!this.loops.length)this.air()
-  const busy=n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
+  const inside=n===24&&local>17.7||n===25||n===26&&!(local>=15&&local<20||local>=31&&local<38.3)||n===27
+  const busy=inside?.13:n===30&&local>39?.025:n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
   const silent=n===5&&local>=3.82&&local<5.25
   this.bus.gain.setTargetAtTime(silent?0:1,now,.016)
   this.bed.gain.setTargetAtTime(talking?.26:t>=7.2&&t<8?.04:1,now,.055)
@@ -100,6 +101,8 @@ export class Sound {
   for(const [at,kind] of this.fx){
    if(at<=this.prev||at>t)continue
    switch(kind){
+    case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break
+    case 'breath':noise(663,.69,.082,0,.62);noise(1340,.43,.045,.16);break
     case 'glitch':
      for(let j=0;j<10;j++){noise(650+(j%3)*1250,.079,.27,j*.08);tone(140+43*(j%4),.079,.05,315,j*.08,'square')}
      break

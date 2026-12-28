@@ -7,6 +7,8 @@ const cast={
  Narrador:[1,.86,.93,1], Teo:[2,1.17,1.03,.96], Milo:[3,.77,.96,1],
  Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.19,1.03,.99],
  Silla:[5,.73,.83,.91], 'Niño':[2,1.47,1.06,.9], Espectador:[4,.91,1.04,.85],
+ Daro:[6,.88,.99,.97], Madre:[5,1.03,.96,.97], Elfa:[5,1.29,1.1,.99],
+ 'Público':[3,1.19,.89,1], 'Teo · recuerdo':[2,1.17,1.03,.58],
  'Otra voz':[6,.94,1.02,.67]
 }
 export class Narration {
@@ -62,14 +64,16 @@ export class Narration {
  play(q,rate){
   if(!this.enabled||!this.available||!q||this.last===q||this.active)return
   this.last=this.active=q
-  const [a,b,text,person]=q
+  const [a,b,text,person,direction={}]=q
   const [index,pitch,pace,level]=cast[person]
   const u=this.utterance=new SpeechSynthesisUtterance(text)
   // La silla es una interpretación de Lira, con su mismo timbre y otra cadencia.
   const lira=person==='Lira'||person==='Silla'
   const preferred=lira&&this.voices.find(v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name))
   u.voice=preferred||this.voices[index%this.voices.length];u.lang=u.voice.lang
-  u.pitch=pitch;u.rate=pace*Math.max(.72,Math.min(1.18,rate));u.volume=level
+  u.pitch=direction.pitch??pitch
+  u.rate=(direction.pace??pace)*Math.max(.72,Math.min(1.18,rate))
+  u.volume=direction.volume??level
   const finish=failed=>{
    if(this.utterance!==u||this.active!==q)return
    clearTimeout(this.timeout);this.active=null

@@ -456,6 +456,15 @@ const gaits={
   graceful:{stride:1.26,lift:1.18,armZ:.32,armY:.08,armOut:.076,elbow:.08,bob:.56,sway:1.36,hipTwist:1.52,spineTwist:1.15,lean:.025,stance:.086,cadence:1.18,offset:.61},
   brisk:{stride:1.28,lift:1.44,armZ:.43,armY:.14,armOut:.076,elbow:.2,bob:1.45,sway:1.32,hipTwist:1.46,spineTwist:1.52,lean:.11,stance:.115,cadence:1.32,offset:.52}
 }
+// Llevar el mismo punto de agarre al accesorio, incluso con la cabeza inclinada.
+export function contact(a,d,world,weight=1,angle=1.26){
+  if(weight<=0)return
+  const local=p=>a.root.worldToLocal(p.clone())
+  const grip=local(d.grasp.getWorldPosition(v()))
+  const rot=new T.Euler(angle,0,0)
+  const wrist=grip.lerp(local(world),weight).sub(d.grasp.position.clone().applyEuler(rot))
+  ik(d,true,wrist,v(d.i*.77,-.36,.26),rot)
+}
 function stepTarget(i,b){
   const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,gait:g}=b
   const u=(phase+(i<0?.5:0))%1,plant=run?.35:.59
@@ -697,8 +706,12 @@ export class Actor{
       this.pocket.visible=!!s.storyPocket
       this.pocketGlow.material.opacity=s.pulse||0
       this.pocketGlow.visible=!!s.pulse
+      this.fold.scale.set(.291,.11,.18)
       this.fold.visible=s.hood===false
     }
+    for(const d of [this.right,this.left])d.shoulder.position.y=.359+(s.shrug||0)
+    this.neck.position.y=.423-(s.tuck||0)
+    this.hood.position.set(0,0,0);this.hood.scale.setScalar(1);this.hood.rotation.x=0
     this.head.visible=!s.first
     this.hood.visible=!this.dressed&&!this.fold.visible
     this.bare.visible=!this.hood.visible
@@ -718,7 +731,8 @@ export class Actor{
     }
     for(const d of [this.right,this.left]){
       const [pos,rot]=stepTarget(d.i,b)
-      if(s.seated)pos.y-=s.seated*.285
+      if(s.crate)rot.x=0
+      else if(s.seated)pos.y-=s.seated*.285
       const foot=d.i<0?s.footR:s.footL
       if(foot)pos.lerp(v(...foot.slice(0,3)),foot[3]??1)
       if(foot?.[4]!=null)rot.y=foot[4]

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flip Nuclear · Valdoria | Partes 1–4</title>
+<title>Flip Nuclear · Valdoria | Partes 1–5</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101016;--panel:#191920;--line:#30303c;--raised:#252531;--ink:#f6f5ff;--sub:#afadbf;--accent:#b89bff;--violet:#8d66f6;font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -123,7 +123,7 @@ body.cinema #track{margin:1px 0 4px}
 <body class="cinema">
 <header>
  <div class="brand"><svg width="37" height="38" viewBox="0 0 38 40" fill="none" aria-hidden="true"><path fill="#c4a8ff" d="M1 4l12 7L19 1l6 10L37 4l-6 23-12 11L7 27z"/><path fill="#8758eb" d="M19 1v37L7 27 1 4l12 7z"/><path fill="#12111e" d="m7 14 10 6-2 5-5-3zm24 0-10 6 2 5 5-3zM15 29h8l-4 4z"/></svg>Flip Nuclear</div>
- <span class="tag">VALDORIA</span><span class="ep">Partes 1 – 4</span>
+ <span class="tag">VALDORIA</span><span class="ep">Partes 1 – 5</span>
  <div class="spacer"></div>
  <button id="study">Estudio 3D</button><button id="guide" title="Atajos de teclado" aria-label="Atajos de teclado" data-icon="keyboard"></button>
  <button id="clean" title="Ocultar interfaz (Tab)" data-icon="clean"><span>Modo limpio</span></button>
@@ -146,7 +146,7 @@ body.cinema #track{margin:1px 0 4px}
     <div class="actions"><button id="read" title="Voces locales en español del dispositivo" aria-pressed="true">Voces</button><button id="cc" title="Subtítulos de la secuencia" data-icon="cc"></button><button id="audio" title="Ambiente y efectos" data-icon="mute"></button></div>
    </div>
    <div id="track"><input id="seek" type="range" value="0" min="0" max="30" step="0.001" aria-label="Línea de tiempo"><div id="ticks"></div></div>
-   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="1">02 · Mercado</button><button data-part="2">03 · El primer amigo</button><button data-part="3">04 · Los Juglares</button></div><div id="chapters"></div></div>
+   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="1">02 · Mercado</button><button data-part="2">03 · El primer amigo</button><button data-part="3">04 · Los Juglares</button><button data-part="4">05 · Al otro lado</button></div><div id="chapters"></div></div>
   </section>
  </section>
  <aside><nav><button data-icon="user" data-tab="actor" class="active">Personaje</button><button data-icon="world" data-tab="world">Escena</button><button data-icon="camera" data-tab="camera">Cámara</button></nav>
@@ -4896,6 +4896,15 @@ const gaits={
   graceful:{stride:1.26,lift:1.18,armZ:.32,armY:.08,armOut:.076,elbow:.08,bob:.56,sway:1.36,hipTwist:1.52,spineTwist:1.15,lean:.025,stance:.086,cadence:1.18,offset:.61},
   brisk:{stride:1.28,lift:1.44,armZ:.43,armY:.14,armOut:.076,elbow:.2,bob:1.45,sway:1.32,hipTwist:1.46,spineTwist:1.52,lean:.11,stance:.115,cadence:1.32,offset:.52}
 }
+// Llevar el mismo punto de agarre al accesorio, incluso con la cabeza inclinada.
+function contact(a,d,world,weight=1,angle=1.26){
+  if(weight<=0)return
+  const local=p=>a.root.worldToLocal(p.clone())
+  const grip=local(d.grasp.getWorldPosition(v()))
+  const rot=new T.Euler(angle,0,0)
+  const wrist=grip.lerp(local(world),weight).sub(d.grasp.position.clone().applyEuler(rot))
+  ik(d,true,wrist,v(d.i*.77,-.36,.26),rot)
+}
 function stepTarget(i,b){
   const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,gait:g}=b
   const u=(phase+(i<0?.5:0))%1,plant=run?.35:.59
@@ -5137,8 +5146,12 @@ class Actor{
       this.pocket.visible=!!s.storyPocket
       this.pocketGlow.material.opacity=s.pulse||0
       this.pocketGlow.visible=!!s.pulse
+      this.fold.scale.set(.291,.11,.18)
       this.fold.visible=s.hood===false
     }
+    for(const d of [this.right,this.left])d.shoulder.position.y=.359+(s.shrug||0)
+    this.neck.position.y=.423-(s.tuck||0)
+    this.hood.position.set(0,0,0);this.hood.scale.setScalar(1);this.hood.rotation.x=0
     this.head.visible=!s.first
     this.hood.visible=!this.dressed&&!this.fold.visible
     this.bare.visible=!this.hood.visible
@@ -5158,7 +5171,8 @@ class Actor{
     }
     for(const d of [this.right,this.left]){
       const [pos,rot]=stepTarget(d.i,b)
-      if(s.seated)pos.y-=s.seated*.285
+      if(s.crate)rot.x=0
+      else if(s.seated)pos.y-=s.seated*.285
       const foot=d.i<0?s.footR:s.footL
       if(foot)pos.lerp(v(...foot.slice(0,3)),foot[3]??1)
       if(foot?.[4]!=null)rot.y=foot[4]
@@ -5172,7 +5186,7 @@ class Actor{
   }
 }
 
-return {liraDesign,Actor};})();
+return {liraDesign,contact,Actor};})();
 modules["choreography"]=(()=>{
 // Una pista por intérprete. La escritura avanza el cursor, sample(t) evalúa sin avanzar.
 const {Actor} = modules["actor"];
@@ -6016,10 +6030,13 @@ function atelier(group,blocks){
   }
   function instance(name,make,c,x,y,z,w,h,d,rot,mat='lit'){
     if(!geo.has(name))geo.set(name,make());
-    let key=name+mat;
-    if(!pools.has(key))pools.set(key,{mesh:geo.get(name),mat,items:[]});
+
     const q=rot?.isQuaternion?rot:new T.Quaternion().setFromEuler(new T.Euler(...(rot||[0,0,0]),'YXZ'));
     const m=new T.Matrix4().compose(vector(x,y,z),q,vector(w,h,d)).premultiply(frame);
+    // Zonas independientes para descartar barrios completos fuera del encuadre.
+    const cell=mat==='lit'?Math.floor(m.elements[12]/22)+','+Math.floor(m.elements[14]/22):''
+    const key=name+mat+cell
+    if(!pools.has(key))pools.set(key,{mesh:geo.get(name),mat,items:[]})
     pools.get(key).items.push([m,C(c)]);
   }
   function box(x,y,z,w,h,d,c,rot,mat){instance('b',()=>new T.BoxGeometry(),c,x,y,z,w,h,d,rot,mat)}
@@ -6322,7 +6339,7 @@ function city(group,blocks){
   box(-31.5,.2,-31.5,10,.4,3,cedar);obstacle(-31.5,-31.5,10,3);
   for(const x of [-36,-35.17,-27.08]){cyl(x,.7,-32.52,.35,.6,scarlet,12);cyl(x,1.03,-32.52,.37,.06,ivory,12)}
   for(const x of [-37.3,-31.5,-25.7])at(x,0,-34.2,0,()=>shop(5.7,6));
-  for(const x of [-39,-24])for(const z of [-23,-30])lantern(x,z);
+  for(const x of [-39,-24])for(const z of [-23,-30])lantern(x===-24&&z===-30?-23.15:x,z);
   // Barrio de tabernas: letreros y barriles pegados a las fachadas.
   for(const x of [28.9,40.1]){
     box(x,3.3,-20.25,1.5,1,.15,timber);box(x,3.25,-20.14,.45,.6,.08,gold);
@@ -6422,9 +6439,12 @@ function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
+  floor(-8.67,-30,12.1,10.2)
+  obstacle(-8.67,-30,8.36,2.79)
+  obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
-  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x,0,z,a,()=>shop(5.8,4.6+2*rand()));
+  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x+(z>-36?Math.sign(x+8.7)*3.54:0),0,z,a,()=>shop(5.8,4.6+2*rand()));
   for(let z=-64;z>-122;z-=4)for(const x of [-13,-4.5])tree(x+(rand()-.5),z,.8+.5*rand());
   // Detalles en los rincones: tierra caída, piedras, tablones y matas.
   function debris(x,z){
@@ -6791,7 +6811,7 @@ class World {
  allowed(x,z,r=.26){
   if(this.mode==='palace'){if(Math.abs(x)>7.5-r||z>9-r||z< -10+r)return false}
   // Zonas transitables [x0,x1,z0,z1]: callejón, mercado, juglares, camino, calle del mesón y plaza.
-  else if(![[-3.26,3.26,-12,19],[-168,168,-20.3,-11],[-11,-6.4,-120,-19],[-39,-24,-33,-19],[13,22,-149,-19],[-12,31,18,23.7],[29,57,11,39],[-42,-11,11,39]]
+  else if(![[-3.26,3.26,-12,19],[-168,168,-20.3,-11],[-13.9,-3.4,-34.6,-25.4],[-11,-6.4,-120,-19],[-39,-24,-33,-19],[13,22,-149,-19],[-12,31,18,23.7],[29,57,11,39],[-42,-11,11,39]]
    .some(([a,b,c,d])=>x>=a+r&&x<=b-r&&z>=c+r&&z<=d-r))return false
   return !this.blocks.some(([l,h,n,f])=>x>l-r&&x<h+r&&z>n-r&&z<f+r)
  }
@@ -7040,7 +7060,7 @@ const plazaCues=[
   fx:[[.3,'step'],[.91,'step'],[1.5,'step'],[2.1,'step'],[2.7,'step'],[3.3,'step'],[3.9,'step'],[4.5,'step'],[5.1,'step'],[5.7,'step'],[6.3,'step'],[19,'step'],[19.6,'step'],[20.2,'step'],[20.8,'step'],[21.4,'step'],[22,'step'],[22.6,'step'],[41.55,'splash'],[43.1,'step'],[43.75,'step'],[45.1,'cloth'],[46.9,'cloth']]
  },
  {
-  title:'Su primer contacto con la magia',duration:65,
+  title:'Su primer contacto con la magia',duration:78,
   lines:[
    [3.8,6.4,'¿Por qué están flotando esas frutas?','Viajero'],
    [6.8,9.2,'¿Nunca habías visto una fruta solar?','Milo'],
@@ -7054,12 +7074,15 @@ const plazaCues=[
    [35.4,38.9,'Por eso no conviene dejarlas sueltas. Ayer perdí seis.','Milo'],
    [39.2,42.1,'En este mundo hasta comprar fruta es complicado.','Pensamiento'],
    [44.99,47.1,'Espera. ¿Eso fue magia?','Pensamiento'],
-   [47.82,50.13,'¿Y si yo también puedo hacerlo?','Pensamiento'],
-   [51.42,53.92,'A ver… hizo así con los dedos.','Pensamiento'],
-   [55.12,56.37,'Lo hice…','Viajero'],
-   [56.95,58.04,'¡Lo hice!','Viajero'],
-   [59.48,62.04,'¿La vas a comprar o seguimos jugando?','Milo'],
-   [63.11,64.51,'Bueno… casi.','Pensamiento']
+   [47.52,48.91,'¿Eso se aprende?','Viajero'],
+   [49.16,52.82,'Claro. Mi hija empezó a los seis con una arveja.','Milo'],
+   [53.18,56.98,'Bueno… si una niña puede, a ver qué tal me sale.','Pensamiento'],
+   [58.42,60.92,'A ver… hizo así con los dedos.','Pensamiento'],
+   [62.12,63.37,'Lo hice…','Viajero'],
+   [63.95,65.04,'¡LO HICE!','Viajero'],
+   [69.12,71.7,'Espera… ¿la estás moviendo tú?','Viajero'],
+   [72.1,75.93,'Desde el principio. ¿La vas a comprar o seguimos jugando?','Milo'],
+   [76.31,77.54,'Bueno… casi.','Pensamiento']
   ],
   shots:[
    [0.0,'Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado.'],
@@ -7071,12 +7094,13 @@ const plazaCues=[
    [31.8,'La mano vuelve al sol. La fruta recupera el brillo, asciende y tira del hilo.'],
    [35.6,'Reacción del viajero. Milo se vuelve hacia la bolsa.'],
    [42.19,'La muñeca de Milo dirige tres peras a la bolsa. Acercamiento a sus dedos.'],
-   [47.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
-   [53.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
-   [58.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
-   [62.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
+   [47.21,'Milo explica cómo empezó su hija. El viajero compara ambas manos.'],
+   [54.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
+   [60.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
+   [65.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
+   [75.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
   ],
-  fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[54.08,'magic'],[58.62,'magic']]
+  fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[61.08,'magic'],[66.9,'magic'],[75.75,'laugh']]
  },
  {
   title:'Una ciudad conocida',duration:44,
@@ -7562,6 +7586,320 @@ const offerCues=[
 ]
 
 return {offerCues};})();
+modules["bridgeCues"]=(()=>{
+// Relojes locales del puente. Los recuerdos no activan los labios del presente.
+const bridgeCues=[
+ {title:'Dos palabras',duration:34,
+  lines:[
+   [0.64, 3.62, "¿Te sabes la del puente de Aldren?", "Lira"],
+   [5.36, 8.53, "¿La del puente? ¡Me la sé de memoria!", "Viajero"],
+   [10.47, 16.38, "Entonces es fácil. Aldren te pregunta qué buscas al otro lado. ¿Y tú qué dices?", "Lira"],
+   [17.52, 18.72, "¡Mi cena!", "Viajero", {pitch:.8}],
+   [22.15, 25.5, "Dos palabras. Y esta vez trajimos colchón.", "Lira"],
+   [26.14, 29.87, "Un momento. Antes de salir… ¿puedo ir al baño?", "Viajero"],
+   [30.29, 33.8, "Puerta azul. Ahí hay espejo, aprovecha y póntelos.", "Lira"]
+  ],
+  shots:[
+   [0.0, "Prosigue el retroceso y Lira baja la diadema"],
+   [1.6, "El guante izquierdo recibe el aro y la otra mano compensa el peso"],
+   [5.0, "Entusiasmo entre los amigos"],
+   [10.0, "La raya de tiza junto a las barandas plegadas"],
+   [12.2, "Lira señala el otro lado"],
+   [17.0, "El niño se adelanta al gruñido del viajero"],
+   [19.0, "Ríen juntos"],
+   [22.0, "Dos dedos y el colchón"],
+   [26.0, "Le tiembla una rodilla"],
+   [30.0, "La cortina descubre la galería"]
+  ],
+  fx:[
+   [1.8, "cloth"],
+   [3.6, "wood"],
+   [10.71, "step"],
+   [19.61, "laugh"],
+   [31.47, "cloth"]
+  ],
+ },
+ {title:'La puerta azul',duration:26,
+  lines:[
+   [1.41, 5.44, "Mamá, ¿y si un día viene uno de verdad?", "Niño"],
+   [6.15, 10.81, "Llamas a la guardia. Que lo maten antes de que se acerque.", "Madre"],
+   [11.86, 14.39, "Por suerte tengo a Teo.", "Pensamiento"],
+   [21.43, 25.65, "Mi cena. Dos palabras. Hasta yo puedo hacer eso.", "Pensamiento"]
+  ],
+  shots:[
+   [0.0, "Travelling lateral continuo. La elfa hace sitio, el hijo señala y su madre le baja la mano"],
+   [11.0, "El pulgar de Teo detrás de la cortina"],
+   [14.5, "La hoja azul gira y el viajero cruza"],
+   [17.5, "Desde dentro, cierre y pestillo"],
+   [19.0, "El aro golpea la repisa dos veces"],
+   [21.0, "Elipsis sobre el agua, enjuague y paño"]
+  ],
+  fx:[
+   [0.35, "cloth"],
+   [1.0, "step"],
+   [2.0, "step"],
+   [3.0, "step"],
+   [4.0, "step"],
+   [5.0, "step"],
+   [7.5, "step"],
+   [13.0, "step"],
+   [15.0, "hinge"],
+   [16.5, "step"],
+   [17.7, "hinge"],
+   [18.68, "latch"],
+   [20.37, "wood"],
+   [20.57, "wood"],
+   [21.35, "drip"],
+   [22.64, "splash"],
+   [24.58, "cloth"]
+  ],
+ },
+ {title:'Los de madera',duration:38,
+  lines:[
+   [0.79, 4.62, "Mejor me quito esto. Con tanta tela se resbala.", "Pensamiento"],
+   [14, 15.25, "¿Qué…?", "Viajero", {volume:.53}],
+   [17.11, 20.42, "Pero si todavía no me los he puesto.", "Pensamiento"],
+   [26.56, 27.17, "¡Au!", "Viajero", {volume:.62}],
+   [30.16, 33, "Esas marcas… Las del cartel.", "Pensamiento"],
+   [35.41, 37.3, "Soy un demonio.", "Pensamiento"]
+  ],
+  shots:[
+   [0.0, "El aro resbala sobre la tela y vuelve a la madera"],
+   [5.0, "Los pulgares separan el borde. La cabeza se inclina"],
+   [8.0, "El pelo sale y la tela baja hasta los hombros"],
+   [11.0, "La mirada sube. Dos puntas violetas en el metal, dos rojas en la madera"],
+   [16.0, "Las yemas buscan el aro"],
+   [18.4, "Los cuernos se mueven con él"],
+   [22.0, "Busca la diadema en la nuca"],
+   [25.0, "Sigue la raíz y tira. Dolor contenido"],
+   [29.0, "Inserto de las franjas"],
+   [30.6, "Recuerdo del aviso"],
+   [32.0, "El mismo reflejo"],
+   [34.0, "Retrocede contra la puerta"]
+  ],
+  fx:[
+   [1.9, "cloth"],
+   [4.65, "wood"],
+   [6.84, "cloth"],
+   [8.6, "cloth"],
+   [10.23, "cloth"],
+   [27.37, "breath"],
+   [30.6, "paper"],
+   [34.7, "step"],
+   [35.43, "wood"]
+  ],
+ },
+ {title:'¿A quién le cuento?',duration:44,
+  lines:[
+   [2.16, 3.34, "Teo…", "Viajero", {volume:.47}],
+   [5.41, 9.56, "Si alguna vez ves uno, tú corre hacia mí. ¿Ya?", "Teo · recuerdo"],
+   [10.6, 14.26, "Y tu primer impulso fue contárselo a Teo.", "Narrador"],
+   [15.24, 21.44, "Humanos, elfos, gente bestia… Todos nos odian. Hasta yo quería que Aldren nos matara.", "Pensamiento"],
+   [23.54, 25.57, "Oye, ¿todo bien ahí?", "Teo"],
+   [26.44, 30.55, "Sí… Es que tengo un problema con los cuernos.", "Viajero"],
+   [31.39, 35.61, "Ya decía yo. Lira se olvidó de darte la cinta.", "Teo"],
+   [36.13, 39.66, "Pásala por los dos ojales. Te espero aquí.", "Teo"],
+   [41.28, 43.33, "¿Y ahora qué hago?", "Pensamiento"]
+  ],
+  shots:[
+   [0.0, "Gira y busca la salida"],
+   [3.0, "Detalle del pulgar en el cerrojo"],
+   [5.0, "Recuerdo del sol bordado"],
+   [7.3, "La mano de Teo en el hombro"],
+   [10.0, "Suelta el metal"],
+   [12.0, "Respiración entrecortada"],
+   [15.0, "Teo cruza la galería con la cinta"],
+   [20.0, "El viajero escucha"],
+   [22.0, "Dos golpes. Las manos cubren las puntas"],
+   [26.0, "Baja la voz mirando al espejo"],
+   [31.0, "Teo examina la cinta"],
+   [36.0, "La introduce bajo la puerta"],
+   [38.3, "El extremo avanza por las baldosas"],
+   [40.6, "Los guantes se cierran sobre la cinta"]
+  ],
+  fx:[
+   [3.9, "latch"],
+   [10.1, "drip"],
+   [13.0, "breath"],
+   [16.0, "step"],
+   [17.0, "step"],
+   [18.0, "step"],
+   [22.24, "knock"],
+   [22.69, "knock"],
+   [26.0, "breath"],
+   [37.0, "cloth"],
+   [38.47, "cloth"],
+   [41.0, "breath"]
+  ],
+ },
+ {title:'Cuatro cuernos',duration:38,
+  lines:[
+   [1.12, 5.71, "¿Y si salgo así? Todos están esperando a un demonio.", "Pensamiento"],
+   [6.6, 10.77, "No. Lira me dio unos rojos. ¿Cómo le explico estos?", "Pensamiento"],
+   [11.43, 16.18, "Si me voy, ¿cómo voy a escuchar lo que grabó la piedra?", "Pensamiento"],
+   [17.57, 21.33, "Con la capucha nadie se dio cuenta. Salgo igual.", "Pensamiento"],
+   [29.48, 34.59, "Diez minutos. Hago la obra, cobro y me voy con Lira al taller.", "Pensamiento"],
+   [35.23, 36.83, "Que no se caigan.", "Viajero"]
+  ],
+  shots:[
+   [0.0, "Se incorpora y vuelve al lavabo"],
+   [4.5, "Compara los dos pares"],
+   [6.0, "Clavijas frente a franjas"],
+   [9.0, "Las botas esperan fuera"],
+   [11.0, "Mira el ventanuco"],
+   [13.0, "El cristal bajo la tela"],
+   [15.0, "Mira la puerta"],
+   [17.0, "Aparta el pelo y se recompone"],
+   [22.0, "Recoge y abre la capucha por detrás"],
+   [26.0, "Ajusta el borde y gira de perfil"],
+   [29.0, "La cinta pasa por los ojales"],
+   [31.1, "El aro sube sobre la tela"],
+   [33.0, "Nudo torpe en la nuca"],
+   [35.0, "Ensayo ante el espejo"],
+   [36.6, "Descorre el cerrojo"]
+  ],
+  fx:[
+   [1.0, "cloth"],
+   [2.0, "step"],
+   [3.0, "step"],
+   [6.0, "wood"],
+   [13.7, "pocket"],
+   [18.0, "cloth"],
+   [22.35, "cloth"],
+   [25.0, "cloth"],
+   [28.0, "cloth"],
+   [30.0, "cloth"],
+   [33.43, "cloth"],
+   [36.0, "step"],
+   [37.45, "latch"]
+  ],
+ },
+ {title:'Una cinta suelta',duration:36,
+  lines:[
+   [2.08, 4.46, "Espera. Se te ve.", "Teo"],
+   [6.62, 8.23, "¿Qué se me ve?", "Viajero"],
+   [10.53, 13.69, "La cinta. ¿Te la acomodo?", "Teo"],
+   [18.51, 20.74, "Listo. Ahora sí das miedo.", "Teo"],
+   [21.62, 24.31, "¿Es la primera vez que sales?", "Teo"],
+   [26.55, 28.7, "¿Y si se dan cuenta?", "Viajero"],
+   [30.34, 35.7, "¿De que eres nuevo? Busca mi capa roja. Yo te soplo la frase.", "Teo"]
+  ],
+  shots:[
+   [0.0, "La puerta azul se abre y Teo se aparta"],
+   [5.0, "El viajero tapa los cuernos"],
+   [10.0, "Un cabo sobresale detrás de la oreja"],
+   [15.0, "Asiente y sostiene la diadema"],
+   [17.0, "Teo ajusta el lazo"],
+   [21.0, "Intenta reír y aún le tiembla el guante"],
+   [25.0, "Siguen la galería hacia las gradas"],
+   [30.0, "Dos golpecitos y la capa roja"]
+  ],
+  fx:[
+   [0.3, "hinge"],
+   [1.0, "step"],
+   [5.0, "breath"],
+   [15.0, "cloth"],
+   [17.63, "cloth"],
+   [21.6, "breath"],
+   [25.0, "step"],
+   [26.0, "step"],
+   [27.0, "step"],
+   [28.0, "step"],
+   [31.0, "cloth"],
+   [31.4, "cloth"]
+  ],
+ },
+ {title:'El papel de Aldren',duration:38,
+  lines:[
+   [3.5, 5.51, "¿Con capucha y todo?", "Lira"],
+   [6.23, 10.7, "Así ven primero los cuernos. La cara la guardo para el susto.", "Viajero"],
+   [11.86, 14.63, "Me gusta. Sales de la sombra.", "Lira"],
+   [15.27, 20.88, "Soy Daro. Tú pisa la raya blanca. De aquí a aquí llega mi espada.", "Daro"],
+   [22.34, 24.76, "¿Y si se me olvida caer?", "Viajero"],
+   [26.76, 29.41, "Tranquilo. Yo sé improvisar.", "Daro"],
+   [30.54, 33.78, "¡Y en el puente solo quedó un hombre!", "Lira"],
+   [34.46, 35.97, "¡Aldren!", "Público"]
+  ],
+  shots:[
+   [0.0, "Teo rodea los escalones. Lira examina la tela"],
+   [6.0, "El viajero ensaya su excusa"],
+   [11.0, "Lira mira desde abajo"],
+   [15.0, "Daro ofrece la mano"],
+   [17.08, "El guante encuentra la mano de Daro"],
+   [17.75, "El último escalón"],
+   [21.0, "Una bota prueba la raya y la espada marca el límite"],
+   [26.0, "El escudo descubre el colchón"],
+   [30.0, "Daro se coloca en el centro. Lira lo presenta"],
+   [34.0, "El niño se levanta, Teo aplaude"],
+   [36.3, "Dos dedos dan la entrada"]
+  ],
+  fx:[
+   [1.0, "step"],
+   [2.0, "step"],
+   [3.0, "step"],
+   [4.0, "step"],
+   [16.43, "cloth"],
+   [17.3, "step"],
+   [18.2, "wood"],
+   [19.0, "wood"],
+   [21.32, "step"],
+   [26.0, "wood"],
+   [29.4, "cloth"],
+   [31.0, "step"],
+   [32.0, "clap"],
+   [34.0, "clap"],
+   [36.29, "cloth"]
+  ],
+ },
+ {title:'Al otro lado',duration:46,
+  lines:[
+   [0.24, 5.94, "Habías leído esa página tantas veces que hasta sabías en qué mano llevaba la espada.", "Narrador"],
+   [6.49, 10.3, "Nunca habías visto el puente desde este lado.", "Narrador"],
+   [11.52, 12.56, "¡Ahí está!", "Niño"],
+   [13, 14.58, "¡No lo dejes cruzar!", "Elfa"],
+   [15.09, 16.76, "¡Mátalo, Aldren!", "Espectador"],
+   [17.23, 20.79, "Estoy rodeado. Y si se cae la capucha…", "Pensamiento"],
+   [21.72, 25.79, "¡Demonio! ¿Qué buscas al otro lado del puente?", "Daro", {pitch:.79}],
+   [26.56, 29.56, "Mi cena. Vamos. Dilo.", "Pensamiento"],
+   [37.76, 39.19, "¿Qué buscas?", "Daro", {volume:.5,pace:.89}],
+   [40.62, 42.78, "A mi mamá.", "Viajero"]
+  ],
+  shots:[
+   [0.0, "Lira mueve las varillas detrás del puente"],
+   [3.0, "El héroe se interpone entre las familias y la sombra"],
+   [6.0, "Desde el hombro del actor"],
+   [8.0, "La misma página desde los ojos del enemigo"],
+   [11.0, "Entra en la marca"],
+   [11.5, "El niño lo descubre"],
+   [12.91, "Una elfa se suma"],
+   [14.92, "El vecino de orejas largas grita"],
+   [17.0, "La niña imita la espada"],
+   [18.9, "La capucha pesa"],
+   [21.0, "Daro planta el escudo y levanta la espada"],
+   [26.0, "Teo señala su boca y articula dos palabras sin sonido"],
+   [31.0, "La madre acomoda a su hijo en el cuello"],
+   [34.5, "El guante busca el teléfono y encuentra el cristal apagado"],
+   [37.0, "Daro le sopla la pregunta"],
+   [40.0, "La respuesta en su voz natural"],
+   [43.0, "Silencio en la primera fila"],
+   [44.2, "Daro baja la espada e inspira"]
+  ],
+  fx:[
+   [1.0, "wood"],
+   [4.0, "cloth"],
+   [11.0, "step"],
+   [12.0, "wood"],
+   [21.3, "wood"],
+   [34.82, "pocket"],
+   [37.0, "cloth"],
+   [40.41, "breath"],
+   [44.4, "cloth"],
+   [45.2, "breath"]
+  ],
+ },
+]
+
+return {bridgeCues};})();
 modules["cues"]=(()=>{
 // Cada bloque usa tiempos locales. Centralizar las sumas evita que al alargar una
 // escena se desplacen entre sí las voces, las cámaras y los sonidos de las demás.
@@ -7572,22 +7910,23 @@ const {friendshipCues} = modules["friendshipCues"];
 const {greetingCues} = modules["greetingCues"];
 const {offerCues} = modules["offerCues"];
 
-const score=[...introCues,...plazaCues,...friendshipCues,...greetingCues,...offerCues]
+const {bridgeCues} = modules["bridgeCues"];
+const score=[...introCues,...plazaCues,...friendshipCues,...greetingCues,...offerCues,...bridgeCues]
 const scenes=[]
 const marks=[]
 const voices=[]
 const effects=[]
-const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo','Se busca un demonio']
+const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo','Se busca un demonio','Al otro lado del puente']
 const partStart=[]
 const precise=t=>Math.round(t*10000)/10000
 let offset=0
 for(const [index,scene] of score.entries()){
  scene.start=offset
- scene.part=index<5?0:index<10?1:index<16?2:3
+ scene.part=index<5?0:index<10?1:index<16?2:index<22?3:4
  partStart[scene.part]??=offset
  scenes.push([offset,scene.title])
  const clock=t=>precise(offset+t)
- for(const [a,b,text,who] of scene.lines)voices.push([clock(a),clock(b),text,who])
+ for(const [a,b,...cue] of scene.lines)voices.push([clock(a),clock(b),...cue])
  for(const [at] of scene.shots)marks.push(clock(at))
  for(const [at,name] of scene.fx||[])effects.push([clock(at),name])
  offset=clock(scene.duration)
@@ -7791,6 +8130,8 @@ const cast={
  Narrador:[1,.86,.93,1], Teo:[2,1.17,1.03,.96], Milo:[3,.77,.96,1],
  Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.19,1.03,.99],
  Silla:[5,.73,.83,.91], 'Niño':[2,1.47,1.06,.9], Espectador:[4,.91,1.04,.85],
+ Daro:[6,.88,.99,.97], Madre:[5,1.03,.96,.97], Elfa:[5,1.29,1.1,.99],
+ 'Público':[3,1.19,.89,1], 'Teo · recuerdo':[2,1.17,1.03,.58],
  'Otra voz':[6,.94,1.02,.67]
 }
 class Narration {
@@ -7846,14 +8187,16 @@ class Narration {
  play(q,rate){
   if(!this.enabled||!this.available||!q||this.last===q||this.active)return
   this.last=this.active=q
-  const [a,b,text,person]=q
+  const [a,b,text,person,direction={}]=q
   const [index,pitch,pace,level]=cast[person]
   const u=this.utterance=new SpeechSynthesisUtterance(text)
   // La silla es una interpretación de Lira, con su mismo timbre y otra cadencia.
   const lira=person==='Lira'||person==='Silla'
   const preferred=lira&&this.voices.find(v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name))
   u.voice=preferred||this.voices[index%this.voices.length];u.lang=u.voice.lang
-  u.pitch=pitch;u.rate=pace*Math.max(.72,Math.min(1.18,rate));u.volume=level
+  u.pitch=direction.pitch??pitch
+  u.rate=(direction.pace??pace)*Math.max(.72,Math.min(1.18,rate))
+  u.volume=direction.volume??level
   const finish=failed=>{
    if(this.utterance!==u||this.active!==q)return
    clearTimeout(this.timeout);this.active=null
@@ -7942,7 +8285,8 @@ class Sound {
   if(!this.on||!this.ctx)return
   const c=this.ctx,now=c.currentTime
   if(!this.loops.length)this.air()
-  const busy=n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
+  const inside=n===24&&local>17.7||n===25||n===26&&!(local>=15&&local<20||local>=31&&local<38.3)||n===27
+  const busy=inside?.13:n===30&&local>39?.025:n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
   const silent=n===5&&local>=3.82&&local<5.25
   this.bus.gain.setTargetAtTime(silent?0:1,now,.016)
   this.bed.gain.setTargetAtTime(talking?.26:t>=7.2&&t<8?.04:1,now,.055)
@@ -7977,6 +8321,8 @@ class Sound {
   for(const [at,kind] of this.fx){
    if(at<=this.prev||at>t)continue
    switch(kind){
+    case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break
+    case 'breath':noise(663,.69,.082,0,.62);noise(1340,.43,.045,.16);break
     case 'glitch':
      for(let j=0;j<10;j++){noise(650+(j%3)*1250,.079,.27,j*.08);tone(140+43*(j%4),.079,.05,315,j*.08,'square')}
      break
@@ -8322,7 +8668,7 @@ function market(world){
  for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
  const delivery=group(p)
  const load=crate(delivery,0,0,.40);load.scale.set(.75,1,.65);load.position.y=-.20
- const beam=cyl(p,bright,0,0,0,.005,1),spark=group(p)
+ const beam=cyl(p,bright,0,0,0,.011,1),spark=group(p)
  for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
 
  const seat1=crate(p,-8.04+DX,-13.55),seat2=crate(p,-9.02+DX,-13.55)
@@ -8347,6 +8693,11 @@ function market(world){
   obj(notice,new T.ConeGeometry(.096,.365,8),dark,.19*s,.247,-.063,1,1,1).rotation.z=-s*.39
   ball(notice,0xfa7d42,.102*s,.03,-.092,.059,.02,.014).rotation.z=s*.32
  }
+ // Apunte de la guardia al margen, en tinta violeta.
+ const detail=group(notice,-.284,-.17,-.084)
+ detail.rotation.z=-.32
+ obj(detail,new T.ConeGeometry(.055,.207,12),0x482450,0,.044,0,1,1,1)
+ for(let i=0;i<3;i++)cyl(detail,0xdf98ff,0,-.038+i*.029,0,.052-i*.007,.013)
  for(let j=0;j<3;j++)box(notice,dark,0,-.326-j*.054,-.062,.55-j*.099,.018,.02)
  // Portal dimensional con profundidad, vórtice animado y borde luminoso (para atravesar sin encoger).
  const portal=group(p,-10.35,1.12,-17.35)
@@ -8389,30 +8740,15 @@ function market(world){
  ball(glove,handMat,.125,-.03,.065,.038,.018,.017).rotation.y=-.45
  glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
  const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
- const towers=group(p,-8.67,0,-30)
- for(let i of [-1,0,1]){
-  const h=i===0?9.6:13+sin(i)
-  const g=group(towers,i*2.7,0,0)
-  box(g,0xe5ad74,0,h/2,0,2,h,2)
-  for(let j of [-1,1])box(g,cedar,j*.92,h/2,1,.14,h,.14)
-  for(let j of [h-2.4,h-.35,h])box(g,0x7e4332,0,j,0,2.32,.18,2.28)
-  box(g,0x482b4e,0,h-1.42,1.01,1.02,1.55,.04)
-  cyl(g,gold,0,h-1.4,1.06,.328,.68)
-  cyl(g,gold,0,h-1.75,1.06,.42,.107)
-  obj(g,new T.ConeGeometry(1.78,i?4:.85,4),i?0x35658c:0x9d5331,0,h+(i?2:.425),0,1,1,1).rotation.y=PI/4
-  if(i)ball(g,gold,0,h+4,0,.123)
-  // Vigas salientes en el alero de la torre central para colgar el andamio del pintor.
-  if(i===0)for(const s of [-1,1])box(g,cedar,s*.86,h-.16,1.46,.14,.14,1.1)
- }
  // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
- const roofer=figure(p,'#da965b','#6d3422','#547278','#b15a37',.84,false,'brisk',.25)
- const brush=group(roofer.right.hand,0,.095,-.02)
+ const roofer=figure(p,'#da965b','#6d3422','#74422e','#f1d59f',.84,false,'brisk',.25,{styleHair:'crop',outfit:'work'})
+ const brush=group(p)
  cyl(brush,0xa86432,0,.09,0,.018,.24)
  box(brush,0x999fa8,0,.22,0,.065,.045,.028)
  box(brush,0xe9dcc2,0,.275,0,.072,.08,.03)
  box(brush,0xffffff,0,.305,0,.075,.045,.034)
  const scaffold=group(p)
- box(scaffold,0xb06c3c,0,0,0,1.96,.085,.44)
+ for(let j=-1;j<=1;j++)box(scaffold,j?0xb06c3c:0xce9154,0,0,.205*j,1.96,.085,.195)
  for(const s of [-1,1]){
   box(scaffold,0x7a4224,s*.86,.03,0,.12,.14,.48)
   ring(scaffold,dark,s*.86,.11,0,.055)
@@ -8429,7 +8765,7 @@ function market(world){
  bail.position.y=.27;bucket.add(bail)
  const safetyL=cyl(p,dark,0,0,0,.022,1),safetyR=cyl(p,dark,0,0,0,.022,1),safety=cyl(p,0x7e4d2c,0,0,0,.018,1)
  const paint=ball(p,0xffffff,0,0,0,.042,.082,.042)
- const bust=group(p,-8.85,4,-28.1)
+ const bust=group(p,-9.33,4,-27.96)
  cyl(bust,0xada5a8,0,-2,0,.44,4);box(bust,0xd4cab3,0,0,0,1.33,.34,1.33)
  ball(bust,0xd4cab3,0,.54,0,.61,.4,.4);ball(bust,0xffdaaa,0,1.13,0,.42)
  ball(bust,0xf8d69d,0,1.12,.42,.113)
@@ -8461,10 +8797,168 @@ function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {brush,bust,pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }
 
-return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,DX,figure,market};})();
+return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,DX,figure,bunny,market};})();
+modules["belfry"]=(()=>{
+// Una sola obra para el rodaje y el estudio. Coordenadas locales respecto a la torre menor.
+const T = FNLib;
+const {contact} = modules["actor"];
+const {V,group,box,ball,ring,cyl,line,at,PI,sin,cos} = modules["market"];
+
+const stone=0xdfac79,block=0xac7560,cream=0xffdaa0,wood=0x783e2d,slate=0x265278,iron=0x472f39
+const profile=[[.43,0],[.53,0],[.54,.07],[.46,.14],[.38,.26],[.31,.68],[.26,.78],[.12,.84],[0,.84],[0,.74],[.21,.68],[.27,.52],[.32,.24],[.43,0]]
+function arch(p,x,y,z,r,c){
+ const a=new T.Mesh(new T.TorusGeometry(r,.093,6,16,PI),new T.MeshStandardMaterial({color:c}))
+ a.position.set(x,y,z);p.add(a)
+ box(p,cream,x,y+r,z,.17,.26,.24)
+}
+function towers(parent){
+ const base=group(parent,-8.67,0,-30)
+ const metal=new T.MeshStandardMaterial({color:0xec9e39,metalness:.42,roughness:.32})
+ const shape=new T.LatheGeometry(profile.map(q=>new T.Vector2(...q)),32)
+ box(base,block,0,.14,0,8.3,.3,2.64)
+ for(const i of [-1,0,1]){
+  const g=group(base,i*2.79),h=i?12.1:9.6,f=h-2.48
+  box(g,stone,0,f/2,0,2.28,f,2.28)
+  for(const y of [.45,2.83,f-.21,f,h]){
+   box(g,y===h?wood:block,0,y,0,2.57,.17,2.57)
+   box(g,cream,0,y+.12,0,2.47,.075,2.47)
+  }
+  for(let k=0;k<4;k++){
+   const w=group(g);w.rotation.y=k*PI/2
+   box(w,cream,1.04,h/2,1.04,.34,h,.34)
+   box(w,block,.95,1.29,1.2,.39,2.56,.32)
+   box(w,cream,.95,2.6,1.2,.42,.18,.41)
+   for(let j=0;j<6;j++)box(w,block,j%2?.87:-.87,.71+j*.33,1.145,.34,.135,.062)
+   arch(w,0,h-.91,1.035,.84,cream)
+   box(w,wood,0,h-.12,1.04,2.39,.25,.25)
+   for(const y of (i?[1.45,4.25,7.35]:[1.45,4.25,6.09])){
+    const door=k===0&&y===1.45
+    const r=door?.59:.35
+    box(w,iron,0,y-.18,1.148,2*r,door?2.46:1.34,.057)
+    ball(w,iron,0,y+.48,1.15,r,r,.03)
+    arch(w,0,y+.48,1.19,r,cream)
+    for(const s of [-1,1])box(w,cream,s*r,y-.23,1.2,.137,door?2.13:1.45,.18)
+    if(door){
+     for(let j=-3;j<=3;j++)box(w,wood,.145*j,1.085,1.19,.138,1.72,.08)
+     for(const j of [.6,1.63])box(w,iron,0,j,1.25,1.05,.088,.065)
+     ring(w,metal,-.12,1.1,1.29,.093)
+     box(w,block,0,.077,1.48,1.54,.175,.42)
+    }else{
+     box(w,slate,0,y-.11,1.18,.48,1.08,.054)
+     box(w,cream,0,y,1.22,.061,1.35,.06)
+     box(w,cream,0,y-.82,1.23,.96,.13,.26)
+    }
+   }
+  }
+  for(const s of [-1,1]){
+   box(g,wood,s*.84,h-1.04,0,.16,2.09,.21)
+   box(g,wood,s*.84,h-.88,0,.19,.21,2.16)
+   cyl(g,iron,s*.8,h-.92,0,.143,.23).rotation.z=PI/2
+  }
+  cyl(g,iron,0,h-.92,0,.082,1.99).rotation.z=PI/2
+  box(g,wood,0,h-.92,0,1.29,.24,.25)
+  const bell=group(g,0,h-1.9,0)
+  bell.add(new T.Mesh(shape,metal))
+  cyl(bell,iron,0,.4,0,.047,1.14)
+  ball(bell,metal,0,-.13,0,.11)
+  for(const y of [.105,.65])ring(bell,metal,0,y,0,y<.2?.49:.328).rotation.x=PI/2
+  cyl(g,wood,.56,f+.76,.085,.018,1.52)
+  if(i){
+   for(let j=0;j<3;j++){
+    const roof=new T.Mesh(new T.ConeGeometry(2.04-.51*j,3.94-j,4),new T.MeshStandardMaterial({color:j%2?0x357198:slate}))
+    roof.rotation.y=PI/4;roof.position.y=h+2+.51*j;g.add(roof)
+   }
+   cyl(g,metal,0,h+4,0,.048,.88);ball(g,metal,0,h+4.32,0,.13)
+  }else{
+   for(const s of [-1,1])for(const z of [-1,0,1])
+    box(g,wood,.64*s,h+.8,z,.14,2.18,.15).rotation.z=s*.71
+   box(g,wood,0,h+1.62,0,.18,.17,2.59)
+   for(let j=0;j<5;j++)box(g,slate,-1.26+.19*j,h+.15+.22*j,0,.344,.095,2.62).rotation.z=.86
+   for(const x of [-.86,.86,0]){
+    box(g,wood,x,9.44,1.28,.14,.14,1.67)
+    ring(g,iron,x,9.35,1.77,.097)
+   }
+  }
+ }
+ // Agrupar el decorado inmóvil por geometría y material.
+ base.updateWorldMatrix(true,true)
+ const inverse=base.matrixWorld.clone().invert(),batches=new Map()
+ base.traverse(o=>{
+  if(!o.isMesh)return
+  const key=o.geometry.uuid+o.material.uuid
+  if(!batches.has(key))batches.set(key,[])
+  batches.get(key).push(o)
+ })
+ base.clear()
+ for(const list of batches.values()){
+  const mesh=new T.InstancedMesh(list[0].geometry,list[0].material,list.length)
+  list.forEach((o,i)=>mesh.setMatrixAt(i,new T.Matrix4().multiplyMatrices(inverse,o.matrixWorld)))
+  mesh.receiveShadow=mesh.castShadow=true;base.add(mesh)
+ }
+ return base
+}
+
+function belfry(world,m){
+ const base=towers(world.layers.city)
+ const {roofer:a,scaffold:deck,bucket,brush,safety,safetyL,safetyR}=m
+ world.layers.city.add(deck,bucket,brush,safety,safetyL,safetyR,a.root,m.bust)
+ const linen=0xffebbf,leather=0x60372a
+ ball(a.head,0x99513b,0,.266,-.037,.457,.268,.46)
+ cyl(a.head,0xbc6441,0,.2,-.024,.432,.109)
+ ball(a.head,0xab5334,.342,.19,-.22,.095,.072,.1)
+ for(const d of [a.left,a.right]){
+  cyl(d.elbow,linen,0,-.087,0,.085,.075)
+  box(d.hip,0x926547,0,-.213,.09,.116,.091,.013)
+  box(a.spine,leather,.099*d.i,.26,.167,.052,.41,.043).rotation.z=-d.i*.41
+  box(a.spine,leather,.099*d.i,.26,-.16,.056,.41,.048).rotation.z=d.i*.58
+  for(let j=0;j<4;j++){
+   ball(d.shoulder,0xfff9df,.033*sin(j*5),-.065*j,.081,.016+.006*sin(j))
+   ball(d.knee,linen,.029*cos(j),-.026*j,.079,.013)
+  }
+ }
+ box(a.spine,wood,-.224,.046,.097,.03,.29,.033).rotation.z=.19
+ box(a.spine,iron,-.25,.185,.095,.132,.068,.072)
+ ring(a.spine,iron,0,.21,-.197,.057)
+ for(const s of [-1,1]){
+  box(deck,wood,s*.86,-.064,0,.16,.102,.64)
+  box(deck,iron,s*.86,.065,0,.092,.184,.12)
+ }
+ box(deck,wood,.59,.08,.13,.31,.054,.06)
+ box(deck,iron,.71,.087,.13,.08,.085,.187)
+ const mark=box(base,linen,0,6.69,1.304,.09,.13,.017)
+ function paint(t){
+  const u=((t%8)+8)%8,S=(l,h)=>T.MathUtils.smoothstep(u,l,h)
+  const dip=S(0,1)-S(1.21,2.23),turn=S(2,3.57)-S(6.3,7.94)
+  const stroke=S(3.3,4)-S(5.5,6.13),slip=S(5.6,5.94)-S(6.1,7.42)
+  const tilt=.023*sin(1.95*t)-.071*slip
+  deck.position.copy(at(base,.046*sin(t*1.95),5.58,1.79))
+  deck.rotation.z=tilt
+  for(const [c,s] of [[safetyL,-1],[safetyR,1]])line(c,at(base,.86*s,9.35,1.77),at(deck,.86*s,.11,0))
+  bucket.position.copy(at(deck,-.55,.042,.095));bucket.rotation.z=tilt
+  a.root.position.copy(at(deck,.035,.043,0))
+  a.root.rotation.set(0,-1.03-1.34*turn,tilt,'ZXY')
+  a.update(u,{clock:t,emotion:slip>.4?'scared':'tired',hood:false,pose:'idle',
+   lean:.12+.66*dip-.13*turn,headPitch:.29+.31*dip-.6*turn+.64*slip,headYaw:-.22+.47*turn,
+   hipOffset:-.07*slip-.279*dip,
+   rh:[-.24,.79-.41*dip+.46*stroke,.29,1,1.19,.82],lh:[.31+.34*slip,.77+.29*slip,.18,1,1.74,.53]})
+  const start=at(a.right.grasp),end=at(bucket,0,.244+.21*(1-dip),0)
+  end.lerp(at(base,.028+.163*sin(4*u),6.713,1.304),turn)
+  // La muñeca acompaña el trazo sin alargar el mango al alcanzar la pared.
+  const grip=start.clone().sub(end).setLength(.326).add(end)
+  contact(a,a.right,grip,Math.max(stroke,dip),1.19)
+  brush.position.copy(at(a.right.grasp))
+  brush.quaternion.setFromUnitVectors(V(0,1,0),end.sub(brush.position).normalize())
+  mark.scale.x=.08+.42*S(3.3,5.39)
+  line(safety,at(base,0,9.35,1.77),at(a.spine,0,.21,-.197))
+ }
+ paint(4)
+ return {base,paint}
+}
+
+return {belfry};})();
 modules["solar"]=(()=>{
 // Puesto de Milo. Metros desde la esquina del mostrador, la calle queda en −Z.
 // El reloj de escena determina también los contactos. No se integra desde el
@@ -9503,26 +9997,24 @@ function plaza(ctx){
   m.mudHand.visible=t<46.2
  }
  if(n===7){
-  // Tras la demostración se retoma el reloj original de la magia de Milo.
-  a.emotion=mood(0,'confused',4.4,'suspicious',10.57,'surprised',15.4,'confused',20.89,'surprised',27.63,'determined',35,'surprised',36.39,'happy',39.59,'confused',42.3,'shy')
-  b.emotion=mood(0,'neutral',16.36,'happy',25,'neutral',40.44,'happy')
-  c.emotion=mood(10,'confused',16,'neutral',37,'suspicious')
-  mx-=1.51*(1-E(.43,3.76));mz-=.65*(1-E(.43,3.76))
-  c.rh=[-.16,.99,.36,1-E(.34,1.85)]
-  b.rh=[-.17+.16*sin(3*t),1.19,.352,1-E(2.12,3.46)]
-  m.towel.visible=t<3.55
-  const test=W(4.19,11.19,.78),ownHand=W(27.38,39.95,.79)
-  const up=E(5.32,6.74)
-  a.rh=[-.24,.961+.379*up,.35-.18*W(5.12,6.61,.6),test,1.33,.12]
-  if(t>22)a.rh=[-.129,1.01+.11*W(27.41,30.73),.369,ownHand,1.43,.12+.58*W(32.36,33.94,.42)]
-  a.headYaw=look-.55*W(.6,10.43)+.47*W(10.49,17.15)-.46*W(17.23,22)+.36*W(22.11,27.13)-.45*W(27.31,30.4)+.25*W(38.53,42.24)
-  a.headPitch=nod+.28*W(4.11,5.77)-.16*W(5.87,9.93)+.41*W(17.33,20.71)-.23*W(20.8,21.92)+.33*W(24.7,33.4)-.26*W(34.8,38.76)+.36*W(42.54,44.59)
-  a.lean=.12*W(3.46,10.32)-.14*W(10.53,11.82)
-  b.headYaw=look+.48*W(6,13)+.36*W(38.44,42.51);b.lean=.095*sin(t*10)*W(41.75,44.86)
-  if(t>10){
-   c.rh=[-.114,1.04+.07*cos(t*4),.383,W(22,26.82)+W(33.08,43.88),1.42,.1+.56*(W(22.2,22.99,.33)+W(23.29,24.15,.3)+W(32.97,33.91))]
-   c.headPitch=.28*W(22.73,25.74)
-  }
+  const imitate=W(34.4,45.99,.85),reveal=E(45.4,47.3)
+  const steer=.27*(E(47,48.1)-2*E(48.45,49.8)+E(50.3,51.45))
+  a.emotion=mood(0,'surprised',27,'confused',33,'happy',36,'determined',42,'surprised',43.4,'happy',46.5,'confused',52.9,'shy',56.4,'sad')
+  a.rh=[-.16,1.05+.18*W(39.4,45.95),.36,imitate,1.4,.09+.61*W(39.36,40.94)]
+  a.lh=[.27,1.08,.28,W(42.8,46.17),1.4,.08]
+  a.headPitch=nod+.32*W(34.4,40.9)-.22*W(41.7,45.8)+.43*W(46,47.4)+.32*E(55,57)
+  a.headYaw=look-.4*W(34.4,37.6)+.32*W(49.8,56)+steer
+  a.lean=-.108*W(43.8,45.94)+.09*E(55,57)
+  b.emotion=mood(0,'neutral',46,'happy')
+  b.headYaw=look+.47*W(45,52)
+  b.lean=.11*sin(t*12)*W(54.9,57.97)
+  b.rh=[-.075,1.21,.36,W(54.8,58),1.42,.51]
+  m.towel.visible=t>=54.8
+  c.emotion=mood(0,'neutral',37,'suspicious',52,'happy')
+  c.rh=[-.114-.66*steer,1.04+.047*cos(t*4)+.13*reveal,.35,W(22,26.82)+W(40.08,56.89),1.25,.37]
+  c.pointR=reveal
+  c.headPitch=.28*W(22.73,25.74)
+  c.headYaw+=steer
  }
  if(n===8||n===9){
   const pos=n===9?1:E(.51,2.6),sidestep=n===9?1:E(16.29,17.95)
@@ -9759,26 +10251,28 @@ function plaza(ctx){
    g.visible=u<1
    put(g,-4.38+DX+.21*j+(.66-.21*j)*u,1.103+.69*sin(PI*u)+.071*u,-13.15-.26*u)
   })
-  const rising=W(33.92,44.3,1.38)
-  put(m.apple,-4.53+DX-.28*rising+.07*sin(t*3)*rising,1.11+.507*rising,-13.55-.193*rising)
-  if(I(22.37,25.99)||I(38.47,44.07)){
+  const rising=W(40.92,57.3,1.38)
+  put(m.apple,-4.53+DX-.21*rising+.315*(E(47,48.1)-2*E(48.45,49.8)+E(50.3,51.45)),1.11+.31*rising,-13.55-.614*rising)
+  if(I(22.37,25.99)||I(46.69,57.15)){
    const target=t>30?m.apple:m.pears[Math.min(2,Math.max(0,Math.floor((t-22.59)/.65)))]
-   show(m.spark,grip(M)).rotation.y=t*3
-   m.beam.visible=true;line(m.beam,grip(M),target.position)
+   const source=t>30?at(M.right.indexTip):grip(M)
+   show(m.spark,source).rotation.y=t*3
+   m.beam.visible=true;line(m.beam,source,target.position)
   }
   if(rising>0)show(m.appleMagic,m.apple.position).rotation.y=t*3
   if(t<27.21)cam(-4.11+DX+.69*E(24.99,27.1),1.78,-15.26,path(V(-4.08+DX,1.31,-13.36),grip(M),.21+.47*E(24.47,26.61)),42)
-  else if(t<33.5)cam(-4.17+DX,1.45,-13.93,path(grip(A),eye,.41),43)
-  else if(t<42.05){
-   const reveal=E(38.12,39.91)
-   cam(-3.89+DX-.29*reveal,1.51,-13.82-3.03*reveal,path(frame(eye,0,.032,.078),mi,.17+.35*reveal),46+2*reveal)
+  else if(t<34.21)cam(-11.3,1.55,-16.33,path(eye,mi,.47),43)
+  else if(t<40.5)cam(-4.17+DX,1.45,-13.93,path(grip(A),eye,.41),43)
+  else if(t<55.05){
+   const reveal=E(45.12,46.96)
+   cam(-3.89+DX-.141*reveal,1.19+.32*(1-reveal),-13.82-3.03*reveal,path(frame(eye,0,.032,.078),mi,.17+.35*reveal).add(V(0,-.21*reveal,0)),46+2*reveal)
   }else pair(2.49,.08,.77)
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
   else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,10.5,-30),E(12.24,15.14)),64-16*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-10.95+.85*E(18,22),1.72,-15.6,V(-8.66,10.38,-30),42)
+  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,8.02,-30),58)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
@@ -9788,7 +10282,7 @@ function plaza(ctx){
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
   else if(t<15.08)cam(-8.57,2.08+2.65*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.67,5.5+1.35*E(11.9,14.34),-28.2),40-10*E(12,14.35))
   else if(t<21.12)cam(-8.25,4.45+1.55*L(15.08,21.12),-20.5-.9*L(15.08,21.12),V(-8.67,6.75,-28.2),40)
-  else if(t<30.15)cam(-8.55,6.08,-24.55,V(-8.78,6.25-1.1*W(26.34,29.7,1.22),-28.05),37)
+  else if(t<30.15)cam(-6.81-1.14*E(25.5,27),6.47,-26.62+1.38*E(25.55,27.35),V(-8.78,6.32-.48*W(26.34,29.7,1.22),-28.21),48)
   else if(t<32.55)close(eye,-.18,1.49)
   else if(t<37.38)cam(-5.78+DX,2.01,-17.72,path(V(-8.64,7.6,-29),V(-5.15+DX,1.54,-13.47),E(32.88,36.73)),55)
   else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
@@ -9822,7 +10316,7 @@ function friendship(ctx){
  const isPay=n===12,finish=n===16
  const seated=isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
- let x=-8.04+DX,z=-13.55,yaw=PI+.51,bx=-9.02+DX,bz=-13.55,byaw=PI-.51
+ let x=-8.04+DX,z=-13.78,yaw=PI+.23,bx=-9.02+DX,bz=-13.78,byaw=PI-.23
  let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
  let smile=0
@@ -9835,15 +10329,15 @@ function friendship(ctx){
  if(isPay){
   const offer=E(20.24,21.67),turn=E(5.59,7.04),gone=W(4.41,18.25,2.82)
   const split=E(18.24,19.42),weigh=W(19.02,21.08,.39)*sin((t-19)*5),bite=W(3.56,6.41,.77)
-  const approach=W(15.85,30.24,2.85)
-  const stride=E(30.19,34.28),go=W(29.7,34.41,.67)
-  const distance=3.08*stride
-  x=-5.15+DX-distance-.26*approach+ .19*stride
-  z=-14+.45*stride
-  bx=-6.63+DX-.97*gone+.19*approach-2.39*stride
-  bz=-13.95-.45*gone+.4*stride
-  yaw=1.48+3.08*turn+.16*go-1.42*stride+.51*seated
-  byaw=1.1-2.71*W(3.44,16.89,1.1)-2.78*go+1.53*stride
+  const approach=E(15.85,18.7)
+  // Salir al pasillo antes de cruzar el cajón alto de las frutas (x = −14.02).
+  const first=E(30.31,33.08),follow=E(30.98,33.64)
+  x=-5.15+DX-.26*approach-2.63*follow
+  bx=-6.63+DX-.97*gone+.19*approach-2.58*first
+  z=-14-.41*E(30.43,31.41)+.25*E(33.63,34.18)+.38*seated
+  bz=-13.95-.45*gone-.46*E(29.71,30.51)+.25*E(33.2,34.18)+.38*seated
+  yaw=1.48+3.08*turn+.15*E(29.7,31)-1.3384*E(33.3,34.16)
+  byaw=1.1-2.71*W(3.44,16.89,1.1)+3.61*E(29.22,30.46)-1.7984*E(32.95,34.11)
   baked=true;leftover=split
   smile=W(28.87,30.43)
   Object.assign(a,{
@@ -9862,7 +10356,14 @@ function friendship(ctx){
    lh:[.082,.95-.407*seated,.37,W(21,37,.56),1.2,.48]
   })
   if(I(4,7.4)||I(16,18.35))walk(b,1.04*(t<8?gone:1-gone),.75*(W(4,7.4)+W(16,18.35)))
-  if(I(29.7,34.41)){walk(a,distance,go);walk(b,distance*.78,go)}
+  if(t>=29.22){
+   walk(a,.41*E(30.43,31.41)+2.63*follow+.28*E(33.3,34.16),W(30.36,34.17,.55))
+   walk(b,.46*E(29.71,30.51)+2.58*first+.28*E(32.95,34.11),W(29.36,34.16,.66))
+   for(const [person,lag] of [[a,.36],[b,0]]){
+    person.headPitch+=.38*W(29+lag,30.35+lag)+.36*W(33+lag,34.94)
+    person.headYaw+=.65*W(29+lag,30.54+lag)+.79*W(33+lag,34.81)
+   }
+  }
   milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.47]
   milo.headPitch=.21*W(0,2.53)
  }else{
@@ -9943,10 +10444,10 @@ function friendship(ctx){
    b.lean=.21*W(23.84,34.97,.95)
    b.rh=[-.37,.65,.28,W(45.04,49.8),1.45,.09]
    if(t>=58.7){
-    const go=E(59.42,60.43),fast=Math.max(0,t-60.04)
+    const go=E(60.14,60.82),fast=Math.max(0,t-60.54)
     x-=1.126*fast;bx-=1.126*fast
-    z-=.64*go;bz-=.77*go
-    yaw=PI+.51+1.06*go;byaw=PI-.51+2.08*go
+    z-=.38*(1-seated)+.25*go;bz-=.38*(1-seated)+.29*go
+    yaw+=1.34*go;byaw+=1.80*go
     a.headYaw=-.37*go;b.headYaw=.38*go
     walk(a,fast*1.126,go);walk(b,fast*1.126,go)
     if(road){
@@ -9961,9 +10462,20 @@ function friendship(ctx){
    }
   }
  }
- a.seated=b.seated=seated
- actor(A,'Viajero',x,z,yaw,a,.315*seated)
- extra(B,true,'Teo',bx,bz,byaw,b,.315*seated)
+ // La raíz sigue en el suelo. Las botas quedan en el borde exterior mientras retrocede la pelvis.
+ for(const [state,scale] of [[a,1],[b,.97]]){
+  state.seated=seated;state.crate=true
+  state.hipOffset=(.452/scale-.139)*seated
+  state.lean=(state.lean||0)+.18*sin(PI*seated)
+  state.flutter=.29*seated
+  if(seated){
+   for(const h of [state.rh,state.lh])if(h)h[1]+=.315*seated
+   for(const side of [-1,1])state[side<0?'footR':'footL']=[
+    .115*side,.091,.38*seated/scale,1,side*.09]
+  }
+ }
+ actor(A,'Viajero',x,z,yaw,a)
+ extra(B,true,'Teo',bx,bz,byaw,b)
  extra(M,!road,'Milo',mx,mz,myaw,milo)
  if(road){
   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
@@ -10028,7 +10540,7 @@ function friendship(ctx){
   }else if(t<17)pair(2.77,.12,-.13,45)
   else if(t<21.44)cam(-6+DX,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
   else if(t<30.43)pair(2.29,.06,.37-.73*E(21.44,30.42),47)
-  else pair(3.24,.26,.16,47)
+  else cam(mid.x+.92,1.64,mid.z-3.04,V(mid.x,.84,mid.z),44)
  }else if(n===13){
   if(t<5)own(m.bread.position,64)
   else if(t<9.6)detail(at(A.spine,.165,.123,.209),-.62,.041,-.85,39)
@@ -10076,7 +10588,7 @@ return {friendship};})();
 modules["theatre"]=(()=>{
 // Plazuela de los Juglares. La tarima de la ciudad se conserva en y=.40.
 const T = FNLib;
-const {V,group,box,cyl,ring,line,ball,at,figure,sin,cos,PI} = modules["market"];
+const {bunny,V,group,box,cyl,ring,line,ball,at,figure,sin,cos,PI} = modules["market"];
 const cedar=0x9d5735,oak=0xd89049,walnut=0x522b2e,gold=0xf7c852,brass=0xb77828
 const scarlet=0xb52840,velvet=0x711834,cream=0xffe6a3,indigo=0x28345e
 const ease=(t,a,b)=>T.MathUtils.smoothstep(t,a,b)
@@ -10330,6 +10842,8 @@ function company(root,m){
  const niece=figure(root,'#fac792','#994830','#b14962','#fcd368',.57,false,'bunny',.92,{feminine:true,styleHair:'ponytail',outfit:'skirt',freckles:true})
  const gran=figure(root,'#a96f50','#ddcebe','#725167','#f1cca6',.82,false,'merchant',.68,{feminine:true,styleHair:'short',outfit:'apron'})
  gran.root.scale.x*=1.09
+ bunny(heckler)
+ for(const [i,e] of heckler.ears.entries())e.rotation.z=i?-.24:.24
  const all=[kid,heckler,mother,son,friend,niece,gran]
  // Parte del reparto puede actuar en el mercado antes de llegar a la plazuela.
  const ensemble=[...all,m.lady,m.herald,m.elf,...m.porters]
@@ -10340,6 +10854,7 @@ function company(root,m){
    marketLife({n,t,time,extra,mother,friend,gran,m})
    return
   }
+  if(n>=23)return
   const when=(a,b,d=.42)=>ease(t,a,a+d)-ease(t,b-d,b)
   const laugh=n===17?when(.84,2.33):n===18?when(14.68,16.35)+when(35.63,37.49):n===19?when(42.35,46.64)+when(49.93,51.94):0
   const waiting=n===16?0:n===17?ease(t,.48,3.2):1
@@ -10454,7 +10969,7 @@ function theatre(m){
  return {root,chair,chest,lid,animate,cull,kid:people.kid,heckler:people.heckler,spectators:people.ensemble}
 }
 
-return {theatre};})();
+return {batch,theatre};})();
 modules["requisites"]=(()=>{
 // Accesorios teatrales. Los cuernos rojos pertenecen a la diadema, jamás al actor.
 const T = FNLib;
@@ -10514,6 +11029,7 @@ function requisites(m){
   rod(band,arc(i),arc(i+1),.029,i%3?dark:wood)
  }
  for(const side of [-1,1]){
+  ring(band,brass,side*.295,.018,.026,.039)
   const base=group(band,side*.206,.146,0)
   base.rotation.z=-side*.4
   cyl(base,brass,0,.027,0,.107,.05)
@@ -11142,8 +11658,797 @@ function cameras({n,t,A,D,kit,theatre:h,cam,shot,path,E,W},a,b,d,gem,dream){
 }
 
 return {offer};})();
+modules["washroom"]=(()=>{
+// Galería y lavabo, contiguos al lado de la escalera del teatro.
+const T = FNLib;
+const {V,group,box,ball,cyl,ring,line,PI,sin,cos} = modules["market"];
+const {batch} = modules["theatre"];
+const oak=0x935233,trim=0x5a2e30,brass=0xe9a347,mortar=0x876655,ivory=0xffdfa0
+const X=-25,Z=-33.28,W=2.17,H=1.48,Y=1.68
+
+// El ojo virtual está detrás del metal. Las cuatro esquinas de la superficie
+// definen el frustum asimétrico y el plano cercano elimina la pared del fondo.
+function mirror(parent){
+ const target=new T.WebGLRenderTarget(512,352)
+ const eye=new T.PerspectiveCamera()
+ eye.rotation.y=PI
+ const plane=new T.Mesh(new T.PlaneGeometry(W,H),new T.MeshBasicMaterial({map:target.texture,color:0xeffaff,toneMapped:false}))
+ plane.scale.x=-1;plane.position.set(X,Y,Z);parent.add(plane)
+ function reflect(renderer,world,camera,quality){
+  const {x,y,z}=camera.position,d=z-Z
+  if(d<=.005||camera.getWorldDirection(V()).z>.45)return
+  const pixels=quality==='low'?768:quality==='high'?1536:1024
+  target.setSize(pixels,Math.round(pixels*H/W))
+  eye.position.set(x,y,Z-d)
+  eye.projectionMatrix.makePerspective(x-X-W/2,x-X+W/2,Y+H/2-y,Y-H/2-y,d,d+4)
+  eye.projectionMatrixInverse.copy(eye.projectionMatrix).invert()
+  const saved=renderer.getRenderTarget(),shadow=renderer.shadowMap.autoUpdate
+  plane.visible=false
+  try{
+   renderer.shadowMap.autoUpdate=false
+   renderer.setRenderTarget(target)
+   renderer.render(world.scene,eye)
+  }finally{
+   renderer.setRenderTarget(saved);renderer.shadowMap.autoUpdate=shadow;plane.visible=true
+  }
+ }
+ return {reflect,plane}
+}
+function washroom(parent){
+ const room=group(parent,X,0,Z),walls=group(room)
+ for(const s of [-1,1]){
+  const side=group(walls,s*1.56,0,1.31)
+  side.rotation.y=-s*PI/2
+  for(const [y,h] of [[1.05,2.1],[2.99,.56]])box(side,mortar,0,y,0,2.79,h,.156)
+  for(const k of [-1,1])box(side,oak,k*.943,2.4,0,.98,.63,.18)
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++)
+   box(side,[0xbb896c,0xcf9b77,0xc18f75][(j+i)%3],-.99+j*.66,.153+i*.3,.09,.644,.29,.048)
+  for(const y of [.15,1.86,2.11,2.73,3.14])box(side,trim,0,y,.123,2.79,.114,.113)
+  for(let j=-2;j<=2;j++)box(side,oak,j*.202,2.4,.05,.039,.62,.096)
+  for(let j=-1;j<2;j++)box(side,oak,j*1.32,1.57,.136,.126,3.16,.12)
+  const front=group(walls,s*1.155,0,2.68)
+  box(front,mortar,0,1.58,0,.855,3.24,.18)
+  for(let i=0;i<9;i++)for(let j of [-1,1])box(front,i%2?0xc88b65:0xdfac84,.206*j,.18+.35*i,.103,.401,.334,.072)
+  box(front,trim,-s*.409,1.29,0,.118,2.58,.32)
+  box(walls,brass,s*(W/2+.04),Y,-.018,.081,H+.18,.098)
+  box(walls,brass,0,Y+s*(H/2+.04),-.018,W+.15,.08,.104)
+  for(let i=-4;i<=4;i++)ball(walls,ivory,i*.23,Y+s*(H/2+.04),.033,.017)
+ }
+ box(walls,trim,0,1.63,-.157,3.3,3.28,.18)
+ for(let j=-7;j<=7;j++)box(walls,j%2?oak:0xa96339,.216*j,1.55,-.059,.21,3.1,.04)
+ box(walls,trim,0,3.24,1.36,3.38,.186,3.04)
+ for(let j=-4;j<=4;j++)box(walls,oak,j*.369,3.1,1.31,.126,.161,2.79)
+ for(let j=-3;j<=3;j++)for(let k=0;k<6;k++)box(walls,(j+k)%2?0x948184:0xb49c93,j*.435,-.034,.224+.449*k,.428,.069,.441)
+ box(walls,oak,0,2.868,2.68,1.61,.749,.23)
+ box(walls,trim,0,2.54,2.82,1.96,.132,.23)
+ // Palangana pintada en relieve sobre la puerta.
+ box(walls,0x294864,0,2.91,2.83,.91,.52,.088)
+ ball(walls,ivory,0,2.85,2.89,.255,.115,.04)
+ box(walls,brass,0,2.92,2.93,.57,.036,.041)
+ for(let i=-1;i<=1;i++)ball(walls,0x94efff,.123*i,3.036,2.924,.029,.049,.024)
+ const door=group(room,.71,0,2.68)
+ for(let i=0;i<8;i++)box(door,i%2?0x215b95:0x346fac,-.089-i*.1775,1.305,0,.176,2.414,.079)
+ for(const y of [.35,2.19]){
+  box(door,0x193b68,-.71,y,0,1.42,.157,.13)
+  box(door,0x392a35,-.3,y,.078,.69,.109,.045)
+  cyl(door,brass,.009,y,.015,.057,.243)
+  for(let j=0;j<3;j++)ball(door,brass,-.116-.201*j,y,.104,.024)
+ }
+ for(const s of [-1,1])ring(door,brass,-1.15,.894,.086*s,.096)
+ const latch=group(door,-1.32,1.06,-.092)
+ box(latch,0x564750,0,0,0,.43,.054,.065)
+ ball(latch,brass,.121,0,-.069,.048)
+ for(let i=0;i<2;i++)box(door,brass,-1.352+.248*i,1.06,-.087,.054,.143,.104)
+ box(walls,oak,0,.784,.223,2.53,.126,.572)
+ box(walls,brass,0,.799,.508,2.54,.018,.02)
+ for(let i=-1;i<=1;i++)box(walls,trim,i*1.042,.386,.29,.13,.77,.15)
+ for(let j=0;j<3;j++){
+  const screen=group(walls,-1.04-.14*(j%2),0,1.04+.384*j)
+  screen.rotation.y=.37*(j%2?1:-1)
+  box(screen,0x467474,0,.933,0,.048,1.49,.435)
+  for(let s of [-1,1])box(screen,oak,0,.932,.202*s,.074,1.86,.064)
+  for(let h of [.21,.35,1.57,1.7])box(screen,brass,0,h,0,.069,.032,.43)
+ }
+ const basin=group(walls,.24,.875,.269)
+ for(let j=0;j<5;j++)cyl(basin,j===3?brass:0x337884,0,.026*j,0,.159+.025*j,.033)
+ cyl(basin,0x99deed,0,.125,0,.242,.01)
+ ring(basin,brass,0,.14,0,.261).rotation.x=PI/2
+ const jar=group(room,.774,.85,.206)
+ ball(jar,ivory,0,.15,0,.132,.167,.132)
+ cyl(jar,0x488686,0,.306,0,.073,.145)
+ cyl(jar,brass,0,.371,0,.091,.02)
+ ring(jar,ivory,.124,.215,0,.093)
+ const stream=cyl(room,0xadfaff,.31,1.15,.262,.012,.33)
+ const towel=group(room,.68,.851,.453)
+ for(let j=0;j<10;j++)box(towel,j===8?0x316174:ivory,0,-.046*j,.076,.264,.053,.046)
+ box(towel,ivory,0,0,-.035,.265,.024,.24)
+ batch(walls);batch(latch)
+ // El hueco de la ventana se cierra con vidrio esmerilado.
+ for(const s of [-1,1])box(room,new T.MeshBasicMaterial({color:0xfff2d8}),1.56*s,2.43,1.31,.036,.6,1.02)
+ const glass=mirror(parent)
+ return {room,door,latch,stream,jar,towel,...glass}
+}
+
+return {washroom};})();
+modules["troupe"]=(()=>{
+const T = FNLib;
+const {group,box,ball,cyl,ring,figure,PI,sin,cos,line,V} = modules["market"];
+const {batch} = modules["theatre"];
+
+const gold=0xffc557,wood=0x854224,blue=0x1e5681,red=0xb31e39
+function sun(p,x,y,z,r){
+ for(let j=0;j<6;j++)box(p,gold,x,y,z,r*.15,2*r,.022).rotation.z=j*PI/6
+ ball(p,0xffe57f,x,y,z+.017,r*.54,r*.54,.027)
+}
+// El actor de la compañía lleva la peluca por encima del pelo castaño.
+function daroDesign(parent){
+ const a=figure(parent,'#d88a56','#552618','#2e5788','#ffd894',1.055,false,'brisk',.16,
+  {styleHair:'crop',outfit:'vest',cheeks:.24,freckles:true})
+ const wig=group(a.head)
+ ball(wig,0xfff1cf,0,.268,-.03,.411,.242,.43)
+ for(let i=0;i<19;i++){
+  const angle=2*PI*i/19
+  const lock=ball(wig,i%3?0xfff9e5:0xe9e2e7,.34*sin(angle),.187+.14*cos(angle),.341*cos(angle),.107,.126+.072*(1-cos(angle)),.105)
+  lock.rotation.z=.24+.29*sin(angle)
+ }
+ ball(wig,0xfff4e2,-.124,.266,.326,.067,.177,.065).rotation.z=-.58
+ const cape=group(a.spine,0,.394,-.1)
+ for(let i=-4;i<=4;i++){
+  box(cape,i%2?blue:0x294778,i*.058,-.396,-.078+.014*cos(i*2),.069,.793,.033)
+  box(cape,gold,i*.058,-.762,-.078+.014*cos(i*2),.07,.012,.038)
+ }
+ const breast=group(a.spine)
+ ball(breast,wood,0,.276,.113,.243,.18,.098)
+ ball(breast,blue,0,.284,.12,.23,.16,.1)
+ sun(breast,0,.284,.217,.134)
+ for(const s of [-1,1]){
+  const d=s<0?a.right:a.left
+  ball(d.shoulder,wood,0,-.036,0,.162,.093,.162)
+  ball(d.shoulder,gold,0,-.021,0,.161,.087,.164)
+  ball(d.shoulder,blue,0,-.006,0,.152,.081,.15)
+  box(d.elbow,wood,0,-.106,.062,.121,.18,.039)
+  for(const j of [-1,1])box(d.elbow,gold,0,-.106+j*.072,.082,.132,.023,.024)
+ }
+ batch(wig);batch(breast);batch(cape)
+ return {a,cape,wig}
+}
+function troupe(parent,kit){
+ const root=group(parent),daro=daroDesign(root)
+ const stage=group(root,-31.5,.419,-30.98)
+ const fixed=group(stage)
+ box(fixed,0xfff5ce,1.84,.009,0,.055,.012,1.24)
+ for(let i=0;i<6;i++)box(fixed,0xfce4a4,-.66+i*.1,.009,.13,.067,.01,.038)
+ const mattress=group(fixed,3.89,.046,.04)
+ box(mattress,0x702a42,0,0,0,1.48,.092,1.01)
+ for(let j=-3;j<=3;j++)ball(mattress,0xb94b38,.205*j,.028,0,.126,.063,.508)
+ for(const k of [-1,1])box(mattress,gold,.56*k,.072,0,.045,.062,1.026)
+ const rails=[]
+ for(const s of [-1,1]){
+  const rail=group(stage,-.22,.023,s*.734)
+  for(let j=-3;j<=3;j++){
+   box(rail,wood,j*.729,.31,0,.103,.62,.104)
+   ball(rail,gold,j*.729,.625,0,.075)
+   cyl(rail,0x613141,j*.729,0,0,.069,.125).rotation.x=PI/2
+   if(j<3)box(rail,0xd18a43,j*.729+.365,.29,0,.824,.069,.055).rotation.z=.51
+  }
+  box(rail,wood,0,.548,0,4.62,.101,.117)
+  box(rail,gold,0,.59,0,4.66,.024,.122)
+  batch(rail);rails.push(rail)
+ }
+ const river=group(stage,0,-.015,.984)
+ for(let j=-20;j<=20;j++){
+  box(river,j%2?0x135897:0x1978ae,.145*j,-.185,.024*sin(j),.158,.39,.065)
+  ball(river,0x72dfdf,.145*j,-.095+.035*cos(1.37*j),.077,.1,.032,.018)
+ }
+ const families=[]
+ for(let i=0;i<2;i++){
+  const cutout=group(stage,-1.26,0,-.585)
+  box(cutout,wood,0,.64,-.058,.041,1.3,.048)
+  for(let j=0;j<2;j++){
+   const g=group(cutout,j*.44)
+   g.scale.setScalar(j?.66:1)
+   for(const s of [-1,1])box(g,wood,s*.107,.153,0,.119,.298,.041)
+   box(g,i?0xc94235:0x489584,0,.518,0,.394,.578,.046)
+   ball(g,wood,0,1,0,.244,.261,.032)
+   ball(g,0xffc282,-.029,.96,.029,.202,.186,.019)
+   ball(g,wood,-.135,.98,.049,.016,.029,.009)
+   box(g,0xf7cb75,(j?-.286:.252),.573,0,.118,.35,.051).rotation.z=j?-.67:.53
+  }
+  batch(cutout);families.push(cutout)
+ }
+ batch(fixed);batch(river)
+ const curtain=group(root,-28.25,0,-29.93)
+ box(curtain,wood,.62,3.1,0,1.98,.093,.108)
+ cyl(curtain,wood,1.59,1.56,0,.064,3.12)
+ const fabric=group(curtain,1.57,0,0)
+ for(let i=0;i<12;i++){
+  box(fabric,i%2?red:0x862039,-.116*i,1.63,.05*cos(i*3),.134,2.958,.094)
+  box(fabric,gold,-.116*i,.217,.055*cos(i*3),.138,.08,.101)
+ }
+ batch(fabric)
+ const strap=group(root)
+ for(let i=0;i<9;i++)box(strap,red,0,-.054*i,.019*sin(i),.087,.066,.029)
+ const knot=group(kit.band,0,-.19,-.636)
+ for(const s of [-1,1]){
+  ball(knot,red,.074*s,0,0,.096,.057,.042).rotation.z=s*.29
+  for(let i=0;i<12;i++){
+   const k=i/12
+   const start=V(.29*s,.02,0),finish=V(0,-.19,-.636)
+   const point=q=>start.clone().lerp(finish,q).add(V(s*.327*sin(q*PI),-.052*sin(q*PI),-.119*sin(q*PI)))
+   line(cyl(knot,red,0,0,0,.026,1),point(k).sub(knot.position),point(k+1/12).sub(knot.position))
+  }
+ }
+ ball(knot,0xf34b41,0,0,-.03,.065)
+ const tail=group(knot)
+ box(tail,red,.241,0,0,.49,.071,.038)
+ const braid=group(root)
+ for(let i=0;i<2;i++)cyl(braid,red,0,0,0,.026,1)
+ const shield=group(kit.shield)
+ sun(shield,0,0,.115,.191)
+ const patch=group(kit.sword)
+ ball(patch,0xf4bd6f,0,.79,0,.049,.048,.037)
+ box(patch,0x623331,0,.07,.028,.054,.063,.02)
+ return {root,stage,daro,families,rails,river,fabric,knot,tail,strap,braid,shield,patch}
+}
+
+return {daroDesign,troupe};})();
+modules["bridgeCamera"]=(()=>{
+// Cámara en metros de mundo. Cortes locales, incluidos los insertos sin voz.
+const {V,at,PI,sin,cos} = modules["market"];
+function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,cam,own,path,L}){
+ const a=at(A.head),b=at(B.head),d=at(D.head),hero=at(show.daro.a.head)
+ const kid=at(theatre.kid.head),mother=at(theatre.spectators[2].head),child=at(theatre.spectators[3].head)
+ const close=(p,x,y,z,angle=43,dy=-.054)=>shot(p.clone().add(V(x,y,z)),p.clone().add(V(0,dy,0)),angle)
+ const face=(person,len=1.44,dx=.11,dy=.06,fov=42)=>{
+  const target=at(person.head,0,-.053,0)
+  const pos=at(person.root,dx,0,len);pos.y=target.y+dy
+  shot(pos,target,fov)
+ }
+ const both=(p,q,x,y,z,angle=45)=>close(path(p,q,.5),x,y,z,angle,-.108)
+ const bathShot=(x,y,z,X,Y,Z,angle=51)=>cam(x-25,y,z-33.28,V(X-25,Y,Z-33.28),angle)
+ const mirror=(d=.44,dy=1.404,F=69)=>{
+  f.mirror=true
+  bathShot(.096,1.52,d,-.039,dy+.061,0,F)
+ }
+ const latch=()=>close(at(bath.latch),.643,-.151,-.186,47,.009)
+ const low=()=>bathShot(.48,.19,1.71,-.384,.155,2.48,41)
+ const wide=()=>cam(-31.28,2.98,-26.88,V(-31.21,1.48,-31.15),46)
+ if(n===23){
+  if(t<1.6){
+   const focus=path(path(a,b,.5),d,.36)
+   cam(-28.54+.2*t,4.06+.16*t,-25.92+.21*t,focus.add(V(-.21,-.34,0)),49)
+  }else if(t<5)close(at(kit.band,0,.164),-.923,.134,.099,67)
+  else if(t<10)both(a,b,.012,.14,-1.39,66)
+  else if(t<12.2)cam(-28.87,1.49,-29.57,V(-29.4,.49,-30.91),49)
+  else if(t<17)face(D,1.73)
+  else if(t<19)close(a,-.45,.06,-.91,64,-.058)
+  else if(t<22)face(theatre.kid,1.16)
+  else if(t<26)cam(-28.88,2.94,-28.81,V(-29.49,1.19,-30.53),56)
+  else if(t<30)close(a,.71,.24,-2.38,46,-.43)
+  else cam(-26.36,1.87,-28.61,V(-25.1,1.51,-30.6),72)
+ }else if(n===24){
+  if(t<11){
+   const k=L(0,11)
+   cam(-29.06+2.8*k,2.45-.84*k,-29.716,path(a,path(child,mother,.37),.12+.88*k),65)
+  }else if(t<14.5)face(B,1.83,.29)
+  else if(t<17.5)cam(-26.11,1.79,-28.39,V(-25.06,1.3,-30.76),56)
+  else if(t<19)latch()
+  else if(t<21)bathShot(-.91,1.368,.786,-.52,1.152,.241,69)
+  else bathShot(1.094,1.226,.459,.276,1.123,.309,44)
+ }else if(n===25){
+  if(t<5)bathShot(1.299,1.41,.559,-.193,1.51,.68,64)
+  else if(t<8)mirror(.515,1.43,78)
+  else if(t<11)mirror(.465,1.436,81)
+  else if(t<16)mirror(.471,1.362,85)
+  else if(t<18.4)bathShot(-.836,1.184,.714,-.511,1.062,.328,56)
+  else if(t<22)mirror(.45,1.485,61)
+  else if(t<25)mirror(.416,1.413,71)
+  else if(t<29)mirror(.392,1.437,61)
+  else if(t<30.6)close(at(A.head,.209,.424,.03),-.25,.127,-.44,29,0)
+  else if(t<34)mirror(.43,1.475,61)
+  else bathShot(.61,1.56,.128,-.12,1.33,a.z+33.28,58-20*L(34,38))
+ }else if(n===26){
+  if(t<3)bathShot(.99,1.7,1.21,-.31,1.37,2.224,55)
+  else if(t<12)latch()
+  else if(t<15)bathShot(.783,1.42,2.49,-.29,1.383,2.14,48)
+  else if(t<20)cam(-24.71,1.6,-30.44,path(b,at(B.right.grasp),.27),55)
+  else if(t<22)bathShot(1.11,1.42,2.33,-.29,1.372,2.22,47)
+  else if(t<26)bathShot(.97,1.544,1.997,-.29,1.45,1.99,57)
+  else if(t<31)bathShot(.247,1.413,.382,-.33,1.373,1.911,44)
+  else if(t<36)cam(-24.55,1.563,-30.44,path(b,at(B.right.grasp),.47),62)
+  else if(t<38.3)cam(-24.66,.21,-29.79,V(-25.39,.179,-30.45),48)
+  else if(t<40.6)low()
+  else bathShot(.38,.264,2.477,-.25,.205,2.41,51)
+ }else if(n===27){
+  if(t<4.5)bathShot(1.21,1.42,.33,-.1,1.22,a.z+33.28,51)
+  else if(t<6)mirror(.49,1.38,81)
+  else if(t<9)mirror(.439,1.352,83)
+  else if(t<11)low()
+  else if(t<13)bathShot(-.7,1.47,1.9,1.52,2.37,1.3,38)
+  else if(t<15)close(at(A.pocket),.7,.08,-.123,41,0)
+  else if(t<17)bathShot(-.63,1.69,.48,.07,1.36,2.65,58)
+  else if(t<22)mirror(.47,1.46,71)
+  else if(t<26)mirror(.46,1.42,81)
+  else if(t<29)mirror(.48,1.46,76)
+  else if(t<31.1)bathShot(-.77,1.417,.65,-.48,.984,.282,58)
+  else if(t<33)bathShot(1.174,1.54,.492,-.062,1.533,.681,58)
+  else if(t<35)close(at(show.knot),.34,.14,.749,53,0)
+  else if(t<36.6)mirror(.42,1.45,87)
+  else latch()
+ }else if(n===28){
+  if(t<5)cam(-26.954,1.672,-27.18,path(a,b,.44),46)
+  else if(t<10)close(a,-.343,.185,1.714,51,.113)
+  else if(t<15)close(b,.988,.091,.664,55)
+  else if(t<17)close(a,-1.4,.11,.516,51,.088)
+  else if(t<21)close(at(show.knot),.728,.114,-.141,47)
+  else if(t<25)both(a,b,.015,.24,2.09,47)
+  else if(t<30)cam(-28.72,1.82,-29.7,V(-33.36,1.14,-28.24),29)
+  else both(a,b,.61,.22,-1.79,48)
+ }else if(n===29){
+  if(t<6)cam(-31.24,2.04,-29.53,path(a,d,.49),47)
+  else if(t<11)face(A,1.29,-.42,.11,53)
+  else if(t<15)close(d,-.28,.17,1.38,48)
+  else if(t<17.08)both(a,hero,1.75,.17,.43,56)
+  else if(t<17.75)cam(-28.77,1.27,-30.085,V(-29.36,1.34,-30.037),58)
+  else if(t<21)cam(-30.39,1.87,-28.937,path(a,hero,.49).add(V(0,-.277,0)),58)
+  else if(t<26)cam(-30.39,2.53,-28.25,V(-29.86,1.49,-30.85),57)
+  else if(t<30)close(hero,1.389,.19,1.077,53,-.294)
+  else if(t<34)wide()
+  else if(t<36.3)both(kid,b,.04,.06,-1.97,47)
+  else face(D,1.72,.31)
+ }else{
+  if(t<3)cam(-32.09,1.98,-32.69,V(-32.97,1.29,-31.81),66)
+  else if(t<6)cam(-33.03,1.6,-28.23,V(-32.89,1.57,-31.39),45)
+  else if(t<8)cam(-32.71,2.41,-29.95,path(a,hero,.31),55)
+  else if(t<11)own(hero,41)
+  else if(t<11.5)wide()
+  else if(t<12.91)close(child,.39,.29,-.862,56,0)
+  else if(t<14.92)face(m.elf,1.48,.02)
+  else if(t<17)close(at(theatre.heckler.head),.64,.203,-.729,67,.077)
+  else if(t<18.9)face(theatre.spectators[5],1.34,.14,.16,52)
+  else if(t<21)close(a,-.939,.09,.391,64,.067)
+  else if(t<26)close(hero,1.53,.159,1.12,54,-.159)
+  else if(t<31)face(B,1.486,.127,.09)
+  else if(t<34.5)both(mother,child,.435,.106,-1.126,51)
+  else if(t<37)close(at(A.pocket),-.716,.04,.548,39,0)
+  else if(t<40)close(hero,1.13,.15,.136,54)
+  else if(t<43)close(a,-.61,.033,1.219-.123*L(40,43),42,-.023)
+  else if(t<44.2)both(kid,b,-.47,.13,-2.12,42)
+  else close(hero,1.41,.452,.981,47,-.056)
+ }
+}
+
+return {bridgeCamera};})();
+modules["bridgeScene"]=(()=>{
+// Parte 5. La pista de cada actor y el estado de los objetos se reconstruyen
+// desde un solo reloj, sin depender de la última imagen mostrada.
+const T = FNLib;
+const {V,group,at,line,PI,sin,cos,ball} = modules["market"];
+const {contact} = modules["actor"];
+const {washroom} = modules["washroom"];
+const {troupe} = modules["troupe"];
+const {bridgeCamera} = modules["bridgeCamera"];
+
+function bridgeSet(m,kit,theatre){
+ const root=group(m.p),bath=washroom(root),show=troupe(root,kit)
+ const feet=Array.from({length:2},()=>ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.25,depthWrite:false}),0,0,0,.13,.008,.14))
+ function reset(n){
+  root.visible=n>=22
+  show.root.visible=n>=22
+  for(const a of feet)a.visible=false
+  for(const q of [show.knot,show.shield,show.patch,show.daro.a.root,show.daro.a.shadow,show.strap,show.braid])q.visible=false
+  bath.door.rotation.y=0;bath.latch.position.x=-1.27
+  bath.stream.visible=false;bath.jar.position.set(.774,.85,.206);bath.jar.rotation.z=0
+  theatre.chest.position.set(-30.6,.4,-31.8)
+  if(n===22)stageProps(show,0)
+ }
+ return {root,bath,show,feet,reset}
+}
+function stageProps(show,u){
+ const E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
+ show.fabric.scale.x=1-.83*E(30.7,33.3)+.59*E(40,43)-.48*E(209,214)
+ show.fabric.rotation.x=.032*sin(u*2.6)+.084*sin(u*5)*(E(33,34)-E(35,37))
+ show.rails.forEach((g,i)=>g.rotation.x=(i?1:-1)*1.39*(1-E(63+5*i,65+5*i)))
+ show.river.scale.y=E(77,81)
+ show.river.visible=u>77
+ show.river.rotation.z=.014*sin(u*3.7)
+ show.families.forEach((g,j)=>{
+  g.visible=u>=250
+  g.position.x=-1.29-.81*j-1.52*E(253,260)
+  g.position.y=.088+.047*sin(7*u+2*j)
+  g.rotation.z=.064*sin(u*4+j)
+ })
+}
+// [segundo, x, z, rumbo, altura]. Distancia acumulada para la fase de las botas.
+function route(u,keys){
+ let prev=keys[0],pace=0
+ for(const next of keys.slice(1)){
+  const [t,x,z,yaw,h=0]=prev,[end,X,Z,angle,H=0]=next
+  const length=Math.hypot(X-x,Z-z,H-h)
+  const turn=Math.atan2(sin(angle-yaw),cos(angle-yaw))
+  if(u<end){
+   const k=T.MathUtils.smoothstep(u,t,end)
+   const weight=Math.min(1,6*k,6*(1-k))
+   return {x:x+(X-x)*k,z:z+(Z-z)*k,y:h+(H-h)*k,yaw:yaw+turn*k,
+    pose:'walk',move:weight*Math.min(1,1.32*length/(end-t)+.34*Math.abs(turn)),pace:pace+k*(length+.115*Math.abs(turn))}
+  }
+  pace+=length+.115*Math.abs(turn);prev=next
+ }
+ return {x:prev[1],z:prev[2],yaw:prev[3],y:prev[4]||0,move:0,pace,pose:'idle'}
+}
+const traveler=[
+ [0,-30.3,-29.34,-2.81],[.65,-30.3,-29.34,-2.81],[2.39,-30.47,-29.5,-2.94],
+ [5,-30.47,-29.5,-2.94],[6.25,-30.47,-29.5,-2.07],[9.4,-30.47,-29.5,-2.07],
+ [10.64,-30.4,-29.5,2.95],[31.7,-30.4,-29.5,2.95],[33.8,-30.31,-28.85,1.19],
+ [37.4,-28.11,-28.72,1.62],[42.6,-25.23,-29.33,1.88],[45.2,-25.23,-29.33,-1.67],
+ [47.4,-25.23,-29.33,-1.67],[49,-25.27,-30.12,PI],[50,-25.27,-30.12,PI],
+ [51.54,-25.28,-31.21,PI],[52.25,-25.28,-31.21,0],[52.96,-25.28,-31.21,0],
+ [54.41,-25,-32.41,PI],[55,-25,-32.41,PI],[57,-24.68,-32.41,PI],[58.47,-24.68,-32.41,PI],
+ [59.86,-25,-32.41,PI],[94,-25,-32.41,PI],[96.5,-25.18,-31.045,PI],
+ [98,-25.18,-31.045,PI],[99.54,-25.32,-31.18,0],[120,-25.32,-31.18,0],
+ [120.62,-25.24,-31.41,.18],[123.6,-25.24,-31.41,.18],[125.4,-25.29,-31.41,2.95],
+ [129,-25.29,-31.41,2.95],[131,-25.32,-31.14,0],[142.6,-25.32,-31.14,0],
+ [143.31,-25.32,-31.14,PI],[145.5,-25,-32.41,PI],[156.6,-25,-32.41,PI],
+ [157.85,-25,-32.41,1.04],[158.26,-25,-32.41,1.04],[159.73,-25,-32.41,PI],
+ [177.6,-25,-32.41,PI],[178.28,-25,-32.41,0],[179.59,-25.28,-31.08,0],[180.84,-25.28,-31.08,0],
+ [182.29,-25.27,-29.72,-.43],[193.5,-25.27,-29.72,-.43],[195.77,-25.33,-29.42,-1.98],
+ [204,-25.33,-29.42,-1.98],[206,-25.98,-29.14,-1.35],[210.58,-28.4,-28.65,-1.67],
+ [212,-28.42,-28.63,1.2],[215.56,-28.42,-28.63,1.2],[218.4,-29.25,-28.81,PI],
+ [231.38,-29.25,-28.81,PI],[232.86,-29.25,-29.29,PI,.1],[233.42,-29.25,-29.58,PI,.2],
+ [233.99,-29.25,-29.87,PI,.3],[234.64,-29.25,-30.28,PI,.416],[236.81,-28.49,-30.94,-1.34,.416],
+ [265,-28.49,-30.94,-1.34,.416],[267.03,-29.65,-30.93,-1.32,.416],[280,-29.65,-30.93,-1.32,.416],
+ [282.17,-29.65,-30.93,-.66,.416]]
+const squire=[
+ [0,-31.4,-29.38,2.35],[1.76,-31.94,-29.18,2.17],[31,-31.94,-29.18,2.17],[37,-30.52,-28.78,1.45],[112,-30.52,-28.78,1.45],
+ [116.7,-26.43,-28.66,1.62],[119.84,-25.39,-30.12,PI],[178.8,-25.39,-30.12,PI],
+ [181.54,-26.34,-29.09,1.89],[192,-26.34,-29.09,1.89],[194,-25.66,-28.34,2.9],[197.2,-24.72,-28.77,-2.08],
+ [199,-24.72,-28.77,-2.08],[200.24,-25.59,-28.34,3.09],[201.53,-26.29,-29.29,1.57],[204,-26.29,-29.29,1.57],
+ [210.2,-27.38,-28.52,-1.78],[216,-27.38,-28.52,-1.78],[219,-29.06,-28.05,-1.55],
+ [222.1,-31.27,-28.64,3.01],[280,-31.27,-28.64,3.01],[282,-31.27,-28.64,2.48]]
+const elf=[
+ [0,-30.572,-30.343,.13159,.4],[3.6,-30.572,-30.343,.13159,.4],[5.31,-30.18,-30.921,.077,.415],[8.95,-30.18,-30.921,.077,.415],[11.53,-29.66,-30.76,.37,.415],
+ [29.95,-29.66,-30.76,.37,.415],[32.88,-28.58,-30.43,.57,.415],[35.62,-28.58,-30.75,.57,.415],[40,-28.58,-30.75,.57,.415],
+ [48,-29.84,-30.45,.15,.415],[218,-29.84,-30.45,.15,.415],[220,-29.76,-30.24,.46,.415],
+ [230,-29.76,-30.24,.46,.415],[235,-31.18,-31.97,-1.55,.415],[244,-34.48,-32.05,.57,.415],
+ [249,-34.48,-32.05,.57,.415],[252.8,-33.2,-32.09,0,.415],[260,-34.72,-32.09,0,.415]]
+function gesture(x,y,z,k=1,rx=1.29,curl=.45){return [x,y,z,k,rx,curl]}
+function dress(a,p){
+ // Se abre la boca de la capucha hacia arriba antes de plegarse detrás del cuello.
+ const S=(l,h)=>T.MathUtils.smoothstep(p,l,h),lift=S(0,.3)-S(.45,.8),down=S(.4,1)
+ const hood=a.hood
+ hood.visible=p<1;a.fold.visible=p>.87;a.bare.visible=p>.237
+ hood.rotation.x=-1.54*S(.23,.76)
+ hood.position.set(0,.108*lift-.584*down,-.162*S(.24,.58)-.081*down)
+ hood.scale.set(1+.18*lift-.39*down,1+.25*lift-.83*down,1+.1*lift-.6*down)
+ a.fold.scale.set(.291,.11,.18).multiplyScalar(S(.87,1))
+}
+function wardrobe(c){
+ const {u,A,D,B,m,kit,bridge:{show,bath},path,E,W}=c
+ const {strap,knot,tail,braid}=show
+ const off=E(66.16,70.77)-E(164.4,170.19)
+ dress(A,off)
+ const trying=E(60.58,62.08)-E(62.62,64.39),on=E(173.18,175.09)
+ const grab=E(2.08,2.65),rest=E(53.23,54.31),slip=W(61.52,63.67,.71)
+ const shelf=V(-25.63,.886,-33.11),hand=at(A.left.grasp)
+ const worn=at(A.head,0,.242,.125)
+ const h=kit.horns
+ h.visible=true
+ const pos=path(at(D.right.grasp),hand,grab)
+ // El pivote está en el ojal que sostenía Lira. Al soltarlo se alinea el centro.
+ const carry=path(pos.clone().add(V(.295,0,0).applyAxisAngle(V(0,1,0),A.root.rotation.y)),shelf,rest)
+ const up=Math.max(trying,on)
+ const center=path(carry,worn,up)
+ center.y+=.17*sin(up*PI)
+ center.x+=.106*slip
+ h.rotation.set(.105*(1-grab),(.13159+.095*sin(138+u*3))*(1-grab),.062*cos(138+u*3)*(1-grab)+.15*W(2,4)+.39*slip)
+ const rot=new T.Quaternion().setFromAxisAngle(V(0,1,0),A.root.rotation.y)
+ h.quaternion.slerp(rot,grab)
+ h.quaternion.slerp(new T.Quaternion(),rest)
+ h.quaternion.slerp(A.head.getWorldQuaternion(new T.Quaternion()),up)
+ if(slip)h.rotateZ(.4*slip)
+ if(u>=53)h.position.copy(center).add(V(.295,0,0).applyQuaternion(h.quaternion))
+ else h.position.copy(pos)
+ if(u<3.81){
+  contact(A,A.left,h.position,W(.45,3.81,.95))
+  contact(D,D.right,h.position,W(1.68,2.88,.26))
+ }
+ if(u>=2.4&&u<53.45)h.rotateX(.78*W(2.4,53.45,.73))
+ if(u<6.23)contact(A,A.right,at(kit.band,-.234,0,0),W(2.2,6.23,.82))
+ const handling=W(53,54.68,.35)+W(60,64.93,.48)+W(171.05,175.63,.56)
+ if(handling){
+  contact(A,A.left,at(kit.band,.295,0,0),handling,.48)
+  contact(A,A.right,at(kit.band,-.295,0,0),handling,.48)
+ }
+ const pull=W(65,71.15,.91)+W(163.48,170.99,.84)
+ if(pull)for(const d of [A.right,A.left]){
+  const target=at(A.hood,d.i*.339,-.091,.217)
+  contact(A,d,target,pull,.39)
+ }
+ if(u>=76&&u<79)contact(A,A.left,at(kit.band,.295,0,0),W(76,79,.82))
+ if(u>=81&&u<90)for(const d of [A.right,A.left]){
+  const back=d.i>0?W(81.7,85.8,.81):0
+  contact(A,d,at(A.head,.219*d.i,.411-.51*back,.072-.34*back),W(81.74,89.41,.91),.19)
+ }
+ const thread=E(171.37,172.35),tie=E(175.37,176.68)
+ knot.visible=u>=175.37
+ knot.scale.setScalar(tie)
+ tail.rotation.z=-.24-.98*E(197,198.53)+.17*sin(5*u)*(1-E(197,198.53))
+ tail.scale.x=1-.72*E(197,198.53)
+ strap.visible=u>=112&&u<172.35
+ strap.scale.y=1-.54*W(138.3,143.7,.61)
+ const ribbon=path(at(B.right.grasp),V(-25.175,.044,-30.27),E(134,135.52))
+ ribbon.lerp(V(-25.175,.044,-30.83),E(135.52,137.6)).lerp(at(A.left.grasp),E(137.36,138.23))
+ ribbon.lerp(V(-25.63,.855,-32.83),E(145,146.52)).lerp(at(kit.band,.295,0,0),thread)
+ strap.position.copy(ribbon)
+ strap.rotation.set(1.57*W(134,138.46,1.1),0,-1.53*E(145,146.6))
+ braid.visible=u>=171.37&&u<176.64
+ if(braid.visible)braid.children.forEach((q,i)=>{
+  const s=i?1:-1,start=at(kit.band,.295*s,0,0)
+  const end=path(start,at(A.head,.39*s,.041,.012),thread)
+  end.lerp(at(A.head,.09*s,.01,-.36),E(175,176.5))
+  line(q,start,end)
+ })
+ if(u>=159&&u<164||u>=185&&u<190)for(const d of [A.left,A.right])
+  contact(A,d,at(A.head,d.i*.341,.154,.116),W(159,164,.82)+W(185,190,.57),.4)
+ if(u>=195&&u<200)contact(B,B.right,at(tail,.16,0,0),W(195.6,199.78,.8),.57)
+ if(u>=210&&u<214.42)contact(B,B.right,at(A.right.shoulder),W(210.37,213.92,.58)*(.79+.21*cos(11*u)))
+ if(u>=192&&u<201)contact(A,A.left,at(kit.band,.29,0,0),W(195,200,.67),.24)
+ if(u>=175&&u<177.49)for(const d of [A.left,A.right])
+  contact(A,d,at(A.head,d.i*.25,.082,-.382),W(175,177.49,.74),.1)
+ if(u>=287||u>=155&&u<157)contact(A,A.right,at(A.pocket),E(287,289.19)+W(155,157,.5),.48)
+ if(u>=136.7&&u<138.9)contact(A,A.left,V(-25.175,.081,-30.83),W(136.7,138.9,.51),2.39)
+ // La hoja se abre hacia la galería. Al cerrar queda una rendija de diez centímetros.
+ bath.door.rotation.y=1.51*(W(49.13,52.41,.86)+W(180,185.61,.99))
+ bath.latch.position.x=-1.27-.13*W(52.43,179.94,.47)+.031*W(101.26,107.92,.47)
+ const pour=W(56.03,58.52,.81)
+ bath.jar.position.set(.774-.194*pour,.85+.392*pour,.206+.089*pour)
+ bath.jar.rotation.z=1.36*pour
+ if(u>=55.41&&u<59.61){
+  contact(A,A.right,at(bath.jar,.162,.226,0),W(55.41,58.88,.69))
+  contact(A,A.left,V(-24.752,1.073,-32.928),W(55.78,58.43,.68))
+  contact(A,A.right,at(bath.towel,0,-.034,.067),W(58.56,59.61,.36))
+ }
+ bath.stream.visible=pour>.81
+ bath.stream.position.x=.245+.01*sin(19*u)
+ bath.towel.rotation.x=.19*W(58.26,59.21)*sin(16*u)
+ if(u>=49&&u<53||u>=99&&u<111||u>=178.7&&u<181){
+  const weight=W(49,50,.35)+W(51.78,53.09,.47)+W(99.6,110.6,.95)+W(178.94,181,.47)
+  contact(A,A.right,at(bath.latch,.121,0,-.02),weight)
+ }
+}
+
+function audience({u,time,quality,extra,theatre,sp,E,W}){
+ const [kid,heckler,mother,son,friend,niece,gran,lady,herald,elf,...vendors]=theatre.spectators
+ const family=W(20,132,12),visit=W(29,130,10),hug=E(285.26,287.65)
+ const child=E(287,288)
+ function play(a,role,x,z,yaw,opts={},y=0){
+  const j=theatre.spectators.indexOf(a),beat=(1+.043*j)*time+j*2
+  const roar=W(248+j*.09,252.6+j*.07,.64)
+  const wave=W(265+j*.24,274+j*.69,.75)
+  const hush=E(295.4+.11*j,296.23+.11*j)
+  const cheer=roar+.71*wave
+  const clap=(.5+.5*sin(beat*16))*cheer
+  const move={
+   headYaw:.107*sin(beat)+.36*wave,headPitch:-.21+.061*cos(beat*1.13)+.042*clap,
+   lean:.05*cheer+.017*sin(beat*2.7)-.08*hush,
+   emotion:hush>.4?(j%2?'confused':'surprised'):cheer>.3?'happy':'curious',
+   mouth:.33*roar+.24*wave,armL:.83*cheer,armR:1.32*cheer,phase:beat,...opts}
+  if(cheer&&j%3===0)for(const s of [-1,1])move[s<0?'rh':'lh']=gesture(s*(.242-.176*clap),.964,.29,cheer,1.33,.08)
+  extra(a,true,role,x,z,yaw,move,y)
+ }
+ const rise=E(247.8,248.71)
+ play(kid,'-',-32.38,-28.33,2.47,{seated:1-rise,headPitch:-.37+.08*sin(time*2),emotion:u>=297?'surprised':'happy',
+  mouth:W(17.3,18.7,.22)*(.51+.33*sin(u*19))+W(248.4,250,.24),armR:1.74*rise*(1-E(251,252))})
+ const front=E(22,24)-E(130,132)
+ const march=sin(PI*family)
+ const steps={pose:'walk',move:march,pace:7.27*family}
+ play(mother,'Madre',-33.78+6.79*family,-27.22-1.04*family+1.12*march,2.79-1.65*march-1.17*family,{
+  ...steps,seated:1-front,headPitch:.41*family-.14+.39*hug,headYaw:.39*family+.42*hug,emotion:u>296?'confused':family>.4?'worried':'curious',
+  rh:gesture(-.371,.74-.16*family,.48,W(39.4,44.72,.71)+hug),lh:gesture(-.068,.69,.423,hug)
+ },.348*(1-front))
+ play(son,'Niño',-33.34+6.96*family-.067*hug,-28.04-.14*family+1.44*march+.56*hug,2.78-.45*family-1.23*march-.41*hug,{
+  ...steps,seated:1-front-E(247,248.62),headYaw:.54*family-.53*child,headPitch:-.39+.49*hug,
+  armR:1.71*W(35.36,40.9,.58)+1.76*W(265,268)+1.42*hug,armL:1.66*hug,
+  emotion:u>297?'surprised':family>.3?'worried':'happy'
+ },.721*hug)
+ son.shadow.visible=hug<.38
+ if(family>.95)contact(mother,mother.right,at(son.right.hand),W(39.3,44.51,.82))
+ if(hug>0){
+  contact(mother,mother.left,at(son.spine,.127,.138,.069),hug)
+  contact(mother,mother.right,at(son.pelvis,-.091,0,.113),hug)
+  contact(son,son.right,at(mother.left.shoulder),hug)
+ }
+ play(heckler,'Espectador',-34.95+9.26*visit,-27.3-.46*visit+1.59*sin(visit*PI),2.53-.38*visit,
+  {seated:1-visit,pose:'walk',move:sin(PI*visit),pace:9.26*visit,headPitch:.24*W(42.4,43.8)+.07*sin(time*4),
+   armR:2.26*W(268.8,271.93),emotion:u>295?'confused':u>=269?'angry':'neutral'},.349*(1-visit))
+ play(friend,'-',-27.73,-27.3,-2.73,{seated:1,footR:[-.16,-.28,.28-.24*W(35,42)],footL:[.16,-.28,.28-.24*W(35,42)],headYaw:.74*W(35,43)},.35)
+ if(quality!=='low'||u>245)play(niece,'-',-27.56,-28.61,-2.13,{pose:'sit',armR:W(270.4,273.3,.49)*(1.41+.71*cos(6*u)),emotion:u>296?'confused':'happy'})
+ if(quality!=='low')play(gran,'-',-27,-26.56,-2.47,{lean:.08,headRoll:.11*sin(time)})
+ play(lady,'-',-34.2-1.45*E(42,48),-28.3,2.85,{pose:'walk',pace:1.45*E(42,48),move:W(42,48,2),headPitch:-.18+.18*W(271,272)})
+ play(herald,'-',-26.86+2.81*W(8,244,8),-29.29+3.58*W(8,244,8),-2.8,{pose:'walk',move:sin(PI*W(8,244,8)),pace:4.54*W(8,244,8),headYaw:.26*cos(time)})
+ play(elf,'Elfa',-33.2-1.64*E(54,63),-28.8,2.5,{pose:'walk',pace:1.64*E(54,63),move:W(54,63,2),armR:1.85*W(266.8,269.7),emotion:sp==='Elfa'?'angry':u>296?'confused':'curious'})
+ vendors.forEach((p,i)=>play(p,'-',-28+i*.84,-26.3+i*.71,-2.25-i*.21,{headPitch:.43*(1-E(268,269))-.18,armR:1.57*W(269,272)}))
+}
+
+function players(c){
+ const {u,A,B,D,extra,actor,bridge:{show},E,W}=c
+ const run=(a,name,keys,opts)=>{
+  const {x,y,z,yaw,...walk}=route(u,keys)
+  if(a===A)actor(a,name,x,z,yaw,{...walk,...opts},y)
+  else extra(a,true,name,x,z,yaw,{...walk,...opts},y)
+  if(a.shadow)a.shadow.position.y=y+.014
+ }
+ const hushed=W(94,166,1.4),shake=(hushed+.49*W(185,207))*sin(u*39)
+ const hood=W(65,71,1.1)+W(163.6,171,1.18),ouch=W(86.42,87.27,.24)
+ const feel=W(81.5,89.47,.8),tie=W(175,177.26,.7),hold=W(185,189.91)+W(195,200)
+ const fright=W(120,123.87,.58),crouch=W(135.7,143.13,1.24)
+ const wash=W(55.88,59.39,.8),reach=W(60,65,.56)+W(171,175.34,.41)
+ const blink=W(86.54,86.88,.11)+W(120.26,120.61,.15)
+ const moods=[[0,'tired'],[2,'curious'],[4,'happy'],[16.6,'determined'],[18.8,'happy'],[25.6,'worried'],[33,'shy'],[40,'neutral'],[45,'happy'],[60,'confused'],[65,'neutral'],[71.5,'surprised'],[76,'confused'],[86.5,'pain'],[87.38,'worried'],[94,'scared'],[97,'sad'],[99,'worried'],[120,'scared'],[124,'worried'],[129,'shy'],[134,'worried'],[146,'confused'],[150,'worried'],[159,'determined'],[175,'shy'],[183,'scared'],[193,'confused'],[199,'shy'],[203,'worried'],[214,'happy'],[217,'worried'],[225,'playful'],[230,'curious'],[241,'worried'],[245,'surprised'],[264,'determined'],[267,'scared'],[276,'worried'],[286,'sad']]
+ const raise=hood+feel+tie+hold+fright+W(159,163.75,.67)
+ const a={
+  emotion:moods.findLast(([at])=>u>=at)[1],
+  headYaw:.047*sin(2*u)-.62*W(4.84,9)+.41*W(11,15.79)-.49*W(26,33)+.41*W(36,43)
+   +.58*W(75.61,78.27)+.44*W(79,80.43)-.51*W(80.52,81.78)+.33*W(100,111)
+   +.52*W(146,149)-.66*W(152,155)+.81*W(169,171)+.39*W(176,177.51)
+   -.56*W(206,210)+.27*W(230,235)+.59*W(266,274)+.32*E(284,286),
+  headPitch:.03*cos(u*2.36)-.26*(1-E(0,2))+.25*W(2,4.98)-.21*W(10,17)+.32*W(25,29)+.31*W(36,41)
+   +.32*W(48.3,53)+.42*W(53.3,61.22)+.31*W(63,71.71,1.15)+.35*W(75.69,78.89)
+   +.46*feel-.19*ouch+.26*W(98,111)+.26*W(136,143)+.39*W(145,149.41)-.47*W(153,155)
+   +.29*W(155.1,157)+.26*W(164,169)+.37*W(170,173)+.22*W(195.4,196.61)
+   -.25*W(217,234)+.45*W(237,240)+.2*W(265,267)+.14*E(280,282),
+  lean:.05*sin(14*u)*W(19,21.71)+.21*wash+.23*W(53,55)+.34*W(75.9,79,.96)+.21*W(60,61.6)+.21*W(63,65)+.24*W(171,173.5)+.61*crouch+.047*hushed*sin(u*5)
+   -.17*ouch-.117*fright+.13*W(287.8,290.7),
+  weight:.018*sin(u*2)+.012*shake,
+  headRoll:.02*sin(u)+.16*W(61,63.5)+.08*E(286,289),
+  gazeX:.57*W(5,7)+.84*W(75,78.5)+.43*W(145,151)-.5*W(153,156)+.51*W(280,285),
+  gazeY:-.73*(W(65,71.49)+W(76,78)+W(136,142)+W(170.2,173.2))+.36*W(71.7,75),
+  eyesOpen:1+.19*W(71.9,76)-.24*E(289,294),pupil:1-.22*W(72,75),
+  tuck:.126*raise+.073*reach,shrug:.171*raise+.111*reach,hipOffset:-.318*crouch-.041*W(25.69,28.19)*Math.abs(sin(8*u)),
+  hairLag:.17*sin(6*u)*hood,turnLag:.12*sin(4*u)*W(169,171)
+ }
+ if(blink)a.blink=blink
+ if(u<55){
+  a.lh=gesture(.269,1.031-.172*E(2.34,3.67)+.031*sin(u*2),.366,W(.42,54.7,.91),1.22,.74)
+  a.rh=gesture(-.239,1.02,.357,W(1.7,25.98)+W(31,36),1.28,.59)
+ }else if(u<60){
+  a.rh=gesture(-.29,1.06,.38,wash)
+  a.lh=gesture(.063,.98,.421,wash)
+ }else if(u<98){
+  a.lh=gesture(.31,.91,.43,W(70,78.71,.87),1.53,.17)
+  a.rh=gesture(-.34,1.26,.21,W(81,90,.6),.41)
+ }else if(u<159){
+  a.lh=gesture(.127+.021*shake,.886-.667*crouch,.323,W(135.31,146.7),1.92,.74)
+  a.rh=gesture(-.292+.012*shake,.89,.342,W(100,119)+W(125,134),1.27,.33)
+  if(u>153)a.rh=gesture(-.182,.751,.19,W(154.5,157.4),.43,.4)
+ }else if(u<200){
+  for(const s of [-1,1])a[s<0?'rh':'lh']=gesture(s*.382,1.41,.14-.34*tie,Math.max(raise,reach),.23,.29)
+ }else{
+  a.rh=gesture(-.164+.011*shake,.89,.253,W(200,208),1.36,.15)
+  if(u>231)a.rh=gesture(-.239,1.15,.392,W(231.42,235.56),1.49,.75)
+  if(u>282)a.rh=gesture(-.181,.748,.192,E(287,289.19),.48,.64)
+ }
+ if(fright)for(const s of [-1,1])a[s<0?'rh':'lh']=gesture(s*.24,1.54,.109,fright,.31,.27)
+ if(u>=94&&u<96.51)a.pose='back'
+ run(A,'Viajero',traveler,a)
+ const knock=W(120.08,121.39,.15)*(.5+.5*cos((u-120.24)*14)),bend=W(133.22,139.04,1.12)
+ const help=W(280.18,285.51,.56),applause=W(246,252.2)
+ const b={
+  emotion:u<47?'happy':u<129?'worried':u<182?'happy':u<192?'confused':u<201?'happy':u<215?'curious':u<280?'happy':u<295?'determined':'confused',
+  headPitch:-.26*(1-E(1,3))+.34*W(129,134)+.18*bend-.27*W(190,201)-.21*E(237,240),
+  headYaw:.25*W(2,6)+.21*sin(2*u),lean:.05*W(17,21)*sin(u*12)+.61*bend+.18*help,
+  hipOffset:-.314*bend,shrug:.198*W(195,200),thumbR:W(44,49),
+  rh:gesture(-.23,1.19,.32,W(44,49),.15,.94)
+ }
+ if(u>=110)b.rh=gesture(-.169,.94-.721*bend,.334,W(111,137.3),1.39,.71)
+ b.lh=gesture(.156,1.16,.257+.186*knock,W(119,123),1.11,.96)
+ if(u>180){
+  b.rh=gesture(-.32,1.305,.31,W(190,199.65),.76,.14)
+  b.pointR=W(190,194.6)+help
+  if(u>208)b.rh=gesture(-.28,1,.41+.044*cos(u*14),W(210.74,214.76),1.22,.27)
+  if(u>243)for(const s of [-1,1])b[s<0?'rh':'lh']=gesture(s*(.159+.097*sin(17*u)),.964,.348,applause)
+  if(u>279){
+   b.rh=gesture(-.153,1.191,.348,help,.58,.14)
+   b.mouth=help*(.07+.58*(W(280.87,281.95)+W(282.34,283.13)+W(283.22,284.77)))
+  }
+ }
+ run(B,'Teo',squire,b)
+ const give=E(0,2),check=W(226,230),cue=W(252,254.7)
+ const d={
+  emotion:u<2?'happy':u<17?'curious':u<39?'playful':u>295?'confused':'happy',
+  headPitch:.326+.19*W(1,3)+.24*W(9,13)+.18*W(216,226)-.39*check,
+  headYaw:-.28+.24*sin(u*.91)+.74*W(248,254),
+  lean:.18*W(.16,3.47,.97)+.23*check,hipOffset:-.266*check,
+  rh:gesture(-.237,1.159-.488*give,.419,1-E(2.64,3.72),1.31,.67-.55*E(2.3,3)),
+  lh:gesture(.31,1.21+.051*sin((46+u)*3),.372,1-E(.28,1.26),1.57,.1)
+ }
+ if(u>5){
+  d.rh=gesture(-.29,1.26,.31,W(21.79,25.54)+cue,.24,.12)
+  d.pointR=W(22,25)+cue
+  d.lh=gesture(.51,1.066,.24,W(11,16.76)+W(30,35),1.21,.12)
+  d.pointL=W(11,16.76)
+  if(u>253)d.rh=gesture(-.21,.94,.36,W(253,261),1.16,.69)
+ }
+ run(D,'Lira',elf,d)
+ const puppets=W(251.6,262,1.1)
+ if(puppets)show.families.forEach((figure,i)=>{
+  contact(D,i?D.right:D.left,at(figure,0,.779,-.058),puppets,1.48)
+ })
+}
+function hero({u,A,actor,extra,bridge:{show},kit,E,W}){
+ const {a,cape,wig}=show.daro
+ if(u<230)return
+ const welcome=W(232.7,234.56,.5),adjust=W(245.18,246.18),lift=W(241.07,244.42,.72)
+ const role=E(245,248)-E(290,292),inhale=E(298.71,300)
+ const {x,z,yaw,...walk}=route(u,[[230,-30.04,-31.92,1.41],[231.24,-29.76,-30.55,.39],
+  [233.46,-29.76,-30.55,.39],[234.65,-30.19,-30.61,.83],[235.38,-30.19,-30.61,.83],[238.1,-30.94,-30.96,1.51],[245.37,-30.94,-30.96,1.51],
+  [248.77,-32.04,-30.91,.28],[256,-32.04,-30.91,.28],[259.91,-31.83,-30.9,1.31],
+  [274.93,-31.83,-30.9,1.31],[276,-32.19,-30.9,1.49]])
+ extra(a,true,'Daro',x,z,yaw,{...walk,
+  emotion:u<246?'happy':u<291?'determined':u<295?'curious':'confused',
+  headPitch:.36*W(231,235.48,.83)-.16*role+.31*E(291,292)-.19*inhale,headYaw:.27*sin(u)*W(230,243)-.35*E(295,297),
+  lean:.24*welcome+.18*W(291,295)-.084*inhale,weight:.065*W(275,280),hipOffset:.052*inhale,
+  rh:gesture(-.32,.946+.276*role+.061*inhale,.33,1,.43,.98),
+  lh:gesture(.22,1+.32*lift+.36*adjust-.33*E(290,295)-.18*role,.351,1,.51,.77),pointL:W(242,244,.55),shrug:.066*inhale
+ },.418)
+ a.shadow.position.y=.431
+ cape.rotation.x=.33+.083*cos(3*u)+.18*walk.move
+ wig.rotation.z=-.14+.111*E(245.5,246.12)+.024*sin(7*u)*walk.move
+ const {sword,shield}=kit
+ sword.visible=shield.visible=show.shield.visible=show.patch.visible=true
+ const hand=at(a.right.grasp)
+ if(welcome){
+  contact(a,a.left,V(-29.356-.261*E(233.54,234.4),1.235+.146*E(233.54,234.4),-29.935-.213*E(233.54,234.4)),welcome,1.47)
+  contact(A,A.right,at(a.left.grasp),welcome)
+ }
+ sword.position.copy(hand);shield.position.copy(at(a.left.elbow)).add(V(0,-.102,.087))
+ shield.rotation.y=yaw-.22;shield.scale.setScalar(1.13)
+ const angle=.41+.88*W(236.14,241.06,1.49)+1.06*W(257,276,1.44)+.49*E(291,292)+.51*E(298.32,299.48)
+ sword.rotation.set(angle,yaw,-.33+.24*role,'YXZ')
+}
+function bridgeScene(c){
+ const {n,t,A,B,D,bridge:{show,bath},m,theatre,cam,shot,extra,actor,f}=c
+ const u=c.u=[0,34,60,98,142,180,216,254][n-23]+t
+ c.E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
+ c.W=(a,b,r=.4)=>c.E(a,a+r)-c.E(b-r,b)
+ stageProps(show,u)
+ const change=c.E(62,78)
+ theatre.chair.position.x-=2.08*change
+ theatre.chest.position.x+=2.09*change
+ theatre.lid.rotation.x=-1.72*(1-change)
+ if(n===25&&t>=30.6&&t<32){
+  m.notice.visible=true;m.notice.position.y=1.84;m.notice.scale.y=1
+  actor(A,'Viajero',-25,-32.41,PI,{hood:false})
+  dress(A,1)
+  cam(-17.56,1.82,-14.09,V(-17.38,1.8,-13.06),52)
+  return
+ }
+ if(n===26&&t>=5&&t<10){
+  actor(A,'Viajero',-14.84,-13.78,PI+.23,{emotion:'worried'})
+  extra(B,true,'Teo',-15.72,-13.78,2.26,{emotion:'happy',rh:gesture(-.54,.96,.29),lh:gesture(.18,.84,.32)})
+  m.flask.visible=true;m.flask.position.copy(at(B.left.grasp));m.flask.rotation.y=.17
+  contact(B,B.right,at(A.left.shoulder))
+  const focus=t<7.3?m.flask.position:at(B.right.grasp)
+  shot(focus.clone().add(V(.21,.083,-.91)),focus,t<7.3?33:49)
+  return
+ }
+ f.inside=u>=52.41&&u<180&&!(n===26&&(t>=15&&t<20||t>=31&&t<38.3))
+ players(c)
+ c.bridge.feet.forEach((o,i)=>{
+  o.visible=true
+  o.position.copy(at(i?A.left.foot:A.right.foot,0,0,.043))
+  o.position.y=A.root.position.y+.012
+ })
+ wardrobe(c)
+ hero(c)
+ audience(c)
+ bridgeCamera(c)
+}
+
+return {bridgeSet,bridgeScene};})();
 modules["sequence"]=(()=>{
 const T = FNLib;
+const {belfry} = modules["belfry"];
 const {market,V,put,line,at,sin,cos,ball} = modules["market"];
 const {cueAt,score,marks} = modules["cues"];
 const {solarSet,solarScene} = modules["solar"];
@@ -11153,27 +12458,29 @@ const {Actor,liraDesign} = modules["actor"];
 const {theatre:makeTheatre} = modules["theatre"];
 const {requisites} = modules["requisites"];
 const {greeting} = modules["greeting"];
+const {bridgeScene,bridgeSet} = modules["bridgeScene"];
 const {offer} = modules["offer"];
 const {friendship} = modules["friendship"];
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','scaffold','safetyL','safetyR']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival']
 const wardrobe=['skin','hair','cape','tunic']
 function stage(world){
  const m=market(world),{teo:B,milo:M}=m
- const solar=solarSet(m)
+ const solar=solarSet(m),tower=belfry(world,m)
  const D=new Actor(liraDesign)
  D.shadow=ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.29,depthWrite:false}),0,.013,0,.44,.012,.30)
  m.p.add(D.root)
  const theatre=makeTheatre(m),kit=requisites(m)
- const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const bridge=bridgeSet(m,kit,theatre)
+ const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters]
  const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
   for(const a of cast)a.root.visible=a.shadow.visible=false
   for(const name of hidden)if(m[name])m[name].visible=false
   for(const bit of bits)bit.visible=false
-  kit.reset()
+  kit.reset();bridge.reset(n)
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
   m.man.setClipPlane(null)
@@ -11213,7 +12520,9 @@ function stage(world){
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
+  // Sólo el rescate y las escenas posteriores conservan la fase anterior.
   const local=n===7&&t>=42.19?t-20:t
+  if(n>=8)time-=13
   if(n>=7)time-=16
   if(n>=8||local!==t)time-=20
   if(n>=12)time-=34
@@ -11266,31 +12575,9 @@ function stage(world){
    rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
    lh:[.26,.88,.18,1,1.85,.65]
   })
-  // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
-  const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
-  const showRoofer=n>=4&&n<=16
-  m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
-  if(showRoofer){
-   put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
-   m.scaffold.rotation.set(0,0,tilt)
-   m.scaffold.updateMatrixWorld(true)
-   const leftRing=at(m.scaffold,-.86,.11,0),rightRing=at(m.scaffold,.86,.11,0)
-   line(m.safetyL,V(-8.67-.86,9.44,-28.04),leftRing)
-   line(m.safetyR,V(-8.67+.86,9.44,-28.04),rightRing)
-   const bucketPos=at(m.scaffold,-.62,.042,0)
-   m.bucket.position.copy(bucketPos);m.bucket.rotation.set(0,0,tilt)
-   const workerBase=at(m.scaffold,.22,.042,.02)
-   extra(m.roofer,true,'-',workerBase.x,workerBase.z,-.32+.12*sin(time*1.2),{
-    emotion:'worried',lean:-.06+.08*reach,headPitch:-.48-.12*reach,headYaw:-.12+.14*sin(time*1.1),
-    rh:[-.24+.06*sin(time*2.8),1.26+.24*reach,.22,1,.32-.18*reach,.88],
-    lh:[.48,.98+.08*sway,.05,1,.85,.82]
-   },workerBase.y)
-   m.roofer.shadow.visible=false
-   m.roofer.root.updateMatrixWorld(true)
-   line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
-  }
-  const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  tower.paint(n===9?t-20.5:time)
+  const run=n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,speaking}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -11314,7 +12601,7 @@ function stage(world){
   }
   f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
  }
- return {m,direct,theatre,kit,lira:D}
+ return {bridge,tower,m,direct,theatre,kit,lira:D}
 }
 
 return {stage};})();
@@ -11660,7 +12947,15 @@ function paint(now=performance.now()){
  if(override)override(t,frame)
  bridge(camera,world.sky,f,film)
  world.sky.position.copy(camera.position)
- renderer.render(world.scene,camera)
+ // Con la puerta cerrada el interior opaco ocluye ambos barrios, también en el espejo.
+ const indoor=film&&f.inside
+ const exterior=indoor?[world.layers.alley,world.layers.city,filmSet.theatre.root,filmSet.bridge.show.stage]:[]
+ const visible=exterior.map(o=>o.visible)
+ try{
+  for(const o of exterior)o.visible=false
+  if(film&&(indoor||filmSet.bridge.bath.door.rotation.y>0))filmSet.bridge.bath.reflect(renderer,world,camera,s.quality)
+  renderer.render(world.scene,camera)
+ }finally{exterior.forEach((o,i)=>o.visible=visible[i])}
  el('loading').hidden=true
  el('tc').textContent=timecode(t)
  el('seek').value=t;bar(el('seek'))
