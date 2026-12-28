@@ -222,7 +222,7 @@ function furniture(chair,chest,lid){
  lid.scale.set(1.59,1,1.4)
  const shelves=group(chest)
  for(const side of [-1,1]){
-  const cx=1.208*side,y=side>0?.655:.531
+  const cx=1.208*side,y=side>0?.655:.552
   box(shelves,walnut,cx,y/2,0,.603,y-.018,.71)
   box(shelves,oak,cx,y-.03,0,.612,.06,.736)
   for(let j=0;j<3;j++){
@@ -240,7 +240,8 @@ function furniture(chair,chest,lid){
  const front=group(panels)
  chest.userData.front=front
  chest.userData.hinge=lid
- box(panels,walnut,0,.038,0,1.13,.076,.622)
+ box(panels,walnut,0,.016,0,1.13,.032,.622)
+ for(const s of [-1,1])box(panels,brass,s*.512,.12,0,.006,.24,.039)
  for(const s of [-1,1]){
   box(panels,cedar,s*.538,.254,0,.044,.506,.62)
   const high=s===1?front:panels

@@ -12,7 +12,8 @@
  const minima=[Infinity,Infinity,Infinity]
  let pairs=0,steps=0
  check(girl&&actors.length===radius.length,'Actualizar el reparto de la plazuela')
- for(let i=0;i<300*30;i++){
+ const frames=Math.round((F.score[29].start+F.score[29].duration-F.score[22].start)*30)
+ for(let i=0;i<frames;i++){
   const u=i/30,plan=bridge.blocking(u,A,D)
   const marks=actors.map(a=>plan.get(a))
   for(let j=0;j<actors.length;j++){
@@ -69,5 +70,5 @@
   F.cut(+(F.score[25].start+8.1).toFixed(4))
   check(m.flask.visible&&F.frame.s.seated&&point(B.right.grasp).distanceTo(point(A.left.shoulder))<.082,'Recuerdo de Teo')
  }finally{F.renderer.render=render}
- return {frames:9000,pairs,steps,gap,minima}
+ return {frames,pairs,steps,gap,minima}
 }

@@ -9,6 +9,9 @@ import {troupe} from './troupe.js'
 import {bridgeCamera} from './bridgeCamera.js'
 import {homeSet} from './home.js'
 
+// Durante el recuerdo se detiene la marcha, no el reloj de las miradas.
+const stageClock=elapsed=>elapsed-Math.max(0,Math.min(elapsed-254-33,30))
+
 export function bridgeSet(m,kit,theatre){
  const root=group(m.p),bath=washroom(root),show=troupe(root,kit)
  const feet=Array.from({length:2},()=>ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.25,depthWrite:false}),0,0,0,.13,.008,.14))
@@ -25,12 +28,13 @@ export function bridgeSet(m,kit,theatre){
  let home
  // Previsualización de la planta en metros sin actualizar las mallas.
  // Usa la misma marcha, anticipaciones y apoyos que la toma cinematográfica.
- function blocking(u,A,D){
+ function blocking(elapsed,A,D){
+  const u=stageClock(elapsed)
   const marks=new Map()
   const actor=(a,name,x,z,yaw,pose,y=0)=>marks.set(a,{x,z,y,yaw,pose})
   const extra=(a,on,...args)=>{if(on)actor(a,...args)}
   const E=(a,b)=>smooth(u,a,b),W=(a,b,d=.4)=>E(a,a+d)-E(b-d,b)
-  const c={A,B:m.teo,D,bridge:{show},theatre,actor,extra,u,t:u-254,time:u,E,W,plan:true}
+  const c={A,B:m.teo,D,bridge:{show},theatre,actor,extra,u,t:elapsed-254,time:elapsed,E,W,plan:true}
   players(c)
   hero(c)
   audience(c)
@@ -192,13 +196,24 @@ function wardrobe(c){
  ribbon.lerp(V(-25.63,.855,-32.83),E(145,146.52)).lerp(at(kit.band,.295,0,0),thread)
  strap.position.copy(ribbon)
  strap.rotation.set(1.57*W(134,138.46,1.1),0,-1.53*E(145,146.6))
- braid.visible=u>=171.37&&u<176.64
- if(braid.visible)braid.children.forEach((q,i)=>{
-  const s=i?1:-1,start=at(kit.band,.295*s,0,0)
-  const end=path(start,at(A.head,.39*s,.041,.012),thread)
-  end.lerp(at(A.head,.09*s,.01,-.36),E(175,176.5))
-  line(q,start,end)
- })
+ braid.visible=u>=171.37
+ if(braid.visible){
+  // El extremo libre cuelga del ojal. Al tensarlo, la cinta sigue la
+  // circunferencia de la tela hasta la nuca, sin cortar por el cráneo.
+  const sweep=E(174.22,176.62)
+  for(const side of [-1,1]){
+   const start=V(.29*side,.02,0)
+   let a=start
+   for(let i=1;i<=12;i++){
+    const k=i/12*thread,t=k*(.26+.74*sweep)
+    const bow=sin(t*PI)
+    const end=path(start,knot.position,t).add(V(side*.327*bow,-.052*bow,-.119*bow))
+    end.y-=.29*k*(1-sweep)
+    line(braid.children[(side>0?12:0)+i-1],a,end)
+    a=end
+   }
+  }
+ }
  costumeHands(c,off)
  if(u>=210&&u<214.42)contact(B,B.right,at(A.right.shoulder),W(210.37,213.92,.58)*(.79+.21*cos(11*u)))
  if(c.n===30&&c.t>=61||u>=155&&u<157)contact(A,A.right,at(A.pocket),c.n===30?T.MathUtils.smoothstep(c.t,61,62.83):W(155,157,.5),.48)
@@ -345,9 +360,10 @@ function players(c){
  const run=(a,name,keys,opts)=>{
   const {x,y,z,yaw,...walk}=route(u,keys,a.root.scale.y)
   if(a===A){
-   actor(a,name,x,z,yaw,{...walk,...opts},y)
+   // Los pasos cortos y los giros no requieren el braceo de una carrera.
+   actor(a,name,x,z,yaw,{...walk,...opts,armSwing: .54},y)
   }
-  else extra(a,true,name,x,z,yaw,{...walk,...opts},y)
+  else extra(a,true,name,x,z,yaw,{...walk,...opts,armSwing:.54},y)
   if(!c.plan&&a.shadow)a.shadow.position.y=y+.014
  }
  const hushed=W(94,166,1.4),shake=(hushed+.49*W(185,207))*sin(u*39)
@@ -507,8 +523,7 @@ export function bridgeScene(c){
  const {n,t,A,B,D,bridge:{show,bath},m,theatre,cam,shot,extra,actor,f,path}=c
  // Los dieciocho segundos en casa y el silencio dilatan la pausa de los
  // intérpretes. El reloj de las miradas y el sonido sigue siendo el del plano.
- const pause=n===30?Math.max(0,Math.min(t-33,30)):0
- const u=c.u=[0,34,60,98,142,180,216,254][n-23]+t-pause
+ const u=c.u=stageClock([0,34,60,98,142,180,216,254][n-23]+t)
  c.E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
  c.W=(a,b,r=.4)=>c.E(a,a+r)-c.E(b-r,b)
  stageProps(show,u)

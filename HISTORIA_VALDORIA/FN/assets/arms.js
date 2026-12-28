@@ -116,11 +116,15 @@ export function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,gua
   const rest=a.root.getWorldQuaternion(Q()).invert().multiply(d.hand.getWorldQuaternion(Q()))
   // La palma gira por delante al pasar del reposo a la sien. El punto
   // intermedio evita el salto entre dos arcos de 180 grados equivalentes.
-  const midway=Q().setFromEuler(new T.Euler(1.48,-d.i*1.09,-d.i*.28))
+  const midway=Q().setFromEuler(new T.Euler(1.48,d.i*1.09,d.i*.28))
   const rot=weight<.5?rest.slerp(midway,T.MathUtils.smoothstep(weight,0,.5)):
     midway.slerp(q,T.MathUtils.smoothstep(weight,.5,1))
   // El polo arranca en el plano del brazo de la pose de reposo.
-  const guide=d.restPole.clone().normalize().lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.36,.94))
+  // El codo pasa por debajo de la muñeca cuando ésta describe el arco lateral.
+  // Evita la singularidad al alinear hombro, pole y mano en la retirada.
+  const low=V(.32*d.i,-1,-.91).applyQuaternion(basis)
+  const guide=d.restPole.clone().normalize().lerp(low,T.MathUtils.smoothstep(weight,0,.38))
+    .lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.54,.98))
   armIK(d,wrist,guide,rot,guard)
   d.contact={kind,target:target.clone(),anchor,weight}
 }

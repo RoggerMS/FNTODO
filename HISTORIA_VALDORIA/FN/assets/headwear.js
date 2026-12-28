@@ -123,7 +123,7 @@ function handle(a,d,kind,target,k,guard,opts={}){
 export function costumeHands(c,off){
  const {A,B,u,E,W,kit,bridge:{show:{tail}}}=c
  const grip=W(64.94,71.84,.96)+W(163.27,171.07,.83)
- const test=E(81.36,82.64)*(1-E(86.41,86.92))
+ const test=E(81.36,82.64)*(1-E(86.41,87.1))
  const lift=W(120.67,124.87,.71)
  const guard=volumes(A,1-S(off,.15,.74))
  const cut=pattern(off)
@@ -139,7 +139,7 @@ export function costumeHands(c,off){
    const scan=1-.9*E(83.37,85.98)
    const tip=at(A.head,-.172-.051*sin(scan*3.73),.319+.203*scan+.08*(1-scan)**.79,.071-.077*scan+.018)
    handle(A,d,'cuerno',tip,test,guard,{anchor:d.indexTip,arc:.223,point:1-.35*W(85.78,86.92,.43),
-    normal:V(-1,.13,.12),up:V(.24,1,-.13),pole:V(-1,-.28,.12)})
+    normal:V(-1,.36,.12),up:V(.24,1,-.13),pole:V(-1,-.28,.12)})
   }
   if(lift){
    // Protege las sienes y la base de los cuernos con las palmas abiertas.
@@ -150,12 +150,6 @@ export function costumeHands(c,off){
   if(wait){
    const position=u<164?at(A.head,.388*i,.019,.091):at(A.head,.422*i,.062,.162)
    handle(A,d,u<164?'pelo':'cinta',position,wait,guard,{curl:.21,normal:V(i,0,.35)})
-  }
-  const tie=W(175.49,177.58,.75)
-  if(tie){
-   const k=E(175.52,176.68)
-   handle(A,d,'lazo',at(A.head,i*(.422-.195*k),.009-.143*k,.12-.537*k),tie,guard,
-    {normal:V(i,0,.36-1.23*k),pole:V(i,-.36,.52)})
   }
  }
  if(u>=195&&u<200){
@@ -169,14 +163,18 @@ export function costumeHands(c,off){
 // personaje para que las manos no intercambien lados al tomarla de nuevo.
 export function bandHands(c,up){
  const {A,u,W,E,kit}=c
- const k=W(53.46,54.99,.35)+W(59.93,65,.59)+W(170.94,175.84,.59)
+ const k=W(53.46,54.99,.35)+W(59.93,65,.59)+E(170.94,171.53)*(1-E(176.86,177.6))
  if(!k)return
  const guard=volumes(A,1)
  for(const d of sides(A)){
   if(u<55&&d.i<0)continue
   const target=at(kit.band,d.i*.295,.014,0)
-  handle(A,d,'aro',target,k,guard,{
-    normal:V(d.i*(.8+.23*up),-.1,.38),up:V(0,1,.33),
+  // De los ojales al lazo por el exterior. Sin bajar el brazo entre ambos.
+  const slide=E(175.16,175.89),back=E(175.89,176.62)
+  const x=.452-.229*back+.064*sin(back*PI)
+  target.lerp(at(A.head,d.i*x,-.068-.063*back,.031-.43*back),slide)
+  handle(A,d,slide?'lazo':'aro',target,k,guard,{
+    normal:V(d.i*(.8+.23*up),-.1,.38-1.51*back),up:V(0,1,.33-.33*slide),
     pole:V(d.i,-.54,-.26),arc:.122,curl:.58
   })
  }

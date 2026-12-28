@@ -4556,11 +4556,15 @@ function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,guard,arc=
   const rest=a.root.getWorldQuaternion(Q()).invert().multiply(d.hand.getWorldQuaternion(Q()))
   // La palma gira por delante al pasar del reposo a la sien. El punto
   // intermedio evita el salto entre dos arcos de 180 grados equivalentes.
-  const midway=Q().setFromEuler(new T.Euler(1.48,-d.i*1.09,-d.i*.28))
+  const midway=Q().setFromEuler(new T.Euler(1.48,d.i*1.09,d.i*.28))
   const rot=weight<.5?rest.slerp(midway,T.MathUtils.smoothstep(weight,0,.5)):
     midway.slerp(q,T.MathUtils.smoothstep(weight,.5,1))
   // El polo arranca en el plano del brazo de la pose de reposo.
-  const guide=d.restPole.clone().normalize().lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.36,.94))
+  // El codo pasa por debajo de la muñeca cuando ésta describe el arco lateral.
+  // Evita la singularidad al alinear hombro, pole y mano en la retirada.
+  const low=V(.32*d.i,-1,-.91).applyQuaternion(basis)
+  const guide=d.restPole.clone().normalize().lerp(low,T.MathUtils.smoothstep(weight,0,.38))
+    .lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.54,.98))
   armIK(d,wrist,guide,rot,guard)
   d.contact={kind,target:target.clone(),anchor,weight}
 }
@@ -5064,7 +5068,7 @@ function stepTarget(i,b){
 function animateArm(a,d,b,s,t){
   const {i}=d,R=i===-1
   const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump,gait:g}=b
-  const u=i*swing
+  const u=i*swing*(s.armSwing??1)
   const joint=pivot(d).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
   const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
@@ -7811,8 +7815,8 @@ const bridgeCues=[
    [11.0, "La mirada sube. Dos puntas violetas en el metal, dos rojas en la madera"],
    [16.0, "Las yemas buscan el aro"],
    [18.4, "Los cuernos se mueven con él"],
-   [22.0, "Busca la diadema en la nuca"],
-   [25.0, "Sigue la raíz y tira. Dolor contenido"],
+   [22.0, "Inclina la cabeza a la derecha. El índice localiza la punta del cuerno"],
+   [25.0, "Recorre el cuerno hasta la raíz, tira, cierra los ojos y retira la mano"],
    [29.0, "Inserto de las franjas"],
    [30.6, "Recuerdo del aviso"],
    [32.0, "El mismo reflejo"],
@@ -7845,13 +7849,13 @@ const bridgeCues=[
   shots:[
    [0.0, "Gira y busca la salida"],
    [3.0, "Detalle del pulgar en el cerrojo"],
-   [5.0, "Recuerdo del sol bordado"],
+   [5.0, "El sol de la cantimplora da paso a los dos amigos sentados en el puesto"],
    [7.3, "La mano de Teo en el hombro"],
    [10.0, "Suelta el metal"],
    [12.0, "Respiración entrecortada"],
    [15.0, "Teo cruza la galería con la cinta"],
    [20.0, "El viajero escucha"],
-   [22.0, "Dos golpes. Las manos cubren las puntas"],
+   [22.0, "Dos golpes. Retrocede y protege las sienes con ambas palmas"],
    [26.0, "Baja la voz mirando al espejo"],
    [31.0, "Teo examina la cinta"],
    [36.0, "La introduce bajo la puerta"],
@@ -10983,7 +10987,7 @@ function furniture(chair,chest,lid){
  lid.scale.set(1.59,1,1.4)
  const shelves=group(chest)
  for(const side of [-1,1]){
-  const cx=1.208*side,y=side>0?.655:.531
+  const cx=1.208*side,y=side>0?.655:.552
   box(shelves,walnut,cx,y/2,0,.603,y-.018,.71)
   box(shelves,oak,cx,y-.03,0,.612,.06,.736)
   for(let j=0;j<3;j++){
@@ -11001,7 +11005,8 @@ function furniture(chair,chest,lid){
  const front=group(panels)
  chest.userData.front=front
  chest.userData.hinge=lid
- box(panels,walnut,0,.038,0,1.13,.076,.622)
+ box(panels,walnut,0,.016,0,1.13,.032,.622)
+ for(const s of [-1,1])box(panels,brass,s*.512,.12,0,.006,.24,.039)
  for(const s of [-1,1]){
   box(panels,cedar,s*.538,.254,0,.044,.506,.62)
   const high=s===1?front:panels
@@ -11273,20 +11278,25 @@ function requisites(m){
  // Medidas desde el suelo del cofre. La corona se toma por el aro,
  // el escudo por dos puntos del canto y la peluca por un mechón frontal.
  // Cada anclaje está en coordenadas de su propia malla.
- const velvet=group(m.p)
+ // El doble fondo del baúl sube por las guías al retirar el forro.
+ // El aro se apoya sobre las dos bases metálicas de los cuernos.
+ const velvet=group(m.p),tray=group(m.p)
+ box(tray,0x68213d,0,0,0,1.618,.018,.73)
+ for(const x of [-.78,.78])box(tray,brass,x,.011,0,.012,.008,.724)
+
  box(velvet,0x531b37,0,0,0,1.60,.026,.742)
  box(velvet,0xe2aa5c,0,.022,.328,1.574,.019,.021)
  const table=[
   {id:'crown',mesh:crown,hand:'R',pin:V(0,.044,.205),
    rest:V(.545,.337,-.007),seat:V(1.153,.662,.005),spin:[0,0,0],placed:[0,.124,0]},
   {id:'sword',mesh:sword,hand:'R',pin:V(),
-   rest:V(.239,.546,.266),seat:V(1.425,.895,.301),spin:[.35,0,PI/2],placed:[0,PI/2,0]},
+   rest:V(.239,.535,.266),seat:V(1.425,.895,.301),spin:[.35,0,PI/2],placed:[0,PI/2,0]},
   {id:'shield',mesh:shield,hand:'RL',pin:V(.178,-.204,0),
-   rest:V(0,.37,.038),seat:V(-1.181,.581,.084),spin:[-PI/2,0,0],placed:[-PI/2,0,-.18]},
+   rest:V(0,.359,.038),seat:V(-1.181,.581,.084),spin:[-PI/2,0,0],placed:[-PI/2,0,-.18]},
   {id:'wig',mesh:wig,hand:'L',pin:V(0,.072,.219),size:.78,
-   rest:V(-.553,.525,.002),seat:V(-1.181,.842,.084),spin:[0,0,0],placed:[0,-.17,0]},
+   rest:V(-.553,.529,.002),seat:V(-1.181,.813,.084),spin:[0,0,0],placed:[0,-.17,0]},
   {id:'horns',mesh:horns,hand:'R',pin:V(),
-   rest:V(.295,.208,.285),spin:[-PI/2,0,0]}
+   rest:V(.295,.172,.285),spin:[-PI/2,0,0]}
  ]
  function park(piece,chest,out=false){
   const {mesh,spin,placed,rest,seat,size}=piece
@@ -11307,18 +11317,20 @@ function requisites(m){
   // que la cámara entra al baño y se cambia la escenografía de la obra.
   if(n===23||n===24)for(const piece of table)if(piece.seat)park(piece,chest,true)
  }
- function cloth(chest,u){
+ function cloth(chest,u,lift=0){
+  tray.visible=true
+  tray.position.copy(chest.position).add(V(0,.056+lift,0))
   velvet.visible=u<1
   velvet.position.copy(chest.position).add(V(0,.317,-.37*u))
   velvet.scale.z=1-u
  }
- const props=[sword,crown,shield,wig,horns,coins,velvet]
+ const props=[sword,crown,shield,wig,horns,coins,velvet,tray]
  function reset(){
   for(const g of props){g.visible=false;g.rotation.set(0,0,0);g.scale.setScalar(1)}
   for(const g of waves)g.visible=false
   for(const g of particles)g.visible=false
  }
- return {sword,crown,shield,wig,horns,band,coins,wave,waves,reset,table,rack,cloth,park}
+ return {sword,crown,shield,wig,horns,band,coins,velvet,tray,wave,waves,reset,table,rack,cloth,park}
 }
 
 return {requisites};})();
@@ -11384,6 +11396,7 @@ function gripPoint(piece,side){
 }
 // Se eleva primero en vertical. El barrido horizontal y el giro de muñeca
 // empiezan cuando incluso la guarda y el pomo están por encima del latón.
+const trayLift=E=>.257*E(24.70,25.16)
 function propPose(ctx,piece,j){
  const {t,E,kit,theatre:{chest}}=ctx
  const [begin,contact,close,edge,across,seat,open,finish]=beats[j]
@@ -11391,7 +11404,7 @@ function propPose(ctx,piece,j){
  const {mesh,id,spin,placed,rest}=piece
  kit.park(piece,chest)
  if(id==='horns'){
-  mesh.position.y+=.221*E(24.22,25.05)+.411*rise+.104*turn
+  mesh.position.y+=trayLift(E)+.411*rise+.104*turn
   mesh.rotation.x=lerp(-PI/2,-.15,E(26.34,27.12))
  }else{
   const height=[.806,.946,.821,.910][j]
@@ -11412,7 +11425,7 @@ function searchChest(ctx,r,dyaw,d){
  const carry=d.rh
  const dreamed=t>=12.99&&t<15.1
  lid.rotation.x=-1.72*E(.35,1.05)
- kit.cloth(chest,E(23.94,24.71))
+ kit.cloth(chest,E(23.94,24.71),trayLift(E)*(1-E(25.85,26.47)))
  f.chestGrip=null
  if(dreamed)return
  if(t<13){
@@ -12261,18 +12274,13 @@ function troupe(parent,kit){
  const knot=group(kit.band,0,-.19,-.636)
  for(const s of [-1,1]){
   ball(knot,red,.074*s,0,0,.096,.057,.042).rotation.z=s*.29
-  for(let i=0;i<12;i++){
-   const k=i/12
-   const start=V(.29*s,.02,0),finish=V(0,-.19,-.636)
-   const point=q=>start.clone().lerp(finish,q).add(V(s*.327*sin(q*PI),-.052*sin(q*PI),-.119*sin(q*PI)))
-   line(cyl(knot,red,0,0,0,.026,1),point(k).sub(knot.position),point(k+1/12).sub(knot.position))
-  }
  }
  ball(knot,0xf34b41,0,0,-.03,.065)
  const tail=group(knot)
  box(tail,red,.241,0,0,.49,.071,.038)
- const braid=group(root)
- for(let i=0;i<2;i++)cyl(braid,red,0,0,0,.026,1)
+ // Doce tramos por lado. Heredan el giro del aro, nunca la escala del nudo.
+ const braid=group(kit.band)
+ for(let i=0;i<24;i++)cyl(braid,red,0,0,0,.026,1)
  const shield=group(kit.shield)
  sun(shield,0,0,.115,.191)
  const patch=group(kit.sword)
@@ -12489,6 +12497,7 @@ function domesticMother(){
  const mom=new Actor(motherDesign)
  mom.root.scale.setScalar(1.074)
  mom.head.scale.setScalar(.962)
+ mom.head.position.y=.359 // El mentón reducido sigue cubriendo el cuello al inclinarse.
  // La bata de casa no lleva las bolsas, la hebilla ni la joya de Valdoria.
  mom.pendant.visible=false
  for(const o of mom.spine.children){
@@ -12733,7 +12742,7 @@ function handle(a,d,kind,target,k,guard,opts={}){
 function costumeHands(c,off){
  const {A,B,u,E,W,kit,bridge:{show:{tail}}}=c
  const grip=W(64.94,71.84,.96)+W(163.27,171.07,.83)
- const test=E(81.36,82.64)*(1-E(86.41,86.92))
+ const test=E(81.36,82.64)*(1-E(86.41,87.1))
  const lift=W(120.67,124.87,.71)
  const guard=volumes(A,1-S(off,.15,.74))
  const cut=pattern(off)
@@ -12749,7 +12758,7 @@ function costumeHands(c,off){
    const scan=1-.9*E(83.37,85.98)
    const tip=at(A.head,-.172-.051*sin(scan*3.73),.319+.203*scan+.08*(1-scan)**.79,.071-.077*scan+.018)
    handle(A,d,'cuerno',tip,test,guard,{anchor:d.indexTip,arc:.223,point:1-.35*W(85.78,86.92,.43),
-    normal:V(-1,.13,.12),up:V(.24,1,-.13),pole:V(-1,-.28,.12)})
+    normal:V(-1,.36,.12),up:V(.24,1,-.13),pole:V(-1,-.28,.12)})
   }
   if(lift){
    // Protege las sienes y la base de los cuernos con las palmas abiertas.
@@ -12760,12 +12769,6 @@ function costumeHands(c,off){
   if(wait){
    const position=u<164?at(A.head,.388*i,.019,.091):at(A.head,.422*i,.062,.162)
    handle(A,d,u<164?'pelo':'cinta',position,wait,guard,{curl:.21,normal:V(i,0,.35)})
-  }
-  const tie=W(175.49,177.58,.75)
-  if(tie){
-   const k=E(175.52,176.68)
-   handle(A,d,'lazo',at(A.head,i*(.422-.195*k),.009-.143*k,.12-.537*k),tie,guard,
-    {normal:V(i,0,.36-1.23*k),pole:V(i,-.36,.52)})
   }
  }
  if(u>=195&&u<200){
@@ -12779,14 +12782,18 @@ function costumeHands(c,off){
 // personaje para que las manos no intercambien lados al tomarla de nuevo.
 function bandHands(c,up){
  const {A,u,W,E,kit}=c
- const k=W(53.46,54.99,.35)+W(59.93,65,.59)+W(170.94,175.84,.59)
+ const k=W(53.46,54.99,.35)+W(59.93,65,.59)+E(170.94,171.53)*(1-E(176.86,177.6))
  if(!k)return
  const guard=volumes(A,1)
  for(const d of sides(A)){
   if(u<55&&d.i<0)continue
   const target=at(kit.band,d.i*.295,.014,0)
-  handle(A,d,'aro',target,k,guard,{
-    normal:V(d.i*(.8+.23*up),-.1,.38),up:V(0,1,.33),
+  // De los ojales al lazo por el exterior. Sin bajar el brazo entre ambos.
+  const slide=E(175.16,175.89),back=E(175.89,176.62)
+  const x=.452-.229*back+.064*sin(back*PI)
+  target.lerp(at(A.head,d.i*x,-.068-.063*back,.031-.43*back),slide)
+  handle(A,d,slide?'lazo':'aro',target,k,guard,{
+    normal:V(d.i*(.8+.23*up),-.1,.38-1.51*back),up:V(0,1,.33-.33*slide),
     pole:V(d.i,-.54,-.26),arc:.122,curl:.58
   })
  }
@@ -12941,6 +12948,9 @@ const {troupe} = modules["troupe"];
 const {bridgeCamera} = modules["bridgeCamera"];
 const {homeSet} = modules["home"];
 
+// Durante el recuerdo se detiene la marcha, no el reloj de las miradas.
+const stageClock=elapsed=>elapsed-Math.max(0,Math.min(elapsed-254-33,30))
+
 function bridgeSet(m,kit,theatre){
  const root=group(m.p),bath=washroom(root),show=troupe(root,kit)
  const feet=Array.from({length:2},()=>ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.25,depthWrite:false}),0,0,0,.13,.008,.14))
@@ -12957,12 +12967,13 @@ function bridgeSet(m,kit,theatre){
  let home
  // Previsualización de la planta en metros sin actualizar las mallas.
  // Usa la misma marcha, anticipaciones y apoyos que la toma cinematográfica.
- function blocking(u,A,D){
+ function blocking(elapsed,A,D){
+  const u=stageClock(elapsed)
   const marks=new Map()
   const actor=(a,name,x,z,yaw,pose,y=0)=>marks.set(a,{x,z,y,yaw,pose})
   const extra=(a,on,...args)=>{if(on)actor(a,...args)}
   const E=(a,b)=>smooth(u,a,b),W=(a,b,d=.4)=>E(a,a+d)-E(b-d,b)
-  const c={A,B:m.teo,D,bridge:{show},theatre,actor,extra,u,t:u-254,time:u,E,W,plan:true}
+  const c={A,B:m.teo,D,bridge:{show},theatre,actor,extra,u,t:elapsed-254,time:elapsed,E,W,plan:true}
   players(c)
   hero(c)
   audience(c)
@@ -13124,13 +13135,24 @@ function wardrobe(c){
  ribbon.lerp(V(-25.63,.855,-32.83),E(145,146.52)).lerp(at(kit.band,.295,0,0),thread)
  strap.position.copy(ribbon)
  strap.rotation.set(1.57*W(134,138.46,1.1),0,-1.53*E(145,146.6))
- braid.visible=u>=171.37&&u<176.64
- if(braid.visible)braid.children.forEach((q,i)=>{
-  const s=i?1:-1,start=at(kit.band,.295*s,0,0)
-  const end=path(start,at(A.head,.39*s,.041,.012),thread)
-  end.lerp(at(A.head,.09*s,.01,-.36),E(175,176.5))
-  line(q,start,end)
- })
+ braid.visible=u>=171.37
+ if(braid.visible){
+  // El extremo libre cuelga del ojal. Al tensarlo, la cinta sigue la
+  // circunferencia de la tela hasta la nuca, sin cortar por el cráneo.
+  const sweep=E(174.22,176.62)
+  for(const side of [-1,1]){
+   const start=V(.29*side,.02,0)
+   let a=start
+   for(let i=1;i<=12;i++){
+    const k=i/12*thread,t=k*(.26+.74*sweep)
+    const bow=sin(t*PI)
+    const end=path(start,knot.position,t).add(V(side*.327*bow,-.052*bow,-.119*bow))
+    end.y-=.29*k*(1-sweep)
+    line(braid.children[(side>0?12:0)+i-1],a,end)
+    a=end
+   }
+  }
+ }
  costumeHands(c,off)
  if(u>=210&&u<214.42)contact(B,B.right,at(A.right.shoulder),W(210.37,213.92,.58)*(.79+.21*cos(11*u)))
  if(c.n===30&&c.t>=61||u>=155&&u<157)contact(A,A.right,at(A.pocket),c.n===30?T.MathUtils.smoothstep(c.t,61,62.83):W(155,157,.5),.48)
@@ -13277,9 +13299,10 @@ function players(c){
  const run=(a,name,keys,opts)=>{
   const {x,y,z,yaw,...walk}=route(u,keys,a.root.scale.y)
   if(a===A){
-   actor(a,name,x,z,yaw,{...walk,...opts},y)
+   // Los pasos cortos y los giros no requieren el braceo de una carrera.
+   actor(a,name,x,z,yaw,{...walk,...opts,armSwing: .54},y)
   }
-  else extra(a,true,name,x,z,yaw,{...walk,...opts},y)
+  else extra(a,true,name,x,z,yaw,{...walk,...opts,armSwing:.54},y)
   if(!c.plan&&a.shadow)a.shadow.position.y=y+.014
  }
  const hushed=W(94,166,1.4),shake=(hushed+.49*W(185,207))*sin(u*39)
@@ -13439,8 +13462,7 @@ function bridgeScene(c){
  const {n,t,A,B,D,bridge:{show,bath},m,theatre,cam,shot,extra,actor,f,path}=c
  // Los dieciocho segundos en casa y el silencio dilatan la pausa de los
  // intérpretes. El reloj de las miradas y el sonido sigue siendo el del plano.
- const pause=n===30?Math.max(0,Math.min(t-33,30)):0
- const u=c.u=[0,34,60,98,142,180,216,254][n-23]+t-pause
+ const u=c.u=stageClock([0,34,60,98,142,180,216,254][n-23]+t)
  c.E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
  c.W=(a,b,r=.4)=>c.E(a,a+r)-c.E(b-r,b)
  stageProps(show,u)

@@ -204,6 +204,7 @@ function domesticMother(){
  const mom=new Actor(motherDesign)
  mom.root.scale.setScalar(1.074)
  mom.head.scale.setScalar(.962)
+ mom.head.position.y=.359 // El mentón reducido sigue cubriendo el cuello al inclinarse.
  // La bata de casa no lleva las bolsas, la hebilla ni la joya de Valdoria.
  mom.pendant.visible=false
  for(const o of mom.spine.children){

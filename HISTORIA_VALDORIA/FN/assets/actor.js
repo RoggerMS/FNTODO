@@ -495,7 +495,7 @@ function stepTarget(i,b){
 function animateArm(a,d,b,s,t){
   const {i}=d,R=i===-1
   const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump,gait:g}=b
-  const u=i*swing
+  const u=i*swing*(s.armSwing??1)
   const joint=pivot(d).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
   const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))

@@ -1194,9 +1194,9 @@ El espejo le muestra algo que no coincide con los cuernos de la repisa. Las tres
 
 *Los cuernos se mueven con él*
 
-*Busca la diadema en la nuca*
+*Inclina la cabeza a la derecha. El índice localiza la punta del cuerno*
 
-*Sigue la raíz y tira. Dolor contenido*
+*Recorre el cuerno hasta la raíz, tira, cierra los ojos y retira la mano*
 
 **PROTAGONISTA**<br>¡Au!
 
@@ -1222,7 +1222,7 @@ La primera persona en quien confía es también la que más teme. Al otro lado d
 
 *Detalle del pulgar en el cerrojo*
 
-*Recuerdo del sol bordado*
+*El sol de la cantimplora da paso a los dos amigos sentados en el puesto*
 
 **TEO · RECUERDO**<br>Si alguna vez ves uno, tú corre hacia mí. ¿Ya?
 
@@ -1240,7 +1240,7 @@ La primera persona en quien confía es también la que más teme. Al otro lado d
 
 *El viajero escucha*
 
-*Dos golpes. Las manos cubren las puntas*
+*Dos golpes. Retrocede y protege las sienes con ambas palmas*
 
 **TEO**<br>Oye, ¿todo bien ahí?
 
@@ -1386,7 +1386,7 @@ Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al 
 
 ### 30 · Al otro lado · 23:11,80–24:27,80
 
-Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de buscar el teléfono se repite. Daro se prepara para improvisar.
+Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa, busca su teléfono y encuentra la piedra. Por primera vez responde con lo que de verdad quiere encontrar. Daro toma aire para improvisar.
 
 *Lira mueve las varillas detrás del puente*
 

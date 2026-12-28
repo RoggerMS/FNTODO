@@ -53,6 +53,14 @@
     frames++
     const origin=at(chest),head=at(lira.head).sub(origin)
     anchors()
+    if(t<=25.54){
+     const base=at(kit.tray).y+.009
+     // El extremo inferior de los dos casquillos de latón está a
+     // 107 mm del origen del aro. No debe levitar ni hundirse.
+     check(Math.abs(at(kit.horns).y-.107-base)<.002,'Diadema sin apoyo en el fondo móvil')
+     if(kit.velvet.visible)
+      check(at(kit.horns).y+.126<at(kit.velvet).y-.013,'La diadema atraviesa el forro')
+    }
     for(const piece of kit.table){
      const pos=at(piece.mesh),prev=previous.get(piece)
      check(piece.mesh.visible,'Falta '+piece.id)
@@ -82,6 +90,11 @@
   for(const piece of kit.table.filter(p=>p.seat)){
    check(at(piece.mesh).sub(at(chest)).distanceTo(piece.seat)<.001,'Apoyo de '+piece.id)
   }
+  const bottom=o=>new T.Box3().setFromObject(o,true).min.y-at(chest).y
+  check(Math.abs(bottom(kit.shield)-.552)<.001,'El escudo se separa del estante')
+  check(Math.abs(bottom(kit.wig)-.614)<.002,'La peluca se separa del escudo')
+  check(Math.abs(bottom(kit.sword)-.719)<.001,'El pomo se separa de su base')
+  check(Math.abs(bottom(kit.crown)-.655)<.002,'La corona se separa del estante')
   for(const [t,hand,prop] of samples.reverse()){
    cut(t)
    check(hand.distanceTo(at(lira.right.grasp))<.0001&&prop.distanceTo(at(kit.horns))<.0001,'Rebobinado')

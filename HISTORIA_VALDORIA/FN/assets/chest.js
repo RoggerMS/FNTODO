@@ -59,6 +59,7 @@ export function gripPoint(piece,side){
 }
 // Se eleva primero en vertical. El barrido horizontal y el giro de muñeca
 // empiezan cuando incluso la guarda y el pomo están por encima del latón.
+const trayLift=E=>.257*E(24.70,25.16)
 function propPose(ctx,piece,j){
  const {t,E,kit,theatre:{chest}}=ctx
  const [begin,contact,close,edge,across,seat,open,finish]=beats[j]
@@ -66,7 +67,7 @@ function propPose(ctx,piece,j){
  const {mesh,id,spin,placed,rest}=piece
  kit.park(piece,chest)
  if(id==='horns'){
-  mesh.position.y+=.221*E(24.22,25.05)+.411*rise+.104*turn
+  mesh.position.y+=trayLift(E)+.411*rise+.104*turn
   mesh.rotation.x=lerp(-PI/2,-.15,E(26.34,27.12))
  }else{
   const height=[.806,.946,.821,.910][j]
@@ -87,7 +88,7 @@ export function searchChest(ctx,r,dyaw,d){
  const carry=d.rh
  const dreamed=t>=12.99&&t<15.1
  lid.rotation.x=-1.72*E(.35,1.05)
- kit.cloth(chest,E(23.94,24.71))
+ kit.cloth(chest,E(23.94,24.71),trayLift(E)*(1-E(25.85,26.47)))
  f.chestGrip=null
  if(dreamed)return
  if(t<13){
