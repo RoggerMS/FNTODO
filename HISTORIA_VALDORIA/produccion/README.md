@@ -1,35 +1,29 @@
 # Valdoria · Cuaderno de producción
 
 **Bloque 01 · Partes 1 a 5**  
-[Montaje publicado de las partes 1–4](../README.md) · [Motor y pruebas](../FN/README.md)
+[Película y controles](../README.md) · [Motor y pruebas](../FN/README.md) · [Capturas de revisión](../referencias/pulido/)
 
-Carpeta para escribir y revisar la historia antes de programarla. Contiene revelaciones de la trama. Los archivos automáticos del reproductor se generan aparte.
+El montaje llega hasta la escena 30 y dura **24 min 27,8 s**. La parte 5 empieza en **18:57,8** y ocupa **5 min 30 s**. Termina cuando Daro toma aire después de la respuesta del viajero. No se ha escrito ni animado su réplica en la película.
 
-| Documento | Para qué sirve |
+## Documentos
+
+| Documento | Uso |
 |---|---|
-| [Parte 5 · Al otro lado del puente](05_Guion.md) | Leer los diálogos y preparar la animación de las escenas 23–30. Incluye actuación, objetos, cámaras, sonidos y tiempos locales. |
-| [Personajes y continuidad](Continuidad.md) | Consultar las reglas de la magia, los secretos que conoce cada uno y las ideas para bloques futuros. La sección de autor contiene spoilers. |
-| [Encargo para Codex](05_Codex.md) | Corregir la magia del mercado, las cajas, el campanario y el obrero. Animar la quinta parte y verificar el resultado. |
+| [Parte 5 · Al otro lado del puente](05_Guion.md) | Diálogos, actuación y puesta en escena. Los tiempos de cada plano parten del comienzo de su escena. |
+| [Personajes y continuidad](Continuidad.md) | Secretos, objetos y recuerdos que se mantienen al cortar. Las notas de autor incluyen posibles historias posteriores. |
+| [Encargo original](05_Codex.md) | Antecedentes de la quinta parte. Las duraciones de ensayo quedaron sustituidas por las del montaje. |
+| [Guion narrativo](../Flip_Nuclear_Valdoria_Partes_1-3.md) · [Guion técnico](../Flip_Nuclear_Valdoria_Guion_Tecnico_3D_01-03.md) | Los genera el proyecto desde las pistas de la película. Los nombres de archivo históricos se conservan para mantener los enlaces. |
 
-## Punto de partida
+## Puntos de revisión
 
-La [versión de referencia](https://github.com/RoggerMS/FNTODO/tree/0071ec840b0e9a329e54f541f42840620afbf98a/HISTORIA_VALDORIA) termina en la escena 22. Los nombres históricos de los archivos todavía indican 01–03. El montaje de esa revisión llega hasta la parte 4 y suma **18 min 44,8 s**.
-
-La parte 5 es un guion propuesto. Sus cinco minutos de ensayo darían **23 min 44,8 s** antes de ajustar las voces y las tomas anteriores. La duración final dependerá del montaje. Mantener las pausas y los motivos de cada acción.
-
-## Cómo continuar
-
-En el chat conectado al repositorio se puede pegar este encargo.
-
-> Lee y ejecuta `HISTORIA_VALDORIA/produccion/05_Codex.md` junto con los dos documentos que enlaza. Conserva la versión más reciente. Corrige las escenas señaladas, anima la parte 5 y verifica el HTML en el navegador y en el Estudio 3D. Detente en la respiración de Daro tras la frase imprevista. Deja las ideas futuras fuera de la película.
-
-## Registro editorial
-
-| Estado | Contenido |
+| Reloj de la película | Acción |
 |---|---|
-| Existente en la base | Escenas 01–22. El cristal está guardado. Lira sostiene la diadema roja. El viajero cree que es humano. |
-| Solicitado | Aclarar la procedencia de la magia, corregir los apoyos al sentarse y hacer que el séptimo campanario exista también en el estudio. |
-| Propuesto para la parte 5 | Descubrimiento privado, decisión de seguir actuando, ayuda de Teo, introducción de Daro y el puente visto desde el otro lado. |
-| Reservado | Consecuencias de la función, taller, nueva utilería para el día siguiente y recorrido posterior. Sin desenlace fijado para la serie. |
+| 18:11,8–18:57,8 | Lira saca la utilería del baúl. La diadema roja pasa de su mano a la del viajero al comenzar la escena 23. |
+| 19:31,8–19:57,8 | El viajero cruza la galería hacia la puerta azul. La niña sentada recoge las piernas antes de su paso. |
+| 19:57,8–20:35,8 | Prueba el aro, se descubre ante el espejo y entiende las marcas del cartel. |
+| 20:40,8–20:45,8 | Recuerda la mano de Teo en el hombro junto al puesto de fruta. La puerta del baño sigue cerrada. |
+| 21:19,8–22:33,8 | Vuelve a cubrirse, se pone los cuernos de utilería y acepta que Teo le ajuste la cinta. |
+| 22:33,8–23:11,8 | Daro le ofrece la mano para subir y le enseña la marca de seguridad de la espada. |
+| 23:11,8–24:27,8 | El abrazo en las gradas desencadena el recuerdo de mamá. La cocina se ve de 23:49,8 a 24:07,8. El público solo oye la respuesta al volver. |
 
-Para los próximos bloques, conservar las versiones de trabajo en esta carpeta y actualizar el estado cuando exista un montaje verificado. Los documentos de aquí no se sobrescriben al regenerar los guiones de la película.
+Los tiempos corresponden a la línea de montaje. Las entradas de voz y los efectos de la parte 5 están en [bridgeCues.js](../FN/assets/bridgeCues.js). Al editar los diálogos, revisar también los silencios y la diferencia entre lo que piensa el viajero y lo que oyen los demás. Estos tres documentos de producción se mantienen a mano.
