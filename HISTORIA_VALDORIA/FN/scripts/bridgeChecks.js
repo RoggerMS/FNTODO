@@ -49,6 +49,20 @@
    check(point(grip).distanceTo(point(kit.horns))<.018,'Entrega de la diadema')
   cut(24,16)
   check(bridge.bath.door.rotation.y>1.4,'Puerta azul')
+  // El objetivo puede quedar despejado en el fotograma de entrada y
+  // oculto al final de un giro. Recorremos también el interior del plano.
+  for(const [scene,start,end] of [[20,54.67,57.04],[24,19,21],[25,16,18.4],[27,29,31.1],[28,21,25]]){
+   for(let i=0;start+i/30<end;i++){
+    cut(scene,start+i/30)
+    const eye=F.camera.position
+    for(const actor of [A,B,D,...F.filmSet.theatre.spectators]){
+     if(actor.root.visible&&actor.head.visible)
+      check(eye.distanceTo(point(actor.head))>.446*actor.root.scale.x,'Cámara dentro del cabello o la capucha')
+    }
+    if(scene===24||scene===25||scene===27)
+     check(eye.x>-25&&eye.z>-33.28,'Cámara detrás del biombo o del espejo')
+   }
+  }
   cut(25,14)
   const shelf=point(kit.horns)
   check(F.frame.mirror&&shelf.y>.85&&shelf.y<.94,'Reflejo y repisa')

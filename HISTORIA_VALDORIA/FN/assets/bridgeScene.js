@@ -180,7 +180,9 @@ function wardrobe(c){
   contact(A,A.left,h.position,W(.45,3.81,.95))
   contact(D,D.right,h.position,W(1.68,2.88,.26))
  }
- if(u>=2.4&&u<53.91)h.rotateX(.78*W(2.4,53.91,.73))
+ // La diadema se mantiene inclinada hacia delante al girarse. Solo
+ // endereza las puntas cuando el brazo ya la acerca a la repisa.
+ if(u>=2.4&&u<54.72)h.rotateX(.78*E(2.4,3.13)*(1-E(53.87,54.72)))
  if(u<6.23)contact(A,A.right,at(kit.band,-.234,0,0),W(2.2,6.23,.82))
  bandHands(c,up)
  if(u>=76&&u<79)contact(A,A.left,at(kit.band,.295,0,0),W(76,79,.82))
@@ -405,7 +407,7 @@ function players(c){
    +.46*feel-.19*ouch+.26*W(98,111)+.26*W(136,143)+.39*W(145,149.41)-.47*W(153,155)
    +.29*W(155.1,157)+.26*W(164,169)+.37*W(170,173)+.22*W(195.4,196.61)
    -.25*W(217,234)+.45*W(237,240)+.2*W(265,267)+.14*E(280,282),
-  lean:.05*sin(14*u)*W(19,21.71)+.21*wash+.23*W(53,55)+.34*W(75.9,79,.96)+.21*W(60,61.6)+.21*W(63,65)+.24*W(171,173.5)+.61*crouch+.047*hushed*sin(u*5)
+  lean:.05*sin(14*u)*W(19,21.71)+.21*wash+.062*W(53,55)+.115*W(75.9,79,.96)+.21*W(60,61.6)+.21*W(63,65)+.24*W(171,173.5)+.61*crouch+.047*hushed*sin(u*5)
    -.17*ouch-.117*fright+.13*W(287.8,290.7),
   weight:.018*sin(u*2)+.012*shake,
   headRoll:.02*sin(u)+.16*W(61,63.5)+.08*E(286,289),
