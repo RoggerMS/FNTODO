@@ -63,7 +63,7 @@ export function stage(world){
   prop.root.visible=false;prop.root.rotation.x=prop.root.rotation.z=0
   prop.halo.scale.setScalar(.5)
  }
- function direct(time,A,f,camera,prop,speaking=true){
+ function direct(time,A,f,camera,prop,speaking=true,quality='medium'){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
@@ -145,7 +145,7 @@ export function stage(world){
    line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
   }
   const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72

@@ -118,19 +118,19 @@ export function greeting(ctx){
   dx+=.752*toSide+.578*stairs-.58*around-1.02*arrive
   dz+=-.663*toSide+1.444*stairs+1.246*descend-.728*around-.219*arrive
   x+=.054*descend-.174*arrive
-  z+=.336*descend-.058*arrive-.208*E(58.39,60.04)
+  z+=.336*descend+.116*W(4.55,6.85,.70)-.058*arrive-.208*E(58.39,60.04)
   bx+=.09*arrive;bz+=.23*stairs
   const alarm=E(42.64,43.24)-E(47.4,49.1)
   z+=.232*alarm
   const toward=E(6.62,8.32),friend=W(9.19,13.65,.83)
   const suggest=W(18.95,22.29,.81),remind=W(21.87,25.76,.67),magic=W(26.42,28.08,.41)
-  const wait=W(14.76,19.51,.71),turnChair=W(32.71,53.11,.94)
+  const wait=W(14.76,19.51,.71),turnChair=W(32.71,52.32,1.12)
   const circle=W(35.69,38.43,.55),cast=W(35.62,51.75,.72)
   const laugh=W(45.39,46.42,.36),explain=W(51.86,59.67,.75),realize=E(59.68,61.31)
   const lookChair=W(35.51,55.49,1.14)+W(57.41,60.57,.83)
   spell=W(36.63,51.74,.55)
   dyaw=PI-1.04*toSide+.94*close-3.04*stairs-2.39*E(4.63,5.7)+1.83*arrive
-   +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(52,54.63)
+   +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(51.18,53.24)
   yaw+=.49*toward+.57*friend-.47*W(30.31,31.96)-.54*lookChair
   byaw-=.123*toward+.64*friend-.39*lookChair
   lid.rotation.x=-1.72*(1-close)
@@ -146,7 +146,7 @@ export function greeting(ctx){
    33.95,'playful',36.16,'determined',39.87,'playful',45.43,'happy',46.85,'playful',51.48,'happy',57.39,'curious')
   d.headPitch=.38*(1-toSide)+.28*stairs*(1-arrive)+.026*turnChair-.21*cast-.14*wait+.15*laugh+beat
   d.headYaw=-.34*toSide*(1-stairs)+.58*arrive-.54*toward-.47*friend+.78*W(31.27,32.55)
-    -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+glance
+    -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+1.16*W(25.77,30.81,.61)+glance
   d.browLift=eyebrow
   d.lean=.51*(1-toSide)+.08*reach+.102*wait+.19*magic+.122*laugh+.045*sin(16*t)*laugh+.09*flourish
   d.turnLag=.71*W(2.09,3.82,.74)+.76*W(4.69,6.07,.39)-.51*W(6.28,7.62,.58)+.42*W(32.72,34.21,.49)
@@ -193,7 +193,7 @@ export function greeting(ctx){
   if(t>58.34)step(a,.208*E(58.39,60.04),W(58.34,60.14,.48))
   b.emotion=mood(0,'happy',8.99,'neutral',10.07,'confused',14.57,'shy',20.47,'determined',26.37,'neutral',36,'happy')
   b.headYaw=.13-.57*friend-.32*W(19.59,21.98)+.67*lookChair+beat
-  b.headPitch=-.22+.24*arrive+.26*friend+.13*remind+.15*lookChair+.062*sin(14*t)*laugh+glance
+  b.headPitch=-.22+.24*arrive+.11*friend+.13*remind+.15*lookChair+.062*sin(14*t)*laugh+glance
   b.lean=.078*remind+.12*laugh
   b.lh=[.266,1.019,.29,remind,1.29,.21]
   b.rh=[-.258,.946,.286,W(11.04,14.73,.5)+W(20.51,22.39,.47),1.23,.13]
@@ -214,7 +214,7 @@ export function greeting(ctx){
   if(spell>0){
    const finger=at(D.right.indexTip)
    const back=at(chair,0,.872,-.18)
-   kit.wave(finger,back,E(36.64,38.35),spell*(1-.42*W(38.65,51.37,.73)))
+   kit.wave(finger,back,E(36.64,38.59),spell*(1-.42*W(38.65,51.37,.73)))
   }
  }
 
@@ -225,7 +225,7 @@ export function greeting(ctx){
   if(t<4.84){
    const u=E(0,4.84)
    shot(shift(mid,.25-.24*u,.29+1.06*u,3.7-1.68*u),shift(mid,-.21*u,-.18+.16*u,-1.2-.47*u),45+9*u)
-  }else cam(-30.49,1.80,-28.51,path(te,face,.54),55)
+  }else cam(-30.92,1.96,-28.36,path(te,face,.50),55)
  }else if(n===18){
   if(t<4.02){
    const u=E(0,4.02)
@@ -245,33 +245,33 @@ export function greeting(ctx){
   }else if(t<26.78){
    const target=path(at(D.spine,0,.37,.209),at(D.head,0,.024,.29),E(24.53,24.96))
    own(target,32+9*E(24.52,25.06))
-  }else if(t<30.03)close(eye,-.43,.047,-1.56,40)
+  }else if(t<30.03)close(eye,.52,.057,-1.43,43)
   else if(t<35.64){
    const u=W(31.52,33.82,.86)
    cam( -30.94-.18*u,1.917,-29.34-.26*u,at(D.head,-.24*u,-.018,.09),43-7*u)
-  }else if(t<40.64)cam(-31.31,1.62,-30.75,path(te,eye,.28+.44*E(36.1,37.77)),46)
+  }else if(t<40.64)cam(-30.87,1.47,-30.04,path(te,eye,.27+.46*E(36.1,37.77)),62)
   else cam(-32.11,2.08,-29.17,path(face,kit.sword.position,.38),46)
  }else{
   const chairBack=at(chair,0,.785,-.106)
   if(t<6.32){
    const u=E(1.02,6.31)
-   cam(-28.56+1.47*u,2.56-.72*u,-29.1+.82*u,path(shift(face,0,-.41,0),mid,.32*u),50+5*u)
-  }else if(t<8.79)close(face,-.26,.11,1.5)
-  else if(t<15.1)cam(-31.81,1.54,-30.42,path(te,eye,.18+.18*W(9.52,11.7,.56)),44)
-  else if(t<18.86)cam(-30.98,1.52,-28.74,shift(face,0,-.23,0),49)
-  else if(t<22.17)cam(-30.72,1.54,-30.7,path(eye,te,.22+.56*E(20.49,21.49)),48)
-  else if(t<28.22)cam(-28.27,1.74,-29.95+.98*E(22.17,28.22),shift(group,0,-.176,0),43)
+   cam(-28.56+1.59*u,2.56+.12*u,-29.10-.70*u,path(shift(face,0,-.51,0),mid,.12*u),50+7*u)
+  }else if(t<8.79)cam(-30.86,1.55,-28.97,shift(face,0,-.09,0),57)
+  else if(t<15.1)cam(-30.67,1.48,-29.39,shift(te,0,-.066,0),69)
+  else if(t<18.86)cam(-30.84,1.52,-28.84,shift(face,0,-.22,0),60)
+  else if(t<22.17)cam(-30.86,1.46,-29.41,shift(path(eye,te,.06+.88*E(20.49,21.49)),0,-.025,0),82)
+  else if(t<28.22)cam(-28.27,1.90,-30.03+.58*E(22.17,28.22),shift(group,0,-.176,0),40)
   else if(t<32.18)cam(-29.58,1.44,-30.43,path(eye,te,.117),42)
-  else if(t<35.54)cam(-30.83,1.52,-28.77,shift(face,0,-.08,0),46)
+  else if(t<35.54)cam(-32.13,1.56,-30.43,shift(face,0,-.08,0),46)
   else if(t<38.45){
    const u=E(36.62,38.44),finger=at(D.right.indexTip)
-   const focus=path(path(face,finger,.61),chairBack,.63*u)
-   cam(-30.14-.79*u,1.65+.38*u,-28.76+1.18*u,focus,43+8*u)
+   const focus=path(path(face,finger,.61),chairBack,.77*u)
+   cam(-31.83+.37*u,1.65+.38*u,-31.42-.51*u,focus,43+14*u)
   }else if(t<42.57)cam(-32.68-.19*E(38.45,42.57),1.113,-29.24,shift(chairBack,0,-.14,0),45)
   else if(t<45.49)cam(-29.24,1.44,-30.51,path(eye,te,.15),47)
-  else if(t<48.17)close(face,.42,.19,1.62,40)
+  else if(t<48.17)close(face,-1.36,.08,-.31,43)
   else if(t<51.06)cam(-32.84,1.09,-29.51,shift(chairBack,0,-.176,0),46)
-  else if(t<59.67)cam(-32.39+.18*E(51.06,59.67),1.677,-28.96+.62*E(51.06,59.67),shift(face,0,-.201,0),45)
+  else if(t<59.67)cam(-30.86,1.49,-28.86-.22*E(51.06,59.67),shift(face,0,-.157,0),64)
   else cam(-30.11,1.534-.52*E(60.36,62.73),-30.42+.18*E(60.36,62.73),path(eye,at(A.pocket,0,0,.044),E(60.36,62.73)),38)
  }
 }

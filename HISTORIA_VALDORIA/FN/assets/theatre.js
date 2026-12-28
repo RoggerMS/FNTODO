@@ -257,7 +257,7 @@ function company(root,m){
  const all=[kid,heckler,mother,son,friend,niece,gran]
  // Parte del reparto puede actuar en el mercado antes de llegar a la plazuela.
  const ensemble=[...all,m.lady,m.herald,m.elf,...m.porters]
- function animate({n,t,time,extra}){
+ function animate({n,t,time,extra,quality}){
   for(const a of all)a.root.visible=a.shadow.visible=false
   m.curios.sample.position.set(-4.72,.99,-12.78)
   if(n<16||n===16&&t<63){
@@ -292,9 +292,9 @@ function company(root,m){
    headYaw:.74*(1-waiting)+.08*nod,armR:1.38*(1-waiting)+.6*laugh,armL:.63*laugh})
   play(friend,-27.73,-27.3,-2.73-.67*talk,5,{seated:1,headYaw:-.71*talk+.07*nod,
    mouth:talk*(.07+.24*Math.max(0,fidget)),lh:[.29,.71,.231,talk,1.28,.19]},.35)
-  play(niece,-27.56,-28.61,-2.13,6,{pose:'sit',emotion:'happy',headPitch:-.378+.08*sin(1.8*time),
+  if(quality!=='low')play(niece,-27.56,-28.61,-2.13,6,{pose:'sit',emotion:'happy',headPitch:-.378+.08*sin(1.8*time),
    rh:[-.13+.066*fidget,.51,.315,laugh,.57,.1],lh:[.13-.066*fidget,.51,.313,laugh,.52,.12]})
-  play(gran,-27,-26.56,-2.47,7,{lean:.08,headRoll:.12*sin(.69*time),emotion:'happy'})
+  if(quality!=='low')play(gran,-27,-26.56,-2.47,7,{lean:.08,headRoll:.12*sin(.69*time),emotion:'happy'})
   if(n===16)return // Las cinco marcas de llegada se animan en friendship.js.
   const settle=n===17?ease(t,0,1.94):1
   play(m.lady,-34.2,-28.3,2.85,8,{armR:2.71*(1-settle)+.09*nod,emotion:'happy'})
