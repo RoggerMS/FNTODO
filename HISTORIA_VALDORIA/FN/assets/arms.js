@@ -122,7 +122,8 @@ export function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,gua
   // El polo arranca en el plano del brazo de la pose de reposo.
   // El codo pasa por debajo de la muñeca cuando ésta describe el arco lateral.
   // Evita la singularidad al alinear hombro, pole y mano en la retirada.
-  const low=V(.32*d.i,-1,-.91).applyQuaternion(basis)
+  const behind=kind==="ribete" ? T.MathUtils.smoothstep(-end.clone().sub(a.spine.position).applyQuaternion(inv).z,.03,.19) : 0
+  const low=V((.32+.39*behind)*d.i,-1,-.91+.48*behind).applyQuaternion(basis)
   const guide=d.restPole.clone().normalize().lerp(low,T.MathUtils.smoothstep(weight,0,.38))
     .lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.54,.98))
   armIK(d,wrist,guide,rot,guard)

@@ -706,9 +706,11 @@ export class Actor{
     this.spine.position.y+=breath*.42
     this.spine.rotation.set(mix(forward,-1.24,lying),-.147*gait.spineTwist*swing-.39*pull+.52*strike,-.035*gait.sway*move*sin(theta+.7),'YXZ')
     this.neck.rotation.set(-.549*take*low+.011*cos(t*2.7),0,.011*sin(t*2))
+    const tilt=moods[s.emotion]?.[5]||0
+    const headTilt=s.oldMood?mix(moods[s.oldMood]?.[5]||0,tilt,s.moodWeight):tilt
     this.head.rotation.set((s.headPitch||0)+breath+.175*inspect+.65*take*low-.23*run-.18*low+.11*collect*take+.14*lying,
       (s.headYaw||0)+.116*swing+(pose==='look'?.84*sin(t*1.83):0)-.18*take,
-      (s.headRoll||0)+(moods[s.emotion]?.[5]||0)+.05*wave,'YXZ')
+      (s.headRoll||0)+headTilt+.05*wave,'YXZ')
     if(!this.dressed){
       this.pocket.visible=!!s.storyPocket
       this.pocketGlow.material.opacity=s.pulse||0

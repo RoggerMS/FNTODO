@@ -112,17 +112,17 @@ const traveler=[
  [42.6,-25.23,-29.33,1.88],[45.2,-25.23,-29.33,-1.67],
  [47.4,-25.23,-29.33,-1.67],[49,-25.27,-30.12,PI],[50,-25.27,-30.12,PI],
  [51.54,-25.28,-31.21,PI],[52.25,-25.28,-31.21,0],[52.96,-25.28,-31.21,0],
- [54.25,-25.32,-32.41,PI],[55,-25.32,-32.41,PI],[57,-24.68,-32.41,PI],[58.47,-24.68,-32.41,PI],
- [59.86,-25.32,-32.41,PI],[64.6,-25.32,-32.41,PI],[65.5,-25,-32.41,PI],
- [75.17,-25,-32.41,PI],[76.13,-25.32,-32.41,PI],[78.95,-25.32,-32.41,PI],
- [79.96,-25,-32.41,PI],[94,-25,-32.41,PI],[96.5,-25.18,-31.045,PI],
+ [54.25,-25.609,-32.41,PI],[55,-25.609,-32.41,PI],[57,-24.68,-32.41,PI],[58.47,-24.68,-32.41,PI],
+ [59.86,-25.609,-32.41,PI],[64.6,-25.609,-32.41,PI],[65.5,-24.836,-32.41,PI],
+ [75.17,-24.836,-32.41,PI],[76.13,-25.609,-32.41,PI],[78.95,-25.609,-32.41,PI],
+ [79.96,-24.836,-32.41,PI],[94,-24.836,-32.41,PI],[96.5,-25.18,-31.045,PI],
  [98,-25.18,-31.045,PI],[99.54,-25.32,-31.18,0],[120,-25.32,-31.18,0],
  [120.81,-25.24,-31.53,.18],[123.6,-25.24,-31.53,.18],[125.4,-25.29,-31.41,2.95],
  [129,-25.29,-31.41,2.95],[131,-25.32,-31.14,0],[142.6,-25.32,-31.14,0],
- [143.31,-25.32,-31.14,PI],[145.5,-25,-32.41,PI],[156.6,-25,-32.41,PI],
- [157.85,-25,-32.41,1.04],[158.26,-25,-32.41,1.04],[159.73,-25,-32.41,PI],
- [170.16,-25,-32.41,PI],[171.1,-25.32,-32.41,PI],[175.67,-25.32,-32.41,PI],
- [176.74,-25,-32.41,PI],[177.6,-25,-32.41,PI],[178.28,-25,-32.41,0],[179.59,-25.28,-31.08,0],[180.84,-25.28,-31.08,0],
+ [143.31,-25.32,-31.14,PI],[145.5,-24.836,-32.41,PI],[156.6,-24.836,-32.41,PI],
+ [157.85,-24.836,-32.41,1.04],[158.26,-24.836,-32.41,1.04],[159.73,-24.836,-32.41,PI],
+ [170.16,-24.836,-32.41,PI],[171.1,-25.609,-32.41,PI],[175.67,-25.609,-32.41,PI],
+ [176.74,-24.836,-32.41,PI],[177.6,-24.836,-32.41,PI],[178.28,-24.836,-32.41,0],[179.59,-25.28,-31.08,0],[180.84,-25.28,-31.08,0],
  [182.29,-25.27,-29.72,-.43],[193.5,-25.27,-29.72,-.43],[195.77,-25.33,-29.42,-1.98],
  [205.24,-25.33,-29.42,-1.98],[206.84,-26.45,-29.31,-1.45],[209.38,-27.96,-29.19,-1.43],[210.58,-28.45,-29.06,-1.67],
  [212,-28.45,-29.06,1.53],[215.56,-28.45,-29.06,1.53],[218.4,-29.25,-28.81,PI],
@@ -155,7 +155,7 @@ function wardrobe(c){
  dress(A,off)
  const trying=E(60.58,62.08)-E(62.62,64.39),on=E(173.18,175.09)
  const grab=E(2.08,2.65),rest=E(53.91,54.74),slip=W(61.7,63.44,.57)
- const shelf=V(-25.397,.886,-32.903),hand=at(A.left.grasp)
+ const shelf=V(-25.686,.886,-32.903),hand=at(A.left.grasp)
  const worn=at(A.head,0,.218,.205)
  const h=kit.horns
  h.visible=true
@@ -193,22 +193,42 @@ function wardrobe(c){
  strap.scale.y=1-.54*W(138.3,143.7,.61)
  const ribbon=path(at(B.right.grasp),V(-25.175,.044,-30.27),E(134,135.52))
  ribbon.lerp(V(-25.175,.044,-30.83),E(135.52,137.6)).lerp(at(A.left.grasp),E(137.36,138.23))
- ribbon.lerp(V(-25.63,.855,-32.83),E(145,146.52)).lerp(at(kit.band,.295,0,0),thread)
+ ribbon.lerp(V(-25.889,.855,-32.83),E(145,146.52)).lerp(at(kit.band,.295,0,0),thread)
  strap.position.copy(ribbon)
  strap.rotation.set(1.57*W(134,138.46,1.1),0,-1.53*E(145,146.6))
  braid.visible=u>=171.37
  if(braid.visible){
   // El extremo libre cuelga del ojal. Al tensarlo, la cinta sigue la
   // circunferencia de la tela hasta la nuca, sin cortar por el cráneo.
-  const sweep=E(174.22,176.62)
+  const sweep=E(174.22,176.62),span=thread*(.29+.71*sweep)
+  const a0=Math.atan2(.295,.255),depth=-knot.position.z-.241
   for(const side of [-1,1]){
-   const start=V(.29*side,.02,0)
+   const start=V(.295*side,.018,.014)
+   const curve=k=>{
+    const t=k*span,angle=a0+(PI-a0)*t
+    const radius=depth*Math.sqrt(1-(.48*(1-t))**2)
+    const end=V(side*radius*sin(angle),.018-.208*t,-.241+radius*cos(angle))
+    end.y-=.215*k*(1-sweep)
+    end.x+=side*.071*k*(1-sweep)
+    return end
+   }
+   // Los dedos deslizan la cinta sobre la tela. Se hunde bajo la
+   // pinza y recupera la tensión sin soltar el ojal ni el nudo.
+   const tension=E(175.16,175.36)*(1-E(176.86,177.33))
+   let grip,offset
+   if(tension){
+    const p=kit.band.worldToLocal(at(side>0?A.left.grasp:A.right.grasp))
+    const theta=Math.atan2(side*p.x,p.z+.241)
+    grip=T.MathUtils.clamp((theta-a0)/((PI-a0)*span),.04,.95)
+    offset=p.sub(curve(grip))
+   }
    let a=start
    for(let i=1;i<=12;i++){
-    const k=i/12*thread,t=k*(.26+.74*sweep)
-    const bow=sin(t*PI)
-    const end=path(start,knot.position,t).add(V(side*.327*bow,-.052*bow,-.119*bow))
-    end.y-=.29*k*(1-sweep)
+    const k=i/12,end=curve(k)
+    if(tension){
+     const w=k<=grip?k/grip:(1-k)/(1-grip)
+     end.addScaledVector(offset,tension*smooth(w))
+    }
     line(braid.children[(side>0?12:0)+i-1],a,end)
     a=end
    }
@@ -361,9 +381,9 @@ function players(c){
   const {x,y,z,yaw,...walk}=route(u,keys,a.root.scale.y)
   if(a===A){
    // Los pasos cortos y los giros no requieren el braceo de una carrera.
-   actor(a,name,x,z,yaw,{...walk,...opts,armSwing: .54},y)
+   actor(a,name,x,z,yaw,{...walk,...opts,armSwing:.54-.21*W(52.86,54.31,.28)},y)
   }
-  else extra(a,true,name,x,z,yaw,{...walk,...opts,armSwing:.54},y)
+  else extra(a,true,name,x,z,yaw,{...walk,...opts,armSwing:.54-.22*W(199,200.22,.32)},y)
   if(!c.plan&&a.shadow)a.shadow.position.y=y+.014
  }
  const hushed=W(94,166,1.4),shake=(hushed+.49*W(185,207))*sin(u*39)
@@ -373,8 +393,9 @@ function players(c){
  const wash=W(55.88,59.39,.8)
  const blink=W(86.54,86.88,.11)+W(120.26,120.61,.15)
  const moods=[[0,'tired'],[2,'curious'],[4,'happy'],[16.6,'determined'],[18.8,'happy'],[25.6,'worried'],[33,'shy'],[40,'neutral'],[45,'happy'],[60,'confused'],[65,'neutral'],[71.5,'surprised'],[76,'confused'],[86.5,'pain'],[87.38,'worried'],[94,'scared'],[97,'sad'],[99,'worried'],[120,'scared'],[124,'worried'],[129,'shy'],[134,'worried'],[146,'confused'],[150,'worried'],[159,'determined'],[175,'shy'],[183,'scared'],[193,'confused'],[199,'shy'],[203,'worried'],[214,'happy'],[217,'worried'],[225,'playful'],[230,'curious'],[241,'worried'],[245,'surprised'],[264,'determined'],[267,'scared'],[276,'worried'],[286,'sad']]
+ const face=moods.findLastIndex(([at])=>u>=at)
  const a={
-  emotion:moods.findLast(([at])=>u>=at)[1],
+  emotion:moods[face][1],oldMood:moods[face-1]?.[1],moodWeight:E(moods[face][0],moods[face][0]+.28),
   headYaw:.047*sin(2*u)-.62*W(4.84,9)+.41*W(11,15.79)-.49*W(26,33)+.41*W(36,43)
    +.58*W(75.61,78.27)+.44*W(79,80.43)-.51*W(80.52,81.78)+.33*W(100,111)
    +.52*W(146,149)-.66*W(152,155)+.81*W(169,171)+.12*W(176,177.51)
@@ -534,7 +555,7 @@ export function bridgeScene(c){
  theatre.lid.rotation.x=-1.72*(1-change)
  if(n===25&&t>=30.6&&t<32){
   m.notice.visible=true;m.notice.position.y=1.84;m.notice.scale.y=1
-  actor(A,'Viajero',-25,-32.41,PI,{hood:false})
+  actor(A,'Viajero',-24.836,-32.41,PI,{hood:false})
   dress(A,1)
   cam(-17.56,1.82,-14.09,V(-17.38,1.8,-13.06),52)
   return

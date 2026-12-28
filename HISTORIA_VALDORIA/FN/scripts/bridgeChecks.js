@@ -64,7 +64,7 @@
   check(!bridge.root.visible&&!bridge.show.knot.visible,'Fuga después de rebobinar')
   cut(25,14)
   check(point(kit.horns).distanceTo(shelf)<.001&&F.frame.mirror,'Salto al espejo')
-  for(let t=0;t<46;t+=.35){
+  for(let t=0;t<F.score[29].duration;t+=.35){
    cut(30,t)
    check(!A.bare.visible&&!F.prop.root.visible,'Secreto del viajero')
    check(point(A.head).distanceTo(kit.sword.localToWorld(new T.Vector3(0,.79,0)))>1,'Distancia de la espada')

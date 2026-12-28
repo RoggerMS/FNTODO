@@ -1,5 +1,7 @@
 # Valdoria · Revisión de las cinco partes
 
+Esta galería conserva el montaje anterior al recuerdo de mamá. Para ver las tomas actualizadas y sus tiempos, abre la [revisión de las partes 4 y 5](../pulido/README.md).
+
 [Volver al montaje](../../README.md) · [Guion técnico](../../Flip_Nuclear_Valdoria_Guion_Tecnico_3D_01-03.md) · [Instrucciones del Estudio](../../FN/README.md)
 
 Cada imagen abre la captura a tamaño completo. El reloj indica el tiempo acumulado del montaje en pausa. Para comparar dos instantes, selecciona la escena y usa las flechas para avanzar o retroceder de fotograma en fotograma. Las imágenes proceden del HTML autónomo en Chromium con WebGL 2 y la red desactivada.

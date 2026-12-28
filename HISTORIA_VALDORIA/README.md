@@ -2,7 +2,7 @@
 
 **[Descargar el HTML 3D completo](./Flip_Nuclear_Valdoria_01-03.html?raw=true)** · [Fuentes en ZIP](./Valdoria_Fuentes_01-03.zip) · [Estudio y compilación](./FN/README.md)
 
-Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver la parte 5, selecciona **05 · Al otro lado** y pulsa **P**. Las cinco partes duran **23 min 57,8 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención. Los nombres de archivo conservan la numeración anterior para mantener los enlaces.
+Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver la parte 5, selecciona **05 · Al otro lado** y pulsa **P**. Las cinco partes duran **24 min 27,8 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención. Los nombres de archivo conservan la numeración anterior para mantener los enlaces.
 
 La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
 
@@ -21,7 +21,9 @@ Lira le entrega los cuernos de madera al viajero. Antes de salir a escena, él p
 | 29 | 22:33,8 | El papel de Aldren |
 | 30 | 23:11,8 | Al otro lado |
 
-[Capturas y puntos de revisión](./referencias/parte5/README.md) · [Guion original de la parte 5](./produccion/05_Guion.md)
+La escena 30 incluye un recuerdo de dieciocho segundos entre **23:49,80 y 24:07,80**. El lector vuelve por un instante al desayuno en casa. La respuesta en la tarima llega a los **24:19,88**.
+
+[Ver capturas del baúl, la capucha y los dos recuerdos](./referencias/pulido/README.md) · [Guion de producción de la parte 5](./produccion/05_Guion.md)
 
 En las escenas anteriores se ve quién mueve la manzana de Milo, cómo llegan los dos amigos a sus cajones y qué está pintando el trabajador del campanario. El edificio también se puede recorrer en **Estudio 3D → Valdoria**.
 
