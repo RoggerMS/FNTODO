@@ -4,7 +4,7 @@
  const F=Flip,{actor:A,T,filmSet:{m:{teo:B},bridge,kit},renderer}=F
  const render=renderer.render,point=o=>o.getWorldPosition(new T.Vector3())
  const cut=u=>F.cut(+(F.score[22].start+u).toFixed(5))
- const samples=[[53,55],[59.9,72],[81,89],[120,125],[158.9,178],[184.9,190.3],[194.5,200.3]]
+ const samples=[[53,55.4],[59.9,72],[81,89],[120,125],[158.9,178],[184.9,190.3],[194.5,200.3]]
  const previous=new Map(),contacts={},saved=new Map()
  const mm=x=>Math.round(x*10000)/10
  let frames=0,extension=0,minGap=Infinity,delta=0

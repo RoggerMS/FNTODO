@@ -93,7 +93,7 @@ export function headAction(c,s){
  s.gazeX+=.63*W(64.86,65.64)-.84*look
  s.gazeY+=.81*look
  // El cuerno derecho desciende hacia el índice. No se acorta el cuello.
- s.headRoll+=inspect*(1.136-.125*E(83.7,85.94))-.17*jerk
+ s.headRoll+=inspect*(1.136-.065*E(83.7,85.94))-.087*jerk
  s.headYaw=mix(s.headYaw,-.093,look)
  s.headPitch=mix(s.headPitch,.116-.109*jerk,look)
  s.lean+=.068*look
@@ -148,7 +148,7 @@ export function costumeHands(c,off){
   }
   const wait=W(158.96,163.21,.88)+W(184.96,190.18,.76)+(i>0?W(194.52,200.2,.92):0)
   if(wait){
-   const position=u<164?at(A.head,.388*i,.019,.091):at(A.head,.422*i,.062,.162)
+   const position=u<164?at(A.head,.388*i,.019,.091):at(A.head,.422*i,.036,.162)
    handle(A,d,u<164?'pelo':'cinta',position,wait,guard,{curl:.21,normal:V(i,0,.35)})
   }
  }
@@ -163,16 +163,17 @@ export function costumeHands(c,off){
 // personaje para que las manos no intercambien lados al tomarla de nuevo.
 export function bandHands(c,up){
  const {A,u,W,E,kit}=c
- const k=W(53.46,54.99,.35)+W(59.93,65,.59)+E(170.94,171.53)*(1-E(176.86,177.6))
+ const k=E(53.42,53.9)*(1-E(54.74,55.29))+W(59.93,65,.59)+E(170.94,171.53)*(1-E(176.86,177.6))
  if(!k)return
  const guard=volumes(A,1)
  for(const d of sides(A)){
-  if(u<55&&d.i<0)continue
+  if(u<56&&d.i<0)continue
   const target=at(kit.band,d.i*.295,.014,0)
   // De los ojales al lazo por el exterior. Sin bajar el brazo entre ambos.
   const slide=E(175.16,175.89),back=E(175.89,176.62)
   const x=.452-.229*back+.064*sin(back*PI)
   target.lerp(at(A.head,d.i*x,-.068-.063*back,.031-.43*back),slide)
+  target.add(V(.024*d.i*sin(PI*slide),0,0).applyQuaternion(A.head.getWorldQuaternion(new T.Quaternion())))
   handle(A,d,slide?'lazo':'aro',target,k,guard,{
     normal:V(d.i*(.8+.23*up),-.1,.38-1.51*back),up:V(0,1,.33-.33*slide),
     pole:V(d.i,-.54,-.26),arc:.122,curl:.58

@@ -82,7 +82,7 @@ export function washroom(parent){
  box(walls,brass,0,.799,.508,2.54,.018,.02)
  for(let i=-1;i<=1;i++)box(walls,trim,i*1.042,.386,.29,.13,.77,.15)
  for(let j=0;j<3;j++){
-  const screen=group(walls,-1.04-.14*(j%2),0,1.04+.384*j)
+  const screen=group(walls,-1.211-.1*(j%2),0,1.04+.384*j)
   screen.rotation.y=.37*(j%2?1:-1)
   box(screen,0x467474,0,.933,0,.048,1.49,.435)
   for(let s of [-1,1])box(screen,oak,0,.932,.202*s,.074,1.86,.064)

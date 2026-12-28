@@ -15,8 +15,8 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
   f.mirror=true
   // Apuntar al reflejo a través del espejo. El ojo ligeramente a la
   // derecha separa la silueta de la diadema en la repisa y los ojos.
-  const x=.552,y=1.598,depth=.83
-  bathShot(x,y,d,x*depth/(depth+d),(y*depth+dy*d)/(depth+d),0,F*.84)
+  const x=.408,y=1.578,depth=.83
+  bathShot(x,y,d,(x*depth+.136*d)/(depth+d),(y*depth+dy*d)/(depth+d),0,F*.876)
  }
  const latch=()=>close(at(bath.latch),.643,-.151,-.186,47,.009)
  const low=()=>bathShot(.48,.19,1.71,-.384,.155,2.48,41)
@@ -92,7 +92,7 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
   else if(t<10)close(a,-.35,.235,2.021,48,.064)
   else if(t<15)close(b,1.215,.13,.943,51)
   else if(t<17)close(a,-1.68,.165,.685,49,.066)
-  else if(t<21)close(at(show.knot),1.16,.34,-.32,52,-.035)
+  else if(t<21)close(at(show.knot),1.34,.394,-.365,54,.113)
   else if(t<25)both(a,b,.015,.24,2.09,47)
   else if(t<30)cam(-28.72,1.82,-29.7,V(-33.36,1.14,-28.24),29)
   else both(a,b,.54,.443,-2.24,46)

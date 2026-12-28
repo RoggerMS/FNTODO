@@ -1,6 +1,6 @@
 # Valdoria · Partes 1–5
 
-El montaje de Flip Nuclear dura **23 min 57,8 s** a velocidad normal. Incluye 30 escenas, 328 planos y 320 intervenciones. La parte 5, **Al otro lado del puente**, comienza en 18:57,80 y dura cinco minutos. El último plano se detiene en la inhalación de Daro.
+El montaje de Flip Nuclear dura **24 min 27,8 s** a velocidad normal. Incluye 30 escenas, 336 planos y 325 intervenciones. La parte 5, **Al otro lado del puente**, comienza en 18:57,80 y dura cinco minutos y medio. El último plano se detiene en la inhalación de Daro.
 
 ## Ver la animación
 
@@ -17,7 +17,7 @@ En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expre
 
 En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. A la altura de Z ≈ −26,4 se puede rodear la base por cualquiera de los dos lados. La cámara libre permite subir a la altura de las campanas. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
 
-[Ver las capturas del montaje y del Estudio](../referencias/parte5/README.md)
+[Revisión de los gestos y del recuerdo en las partes 4 y 5](../referencias/pulido/README.md) · [Capturas anteriores y Estudio](../referencias/parte5/README.md)
 
 ## Editar y compilar
 
@@ -35,9 +35,13 @@ La primera orden regenera el guion de animación y el técnico a partir de los t
 | introCues.js, plazaCues.js, friendshipCues.js | Intervenciones, planos y efectos en segundos desde el inicio de cada escena, agrupados en las escenas 1–4, 5–10 y 11–16 |
 | greetingCues.js, offerCues.js | Diálogos, planos y efectos de las escenas 17–19 y 20–22 |
 | greeting.js, offer.js | Actuación, transferencias entre manos y cámaras de la plazuela |
+| chest.js | Agarres, salida del baúl y apoyo de los accesorios sobre el estante |
 | theatre.js, requisites.js | Tarima, espectadores, magia sonora y utilería |
 | belfry.js, city.js, world.js | Campanario, oficio del pintor, viviendas y paso de inspección |
 | bridgeCues.js, bridgeScene.js, bridgeCamera.js | Texto, trayectorias, vestuario, reparto y encuadres de las escenas 23–30 |
+| arms.js | Articulación de clavícula, codo y muñeca, extensiones, orientación y volúmenes de protección |
+| headwear.js | Patrón de la tela, trayectorias del guante y contactos con los cuernos y la cinta |
+| home.js | Cocina 3D, madre del lector, teléfono, desayuno y transición desde la tarima |
 | washroom.js | Puerta, cerrojo, lavabo y cámara de reflejo con recorte en la superficie del espejo |
 | troupe.js | Daro, disfraz, cinta, barandas plegables, río y figuras pintadas |
 | costume.js, actor.js | Peinados, vestuario, fisonomía, gestos y movimiento secundario |
@@ -49,6 +53,14 @@ La primera orden regenera el guion de animación y el técnico a partir de los t
 
 Las intervenciones largas pueden prolongar la reproducción hasta que el dispositivo termine de leer. El pensamiento comparte la voz del viajero sin activar la boca. El cristal repite únicamente palabras que él ya pronunció. Se guarda durante la escena 03 y vuelve a asomar en la 16. Lira lo examina en la 20 y lo devuelve en la 21. Desde entonces el cristal permanece en el bolsillo. A solas en el baño, el viajero se quita la capucha y vuelve a ponérsela antes de abrir. El espejo utiliza el mismo personaje, visto por una segunda cámara con resolución ajustada a la calidad. En los planos con la puerta cerrada se omite el exterior. El montaje se puede recorrer en ambos sentidos.
 
+### Animar una mano cerca de la cabeza
+
+`armIK` calcula el codo en el espacio del torso. La clavícula gira sobre su base. La distancia entre pivote y hombro es de 0,225 unidades locales y la elevación máxima de 0,032. El cuello conserva su altura de 0,423. Los dos tramos miden 0,239 y 0,255 en reposo. La posición de la muñeca se limita al alcance del brazo. Las dos mangas se alargan por igual hasta un 15 % sin escalar la mano.
+
+Para una nueva interacción utiliza `reachFor` con un anclaje de la mano, el objetivo en coordenadas del mundo, un vector de orientación del codo y los ejes de la palma. El peso entre cero y uno controla tanto el acercamiento como la retirada. `costumeHands` muestra cómo dirigir la yema del índice en lugar de la palma. `pattern` genera el borde de la tela y los puntos donde lo sujetan los guantes. Los contactos se reconstruyen desde el tiempo solicitado, incluso después de un salto en el montaje.
+
+En la escena 30 el tiempo del teatro se detiene mientras vemos la cocina. Los diálogos y las expresiones usan el segundo local de la escena. El pensamiento «Mamá…» precede al recuerdo. Daro empieza a hablar mientras aún se ve el desayuno y el viajero pronuncia «A mi mamá.» después de regresar.
+
 ## Comprobación
 
 ```bash
@@ -57,6 +69,17 @@ python3 scripts/verify.py
 ```
 
 La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pausas, interrupciones y recuperación de errores. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. El archivo `scripts/bridgeChecks.js` verifica los extremos del haz de Milo, las piernas y los apoyos en las cajas, la entrega de la diadema, el espejo, la puerta, la cinta y la distancia de la punta de madera. Se comprueban también el paso alrededor de las torres, el retorno al instante de edición y los controles de fotograma. La síntesis local varía entre dispositivos. Los gestos y los contactos entre manos y objetos se animan de forma procedural.
+
+Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se complementan con fotogramas WebGL de la película.
+
+| Prueba a 30 Hz | Qué se mide |
+|---|---|
+| `chestChecks.js` | Contacto de las manos, despeje del baúl, continuidad y apoyo de las piezas al soltarlas |
+| `routeChecks.js` | Distancias entre personajes durante los 330 segundos, apoyos previstos y contraste con la posición de los modelos |
+| `armChecks.js` | Clavícula, cuello, segmentos, límites de extensión, cápsulas frente a la cabeza, contacto de dedos, suelas, vestuario y repetibilidad |
+| `memoryChecks.js` | Recuerdo de 18 segundos, plato, caricia, teléfono, voces, labios y continuidad del público |
+
+Los radios de los personajes y las cápsulas de los brazos aproximan el volumen ocupado. Los contactos intencionados, como la caricia y el agarre de la tela, se miden por separado. Para revisar la silueta, compara las vistas de la [galería](../referencias/pulido/README.md).
 
 ## Frutas solares
 
