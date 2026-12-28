@@ -230,7 +230,7 @@ function cameras({n,t,A,D,kit,theatre:h,cam,shot,path,E,W},a,b,d,gem,dream){
   else if(t<46.97)lira(E(42.12,45.12))
   else if(t<52.36)groupShot(E(47,52))
   else if(t<54.67)hero(.67)
-  else if(t<57.04)insert(gem,-.193,.08,.42,45)
+  else if(t<57.04)insert(gem,.551,.265,-.464,38)
   else if(t<66.11)cam(-28.77,1.58,-30.42,path(offset(pair,0,-.13,0),a,.39*E(62.2,64.78)),42)
   else if(t<69.87){
    const child=at(h.kid.head)

@@ -44,7 +44,7 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
   }else if(t<14.5)face(B,2.08,.29,.13,45)
   else if(t<17.5)cam(-26.56,1.91,-27.79,V(-25.06,1.29,-30.76),53)
   else if(t<19)latch()
-  else if(t<21)bathShot(-.926,1.486,1.22,-.62,1.122,.259,57)
+  else if(t<21)bathShot(.79,1.605,.487,-.608,1.304,.54+.954*(1-L(19,20.2)),56)
   else bathShot(1.289,1.369,.857,.277,1.101,.332,45)
  }else if(n===25){
   if(t<5)bathShot(1.318,1.54,1.383,-.11,1.474,.711,63)
@@ -53,7 +53,7 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
    const k=L(5,15.5),s=k*k*(3-2*k)
    mirror(.376+.013*s,1.417-.028*s,89-3*s)
   }
-  else if(t<18.4)bathShot(-.971,1.289,.963,-.68,1.028,.328,52)
+  else if(t<18.4)bathShot(.737,1.582,.455,-.62,1.367,.536,51)
   else if(t<22)mirror(.404,1.449,78)
   else if(t<25)mirror(.395,1.426,85)
   else if(t<29)mirror(.396,1.428,84)
@@ -82,7 +82,7 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
   else if(t<17)bathShot(-.63,1.69,.48,.07,1.36,2.65,58)
   else if(t<22)mirror(.388,1.412,86)
   else if(t<29)mirror(.388,1.412,87)
-  else if(t<31.1)bathShot(-.937,1.509,1.061,-.65,.984,.282,58)
+  else if(t<31.1)bathShot(.737,1.709,.406,-.62,1.311,.531,51)
   else if(t<33)bathShot(1.333,1.627,1.396,-.062,1.55,.681,62)
   else if(t<35)close(at(show.knot),.502,.204,.95,51,0)
   else if(t<36.6)mirror(.384,1.44,89)
@@ -93,7 +93,7 @@ export function bridgeCamera({n,t,A,B,D,m,kit,bridge:{bath,show},theatre,f,shot,
   else if(t<15)close(b,1.215,.13,.943,51)
   else if(t<17)close(a,-1.68,.165,.685,49,.066)
   else if(t<21)close(at(show.knot),1.34,.394,-.365,54,.113)
-  else if(t<25)both(a,b,.015,.24,2.09,47)
+  else if(t<25)close(path(a,b,.5),.136,.68,1.813,59,.026)
   else if(t<30)cam(-28.72,1.82,-29.7,V(-33.36,1.14,-28.24),29)
   else both(a,b,.54,.443,-2.24,46)
  }else if(n===29){

@@ -30,6 +30,8 @@ Los tiempos de esta tabla son segundos desde el inicio de la escena 22, en **18:
 
 La primera fila muestra el pasillo de frente y en los dos perfiles ortográficos. La segunda muestra la espalda, la planta y la perspectiva de tres cuartos. El público sigue en sus posiciones.
 
+[Ver los cuatro planos de la repisa](./repisa.jpg). A las **19:51,60** el viajero inclina los cuernos hacia delante al girar. A las **19:52,78** los apoya sobre la madera. A las **20:14,61** comprueba que el aro sigue ahí y a las **21:49,48** lo recoge de nuevo.
+
 | Contacto | Movimiento |
 |---|---|
 | [![Guantes sujetos al borde de la tela](./agarre.jpg)](./agarre.jpg) **20:04,07** · Agarre de la capucha. | [![Retirada de la tela en el reflejo](./retirada.jpg)](./retirada.jpg) **20:06,22** · La capucha pasa por encima de las puntas. |

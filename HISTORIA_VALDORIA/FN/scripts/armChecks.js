@@ -24,6 +24,21 @@
     check(A.hood.visible===(off<1)&&A.fold.visible===(off>.76)&&A.bare.visible===(off>=.205),'Visibilidad de la capucha y los cuernos')
     check(kit.horns.visible&&bridge.show.knot.visible===(u>=175.37),'Continuidad del atrezo')
     if(u>=175.1)check(kit.band.localToWorld(new T.Vector3()).distanceTo(A.head.localToWorld(new T.Vector3(0,.218,.205)))<.001,'Aro descentrado')
+    if(u<55.4){
+     // Al girarse hacia el espejo una punta puede atravesar la cara aunque
+     // el ojal siga en la palma. Comprobar toda la madera y sus clavijas.
+     const head=point(A.head),v=new T.Vector3()
+     kit.band.updateWorldMatrix(true,true)
+     kit.band.traverseVisible(o=>{
+      if(!o.isMesh)return
+      const pos=o.geometry.attributes.position
+      for(let j=0;j<pos.count;j++){
+       v.fromBufferAttribute(pos,j).applyMatrix4(o.matrixWorld)
+       check(v.distanceToSquared(head)>.36**2,'Diadema dentro de la cara')
+       check(v.z>-33.28,'La diadema atraviesa el espejo')
+      }
+     })
+    }
     if(i%30===0)saved.set(i,state())
     for(const a of u>=194.5?[A,B]:[A]){
      const head=point(a.head),scale=a.root.scale.y
