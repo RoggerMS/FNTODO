@@ -18,7 +18,7 @@ const beats=[
 const travel=[
  [0,.02],[.62,.02],[1.34,.32],[1.98,.32],[2.76,.879],[3.14,.879],
  [4.15,.014],[4.83,.014],[5.88,1.103],[6.11,1.103],[7.11,0],[7.85,0],
- [8.77,-1.159],[9.09,-1.159],[9.91,-.335],[10.55,-.335],[11.34,-.946],
+ [8.77,-1.204],[9.16,-1.204],[9.91,-.335],[10.55,-.335],[11.34,-.946],
  [11.72,-.946],[12.94,.02]
 ]
 function steps(t,d){
@@ -67,12 +67,12 @@ function propPose(ctx,piece,j){
  kit.park(piece,chest)
  if(id==='horns'){
   mesh.position.y+=.221*E(24.22,25.05)+.411*rise+.104*turn
-  mesh.rotation.x=lerp(-PI/2,-.15,turn)
+  mesh.rotation.x=lerp(-PI/2,-.15,E(26.34,27.12))
  }else{
-  const height=[.806,.972,.821,.886][j]
+  const height=[.806,.946,.821,.910][j]
   const center=rest.clone().lerp(piece.seat,turn)
   center.y=lerp(lerp(rest.y,height,rise),piece.seat.y,lower)
-  center.y+=.046*sin(turn*PI)
+  center.y+=.046*sin(turn*PI)+(j===3?.071*sin(turn*PI):0)
   center.z+=.016*sin(rise*PI)+.018*sin(turn*PI)
   mesh.position.copy(chest.position).add(center)
   mesh.rotation.set(...spin.map((x,i)=>lerp(x,placed[i],turn)))
@@ -92,7 +92,7 @@ export function searchChest(ctx,r,dyaw,d){
  if(dreamed)return
  if(t<13){
   r.x=chest.position.x+steps(t,d)
-  d.rh=[-.277,.738,.155,W(0,12.86,.23),3.59,.21,-.084]
+  d.rh=[-.277,.738+.206*W(8.93,9.85,.29),.155,W(0,12.86,.23),3.59,.21,-.084]
   d.lh=[.274,.731,.147,W(0,12.86,.23),3.59,.21,.084]
   d.headPitch=.29+.122*cos(t*4)
   d.lean=.28*W(0,13,.45)+.077*W(.02,.81,.33)
@@ -113,7 +113,7 @@ export function searchChest(ctx,r,dyaw,d){
   const hold=W(23.28,24.88,.37)
   d.lean+=.54*hold
   d.headPitch=.22
-  const edge=chest.position.clone().add(V(-.164,.351+.469*peel,.31-.137*peel))
+  const edge=chest.position.clone().add(V(-.164,.37+.469*peel,.31-.137*peel))
   hand(d,'L',r,dyaw,edge,hold,.57,3.91)
  }
  for(const [j,piece] of kit.table.entries()){
@@ -133,7 +133,7 @@ export function searchChest(ctx,r,dyaw,d){
   if(held)f.chestGrip=piece.id
   for(const side of piece.hand){
    const target=gripPoint(piece,side)
-   target.y+=Math.max(0,.815-target.y+chest.position.y)*(1-enter)+.117*leave
+   target.y+=Math.max(0,.815-target.y+chest.position.y)*(1-enter)+(j===2?.197:.117)*leave
    target.z+=.126*(1-enter)+.082*leave
    const rx=3.89-.39*rise+.31*lower
    const rz=piece.id==='sword'?-1.5*turn:0
@@ -150,7 +150,11 @@ export function searchChest(ctx,r,dyaw,d){
 export function showHeadband(ctx,dyaw){
  const {t,D,kit,E}=ctx
  if(t<26.34)return
- const k=E(26.34,27.12)
+ // Primero libera la punta de la tapa. Al volver la muñeca, ambos
+ // cuernos describen un arco exterior, sin barrer el rostro ni las orejas.
+ const k=E(26.6,27.21),yaw=dyaw+.095*sin(3*t),roll=.062*cos(3*t)
  kit.horns.position.copy(at(D.right.grasp))
- kit.horns.rotation.set(lerp(-.15,.105,k),lerp(0,dyaw+.095*sin(3*t),k),.062*cos(3*t)*k)
+ const swing=new T.Euler(lerp(-PI/2,.105,E(26.51,27.11)),lerp(2*PI,yaw,k),roll*k,'YXZ')
+ kit.horns.quaternion.setFromEuler(swing)
+ kit.horns.quaternion.slerp(new T.Quaternion().setFromEuler(new T.Euler(.105,yaw,roll)),E(27.22,27.74))
 }

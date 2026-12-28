@@ -23,7 +23,20 @@ export function bridgeSet(m,kit,theatre){
   if(n===22)stageProps(show,0)
  }
  let home
- return {root,bath,show,feet,reset,get home(){return home??=homeSet()}}
+ // Previsualización de la planta en metros sin actualizar las mallas.
+ // Usa la misma marcha, anticipaciones y apoyos que la toma cinematográfica.
+ function blocking(u,A,D){
+  const marks=new Map()
+  const actor=(a,name,x,z,yaw,pose,y=0)=>marks.set(a,{x,z,y,yaw,pose})
+  const extra=(a,on,...args)=>{if(on)actor(a,...args)}
+  const E=(a,b)=>smooth(u,a,b),W=(a,b,d=.4)=>E(a,a+d)-E(b-d,b)
+  const c={A,B:m.teo,D,bridge:{show},theatre,actor,extra,u,t:u-254,time:u,E,W,plan:true}
+  players(c)
+  hero(c)
+  audience(c)
+  return marks
+ }
+ return {root,bath,show,feet,reset,blocking,get home(){return home??=homeSet()}}
 }
 function stageProps(show,u){
  const E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
@@ -95,14 +108,17 @@ const traveler=[
  [42.6,-25.23,-29.33,1.88],[45.2,-25.23,-29.33,-1.67],
  [47.4,-25.23,-29.33,-1.67],[49,-25.27,-30.12,PI],[50,-25.27,-30.12,PI],
  [51.54,-25.28,-31.21,PI],[52.25,-25.28,-31.21,0],[52.96,-25.28,-31.21,0],
- [54.41,-25,-32.41,PI],[55,-25,-32.41,PI],[57,-24.68,-32.41,PI],[58.47,-24.68,-32.41,PI],
- [59.86,-25,-32.41,PI],[94,-25,-32.41,PI],[96.5,-25.18,-31.045,PI],
+ [54.25,-25.32,-32.41,PI],[55,-25.32,-32.41,PI],[57,-24.68,-32.41,PI],[58.47,-24.68,-32.41,PI],
+ [59.86,-25.32,-32.41,PI],[64.6,-25.32,-32.41,PI],[65.5,-25,-32.41,PI],
+ [75.17,-25,-32.41,PI],[76.13,-25.32,-32.41,PI],[78.95,-25.32,-32.41,PI],
+ [79.96,-25,-32.41,PI],[94,-25,-32.41,PI],[96.5,-25.18,-31.045,PI],
  [98,-25.18,-31.045,PI],[99.54,-25.32,-31.18,0],[120,-25.32,-31.18,0],
- [120.62,-25.24,-31.41,.18],[123.6,-25.24,-31.41,.18],[125.4,-25.29,-31.41,2.95],
+ [120.81,-25.24,-31.53,.18],[123.6,-25.24,-31.53,.18],[125.4,-25.29,-31.41,2.95],
  [129,-25.29,-31.41,2.95],[131,-25.32,-31.14,0],[142.6,-25.32,-31.14,0],
  [143.31,-25.32,-31.14,PI],[145.5,-25,-32.41,PI],[156.6,-25,-32.41,PI],
  [157.85,-25,-32.41,1.04],[158.26,-25,-32.41,1.04],[159.73,-25,-32.41,PI],
- [177.6,-25,-32.41,PI],[178.28,-25,-32.41,0],[179.59,-25.28,-31.08,0],[180.84,-25.28,-31.08,0],
+ [170.16,-25,-32.41,PI],[171.1,-25.32,-32.41,PI],[175.67,-25.32,-32.41,PI],
+ [176.74,-25,-32.41,PI],[177.6,-25,-32.41,PI],[178.28,-25,-32.41,0],[179.59,-25.28,-31.08,0],[180.84,-25.28,-31.08,0],
  [182.29,-25.27,-29.72,-.43],[193.5,-25.27,-29.72,-.43],[195.77,-25.33,-29.42,-1.98],
  [205.24,-25.33,-29.42,-1.98],[206.84,-26.45,-29.31,-1.45],[209.38,-27.96,-29.19,-1.43],[210.58,-28.45,-29.06,-1.67],
  [212,-28.45,-29.06,1.53],[215.56,-28.45,-29.06,1.53],[218.4,-29.25,-28.81,PI],
@@ -134,33 +150,33 @@ function wardrobe(c){
  const off=E(66.16,70.77)-E(164.4,170.19)
  dress(A,off)
  const trying=E(60.58,62.08)-E(62.62,64.39),on=E(173.18,175.09)
- const grab=E(2.08,2.65),rest=E(53.23,54.31),slip=W(61.7,63.44,.57)
- const shelf=V(-25.397,.886,-32.938),hand=at(A.left.grasp)
+ const grab=E(2.08,2.65),rest=E(53.91,54.74),slip=W(61.7,63.44,.57)
+ const shelf=V(-25.397,.886,-32.903),hand=at(A.left.grasp)
  const worn=at(A.head,0,.218,.205)
  const h=kit.horns
  h.visible=true
  const pos=path(at(D.right.grasp),hand,grab)
  // El pivote está en el ojal que sostenía Lira. Al soltarlo se alinea el centro.
- const carry=path(pos.clone().add(V(.295,0,0).applyAxisAngle(V(0,1,0),A.root.rotation.y)),shelf,rest)
+ const carry=path(pos.clone().sub(V(.295,0,0).applyAxisAngle(V(0,1,0),A.root.rotation.y)),shelf,rest)
  const up=Math.max(trying,on)
  // Primero separa el aro de la repisa. Supera el flequillo por delante,
  // manteniendo el hueco entre las dos puntas y la cara.
  const center=path(carry,worn,up)
- center.z-=.087*sin(up*PI)
- center.x+=.041*slip
+ center.z-=.066*sin(up*PI)
+ center.x+=.026*slip
  h.rotation.set(.105*(1-grab),(.13159+.095*sin(138+u*3))*(1-grab),.062*cos(138+u*3)*(1-grab)+.15*W(2,4)+.39*slip)
  const rot=new T.Quaternion().setFromAxisAngle(V(0,1,0),A.root.rotation.y)
  h.quaternion.slerp(rot,grab)
  h.quaternion.slerp(new T.Quaternion().setFromAxisAngle(V(0,1,0),PI),rest)
  h.quaternion.slerp(A.head.getWorldQuaternion(new T.Quaternion()),up)
  if(slip)h.rotateZ(.221*slip)
- if(u>=53.23)h.position.copy(center).add(V(.295,0,0).applyQuaternion(h.quaternion))
+ if(u>=53.91)h.position.copy(center).add(V(.295,0,0).applyQuaternion(h.quaternion))
  else h.position.copy(pos)
  if(u<3.81){
   contact(A,A.left,h.position,W(.45,3.81,.95))
   contact(D,D.right,h.position,W(1.68,2.88,.26))
  }
- if(u>=2.4&&u<53.45)h.rotateX(.78*W(2.4,53.45,.73))
+ if(u>=2.4&&u<53.91)h.rotateX(.78*W(2.4,53.91,.73))
  if(u<6.23)contact(A,A.right,at(kit.band,-.234,0,0),W(2.2,6.23,.82))
  bandHands(c,up)
  if(u>=76&&u<79)contact(A,A.left,at(kit.band,.295,0,0),W(76,79,.82))
@@ -207,7 +223,7 @@ function wardrobe(c){
  }
 }
 
-function audience({u,t,time,quality,extra,theatre,sp,E,W}){
+function audience({u,t,time,quality,extra,theatre,sp,E,W,plan}){
  const [kid,heckler,mother,son,friend,niece,gran,lady,herald,elf,...vendors]=theatre.spectators
  function play(a,role,x,z,yaw,opts={},y=0){
   const j=theatre.spectators.indexOf(a),beat=(1+.043*j)*time+j*2
@@ -272,8 +288,8 @@ function audience({u,t,time,quality,extra,theatre,sp,E,W}){
    armR:1.71*W(35.36,40.9,.58)+1.76*W(265,268),
    emotion:u>297?'surprised':family>.3?'worried':'happy'
   })
-  son.shadow.visible=true
-  if(family>.95)contact(mother,mother.right,at(son.right.hand),W(39.3,44.51,.82))
+  if(!plan)son.shadow.visible=true
+  if(!plan&&family>.95)contact(mother,mother.right,at(son.right.hand),W(39.3,44.51,.82))
  }else{
   // La caída del hombro y la mano por el pelo son el detonante del recuerdo.
   // El niño gira los pies hacia el banco antes de que su madre lo levante.
@@ -292,14 +308,16 @@ function audience({u,t,time,quality,extra,theatre,sp,E,W}){
    armR:1.52*turn,armL:1.26*turn,emotion:hush>.6?'curious':'happy',eyesOpen:1-.461*settle,
    pose:'walk',move:sin(PI*turn),pace:.22*turn
   },.393*lift+.049*sin(PI*lift))
-  son.shadow.visible=lift<.12
-  const side=at(son.pelvis).add(V(.055,.094,-.05))
-  const hair=at(son.head).add(V(.102-.113*brush,.127+.016*brush,-.117-.032*brush))
-  const palm=side.lerp(hair,stroke)
-  palm.x+=.092*sin(PI*stroke)
-  contact(mother,mother.right,palm,arms,1.58-.71*stroke)
-  contact(mother,mother.left,at(son.pelvis).add(V(-.121,-.023,-.074)),arms,1.49)
-  contact(son,son.right,at(mother.right.shoulder),lift)
+  if(!plan){
+   son.shadow.visible=lift<.12
+   const side=at(son.pelvis).add(V(.055,.094,-.05))
+   const hair=at(son.head).add(V(.102-.113*brush,.127+.016*brush,-.117-.032*brush))
+   const palm=side.lerp(hair,stroke)
+   palm.x+=.092*sin(PI*stroke)
+   contact(mother,mother.right,palm,arms,1.58-.71*stroke)
+   contact(mother,mother.left,at(son.pelvis).add(V(-.121,-.023,-.074)),arms,1.49)
+   contact(son,son.right,at(mother.right.shoulder),lift)
+  }
  }
  play(heckler,'Espectador',-34.95,-27.3,2.53,
   {seated:1,headPitch:.24*W(42.4,43.8)+.07*sin(time*4),
@@ -327,25 +345,23 @@ function players(c){
  const run=(a,name,keys,opts)=>{
   const {x,y,z,yaw,...walk}=route(u,keys,a.root.scale.y)
   if(a===A){
-   const atShelf=W(52.84,55.44,.67)+W(59.2,65.45,.94)+W(75.67,79.93,.92)+W(170.13,176.43,.9)
-   const recoil=W(120.44,124.76,.45)
-   actor(a,name,x-.31*atShelf,z-.121*recoil,yaw,{...walk,...opts},y)
+   actor(a,name,x,z,yaw,{...walk,...opts},y)
   }
   else extra(a,true,name,x,z,yaw,{...walk,...opts},y)
-  if(a.shadow)a.shadow.position.y=y+.014
+  if(!c.plan&&a.shadow)a.shadow.position.y=y+.014
  }
  const hushed=W(94,166,1.4),shake=(hushed+.49*W(185,207))*sin(u*39)
  const hood=W(65,71,1.1)+W(163.6,171,1.18),ouch=W(86.42,87.27,.24)
  const feel=W(81.5,89.47,.8)
  const fright=W(120.24,123.87,.58),crouch=W(135.7,143.13,1.24)
- const wash=W(55.88,59.39,.8),reach=W(60,65,.56)+W(171,175.34,.41)
+ const wash=W(55.88,59.39,.8)
  const blink=W(86.54,86.88,.11)+W(120.26,120.61,.15)
  const moods=[[0,'tired'],[2,'curious'],[4,'happy'],[16.6,'determined'],[18.8,'happy'],[25.6,'worried'],[33,'shy'],[40,'neutral'],[45,'happy'],[60,'confused'],[65,'neutral'],[71.5,'surprised'],[76,'confused'],[86.5,'pain'],[87.38,'worried'],[94,'scared'],[97,'sad'],[99,'worried'],[120,'scared'],[124,'worried'],[129,'shy'],[134,'worried'],[146,'confused'],[150,'worried'],[159,'determined'],[175,'shy'],[183,'scared'],[193,'confused'],[199,'shy'],[203,'worried'],[214,'happy'],[217,'worried'],[225,'playful'],[230,'curious'],[241,'worried'],[245,'surprised'],[264,'determined'],[267,'scared'],[276,'worried'],[286,'sad']]
  const a={
   emotion:moods.findLast(([at])=>u>=at)[1],
   headYaw:.047*sin(2*u)-.62*W(4.84,9)+.41*W(11,15.79)-.49*W(26,33)+.41*W(36,43)
    +.58*W(75.61,78.27)+.44*W(79,80.43)-.51*W(80.52,81.78)+.33*W(100,111)
-   +.52*W(146,149)-.66*W(152,155)+.81*W(169,171)+.39*W(176,177.51)
+   +.52*W(146,149)-.66*W(152,155)+.81*W(169,171)+.12*W(176,177.51)
    -.56*W(206,210)+.27*W(230,235)+.59*W(266,274)+.32*E(284,286),
   headPitch:.03*cos(u*2.36)-.26*(1-E(0,2))+.25*W(2,4.98)-.21*W(10,17)+.32*W(25,29)+.31*W(36,41)
    +.32*W(48.3,53)+.42*W(53.3,61.22)+.31*W(63,71.71,1.15)+.35*W(75.69,78.89)
@@ -359,12 +375,12 @@ function players(c){
   gazeX:.57*W(5,7)+.84*W(75,78.5)+.43*W(145,151)-.5*W(153,156)+.51*W(280,285),
   gazeY:-.73*(W(65,71.49)+W(76,78)+W(136,142)+W(170.2,173.2))+.36*W(71.7,75),
   eyesOpen:1+.19*W(71.9,76)-.24*E(289,294),pupil:1-.22*W(72,75),
-  hipOffset:-.318*crouch-.041*W(25.69,28.19)*Math.abs(sin(8*u)),
+  hipOffset:-.092*W(195,200,.82)-.318*crouch-.041*W(25.69,28.19)*Math.abs(sin(8*u)),
   hairLag:.17*sin(6*u)*hood,turnLag:.12*sin(4*u)*W(169,171)
  }
  if(blink)a.blink=blink
  if(u<55){
-  a.lh=gesture(.269,1.031-.172*E(2.34,3.67)+.031*sin(u*2),.366,W(.42,54.7,.91),1.22,.74)
+  a.lh=gesture(.269,1.031-.172*E(2.34,3.67)+.031*sin(u*2),.366,W(.42,55,.49),1.22,.74)
   a.rh=gesture(-.239,1.02,.357,W(1.7,25.98)+W(31,36),1.28,.59)
  }else if(u<60){
   a.rh=gesture(-.29,1.06,.38,wash)
@@ -412,7 +428,7 @@ function players(c){
  if(u>=110)b.rh=gesture(-.169,.94-.721*bend,.334,W(111,137.3),1.39,.71)
  b.lh=gesture(.156,1.16,.257+.186*knock,W(119,123),1.11,.96)
  if(u>180){
-  b.rh=gesture(-.32,1.305,.31,W(190,199.65),.76,.14)
+  b.rh=gesture(-.367,1.136,.337,W(190,200,.71),.94,.14)
   b.pointR=W(190,194.6)+help
   if(u>208)b.rh=gesture(-.28,1,.41+.044*cos(u*14),W(210.74,214.76),1.22,.27)
   if(u>243)for(const s of [-1,1])b[s<0?'rh':'lh']=gesture(s*(.159+.097*sin(17*u)),.964,.348,applause)
@@ -451,11 +467,11 @@ function players(c){
  }
  run(D,'Lira',elf,d)
  const puppets=W(251.6,262,1.1)
- if(puppets)show.families.forEach((figure,i)=>{
+ if(!c.plan&&puppets)show.families.forEach((figure,i)=>{
   contact(D,i?D.right:D.left,at(figure,0,.779,-.058),puppets,1.48)
  })
 }
-function hero({u,A,actor,extra,bridge:{show},kit,E,W}){
+function hero({u,A,actor,extra,bridge:{show},kit,E,W,plan}){
  const {a,cape,wig}=show.daro
  if(u<224)return
  const welcome=W(232.7,234.56,.5),adjust=W(245.18,246.18),lift=W(241.07,244.42,.72)
@@ -471,6 +487,7 @@ function hero({u,A,actor,extra,bridge:{show},kit,E,W}){
   rh:gesture(-.32,.946+.276*role+.061*inhale,.33,1,.43,.98),
   lh:gesture(.22,1+.32*lift+.36*adjust-.33*E(290,295)-.18*role,.351,1,.51,.77),pointL:W(242,244,.55),shrug:.022*inhale
  },.418)
+ if(plan)return
  a.shadow.position.y=.431
  cape.rotation.x=.33+.083*cos(3*u)+.18*walk.move
  wig.rotation.z=-.14+.111*E(245.5,246.12)+.024*sin(7*u)*walk.move
@@ -518,7 +535,7 @@ export function bridgeScene(c){
     footR:[-.115,.091,.38/scale,1,-.09],footL:[.115,.091,.38/scale,1,.09]})
    actor(A,'Viajero',-14.84,-13.78,PI+.23,{...friend(1),
     emotion:t<8.66?'worried':'shy',headPitch:.19-.21*open,headYaw:.11+.49*open,
-    lh:gesture(.208,.748,.274,1,1.29,.51)})
+    lh:gesture(.208-.165*open,.748-.152*open,.274+.089*open,1,1.29,.51)})
    extra(B,true,'Teo · recuerdo',-15.82+.125*reach,-13.78,PI-.34,{...friend(.97),
     emotion:'happy',headYaw:-.51+.071*reach,headPitch:.047*sin(t*4),
     headRoll:-.05*open,lean:.046*reach,rh:gesture(-.375,.814,.196,1,1.23,.29)})

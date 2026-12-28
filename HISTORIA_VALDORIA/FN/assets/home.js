@@ -1,6 +1,7 @@
 // Recuerdo doméstico. Mundo cerrado, cámara a la altura del lector sentado.
 // Ningún material, actor ni fuente de luz del teatro se traslada hasta aquí.
 import * as T from 'three'
+import {armIK} from './arms.js'
 import {Actor} from './actor.js'
 import {group,box,ball,cyl,ring,V,at,PI,sin,cos,glow} from './market.js'
 export const motherDesign={
@@ -140,7 +141,7 @@ function kitchen(scene){
  for(let j=-2;j<=2;j++)ball(cup,milk,.041*j,.121,.093*cos(j*.49),.009)
  cyl(table,0x7a6460,.254,.778,.152,.007,.196).rotation.x=PI/2
  ball(table,0xa4a09a,.254,.774,.019,.029,.008,.053)
- const vase=group(table,-.35,.762,-.34)
+ const vase=group(table,.19,.762,-.414)
  ball(vase,teal,0,.111,0,.104,.137,.104)
  cyl(vase,teal,0,.219,0,.046,.101)
  for(let i=0;i<3;i++){
@@ -259,32 +260,44 @@ export function homeSet(){
  const render=(renderer,world,camera,amount)=>mix(renderer,world,camera,amount,scene,eyes)
  function animate(t,voice){
   const E=(a,b)=>ramp(t,a,b),W=(a,b,len=.38)=>E(a,a+len)-E(b-len,b)
-  const steps=E(.1,4.61),down=E(3.76,5.49),place=E(4.52,5.98),release=E(5.98,6.46)
-  const near=E(6.12,8.26),ruffle=W(8.06,11.06,.733),turn=E(11.03,12.83),away=E(12.05,16.62)
+  const steps=E(.1,4.61),down=E(3.76,5.49),place=E(4.52,5.98),release=E(5.98,6.76)
+  const near=E(6.26,8.26),ruffle=W(8.06,11.06,.733),turn=E(11.03,12.83),away=E(12.05,16.62)
   const laugh=W(11.53,12.94,.35),touch=sin(9.8*t)*W(8.71,10.54,.21)
   const look=E(.53,2.34),table=E(12.44,15.52)
   const weight=(x)=>Math.min(1,6*x,6*(1-x))
-  const move=weight(steps)+weight(near)+weight(away)
-  const yaw=.114+1.009*steps+.17*near-4.42*turn
-  const x=-1.145+.309*steps+.072*near-.39*away
-  const z=-2.337+1.609*steps+.478*near-2.158*away
+  const back=E(10.79,12.19)
+  const move=weight(steps)+weight(near)+Math.max(weight(back),weight(away))
+  const yaw=.114+1.009*steps+.17*near+1.85*turn
+  const x=-1.145+.309*steps+.072*near-.39*back
+  const z=-2.337+1.609*steps+.489*near-2.158*away
   mom.root.position.set(x,0,z);mom.root.rotation.y=yaw
-  mom.update((1.83*steps+.294*near+2.201*away)/1.12,{
-   pose:'walk',move,wind:.075,clock:t,hipOffset:-.014*ruffle,
-   headPitch:.135+.241*W(4.02,6.84,.72)-.157*ruffle,headYaw:.27*W(.51,4.91,1)-.12*W(10.31,12.47),
-   weight:.026*sin(2*t),lean:.16*W(4,6.8,.62)+.21*ruffle,headRoll:.02*sin(2*t)+.079*ruffle,
-   gazeY:-.46*W(4,6.8)-.19,emotion:t<.74?'neutral':t<4.7?'curious':t<7.28?'neutral':t<11.7?'playful':'happy',
+  mom.update((1.83*steps+.489*near+.39*back+2.158*away)/1.12,{
+   pose:'walk',move,wind:.075,clock:t,hipOffset:-.018*place*(1-release),stretchL:.11*place,stretchR:.147*ruffle,liftR:.029*ruffle,
+   headPitch:.135+.241*W(4.02,6.84,.72)+.022*ruffle,headYaw:.27*W(.51,4.91,1)-.12*W(10.31,12.47),
+   weight:.026*sin(2*t),lean:.16*W(4,6.8,.62)+.018*ruffle,headRoll:.02*sin(2*t)+.079*ruffle,
+   gazeY:-.46*W(4,6.8)-.19-.29*ruffle,emotion:t<.74?'neutral':t<4.7?'curious':t<7.28?'neutral':t<11.7?'playful':'happy',
    talk:voice==='Mamá',browLift:W(.66,3.51,.64)+.9*W(9.56,11.36,.45),
-   lh:[.212-.162*place,.886-.177*place,.323+.118*place,1-release,1.54,.19],
-   rh:[-.123+.046*touch,1.344+.028*touch,.443,ruffle,1.16,.108]
+   lh:[.212+.05*release,.886+.035*release,.323-.085*release,1-E(11.29,12.04),1.54+.08*release,.19,-1.986*release],
+   rh:[-.235+.042*touch,1.327+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
   })
-  // El borde izquierdo del plato reposa sobre la palma. Solo empieza a
-  // deslizarse la mano cuando la base toca el salvamanteles.
-  const carried=at(mom.left.hand,0,.049,-.074)
-  plate.position.copy(carried).add(V(.115*sin(yaw),.025,.115*cos(yaw)))
-  plate.position.lerp(V(-.054,.766,-.609),place)
-  plate.position.y+=.021*sin(PI*place)
+  // El pulgar se desliza hacia el borde. La muñeca gira por fuera
+  // mientras baja el plato, para que la palma quede libre sobre la mesa.
+  const held=at(mom.left.grasp)
+  const contact=held.clone().add(V(.143*sin(yaw),.012,.143*cos(yaw)))
+  const onTable=V(-.071,.766,-.609)
+  plate.position.copy(contact).lerp(onTable,place)
+  plate.position.y+=.027*sin(PI*place)
   plate.rotation.y=.25*(1-place)
+  if(place>0&&release<1){
+   const rim=V(-.145-.043*place,-.012+.07*place,-.062*(1-place))
+   const tilt=new T.Euler(1.54,-2.45*place,0)
+   const handTarget=mom.root.worldToLocal(plate.position.clone().add(rim))
+   const wrist=handTarget.sub(mom.left.grasp.position.clone().applyEuler(tilt))
+   const rest=mom.root.worldToLocal(at(mom.left.hand))
+   const q=mom.root.getWorldQuaternion(new T.Quaternion()).invert().multiply(mom.left.hand.getWorldQuaternion(new T.Quaternion()))
+   const pole=mom.left.restPole.clone().lerp(V(.81,-.67,-.56),place*(1-release))
+   armIK(mom.left,wrist.lerp(rest,release),pole,new T.Quaternion().setFromEuler(tilt).slerp(q,release))
+  }
   contactShadow.position.set(plate.position.x,.769,plate.position.z)
   shadow.opacity=.21*place
   reader.update(t,{first:true,clock:t,storyPocket:false,talk:voice==='Viajero · recuerdo',
@@ -302,7 +315,7 @@ export function homeSet(){
   aim.lerp(V(-.011,.954,-.72),table)
   eyes.lookAt(aim)
   eyes.rotateZ(.015*sin(1.18*t)+.024*touch+.02*laugh*sin(14*t))
-  eyes.fov=61+.79*sin(2*t)+8*near-12*table
+  eyes.fov=61+.79*sin(2*t)+11*near-15*table
   eyes.updateProjectionMatrix()
  }
  return {scene,eyes,reader,mom,plate,phone,animate,render}

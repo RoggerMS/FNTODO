@@ -93,7 +93,7 @@ export function headAction(c,s){
  s.gazeX+=.63*W(64.86,65.64)-.84*look
  s.gazeY+=.81*look
  // El cuerno derecho desciende hacia el índice. No se acorta el cuello.
- s.headRoll+=inspect*(1.058-.185*E(83.7,85.94))-.17*jerk
+ s.headRoll+=inspect*(1.136-.125*E(83.7,85.94))-.17*jerk
  s.headYaw=mix(s.headYaw,-.093,look)
  s.headPitch=mix(s.headPitch,.116-.109*jerk,look)
  s.lean+=.068*look
@@ -106,8 +106,8 @@ export function headAction(c,s){
  s.gazeX-=.8*guard
  s.gazeY+=.52*duck
  s.headYaw*=1-.98*pull
- const arc=W(60.61,64.37,.74)+W(173.18,176.03,.95)
- s.headPitch=mix(s.headPitch,.648,arc)
+ const arc=W(60.61,64.37,.74)+W(173.18,176.24,.85)
+ s.headPitch=mix(s.headPitch,.788,arc)
  s.headRoll*=1-.82*arc
  s.lean=mix(s.lean,.036,arc)
  s.headYaw*=1-.96*arc
@@ -139,7 +139,7 @@ export function costumeHands(c,off){
    const scan=1-.9*E(83.37,85.98)
    const tip=at(A.head,-.172-.051*sin(scan*3.73),.319+.203*scan+.08*(1-scan)**.79,.071-.077*scan+.018)
    handle(A,d,'cuerno',tip,test,guard,{anchor:d.indexTip,arc:.223,point:1-.35*W(85.78,86.92,.43),
-    normal:V(-1,.15,.28),up:V(.24,1,-.34),pole:V(-1,-.28,.12)})
+    normal:V(-1,.13,.12),up:V(.24,1,-.13),pole:V(-1,-.28,.12)})
   }
   if(lift){
    // Protege las sienes y la base de los cuernos con las palmas abiertas.
@@ -159,9 +159,9 @@ export function costumeHands(c,off){
   }
  }
  if(u>=195&&u<200){
-  const k=W(195.6,199.78,.8)
+  const k=W(196.08,199.58,.83)
   handle(B,B.right,'extremo',at(tail,.061,0,0),k,volumes(B,0),{
-   normal:V(-.54,.06,-1),pole:V(-1,-.36,-.15),curl:.63,arc:.087})
+   normal:V(-.78,.01,-1),pole:V(-1,-.36,-.15),curl:.63,arc:.087})
  }
 }
 
@@ -169,14 +169,14 @@ export function costumeHands(c,off){
 // personaje para que las manos no intercambien lados al tomarla de nuevo.
 export function bandHands(c,up){
  const {A,u,W,E,kit}=c
- const k=W(53.04,54.92,.34)+W(60,64.96,.48)+W(171.06,175.6,.49)
+ const k=W(53.46,54.99,.35)+W(59.93,65,.59)+W(170.94,175.84,.59)
  if(!k)return
  const guard=volumes(A,1)
  for(const d of sides(A)){
   if(u<55&&d.i<0)continue
   const target=at(kit.band,d.i*.295,.014,0)
   handle(A,d,'aro',target,k,guard,{
-    normal:V(d.i*(.62+.38*up),0,.73),up:V(0,1,-.09),
+    normal:V(d.i*(.8+.23*up),-.1,.38),up:V(0,1,.33),
     pole:V(d.i,-.54,-.26),arc:.122,curl:.58
   })
  }

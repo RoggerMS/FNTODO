@@ -101,11 +101,11 @@ export function requisites(m){
  box(velvet,0xe2aa5c,0,.022,.328,1.574,.019,.021)
  const table=[
   {id:'crown',mesh:crown,hand:'R',pin:V(0,.044,.205),
-   rest:V(.545,.337,-.007),seat:V(1.113,.662,.005),spin:[0,0,0],placed:[0,.124,0]},
+   rest:V(.545,.337,-.007),seat:V(1.153,.662,.005),spin:[0,0,0],placed:[0,.124,0]},
   {id:'sword',mesh:sword,hand:'R',pin:V(),
    rest:V(.239,.546,.266),seat:V(1.425,.895,.301),spin:[.35,0,PI/2],placed:[0,PI/2,0]},
   {id:'shield',mesh:shield,hand:'RL',pin:V(.178,-.204,0),
-   rest:V(0,.37,.038),seat:V(-1.181,.581,.084),spin:[-PI/2,0,0],placed:[-PI/2,0,.1]},
+   rest:V(0,.37,.038),seat:V(-1.181,.581,.084),spin:[-PI/2,0,0],placed:[-PI/2,0,-.18]},
   {id:'wig',mesh:wig,hand:'L',pin:V(0,.072,.219),size:.78,
    rest:V(-.553,.525,.002),seat:V(-1.181,.842,.084),spin:[0,0,0],placed:[0,-.17,0]},
   {id:'horns',mesh:horns,hand:'R',pin:V(),
