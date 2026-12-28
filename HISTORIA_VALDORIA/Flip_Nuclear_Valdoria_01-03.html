@@ -13146,18 +13146,35 @@ function wardrobe(c){
  if(braid.visible){
   // El extremo libre cuelga del ojal. Al tensarlo, la cinta sigue la
   // circunferencia de la tela hasta la nuca, sin cortar por el cráneo.
-  const sweep=E(174.22,176.62)
+  const sweep=E(174.22,176.62),span=thread*(.29+.71*sweep)
+  const a0=Math.atan2(.295,.255),depth=-knot.position.z-.241
   for(const side of [-1,1]){
    const start=V(.295*side,.018,.014)
-   let a=start
-   for(let i=1;i<=12;i++){
-    const k=i/12*thread,t=k*(.29+.71*sweep)
-    const a0=Math.atan2(.295,.255),angle=a0+(PI-a0)*t
-    const depth=-knot.position.z-.241
+   const curve=k=>{
+    const t=k*span,angle=a0+(PI-a0)*t
     const radius=depth*Math.sqrt(1-(.48*(1-t))**2)
     const end=V(side*radius*sin(angle),.018-.208*t,-.241+radius*cos(angle))
     end.y-=.215*k*(1-sweep)
     end.x+=side*.071*k*(1-sweep)
+    return end
+   }
+   // Los dedos deslizan la cinta sobre la tela. Se hunde bajo la
+   // pinza y recupera la tensión sin soltar el ojal ni el nudo.
+   const tension=E(175.16,175.36)*(1-E(176.86,177.33))
+   let grip,offset
+   if(tension){
+    const p=kit.band.worldToLocal(at(side>0?A.left.grasp:A.right.grasp))
+    const theta=Math.atan2(side*p.x,p.z+.241)
+    grip=T.MathUtils.clamp((theta-a0)/((PI-a0)*span),.04,.95)
+    offset=p.sub(curve(grip))
+   }
+   let a=start
+   for(let i=1;i<=12;i++){
+    const k=i/12,end=curve(k)
+    if(tension){
+     const w=k<=grip?k/grip:(1-k)/(1-grip)
+     end.addScaledVector(offset,tension*smooth(w))
+    }
     line(braid.children[(side>0?12:0)+i-1],a,end)
     a=end
    }

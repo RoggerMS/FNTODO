@@ -54,7 +54,17 @@
        // Pinza, yema o centro de la palma según el objeto, nunca la muñeca.
        const error=point(q.anchor).distanceTo(q.target)
        contacts[q.kind]=Math.max(contacts[q.kind]||0,mm(error))
-       check(error<=(q.kind==='lazo'?.02:.012),'Se pierde el contacto con '+q.kind+' ('+mm(error)+' mm)')
+       if(q.kind==='lazo'){
+        // Contrastar con la geometría final y no solo con el destino de IK.
+        const grip=point(d.grasp)
+        const distance=Math.min(...bridge.show.braid.children.map(piece=>{
+         const tip=y=>piece.localToWorld(new T.Vector3(0,y,0))
+         return new T.Line3(tip(-.5),tip(.5)).closestPointToPoint(grip,true,new T.Vector3()).distanceTo(grip)
+        }))
+        check(distance<.013,'Los dedos pierden la cinta')
+        contacts.banda=Math.max(contacts.banda||0,mm(distance))
+       }
+       check(error<=.012,'Se pierde el contacto con '+q.kind+' ('+mm(error)+' mm)')
       }
       const prev=previous.get(d)
       if(prev){
