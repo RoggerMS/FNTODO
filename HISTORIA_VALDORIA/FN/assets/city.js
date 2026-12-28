@@ -338,7 +338,7 @@ export function city(group,blocks){
   // Plazuela de los juglares, apartada del paso de los carruajes.
   floor(-31.5,-27.5,17,14);
   box(-31.5,.2,-31.5,10,.4,3,cedar);obstacle(-31.5,-31.5,10,3);
-  for(const x of [-34.5,-31.5,-28.5]){cyl(x,.85,-31.5,.35,.6,scarlet,12);cyl(x,1.18,-31.5,.37,.06,ivory,12)}
+  for(const x of [-36,-35.17,-27.08]){cyl(x,.7,-32.52,.35,.6,scarlet,12);cyl(x,1.03,-32.52,.37,.06,ivory,12)}
   for(const x of [-37.3,-31.5,-25.7])at(x,0,-34.2,0,()=>shop(5.7,6));
   for(const x of [-39,-24])for(const z of [-23,-30])lantern(x,z);
   // Barrio de tabernas: letreros y barriles pegados a las fachadas.

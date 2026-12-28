@@ -1,8 +1,8 @@
 # Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?
 
-## Valdoria · Guion de animación 01–03
+## Valdoria · Guion de animación 01–04
 
-**13:57,80** de montaje base · 16 escenas · 161 planos · 190 intervenciones
+**18:44,80** de montaje base · 22 escenas · 233 planos · 260 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
@@ -786,4 +786,316 @@ La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce 
 
 **PENSAMIENTO**<br>Por alguna razón, eso último no me dio mucha confianza.
 
-*Se alejan caminando. La voz de Lira todavía llega desde la plazuela.*
+## Parte 4 · Se busca un demonio
+
+**13:57,80–18:44,80**
+
+### 17 · La plazuela de los Juglares · 13:57,80–14:05,80
+
+Teo reconoce a Lira. El viajero se abre paso entre los espectadores para ver qué sucede en la tarima.
+
+*Continuación del travelling de la calle. La cámara rebasa a los espectadores por el centro, gana altura y descubre el tablado.*
+
+**PENSAMIENTO**<br>¿Una obra de teatro?
+
+*Teo señala a la mujer que rebusca en el baúl. El viajero sigue su dedo.*
+
+**TEO**<br>Es ella.
+
+### 18 · Primera aparición de Lira · 14:05,80–14:48,80
+
+Al viajero le fascina ver a una elfa de cerca. Lira se da cuenta y bromea con él para romper el hielo.
+
+*De espaldas al público, Lira rebusca entre los disfraces. Cierra los dedos sobre una empuñadura de madera y saca la espada.*
+
+*Al oír su nombre mira sobre el hombro. Gira el cuerpo y el cabello sigue el giro. La cámara pasa de tres cuartos a frontal.*
+
+**TEO**<br>¡Lira!
+
+*Lira reconoce a Teo, sonríe y lo saluda con una pequeña reverencia de actriz.*
+
+**LIRA**<br>¡Pero si es mi caballero favorito!
+
+*Teo exhala, baja los hombros y la corrige. El viajero se olvida de parpadear.*
+
+**TEO**<br>Escudero.
+
+*Lira se encoge de hombros y ofrece una sonrisa burlona al público. Se oyen risas.*
+
+**LIRA**<br>Bueno, nadie es perfecto.
+
+*Primer plano del viajero, que examina los rasgos de la desconocida.*
+
+**PENSAMIENTO**<br>Una elfa…
+
+*Subjetiva. La mirada pasa de la punta de una oreja al pelo cobrizo, los ojos verdes y el cristal del colgante.*
+
+**PENSAMIENTO**<br>¡Una elfa de verdad!
+
+*Ella advierte el escrutinio, alza una ceja y se inclina. Él alza la mirada de golpe.*
+
+**LIRA**<br>¿Tengo algo en la cara?
+
+*El viajero levanta las palmas para disculparse y vuelve a desviarse hacia la oreja.*
+
+**PROTAGONISTA**<br>¡No! No, perdón. Es que…
+
+*Lira descubre el motivo. Una oreja se mueve por separado mientras ella espera el momento de rematar el chiste.*
+
+**LIRA**<br>Ah, las orejas.
+
+**LIRA**<br>Sí, vienen incluidas.
+
+*Teo se ríe. El viajero esconde la mirada y se frota la nuca, todavía bajo la capucha.*
+
+**PENSAMIENTO**<br>Excelente. Cinco segundos y ya hice el ridículo.
+
+*Lira vuelve al baúl y apoya la espada entre los disfraces.*
+
+### 19 · La silla que habla · 14:48,80–15:52,80
+
+Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capacidad que tiene el cristal.
+
+*La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos.*
+
+*Lira se acerca y pregunta por el desconocido.*
+
+**LIRA**<br>¿Y quién es tu amigo?
+
+*Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe.*
+
+**TEO**<br>Pues…
+
+**TEO**<br>Ahora que lo pienso, todavía no sé cómo se llama.
+
+*Lira apoya las manos en la cintura y levanta una ceja.*
+
+**LIRA**<br>Veo que han desarrollado una amistad muy profunda.
+
+*El viajero se dispone a responder. Teo cae en la cuenta de lo que venían a pedir y toma la palabra.*
+
+**PROTAGONISTA**<br>Bueno, yo…
+
+**TEO**<br>Necesitamos tu ayuda con una cosa. Creo que tiene que ver con tu magia.
+
+*Plano de los tres. Teo señala el colgante y la curiosidad de Lira reemplaza su gesto burlón.*
+
+**LIRA**<br>¿Con mi magia?
+
+*Él menciona lo que le contó Teo. Lira mira primero al escudero y luego a su amigo.*
+
+**PROTAGONISTA**<br>Me dijo que puedes hacer hablar hasta a las sillas.
+
+*La mirada de Lira llega a la silla sobre la tarima. Deja una pausa antes de responder.*
+
+**LIRA**<br>¿Eso te dijo?
+
+*Lira traza un círculo con un dedo. El colgante verde se ilumina. Anillos concéntricos viajan hasta el respaldo.*
+
+*Una pata de la silla se despega del suelo. La madera se balancea al ritmo de la queja cansada.*
+
+**SILLA**<br>¿Podrían dejar de sentarse encima de mí cinco minutos?
+
+*El viajero retrocede medio paso, con los ojos redondos. Los niños se ríen.*
+
+**PROTAGONISTA**<br>¡¿LA SILLA HABLA?!
+
+*A Lira se le escapa la risa. Se señala a sí misma sin deshacer el hechizo.*
+
+**LIRA**<br>Bueno, técnicamente soy yo.
+
+*La silla protesta por última vez y se posa sobre sus cuatro patas.*
+
+**SILLA**<br>Pero tengo derecho a quejarme.
+
+*Ella baja la mano, deja que se apaguen los anillos y explica cómo guarda sonidos en los objetos.*
+
+**LIRA**<br>Puedo guardar sonidos en algunos objetos y reproducirlos cuando quiera. Es bastante útil para las actuaciones.
+
+*El viajero aparta la vista de la silla. Seguimos sus ojos hasta el bolsillo interior derecho.*
+
+**PENSAMIENTO**<br>¡Eso es exactamente lo que hace mi cristal!
+
+### 20 · El cristal misterioso · 15:52,80–17:07,80
+
+La piedra es su única pista. El asentimiento de Teo lo anima a prestársela a Lira. Hay más sonidos, pero ella necesita sus herramientas para recuperarlos.
+
+*La mano enguantada entra en el bolsillo. El viajero extrae su única pista.*
+
+**PROTAGONISTA**<br>Entonces, tal vez puedas ayudarme con esto.
+
+*Inserto del cristal sobre la palma abierta. La luz turquesa se refleja en los dedos.*
+
+*Lira baja la mirada y deja de sonreír. Ofrece la mano y espera permiso.*
+
+**LIRA**<br>Oh…
+
+**LIRA**<br>¿Me permites?
+
+*Él protege la piedra contra el pecho, mira a Teo y espera una señal.*
+
+**PENSAMIENTO**<br>Es lo único que tengo para averiguar cómo llegué aquí…
+
+*El escudero responde con una sonrisa y asiente sin apresurarlo.*
+
+**PENSAMIENTO**<br>Bueno, si Teo confía en ella…
+
+*El viajero estira el brazo. Las palmas se encuentran y Lira recoge la piedra por debajo.*
+
+**PROTAGONISTA**<br>Sí, pero ten cuidado.
+
+*Lira la lleva a la altura de sus ojos, la ladea para examinar las facetas y prueba su magia.*
+
+*Dos pulsos. El cristal devuelve la prueba de voz que el viajero hizo en el callejón.*
+
+**CRISTAL**<br>Probando… uno, dos…
+
+*La elfa sonríe. Él aparta la mirada, incómodo con el cumplido.*
+
+**LIRA**<br>Bonita voz.
+
+**PROTAGONISTA**<br>Eso no es lo que quiero escuchar.
+
+*El viajero explica qué grabación busca. Lira vuelve a mirar la piedra.*
+
+**LIRA**<br>¿Entonces?
+
+**PROTAGONISTA**<br>Quiero saber si puedes escuchar algo que haya grabado antes de eso.
+
+*Más cerca de los ojos de Lira. Cesa la broma. Sus dedos tantean una segunda resonancia.*
+
+**LIRA**<br>Qué extraño…
+
+*El viajero se inclina para escuchar. Lira confirma que hay algo más.*
+
+**PROTAGONISTA**<br>¿Qué pasa?
+
+**LIRA**<br>Parece que hay más sonidos guardados aquí dentro.
+
+*Medio paso de impaciencia. Él sigue el movimiento del índice de Lira.*
+
+**PROTAGONISTA**<br>¡¿Puedes reproducirlos?!
+
+*La piedra vibra a destiempo. Los anillos verdes se cortan sin dejar oír ningún recuerdo.*
+
+*Lira relaja los hombros. La posibilidad de ir al taller devuelve la sonrisa al viajero.*
+
+**LIRA**<br>Mmm… necesitaría mis herramientas.
+
+**PROTAGONISTA**<br>¿Las tienes?
+
+**LIRA**<br>En mi taller.
+
+**PROTAGONISTA**<br>¡Perfecto! ¿Podemos ir?
+
+*La elfa mira a la tarima. Un niño levanta la mano entre los espectadores.*
+
+**NIÑO**<br>¡Señorita Lira! ¿Ya va a empezar?
+
+*Del público al viajero. Una ceja se alza y se dibuja una sonrisa de actriz.*
+
+**LIRA**<br>Podríamos llegar a un acuerdo.
+
+### 21 · Una oferta inesperada · 17:07,80–17:58,80
+
+El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la visita al taller de Lira.
+
+*Lira devuelve el cristal. El viajero lo revisa entre los dedos y lo guarda en el bolsillo derecho.*
+
+*Se presiona la tela y levanta la vista. Lira le propone un intercambio.*
+
+**PROTAGONISTA**<br>¿Qué clase de acuerdo?
+
+**LIRA**<br>Tú me ayudas con mi pequeño problema y yo te ayudo con el tuyo.
+
+*Teo interviene. La actriz mira de reojo al público y esquiva su pregunta.*
+
+**TEO**<br>¿Qué pasó con tu otro actor?
+
+**LIRA**<br>Diferencias artísticas.
+
+*Un espectador levanta la voz desde la izquierda de la tarima.*
+
+**ESPECTADOR**<br>¡SE ROMPIÓ UNA PIERNA!
+
+*Giro fulminante de Lira. El pelo sigue la curva. Un instante de silencio tras su réplica.*
+
+**LIRA**<br>¡PORQUE NO SABÍA CAER!
+
+*El viajero cruza una mirada con Teo, recordando el anuncio.*
+
+**PENSAMIENTO**<br>Ahora entiendo lo de antes.
+
+*Lira recompone la sonrisa y presenta sus condiciones con dos cobres entre los dedos.*
+
+**LIRA**<br>Son solamente diez minutos. Te pago dos cobres y después vamos a mi taller.
+
+*La mirada recorre la tarima y las caras expectantes. Él se encoge al imaginar la vergüenza.*
+
+**PENSAMIENTO**<br>Nunca he actuado en mi vida.
+
+*La mano enguantada vuelve al bolsillo. Aún necesita esa grabación.*
+
+**PENSAMIENTO**<br>Pero si realmente puede recuperar lo que tiene grabado…
+
+*Primer plano de las dos monedas. La duda se convierte en un suspiro.*
+
+**PENSAMIENTO**<br>Y tampoco es que me sobre el dinero.
+
+*El viajero se decide. Lira celebra con una reverencia, guarda el dinero y gira.*
+
+**PROTAGONISTA**<br>Está bien. ¿Qué tengo que hacer?
+
+**LIRA**<br>¡Maravilloso!
+
+*Corre hasta los escalones laterales y sube al tablado. Los amigos se acercan al borde.*
+
+### 22 · El papel perfecto · 17:58,80–18:44,80
+
+Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.
+
+*La tapa se abre. Lira saca una corona tallada y la apoya en las tablas.*
+
+*De la empuñadura a los ojos del viajero. La espada es de madera.*
+
+*Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada.*
+
+*Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.*
+
+**PENSAMIENTO**<br>Espera… ¿y si me toca interpretar al héroe?
+
+*Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público.*
+
+*Regreso al pie de la tarima. Pregunta si va a interpretar a Aldren.*
+
+**PROTAGONISTA**<br>¿Tengo que interpretar a Aldren?
+
+*Lira se detiene y compara al viajero con Teo.*
+
+**LIRA**<br>¿Tú?
+
+*Ella descarta la idea y se vuelve al baúl para buscar el accesorio que falta.*
+
+**LIRA**<br>No, querido. El héroe ya lo tenemos.
+
+*Levanta una diadema forrada y dos cuernos tallados en madera, pintados de rojo.*
+
+*Detalle de las clavijas y el aro. Cambia el foco hacia el rostro del viajero.*
+
+*Lira asigna el papel. Un segundo de silencio. Teo se esfuerza por no soltar la risa.*
+
+**LIRA**<br>Tú vas a ser el demonio.
+
+*El viajero se señala. Teo aprieta los labios y vuelve la cara.*
+
+**PROTAGONISTA**<br>¿Yo?
+
+*Lira mide su estatura con la mano y acerca la diadema sin llegar a ponérsela.*
+
+**LIRA**<br>Sí. Tienes la estatura perfecta.
+
+*La cámara retrocede junto al escenario. El viajero suspira mientras Lira empieza a explicarle el papel.*
+
+**PENSAMIENTO**<br>Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo.
+
+*La cámara retrocede mientras Lira acerca los cuernos de madera y explica el papel. La función aún no ha comenzado.*

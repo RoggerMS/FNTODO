@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Flip Nuclear · Valdoria | Partes 1–3</title>
+<title>Flip Nuclear · Valdoria | Partes 1–4</title>
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#101016;--panel:#191920;--line:#30303c;--raised:#252531;--ink:#f6f5ff;--sub:#afadbf;--accent:#b89bff;--violet:#8d66f6;font:14px/1.45 Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
 body{margin:0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
@@ -114,6 +114,8 @@ body.cinema #track{margin:1px 0 4px}
 #frame.manga::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(#130f2299 .7px,transparent 1px) 0 0/4px 4px;mix-blend-mode:multiply;box-shadow:inset 0 0 0 .52cqw #161319}
 #subtitle{z-index:1}
 #subtitle[data-voice=Narrador]{color:#e1dcff}
+#subtitle[data-voice=Lira]{color:#a9ffd3}
+#subtitle[data-voice=Silla]{color:#ffdbad}
 #subtitle[data-voice=Milo]{color:#d8ffd7}
 @media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
 </style>
@@ -121,7 +123,7 @@ body.cinema #track{margin:1px 0 4px}
 <body class="cinema">
 <header>
  <div class="brand"><svg width="37" height="38" viewBox="0 0 38 40" fill="none" aria-hidden="true"><path fill="#c4a8ff" d="M1 4l12 7L19 1l6 10L37 4l-6 23-12 11L7 27z"/><path fill="#8758eb" d="M19 1v37L7 27 1 4l12 7z"/><path fill="#12111e" d="m7 14 10 6-2 5-5-3zm24 0-10 6 2 5 5-3zM15 29h8l-4 4z"/></svg>Flip Nuclear</div>
- <span class="tag">VALDORIA</span><span class="ep">Partes 1 – 3</span>
+ <span class="tag">VALDORIA</span><span class="ep">Partes 1 – 4</span>
  <div class="spacer"></div>
  <button id="study">Estudio 3D</button><button id="guide" title="Atajos de teclado" aria-label="Atajos de teclado" data-icon="keyboard"></button>
  <button id="clean" title="Ocultar interfaz (Tab)" data-icon="clean"><span>Modo limpio</span></button>
@@ -144,7 +146,7 @@ body.cinema #track{margin:1px 0 4px}
     <div class="actions"><button id="read" title="Voces locales en español del dispositivo" aria-pressed="true">Voces</button><button id="cc" title="Subtítulos de la secuencia" data-icon="cc"></button><button id="audio" title="Ambiente y efectos" data-icon="mute"></button></div>
    </div>
    <div id="track"><input id="seek" type="range" value="0" min="0" max="30" step="0.001" aria-label="Línea de tiempo"><div id="ticks"></div></div>
-   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="1">02 · Mercado</button><button data-part="2">03 · El primer amigo</button></div><div id="chapters"></div></div>
+   <div id="chapbar"><div id="parts"><button data-part="0">01 · Callejón</button><button data-part="1">02 · Mercado</button><button data-part="2">03 · El primer amigo</button><button data-part="3">04 · Los Juglares</button></div><div id="chapters"></div></div>
   </section>
  </section>
  <aside><nav><button data-icon="user" data-tab="actor" class="active">Personaje</button><button data-icon="world" data-tab="world">Escena</button><button data-icon="camera" data-tab="camera">Cámara</button></nav>
@@ -6318,7 +6320,7 @@ function city(group,blocks){
   // Plazuela de los juglares, apartada del paso de los carruajes.
   floor(-31.5,-27.5,17,14);
   box(-31.5,.2,-31.5,10,.4,3,cedar);obstacle(-31.5,-31.5,10,3);
-  for(const x of [-34.5,-31.5,-28.5]){cyl(x,.85,-31.5,.35,.6,scarlet,12);cyl(x,1.18,-31.5,.37,.06,ivory,12)}
+  for(const x of [-36,-35.17,-27.08]){cyl(x,.7,-32.52,.35,.6,scarlet,12);cyl(x,1.03,-32.52,.37,.06,ivory,12)}
   for(const x of [-37.3,-31.5,-25.7])at(x,0,-34.2,0,()=>shop(5.7,6));
   for(const x of [-39,-24])for(const z of [-23,-30])lantern(x,z);
   // Barrio de tabernas: letreros y barriles pegados a las fachadas.
@@ -7358,6 +7360,208 @@ const friendshipCues=[
 ]
 
 return {friendshipCues};})();
+modules["greetingCues"]=(()=>{
+// El último paso de la calle se completa a la vista del público.
+const greetingCues=[
+ {
+  title:'La plazuela de los Juglares',duration:8,
+  lines:[
+   [2.54,4.43,'¿Una obra de teatro?','Pensamiento'],
+   [6.17,7.28,'Es ella.','Teo']
+  ],
+  shots:[
+   [0,'Continuación del travelling de la calle. La cámara rebasa a los espectadores por el centro, gana altura y descubre el tablado.'],
+   [4.84,'Teo señala a la mujer que rebusca en el baúl. El viajero sigue su dedo.']
+  ],
+  fx:[[.23,'step'],[.69,'step'],[1.2,'laugh'],[2.51,'wood'],[4.18,'cloth'],[6.86,'wood']]
+ },
+ {
+  title:'Primera aparición de Lira',duration:43,
+  lines:[
+   [4.11,4.98,'¡Lira!','Teo'],
+   [7.29,9.86,'¡Pero si es mi caballero favorito!','Lira'],
+   [10.92,11.84,'Escudero.','Teo'],
+   [12.58,14.66,'Bueno, nadie es perfecto.','Lira'],
+   [16.34,17.94,'Una elfa…','Pensamiento'],
+   [20.74,22.67,'¡Una elfa de verdad!','Pensamiento'],
+   [24.47,26.43,'¿Tengo algo en la cara?','Lira'],
+   [27.27,29.63,'¡No! No, perdón. Es que…','Viajero'],
+   [31.04,32.39,'Ah, las orejas.','Lira'],
+   [33.66,35.54,'Sí, vienen incluidas.','Lira'],
+   [37.56,41.94,'Excelente. Cinco segundos y ya hice el ridículo.','Pensamiento']
+  ],
+  shots:[
+   [0,'De espaldas al público, Lira rebusca entre los disfraces. Cierra los dedos sobre una empuñadura de madera y saca la espada.'],
+   [4.02,'Al oír su nombre mira sobre el hombro. Gira el cuerpo y el cabello sigue el giro. La cámara pasa de tres cuartos a frontal.'],
+   [7.07,'Lira reconoce a Teo, sonríe y lo saluda con una pequeña reverencia de actriz.'],
+   [10.08,'Teo exhala, baja los hombros y la corrige. El viajero se olvida de parpadear.'],
+   [12.18,'Lira se encoge de hombros y ofrece una sonrisa burlona al público. Se oyen risas.'],
+   [15.72,'Primer plano del viajero, que examina los rasgos de la desconocida.'],
+   [18.08,'Subjetiva. La mirada pasa de la punta de una oreja al pelo cobrizo, los ojos verdes y el cristal del colgante.'],
+   [23.22,'Ella advierte el escrutinio, alza una ceja y se inclina. Él alza la mirada de golpe.'],
+   [26.78,'El viajero levanta las palmas para disculparse y vuelve a desviarse hacia la oreja.'],
+   [30.03,'Lira descubre el motivo. Una oreja se mueve por separado mientras ella espera el momento de rematar el chiste.'],
+   [35.64,'Teo se ríe. El viajero esconde la mirada y se frota la nuca, todavía bajo la capucha.'],
+   [40.64,'Lira vuelve al baúl y apoya la espada entre los disfraces.']
+  ],
+  fx:[[1.05,'cloth'],[1.77,'wood'],[3.2,'step'],[5.63,'cloth'],[6.44,'step'],[14.78,'laugh'],[15.14,'laugh'],[27.36,'cloth'],[35.82,'laugh'],[36.23,'laugh'],[41.78,'cloth'],[42.64,'wood']]
+ },
+ {
+  title:'La silla que habla',duration:64,
+  lines:[
+   [6.54,8.48,'¿Y quién es tu amigo?','Lira'],
+   [9.03,9.81,'Pues…','Teo'],
+   [11.06,14.93,'Ahora que lo pienso, todavía no sé cómo se llama.','Teo'],
+   [15.54,18.66,'Veo que han desarrollado una amistad muy profunda.','Lira'],
+   [19.21,20.32,'Bueno, yo…','Viajero'],
+   [20.99,25.91,'Necesitamos tu ayuda con una cosa. Creo que tiene que ver con tu magia.','Teo'],
+   [26.47,27.96,'¿Con mi magia?','Lira'],
+   [28.49,31.96,'Me dijo que puedes hacer hablar hasta a las sillas.','Viajero'],
+   [33.91,35.36,'¿Eso te dijo?','Lira'],
+   [38.59,42.56,'¿Podrían dejar de sentarse encima de mí cinco minutos?','Silla'],
+   [43.46,45.29,'¡¿LA SILLA HABLA?!','Viajero'],
+   [45.91,47.92,'Bueno, técnicamente soy yo.','Lira'],
+   [48.55,50.65,'Pero tengo derecho a quejarme.','Silla'],
+   [51.81,59.37,'Puedo guardar sonidos en algunos objetos y reproducirlos cuando quiera. Es bastante útil para las actuaciones.','Lira'],
+   [60.37,63.71,'¡Eso es exactamente lo que hace mi cristal!','Pensamiento']
+  ],
+  shots:[
+   [0,'La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos.'],
+   [6.32,'Lira se acerca y pregunta por el desconocido.'],
+   [8.79,'Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe.'],
+   [15.1,'Lira apoya las manos en la cintura y levanta una ceja.'],
+   [18.86,'El viajero se dispone a responder. Teo cae en la cuenta de lo que venían a pedir y toma la palabra.'],
+   [22.17,'Plano de los tres. Teo señala el colgante y la curiosidad de Lira reemplaza su gesto burlón.'],
+   [28.22,'Él menciona lo que le contó Teo. Lira mira primero al escudero y luego a su amigo.'],
+   [32.18,'La mirada de Lira llega a la silla sobre la tarima. Deja una pausa antes de responder.'],
+   [35.54,'Lira traza un círculo con un dedo. El colgante verde se ilumina. Anillos concéntricos viajan hasta el respaldo.'],
+   [38.45,'Una pata de la silla se despega del suelo. La madera se balancea al ritmo de la queja cansada.'],
+   [42.57,'El viajero retrocede medio paso, con los ojos redondos. Los niños se ríen.'],
+   [45.49,'A Lira se le escapa la risa. Se señala a sí misma sin deshacer el hechizo.'],
+   [48.17,'La silla protesta por última vez y se posa sobre sus cuatro patas.'],
+   [51.06,'Ella baja la mano, deja que se apaguen los anillos y explica cómo guarda sonidos en los objetos.'],
+   [59.67,'El viajero aparta la vista de la silla. Seguimos sus ojos hasta el bolsillo interior derecho.']
+  ],
+  fx:[[.42,'cloth'],[2.04,'wood'],[2.49,'step'],[2.95,'step'],[3.33,'step'],[3.81,'wood'],[4.16,'wood'],[4.52,'wood'],[4.89,'step'],[5.23,'step'],[5.7,'step'],[6.19,'step'],[6.69,'step'],[7.14,'step'],[15.26,'cloth'],[36.18,'bell'],[36.95,'magic'],[37.95,'wood'],[38.43,'pulse'],[42.74,'step'],[43.09,'laugh'],[43.45,'laugh'],[45.58,'laugh'],[48.48,'pulse'],[50.87,'laugh'],[51.25,'wood']]
+ }
+]
+
+return {greetingCues};})();
+modules["offerCues"]=(()=>{
+// Segundo movimiento en la plazuela. Cada bloque usa el reloj local de su escena.
+const offerCues=[
+ {
+  title:'El cristal misterioso',duration:75,
+  lines:[
+   [.69,3.88,'Entonces, tal vez puedas ayudarme con esto.','Viajero'],
+   [4.89,5.83,'Oh…','Lira'],
+   [7,8.62,'¿Me permites?','Lira'],
+   [9.07,13.11,'Es lo único que tengo para averiguar cómo llegué aquí…','Pensamiento'],
+   [14.73,17.19,'Bueno, si Teo confía en ella…','Pensamiento'],
+   [17.69,19.18,'Sí, pero ten cuidado.','Viajero'],
+   [27.62,30.16,'Probando… uno, dos…','Cristal'],
+   [30.86,32.24,'Bonita voz.','Lira'],
+   [32.88,35.23,'Eso no es lo que quiero escuchar.','Viajero'],
+   [35.83,36.85,'¿Entonces?','Lira'],
+   [37.37,42.03,'Quiero saber si puedes escuchar algo que haya grabado antes de eso.','Viajero'],
+   [45.05,46.82,'Qué extraño…','Lira'],
+   [47.19,48.29,'¿Qué pasa?','Viajero'],
+   [48.94,52.17,'Parece que hay más sonidos guardados aquí dentro.','Lira'],
+   [52.71,54.63,'¡¿Puedes reproducirlos?!','Viajero'],
+   [57.44,60.22,'Mmm… necesitaría mis herramientas.','Lira'],
+   [60.53,61.65,'¿Las tienes?','Viajero'],
+   [62.04,63.29,'En mi taller.','Lira'],
+   [63.71,65.91,'¡Perfecto! ¿Podemos ir?','Viajero'],
+   [66.87,69.71,'¡Señorita Lira! ¿Ya va a empezar?','Niño'],
+   [72.04,74.46,'Podríamos llegar a un acuerdo.','Lira']
+  ],
+  shots:[
+   [0,'La mano enguantada entra en el bolsillo. El viajero extrae su única pista.'],
+   [2.67,'Inserto del cristal sobre la palma abierta. La luz turquesa se refleja en los dedos.'],
+   [4.39,'Lira baja la mirada y deja de sonreír. Ofrece la mano y espera permiso.'],
+   [8.83,'Él protege la piedra contra el pecho, mira a Teo y espera una señal.'],
+   [12.93,'El escudero responde con una sonrisa y asiente sin apresurarlo.'],
+   [16.98,'El viajero estira el brazo. Las palmas se encuentran y Lira recoge la piedra por debajo.'],
+   [20.96,'Lira la lleva a la altura de sus ojos, la ladea para examinar las facetas y prueba su magia.'],
+   [25.33,'Dos pulsos. El cristal devuelve la prueba de voz que el viajero hizo en el callejón.'],
+   [30.32,'La elfa sonríe. Él aparta la mirada, incómodo con el cumplido.'],
+   [35.48,'El viajero explica qué grabación busca. Lira vuelve a mirar la piedra.'],
+   [42.12,'Más cerca de los ojos de Lira. Cesa la broma. Sus dedos tantean una segunda resonancia.'],
+   [46.97,'El viajero se inclina para escuchar. Lira confirma que hay algo más.'],
+   [52.36,'Medio paso de impaciencia. Él sigue el movimiento del índice de Lira.'],
+   [54.67,'La piedra vibra a destiempo. Los anillos verdes se cortan sin dejar oír ningún recuerdo.'],
+   [57.04,'Lira relaja los hombros. La posibilidad de ir al taller devuelve la sonrisa al viajero.'],
+   [66.11,'La elfa mira a la tarima. Un niño levanta la mano entre los espectadores.'],
+   [69.87,'Del público al viajero. Una ceja se alza y se dibuja una sonrisa de actriz.']
+  ],
+  fx:[[.67,'pocket'],[2.73,'sparkle'],[19.63,'cloth'],[24.43,'magic'],[26.36,'pulse'],[26.93,'pulse'],[27.62,'echo'],[43.12,'magic'],[52.64,'step'],[54.98,'magic'],[55.51,'pulse'],[55.99,'pulse'],[56.19,'pulse'],[56.72,'breakMagic']]
+ },
+ {
+  title:'Una oferta inesperada',duration:51,
+  lines:[
+   [3.81,5.56,'¿Qué clase de acuerdo?','Viajero'],
+   [6.13,10.17,'Tú me ayudas con mi pequeño problema y yo te ayudo con el tuyo.','Lira'],
+   [10.72,12.8,'¿Qué pasó con tu otro actor?','Teo'],
+   [13.18,14.52,'Diferencias artísticas.','Lira'],
+   [14.98,16.27,'¡SE ROMPIÓ UNA PIERNA!','Espectador'],
+   [16.82,18.67,'¡PORQUE NO SABÍA CAER!','Lira'],
+   [20.55,22.56,'Ahora entiendo lo de antes.','Pensamiento'],
+   [23.24,28.74,'Son solamente diez minutos. Te pago dos cobres y después vamos a mi taller.','Lira'],
+   [30.69,33.07,'Nunca he actuado en mi vida.','Pensamiento'],
+   [33.72,37.38,'Pero si realmente puede recuperar lo que tiene grabado…','Pensamiento'],
+   [38.17,40.91,'Y tampoco es que me sobre el dinero.','Pensamiento'],
+   [42.12,44.76,'Está bien. ¿Qué tengo que hacer?','Viajero'],
+   [45.14,46.62,'¡Maravilloso!','Lira']
+  ],
+  shots:[
+   [0,'Lira devuelve el cristal. El viajero lo revisa entre los dedos y lo guarda en el bolsillo derecho.'],
+   [3.63,'Se presiona la tela y levanta la vista. Lira le propone un intercambio.'],
+   [10.42,'Teo interviene. La actriz mira de reojo al público y esquiva su pregunta.'],
+   [14.7,'Un espectador levanta la voz desde la izquierda de la tarima.'],
+   [16.39,'Giro fulminante de Lira. El pelo sigue la curva. Un instante de silencio tras su réplica.'],
+   [19.63,'El viajero cruza una mirada con Teo, recordando el anuncio.'],
+   [22.85,'Lira recompone la sonrisa y presenta sus condiciones con dos cobres entre los dedos.'],
+   [28.78,'La mirada recorre la tarima y las caras expectantes. Él se encoge al imaginar la vergüenza.'],
+   [33.37,'La mano enguantada vuelve al bolsillo. Aún necesita esa grabación.'],
+   [37.75,'Primer plano de las dos monedas. La duda se convierte en un suspiro.'],
+   [41.13,'El viajero se decide. Lira celebra con una reverencia, guarda el dinero y gira.'],
+   [46.69,'Corre hasta los escalones laterales y sube al tablado. Los amigos se acercan al borde.']
+  ],
+  fx:[[1.39,'cloth'],[3.27,'pocket'],[16.46,'cloth'],[25.79,'coins'],[38.28,'coins'],[41.25,'blow'],[46.26,'pocket'],[46.94,'step'],[47.36,'step'],[47.75,'step'],[48.18,'step'],[48.57,'wood'],[48.9,'wood'],[49.34,'wood'],[49.82,'wood'],[50.25,'wood']]
+ },
+ {
+  title:'El papel perfecto',duration:46,
+  lines:[
+   [8.97,12.88,'Espera… ¿y si me toca interpretar al héroe?','Pensamiento'],
+   [15.67,17.91,'¿Tengo que interpretar a Aldren?','Viajero'],
+   [19.55,20.44,'¿Tú?','Lira'],
+   [21.81,24.68,'No, querido. El héroe ya lo tenemos.','Lira'],
+   [29.94,32.13,'Tú vas a ser el demonio.','Lira'],
+   [34.44,35.24,'¿Yo?','Viajero'],
+   [35.82,38.16,'Sí. Tienes la estatura perfecta.','Lira'],
+   [38.92,45.35,'Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo.','Pensamiento']
+  ],
+  shots:[
+   [0,'La tapa se abre. Lira saca una corona tallada y la apoya en las tablas.'],
+   [3.49,'De la empuñadura a los ojos del viajero. La espada es de madera.'],
+   [5.64,'Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada.'],
+   [8.87,'Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.'],
+   [12.99,'Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público.'],
+   [15.1,'Regreso al pie de la tarima. Pregunta si va a interpretar a Aldren.'],
+   [18.18,'Lira se detiene y compara al viajero con Teo.'],
+   [21.34,'Ella descarta la idea y se vuelve al baúl para buscar el accesorio que falta.'],
+   [25.24,'Levanta una diadema forrada y dos cuernos tallados en madera, pintados de rojo.'],
+   [27.68,'Detalle de las clavijas y el aro. Cambia el foco hacia el rostro del viajero.'],
+   [29.73,'Lira asigna el papel. Un segundo de silencio. Teo se esfuerza por no soltar la risa.'],
+   [33.21,'El viajero se señala. Teo aprieta los labios y vuelve la cara.'],
+   [35.49,'Lira mide su estatura con la mano y acerca la diadema sin llegar a ponérsela.'],
+   [38.56,'La cámara retrocede junto al escenario. El viajero suspira mientras Lira empieza a explicarle el papel.']
+  ],
+  fx:[[.31,'hinge'],[1.63,'wood'],[3.87,'wood'],[5.81,'wood'],[7.61,'cloth'],[13.02,'sparkle'],[15.08,'cloth'],[25.49,'wood'],[28.12,'cloth'],[38.56,'blow']]
+ }
+]
+
+return {offerCues};})();
 modules["cues"]=(()=>{
 // Cada bloque usa tiempos locales. Centralizar las sumas evita que al alargar una
 // escena se desplacen entre sí las voces, las cámaras y los sonidos de las demás.
@@ -7365,18 +7569,21 @@ const {introCues} = modules["introCues"];
 const {plazaCues} = modules["plazaCues"];
 const {friendshipCues} = modules["friendshipCues"];
 
-const score=[...introCues,...plazaCues,...friendshipCues]
+const {greetingCues} = modules["greetingCues"];
+const {offerCues} = modules["offerCues"];
+
+const score=[...introCues,...plazaCues,...friendshipCues,...greetingCues,...offerCues]
 const scenes=[]
 const marks=[]
 const voices=[]
 const effects=[]
-const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo']
+const parts=['¿Dónde estoy?', 'Este mundo me resulta familiar', 'El primer amigo','Se busca un demonio']
 const partStart=[]
 const precise=t=>Math.round(t*10000)/10000
 let offset=0
 for(const [index,scene] of score.entries()){
  scene.start=offset
- scene.part=index<5?0:index<10?1:2
+ scene.part=index<5?0:index<10?1:index<16?2:3
  partStart[scene.part]??=offset
  scenes.push([offset,scene.title])
  const clock=t=>precise(offset+t)
@@ -7582,7 +7789,8 @@ const cast={
  'Milo · recuerdo':[3,.77,.91,.62],
  Viajero:[0,1.04,1,.98], Pensamiento:[0,1.04,.92,.76], Cristal:[0,1.04,1,.91],
  Narrador:[1,.86,.93,1], Teo:[2,1.17,1.03,.96], Milo:[3,.77,.96,1],
- Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.28,1.07,.75],
+ Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.19,1.03,.99],
+ Silla:[5,.73,.83,.91], 'Niño':[2,1.47,1.06,.9], Espectador:[4,.91,1.04,.85],
  'Otra voz':[6,.94,1.02,.67]
 }
 class Narration {
@@ -7641,7 +7849,10 @@ class Narration {
   const [a,b,text,person]=q
   const [index,pitch,pace,level]=cast[person]
   const u=this.utterance=new SpeechSynthesisUtterance(text)
-  u.voice=this.voices[index%this.voices.length];u.lang=u.voice.lang
+  // La silla es una interpretación de Lira, con su mismo timbre y otra cadencia.
+  const lira=person==='Lira'||person==='Silla'
+  const preferred=lira&&this.voices.find(v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name))
+  u.voice=preferred||this.voices[index%this.voices.length];u.lang=u.voice.lang
   u.pitch=pitch;u.rate=pace*Math.max(.72,Math.min(1.18,rate));u.volume=level
   const finish=failed=>{
    if(this.utterance!==u||this.active!==q)return
@@ -7788,6 +7999,9 @@ class Sound {
     case 'jump':case 'blow':noise(810,.53,.095,0,.51);break
     case 'stomach':for(let i=0;i<6;i++){tone(82+12*Math.sin(i),.34,.094,56,.146*i,'triangle');noise(207,.29,.15,.141*i)}break
     case 'laugh':for(let i=0;i<3;i++)noise(491,.24,.055,i*.21,3);break
+    case 'coins':tone(2460,.23,.053,2320);tone(3350,.18,.027,3260,.072);break
+    case 'hinge':noise(490,.46,.063);tone(204,.39,.024,320,0,'triangle');noise(218,.17,.13,.4);break
+    case 'breakMagic':tone(580,.39,.045,87);noise(1253,.18,.068,.18);tone(98,.2,.066,48,.3);break
     case 'tin':tone(1790,.44,.086);tone(2600,.17,.032);break
     case 'pulse':tone(114,.32,.119,84);tone(433,.26,.023);break
     case 'echo':tone(1154,.59,.034);tone(1722,.81,.017,1730,.114);break
@@ -7867,8 +8081,8 @@ function roll(p){
  for(let i of [-1,0,1])ball(g,0xffcb72,.073*i,.118-.013*Math.abs(i),0,.014,.009,.038).rotation.y=.49
  return g
 }
-function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset){
- const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset})
+function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset,design={}){
+ const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset,...design})
  a.root.scale.setScalar(size);p.add(a.root)
  a.shadow=ball(p,new T.MeshBasicMaterial({color:0x301930,transparent:true,opacity:.32,depthWrite:false}),0,.012,0,.44*size,.012,.3*size)
  return a
@@ -7907,7 +8121,7 @@ function curiosStall(p){
   [-5.26,.99,-12.82,0x45b8ff,.2,.08],[-4.5,.99,-12.55,0xc66cff,.24,.09],
   [-5.5,.99,-12.6,0xffc83b,.22,.082],[-6.08,.99,-12.86,0x57fff2,.19,.076]
  ]
- for(const [x,y,z,c,h,r] of frontPotions)potion(root,x,y,z,c,h,r)
+ const bottles=frontPotions.map(([x,y,z,c,h,r])=>potion(root,x,y,z,c,h,r))
  const shelfPotions=[
   [-4.55,1.58,-11.72,0xff5a78,.24,.088],[-4.95,1.58,-11.72,0x49f29c,.28,.092],
   [-5.35,1.58,-11.72,0x58c2ff,.2,.078],[-5.95,1.58,-11.72,0xd378ff,.26,.09],
@@ -7978,7 +8192,7 @@ function curiosStall(p){
  ball(bird,0x47b9ff,0,0,0,.068,.058,.082)
  ball(bird,0xffdf59,0,.045,-.06,.048)
  obj(bird,new T.ConeGeometry(.016,.045,4),0xf29a2e,0,.04,-.115,1,1,1).rotation.x=-PI/2
- return {root,owl,owlHead,cat,catHead,catTail,frog,cage,bird}
+ return {root,sample:bottles[0],owl,owlHead,cat,catHead,catTail,frog,cage,bird}
 }
 function market(world){
  const p=group(world.scene);p.name='Rodaje'
@@ -7992,22 +8206,25 @@ function market(world){
  box(grumpy.spine,0x664030,0,.12,.175,.39,.48,.075)
  potion(grumpy.right.hand,0,.075,-.065,0x44f58f,.16,.065)
  const curios=curiosStall(p)
- const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14)
- const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62)
+ const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14,{feminine:true,styleHair:'braid',outfit:'dress',freckles:true})
+ const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62,{feminine:true,styleHair:'bob',outfit:'skirt',cheeks:.22})
  bunny(mom);bunny(kid)
  const basket=barrel(mom.left.hand,.055,-.104,.04,.216)
  ring(basket,brass,0,.127,0,.15)
  for(let j=-1;j<=1;j++)ball(basket,0xe7a342,j*.092,.107,0,.06,.165,.07).rotation.z=-j*.28
- const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61)
- ball(elf.right.hand,glow(0xb4ffff),0,.22,0,.101)
+ const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61,{feminine:true,styleHair:'elf',outfit:'cape'})
+ ball(elf.grip,glow(0xb4ffff),0,0,0,.071)
  ball(elf.left.hand,cedar,0,-.131,0,.21,.19,.11)
  const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad',1,false,'brisk',.52)
  const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77,false,'merchant',.1)
  moustache(bram);hat(bram.head,0x633339)
- const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23)
+ const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23,{feminine:true,styleHair:'bun',outfit:'apron'})
  const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076',1,false,'brisk',.11)
  hat(herald.head,0x46477a)
- const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940',1,false,'brisk',i?.7:.2))
+ const porters=[
+  figure(p,'#93533c','#321f2a','#396661','#d6984f',1,false,'brisk',.2,{styleHair:'curly',outfit:'vest'}),
+  figure(p,'#e5ab7a','#854831','#6d3b61','#a75549',.96,false,'brisk',.7,{styleHair:'swept',outfit:'tunic'})
+ ]
  const plank=box(p,0xb06d41,0,0,0,3.38,.147,.215)
  const cart=world.layers.city.getObjectByName('carriage'),legs=[],wheels=[]
  cart.traverse(g=>{if(g.name==='hoof')legs.push(g);if(g.name==='wheel')wheels.push(g)})
@@ -8234,17 +8451,20 @@ function market(world){
   box(p,0x922343,x,2.07,-30,.85,3.36,.12)
   for(let h of [.52,3.73])box(p,gold,x,h,-29.927,.89,.072,.02)
  }
+ const pennants=[]
  for(let j=0;j<17;j++){
   const y=3.94-.6*sin(PI*j/16),x=-36.4+j*.61
-  obj(p,new T.ConeGeometry(.29,.45,4),[0xe85745,0x2f9ea1,0xffc451][j%3],x,y,-30,.95,1,.2).rotation.z=PI
+  const flag=group(p,x,y+.225,-30)
+  obj(flag,new T.ConeGeometry(.29,.45,4),[0xe85745,0x2f9ea1,0xffc451][j%3],0,-.225,0,.95,1,.2).rotation.z=PI
+  pennants.push(flag)
   if(j)line(cyl(p,cedar,0,0,0,.023,1),V(x-.61,4.15-.6*sin(PI*(j-1)/16),-30),V(x,y+.21,-30))
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }
 
-return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,DX,market};})();
+return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,grip,glow,DX,figure,market};})();
 modules["solar"]=(()=>{
 // Puesto de Milo. Metros desde la esquina del mostrador, la calle queda en −Z.
 // El reloj de escena determina también los contactos. No se integra desde el
@@ -9853,13 +10073,1073 @@ function friendship(ctx){
 function groupHead(a,b){return a.clone().lerp(b,.5)}
 
 return {friendship};})();
+modules["theatre"]=(()=>{
+// Plazuela de los Juglares. La tarima de la ciudad se conserva en y=.40.
+const T = FNLib;
+const {V,group,box,cyl,ring,line,ball,at,figure,sin,cos,PI} = modules["market"];
+const cedar=0x9d5735,oak=0xd89049,walnut=0x522b2e,gold=0xf7c852,brass=0xb77828
+const scarlet=0xb52840,velvet=0x711834,cream=0xffe6a3,indigo=0x28345e
+const ease=(t,a,b)=>T.MathUtils.smoothstep(t,a,b)
+
+// Cada conjunto rígido se dibuja por lotes, con una instancia por pieza.
+const paint=new T.MeshStandardMaterial({roughness:.86})
+function batch(root){
+ root.updateWorldMatrix(true,true)
+ const inverse=root.matrixWorld.clone().invert(),parts=new Map()
+ root.traverse(q=>{
+  if(!q.isMesh)return
+  if(!parts.has(q.geometry))parts.set(q.geometry,[])
+  parts.get(q.geometry).push(q)
+ })
+ root.clear()
+ for(const [g,items] of parts){
+  const mesh=new T.InstancedMesh(g,paint,items.length)
+  items.forEach((q,i)=>{
+   mesh.setMatrixAt(i,q.matrixWorld.clone().premultiply(inverse))
+   mesh.setColorAt(i,q.material.color)
+  })
+  mesh.receiveShadow=true
+  root.add(mesh)
+ }
+}
+function pole(p,c,start,end,r=.022){
+ line(cyl(p,c,0,0,0,r,1),V(...start),V(...end))
+}
+function star(p,x,y,z,r,c=gold){
+ const g=group(p,x,y,z)
+ for(let i=0;i<4;i++){
+  const a=i*PI/4
+  ball(g,c,0,0,0,r*.128,r*(i%2?.58:1),.012).rotation.z=a
+ }
+}
+// Una tela continua de dos caras con un borde bordado. La línea de las
+// anillas permanece fija aunque el dobladillo ondee.
+function drape(p,side){
+ const width=36,height=24
+ const g=new T.PlaneGeometry(1,1,width,height)
+ const pos=g.attributes.position
+ const colors=new Float32Array(3*pos.count)
+ const stripe=new T.Color(gold),silk=new T.Color(scarlet),wine=new T.Color(velvet)
+ for(let j=0,k=0;j<=height;j++)for(let i=0;i<=width;i++,k++){
+  const c=i===0||j===height-1?stripe:silk.clone().lerp(wine,.29+.28*cos(12*PI*i/width)+.12*j/height)
+  c.toArray(colors,k*3)
+ }
+ g.setAttribute('color',new T.BufferAttribute(colors,3))
+ const cloth=new T.Mesh(g,new T.MeshStandardMaterial({side:T.DoubleSide,vertexColors:true,roughness:.74}))
+ cloth.receiveShadow=true;cloth.frustumCulled=false;p.add(cloth)
+ return t=>{
+  for(let j=0,k=0;j<=height;j++)for(let i=0;i<=width;i++,k++){
+   const v=j/height,u=i/width
+   const fold=cos(12*PI*u+.43*v),hold=Math.exp(-(((v-.617)*4.53)**2))
+   const wind=v*(1-hold)*(.094*sin(t*2.7+side*3*u+v*4)+.041*sin(t*4.2+u*7+side))
+   const x=2.36+1.36*hold+.61*v+u*(2.15-.49*v-1.31*hold)
+   pos.setXYZ(k,side*x,3.71-3.56*v+.067*fold*v+.05*wind,.036+.103*fold+wind)
+  }
+  pos.needsUpdate=true;g.computeVertexNormals()
+ }
+}
+function mask(p,s,x,y,z){
+ const f=group(p,x,y,z)
+ f.rotation.z=.13*s
+ for(const dx of [-1,1]){
+  pole(f,brass,[dx*.125,.14,0],[dx*.125,.565,0],.009)
+  ball(f,cream,.099*dx,.036,0,.141,.2,.082)
+  ball(f,indigo,dx*.099,.052,.08,.067,.032,.012).rotation.z=.22*dx*s
+  ball(f,brass,.099*dx,.12,.074,.057,.014,.011).rotation.z=-s*dx*.41
+ }
+ ball(f,cream,0,-.07,.017,.141,.184,.083)
+ for(let j=-5;j<=5;j++)ball(f,velvet,.018*j,-.114+s*.0021*j*j,.103,.018,.015,.008)
+}
+function weapons(p,s){
+ const rack=group(p,s*3.39,.036,.86)
+ for(const i of [-1,1]){
+  const blade=group(rack,i*.18,.64,0)
+  blade.rotation.z=.52*i
+  box(blade,walnut,0,0,0,.055,1.33,.056)
+  box(blade,oak,0,-.146,0,.117,1.09,.068)
+  box(blade,cream,-.036,-.146,.036,.014,1.03,.012)
+  box(blade,brass,0,.38,0,.4,.068,.084)
+  ball(blade,gold,0,.636,0,.072)
+ }
+ const board=group(rack,0,.412,.14)
+ cyl(board,walnut,0,0,0,.438,.116).rotation.x=PI/2
+ for(let i=-3;i<=3;i++){
+  box(board,i%2?cedar:oak,.105*i,0,.06,.097,Math.sqrt(.162-.011*i*i)*2,.027)
+ }
+ ring(board,brass,0,0,.081,.411)
+ ball(board,indigo,0,0,.084,.196,.196,.073)
+ star(board,0,0,.159,.152)
+}
+function sign(p){
+ const panel=group(p,-35.71,0,-29.09)
+ panel.rotation.y=.29
+ const board=group(panel)
+ for(const s of [-1,1]){
+  box(board,walnut,.486*s,.724,0,.071,1.448,.072)
+  box(board,walnut,.486*s,.688,-.2,.067,1.46,.066).rotation.x=.29
+  ball(board,gold,.486*s,1.49,0,.072)
+ }
+ box(board,cedar,0,.892,0,1.051,1.1,.087)
+ for(const y of [.384,1.382])box(board,oak,0,y,.06,1.14,.07,.045)
+ batch(board)
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=384
+ const c=canvas.getContext('2d')
+ c.fillStyle='#ffe6ad';c.fillRect(0,0,384,384)
+ c.strokeStyle='#992d42';c.lineWidth=5
+ c.strokeRect(10,10,364,364)
+ c.textAlign='center';c.fillStyle='#863049'
+ c.font='bold 42px serif';c.fillText('✦  HOY  ✦',192,74)
+ c.fillStyle='#342140';c.font='bold 75px serif';c.fillText('ALDREN',192,166)
+ c.font='italic 43px serif';c.fillText('en escena',192,222)
+ c.fillStyle='#863049';c.fillRect(66,256,252,4)
+ c.font='bold 30px serif';c.fillText('Compañía de Lira',192,325)
+ const texture=new T.CanvasTexture(canvas);texture.colorSpace=T.SRGBColorSpace
+ const notice=new T.Mesh(new T.PlaneGeometry(.9,.915),new T.MeshStandardMaterial({map:texture}))
+ notice.position.set(0,.887,.058);panel.add(notice)
+}
+function stage(root){
+ const fixed=group(root,-31.5,.4,-32.84)
+ // Entablonado sobre la plataforma original, bastidores y remates de latón.
+ for(let j=0;j<10;j++){
+  const z=-.016+j*.296
+  box(fixed,j%2?0x945132:0x9e5b38,0,.005,z,9.97,.01,.287)
+  for(const side of [-1,1]){
+   cyl(fixed,walnut,side*4.812,.011,z,.022,.01)
+   box(fixed,0x6c3728,side*(1.07+(j%3)*1.15),.011,z,.012,.005,.288)
+  }
+ }
+ box(fixed,oak,0,-.037,2.84,10.03,.083,.05)
+ box(fixed,brass,0,-.072,2.851,10.04,.018,.051)
+ for(let i=0;i<3;i++){
+  box(fixed,cedar,2.25,.05*(1+i)-.4,3.555-.29*i,.94,.1*(1+i),.29)
+  box(fixed,oak,2.25,.1*(1+i)-.41,3.572-.29*i,.944,.023,.29)
+ }
+ box(fixed,indigo,0,1.814,-.095,9.49,3.62,.086)
+ for(let i=-11;i<=11;i++){
+  box(fixed,0x343962,.396*i,1.774,-.044,.009,3.54,.01)
+  const h=2.118+.63*sin(i*4.321)
+  if(Math.abs(i)>2)star(fixed,i*.32,h,-.03,.08+.063*cos(7*i),i%3?0xecbd57:cream)
+ }
+ // Sol de la compañía. El distinto relieve atrapa la luz durante las panorámicas.
+ ring(fixed,brass,0,2.14,.015,.539)
+ star(fixed,0,2.14,.026,.418)
+ ball(fixed,cream,0,2.14,.048,.169,.169,.038)
+ for(let i=0;i<16;i++){
+  const u=i*PI/8
+  ball(fixed,gold,.676*sin(u),2.14+.676*cos(u),.026,.028,i%2?.064:.135,.014).rotation.z=-u
+ }
+ for(const side of [-1,1]){
+  const x=side*4.665
+  cyl(fixed,walnut,x,1.94,0,.113,3.88)
+  for(const y of [.15,3.51,3.83])cyl(fixed,brass,x,y,0,.147,.117)
+  ball(fixed,gold,x,4,0,.139)
+  const knot=side*4.37
+  pole(fixed,gold,[side*4.02,1.534,.208],[side*4.81,1.596,.208],.043)
+  for(const i of [-1,1]){
+   pole(fixed,gold,[knot,1.566,.244],[knot-.106*i,1.22+.091*i,.244],.013)
+   cyl(fixed,brass,knot-.106*i,1.14+.091*i,.244,.05,.131)
+   ball(fixed,gold,knot-.106*i,1.22+.091*i,.244,.052)
+  }
+  mask(fixed,side,side*1.84,2.52,.084)
+  weapons(fixed,side)
+  // Bancos laterales, dejando despejado el corredor de los protagonistas.
+  const bench=group(fixed,side*3.54,-.4,5.538)
+  bench.rotation.y=-side*.14
+  for(let i=0;i<3;i++)box(bench,i%2?oak:cedar,0,.312,(i-1)*.169,2.68,.067,.159)
+  for(const j of [-1,1])box(bench,walnut,j,.14,0,.133,.306,.433)
+ }
+ // Guirnaldas de paño, faldones y borlas.
+ box(fixed,walnut,0,3.734,.025,9.55,.21,.263)
+ for(let k=-1;k<=1;k++){
+  const x=3.08*k
+  for(let j=0;j<27;j++){
+   const u=j/26,rise=.459*(2*u-1)**2,y=3.013+rise
+   const px=x+2.998*(u-.5)
+   box(fixed,j%2?scarlet:0x942139,px,(3.74+y)/2,.26,.124,3.74-y,.127+.042*cos(j*4))
+   if(j>0)pole(fixed,gold,[px-2.998/26,3.01+.459*(2*(j-1)/26-1)**2,.348],[px,y,.348],.021)
+   if(j%4===1)ball(fixed,gold,px,y-.043,.351,.025,.045,.025)
+  }
+ }
+ // Sombrero vuelto del revés con varios cobres.
+ const hat=group(fixed,-2.63,.132,2.53)
+ cyl(hat,indigo,0,0,0,.199,.242)
+ cyl(hat,brass,0,.063,0,.208,.037)
+ cyl(hat,indigo,0,.115,0,.28,.038)
+ cyl(hat,0x190f25,0,.142,0,.178,.027)
+ for(let i=0;i<6;i++){
+  const coin=cyl(hat,0xf0a049,.116*sin(5*i),.162+.002*i,.12*cos(5*i),.039,.012)
+  coin.rotation.z=.2*sin(i)
+ }
+ batch(fixed)
+ sign(root)
+ const fabric=group(root,-31.5,.4,-32.84)
+ return [drape(fabric,1),drape(fabric,-1)]
+}
+function furniture(chair,chest,lid){
+ const wood=group(chair)
+ box(wood,cedar,0,.425,0,.56,.07,.50)
+ box(wood,scarlet,0,.468,.01,.495,.047,.414)
+ for(const s of [-1,1]){
+  box(wood,walnut,s*.231,.22,.194,.073,.44,.073)
+  box(wood,walnut,s*.231,.51,-.19,.073,1.02,.073)
+  ball(wood,gold,s*.231,1.045,-.19,.054)
+  box(wood,oak,s*.071,.731,-.192,.046,.451,.043)
+  box(wood,oak,0,.148,s*.191,.46,.045,.042)
+ }
+ box(wood,cedar,0,.91,-.19,.466,.168,.055)
+ box(wood,oak,0,.987,-.19,.53,.059,.069)
+ star(wood,0,.903,-.146,.075)
+ batch(wood)
+ const panels=group(chest)
+ box(panels,walnut,0,.038,0,1.13,.076,.622)
+ for(const s of [-1,1]){
+  box(panels,cedar,s*.538,.254,0,.044,.506,.62)
+  for(let j=0;j<4;j++)box(panels,j%2?cedar:0x85462d,0,.068+.123*j,s*.292,1.117,.119,.036)
+  box(panels,brass,0,.483,s*.302,1.132,.055,.034)
+  for(const u of [-1,1]){
+   box(panels,walnut,.378*u,.253,s*.314,.081,.506,.02)
+   for(const h of [.092,.44])ball(panels,gold,.378*u,h,s*.33,.019)
+  }
+ }
+ box(panels,gold,0,.409,.326,.127,.132,.024)
+ ball(panels,walnut,0,.424,.344,.019)
+ box(panels,walnut,0,.401,.344,.019,.038,.008)
+ batch(panels)
+ box(lid,oak,0,.037,.31,1.12,.074,.62)
+ for(let j=-3;j<=3;j++){
+  const y=.127-j*j*.006
+  box(lid,cedar,0,y,j*.087+.31,1.115,.074,.092)
+  for(const s of [-1,1])box(lid,walnut,.379*s,y+.009,j*.087+.31,.089,.076,.094)
+ }
+ box(lid,brass,0,.037,.618,1.129,.075,.021)
+ box(lid,gold,0,-.016,.636,.083,.121,.026)
+ batch(lid)
+}
+
+// Siete vecinos se suman a las cinco personas que ya se veían desde la calle.
+// Sus marcas despejan las escaleras y el pasillo de la cámara.
+function company(root,m){
+ const kid=figure(root,'#cb8a5d','#613448','#29667a','#e9813d',.64,false,'brisk',.25,{styleHair:'curly'})
+ const heckler=figure(root,'#bf7249','#703e2b','#664890','#2c7184',1.01,false,'merchant',.13,{styleHair:'swept',outfit:'vest'})
+ heckler.root.scale.x*=1.13
+ for(const s of [-1,1])ball(heckler.head,0x653324,s*.063,-.086,.348,.083,.035,.024).rotation.z=-.24*s
+ const mother=figure(root,'#84503b','#3a1f2c','#34715b','#f0af71',.97,false,'graceful',.11,{feminine:true,styleHair:'waves',outfit:'dress'})
+ const son=figure(root,'#9c6140','#332235','#5886bd','#e9c48d',.56,false,'brisk',.84,{styleHair:'crop',outfit:'tunic'})
+ const friend=figure(root,'#db9773','#73342a','#4d499a','#f5cec4',.91,true,'graceful',.47,{feminine:true,styleHair:'long',outfit:'skirt'})
+ const niece=figure(root,'#fac792','#994830','#b14962','#fcd368',.57,false,'bunny',.92,{feminine:true,styleHair:'ponytail',outfit:'skirt',freckles:true})
+ const gran=figure(root,'#a96f50','#ddcebe','#725167','#f1cca6',.82,false,'merchant',.68,{feminine:true,styleHair:'short',outfit:'apron'})
+ gran.root.scale.x*=1.09
+ const all=[kid,heckler,mother,son,friend,niece,gran]
+ // Parte del reparto puede actuar en el mercado antes de llegar a la plazuela.
+ const ensemble=[...all,m.lady,m.herald,m.elf,...m.porters]
+ function animate({n,t,time,extra}){
+  for(const a of all)a.root.visible=a.shadow.visible=false
+  m.curios.sample.position.set(-4.72,.99,-12.78)
+  if(n<16||n===16&&t<63){
+   marketLife({n,t,time,extra,mother,friend,gran,m})
+   return
+  }
+  const when=(a,b,d=.42)=>ease(t,a,a+d)-ease(t,b-d,b)
+  const laugh=n===17?when(.84,2.33):n===18?when(14.68,16.35)+when(35.63,37.49):n===19?when(42.35,46.64)+when(49.93,51.94):0
+  const waiting=n===16?0:n===17?ease(t,.48,3.2):1
+  const eager=n===20?when(65.94,70.41,.61):0
+  const shout=n===21?when(13.94,16.61):0
+  const up=n===19?when(36.33,52.53,1):0
+  const talk=n===16?1:n===17?1-ease(t,2.16,5.22):0
+  const fidget=sin(time*2.16),nod=sin(time*2.83)
+  function play(a,x,z,angle,key,details={},y=0){
+   const u=details.pace==null?time*(1+.091*key)+key*1.63:details.pace/1.12
+   const bouncing=sin(13*u)*laugh
+   const s={
+    emotion:laugh>.05?'happy':'curious',headYaw:.15*sin(u*.92)+up*.28,headRoll:.054*cos(u),
+    headPitch:-.176-.097*up+.05*sin(u*1.37)+.075*bouncing,
+    mouth:laugh*(.22+.16*bouncing),lean:.016*cos(1.3*u)+.056*bouncing,phase:u,...details
+   }
+   extra(a,true,a===kid?'Niño':a===heckler?'Espectador':'-',x,z,angle,s,y)
+  }
+  play(kid,-32.38,-28.33,2.47,1,{pose:'sit',headPitch:-.37+.081*nod-.08*eager,
+   emotion:eager>.09?'worried':'happy',rh:[-.34+.081*sin(t*14),.902,.12,eager,.06,.053]})
+  play(heckler,-34.95,-27.3,2.53,2,{seated:1,lean:.06+.137*shout,emotion:shout>.1?'happy':'neutral',
+   rh:[-.27,.814,.345,shout,.04,.14,-.71]},.349)
+  play(mother,-33.78,-27.22,2.79,3,{seated:1,headPitch:.42*(1-waiting)-.14*waiting,
+   headYaw:.62*(1-waiting)-.13*nod,lean:.3*(1-waiting),rh:[-.215,.521,.385,1-waiting,1.57,.61]},.348)
+  play(son,-33.34,-28.04,2.78,4,{pose:'idle',seated:waiting,footR:[-.12,.091,.514,waiting],footL:[.12,.091,.514,waiting],
+   headYaw:.74*(1-waiting)+.08*nod,armR:1.38*(1-waiting)+.6*laugh,armL:.63*laugh})
+  play(friend,-27.73,-27.3,-2.73-.67*talk,5,{seated:1,headYaw:-.71*talk+.07*nod,
+   mouth:talk*(.07+.24*Math.max(0,fidget)),lh:[.29,.71,.231,talk,1.28,.19]},.35)
+  play(niece,-27.56,-28.61,-2.13,6,{pose:'sit',emotion:'happy',headPitch:-.378+.08*sin(1.8*time),
+   rh:[-.13+.066*fidget,.51,.315,laugh,.57,.1],lh:[.13-.066*fidget,.51,.313,laugh,.52,.12]})
+  play(gran,-27,-26.56,-2.47,7,{lean:.08,headRoll:.12*sin(.69*time),emotion:'happy'})
+  if(n===16)return // Las cinco marcas de llegada se animan en friendship.js.
+  const settle=n===17?ease(t,0,1.94):1
+  play(m.lady,-34.2,-28.3,2.85,8,{armR:2.71*(1-settle)+.09*nod,emotion:'happy'})
+  const aside=n===17?ease(t,.39,3.36):1
+  const moving=sin(PI*aside)
+  play(m.herald,-28.4+1.54*aside,-29-.29*aside-.139*moving,-2.8-1.71*moving,9,{
+   pose:'walk',move:moving,pace:1.62*aside,headYaw:.34*cos(time*.63),headRoll:-.05*fidget
+  })
+  play(m.elf,-33.2,-28.8,3.02-.52*settle,10,{rh:[-.27,.92,.32,1,1.52,.23],gemGrip:1,
+   headPitch:.05*fidget-.26*settle,headYaw:.32*up-.19*sin(time)})
+  for(const [i,p] of m.porters.entries())play(p,-28+i*.84,-26.3+i*.71,-2.25-i*.21,i+11,{
+   headYaw:(i?-.46:.52)*talk+.16*cos(time*1.12+i),
+   mouth:talk*(.13+.11*sin(7.1*time+i)),armL:(i?.8:.19)*talk
+  })
+ }
+ return {kid,heckler,animate,ensemble}
+}
+
+function marketLife({n,t,time,extra,mother,friend,gran,m}){
+ if(n<4||n===4&&t<20||n>15)return
+ // Las amigas avanzan en dos franjas entre los puestos y las ruedas.
+ const u=(time-174)*.165,forward=cos(u)
+ const x=10.42+3.64*sin(u),angle=PI*.5*Math.tanh(12*forward)
+ for(const [i,a] of [friend,gran].entries()){
+  const look=(i?-.84:.73)*sin(angle)
+  extra(a,true,'-',x+i*.28*cos(2*u),-14.08-.96*i,angle,{
+   pose:'slow',pace:(time-174)*.535,move:Math.abs(forward),gazeX:look*.67,
+   headYaw:look+.16*cos(2*time+i),emotion:'happy',armR:i?.14:.61+.18*sin(time*3),
+   mouth:.18*Math.max(0,(i?1:-1)*sin(time*2))
+  })
+ }
+ // Un gesto completo de recogida, inspección y devolución de la misma
+ // poción verde. Su estado tampoco depende del orden de reproducción.
+ const cycle=(time+1.48)%9
+ const reach=ease(cycle,1,2.12)-ease(cycle,7.3,8.2)
+ const take=ease(cycle,2.12,2.59)-ease(cycle,6.87,7.3)
+ const lift=ease(cycle,2.44,3.62)-ease(cycle,5.82,7.01)
+ extra(mother,true,'-',-4.54,-13.52,.014,{
+  headPitch:.28*reach-.23*lift,headYaw:-.27*reach+.22*sin(time*.73),
+  lean:.263*reach-.235*lift,emotion:lift>.5?'curious':'neutral',
+  rh:[-.185,1.047+.19*lift,.482-.141*lift,reach,1.53,.64-.28*lift]
+ })
+ const support=at(mother.right.hand,0,.075,-.034)
+ m.curios.sample.position.lerp(support,take)
+}
+
+function theatre(m){
+ const root=group(m.p)
+ const chair=group(root,-33.2,.4,-31.05)
+ const chest=group(root,-30.6,.4,-31.8),lid=group(chest,0,.51,-.31)
+ furniture(chair,chest,lid)
+ const drapes=stage(root)
+ const crowd=group(m.p)
+ const people=company(crowd,m)
+ function animate(ctx){
+  const {n,t,time}=ctx
+  root.visible=n>=17||(n===16&&t>=63)
+  lid.rotation.x=0
+  chair.position.set(-33.2,.4,-31.05);chair.rotation.set(0,0,0)
+  people.animate(ctx)
+  for(const [j,flag] of m.pennants.entries()){
+   flag.rotation.x=.205*sin(time*2.6+.58*j)+.086*cos(4*time-.81*j)
+   flag.rotation.y=.13*cos(time*2+j*.71)
+  }
+  if(root.visible)for(const update of drapes)update(time)
+ }
+ // Rechazar el cuerpo entero antes de enviar al motor todos sus
+ // mechones, prendas y articulaciones. La esfera incluye el alcance de brazos.
+ const frustum=new T.Frustum(),matrix=new T.Matrix4(),bounds=new T.Sphere()
+ function cull(camera){
+  camera.updateWorldMatrix(true,false)
+  frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse))
+  for(const a of people.ensemble){
+   if(!a.root.visible)continue
+   bounds.center.copy(a.root.position)
+   bounds.center.y+=.92*a.root.scale.y
+   bounds.radius=1.24*Math.max(a.root.scale.x,a.root.scale.y)
+   if(!frustum.intersectsSphere(bounds))a.root.visible=a.shadow.visible=false
+  }
+ }
+ return {root,chair,chest,lid,animate,cull,kid:people.kid,heckler:people.heckler,spectators:people.ensemble}
+}
+
+return {theatre};})();
+modules["requisites"]=(()=>{
+// Accesorios teatrales. Los cuernos rojos pertenecen a la diadema, jamás al actor.
+const T = FNLib;
+const {V,group,ball,cyl,box,ring,line,PI,sin,cos} = modules["market"];
+
+function requisites(m){
+ const wood=0x9a512e,edge=0xf4bd6f,brass=0xd88633,dark=0x5c3130
+ const sword=group(m.p),crown=group(m.p),shield=group(m.p),wig=group(m.p)
+ const horns=group(m.p),coins=group(m.p)
+ function rod(parent,a,b,r,color){
+  const mesh=cyl(parent,color,0,0,0,r,1)
+  line(mesh,a,b)
+ }
+ function conic(parent,x,y,z,r1,r2,h,color,sides=12){
+  const g=new T.Mesh(new T.CylinderGeometry(r1,r2,h,sides),new T.MeshStandardMaterial({color,flatShading:true}))
+  parent.add(g);g.castShadow=true;g.position.set(x,y,z)
+  return g
+ }
+ cyl(sword,dark,0,0,0,.029,.251)
+ ball(sword,brass,0,-.128,0,.048)
+ for(let i=0;i<5;i++)cyl(sword,wood,0,.034*i-.08,0,.031,.012)
+ box(sword,wood,0,.118,0,.357,.059,.079)
+ box(sword,edge,0,.431,0,.092,.596,.042)
+ box(sword,0xbe7841,0,.423,0,.014,.573,.047)
+ conic(sword,0,.769,0,.014,.063,.097,edge,4).scale.z=.5
+ for(const k of [-1,1])ball(sword,brass,.167*k,.118,0,.043)
+ cyl(crown,brass,0,.036,0,.206,.076)
+ ring(crown,edge,0,.009,0,.211).rotation.x=PI/2
+ for(let i=0;i<9;i++){
+  const a=2*PI*i/9,x=.179*sin(a),z=.179*cos(a)
+  conic(crown,x,.136,z,.012,.075,.14,0xeba842,5)
+  ball(crown,edge,x,.212,z,.025)
+  ball(crown,i%2?0x167979:0x991e42,1.12*x,.051,1.12*z,.026)
+ }
+ cyl(shield,wood,0,0,0,.268,.058).rotation.x=PI/2
+ ring(shield,brass,0,0,0,.268)
+ for(let i=-2;i<=2;i++)box(shield,dark,.087*i,0,.031,.008,.5-.047*i*i,.005)
+ ball(shield,edge,0,0,.04,.092,.092,.065)
+ for(let i=0;i<12;i++)ball(shield,edge,.223*cos(i*PI/6),.223*sin(i*PI/6),.032,.015)
+ ball(wig,0xe1dce2,0,.06,0,.213,.164,.203)
+ for(let i=0;i<15;i++){
+  const a=i*PI*2/15
+  ball(wig,i%2?0xffefda:0xfcfaf7,.184*cos(a),.089,.18*sin(a),.081,.139,.087)
+  if(sin(a)<.48)for(let j=0;j<3;j++)ball(wig,j%2?0xfff4de:0xe4e1ed,.189*cos(a),-.089*j,.19*sin(a),.077)
+ }
+ for(let i=0;i<2;i++){
+  const c=group(coins,.086*i-.043,.018*i,0)
+  c.rotation.y=.14-.31*i
+  cyl(c,0xb65a25,0,0,0,.044,.013).rotation.x=PI/2
+  ring(c,0xffb354,0,0,.008,.038)
+  for(let j=0;j<2;j++)box(c,0xffc777,0,0,.009,.011,.052,.004).rotation.z=j*PI/2
+ }
+ // El arco forrado y las clavijas visibles distinguen el atrezo de unos cuernos reales.
+ for(let i=0;i<20;i++){
+  const arc=j=>V(.295*cos(PI*j/20),.206*sin(PI*j/20),0)
+  rod(horns,arc(i),arc(i+1),.029,i%3?dark:wood)
+ }
+ for(const side of [-1,1]){
+  const base=group(horns,side*.206,.146,0)
+  base.rotation.z=-side*.4
+  cyl(base,brass,0,.027,0,.107,.05)
+  ball(base,edge,0,.025,.108,.018)
+  let prev=V(0,.044,0)
+  for(let i=1;i<=8;i++){
+   const u=i/8,p=V(side*.11*sin(PI*u),.044+u*.422,-.027*sin(PI*u))
+   const r=k=>.098*(1-.95*k),h=p.distanceTo(prev)
+   const q=conic(base,0,0,0,r(u),r(u-.125),h+.003,i%3?0xcd332a:0xa92225)
+   q.position.lerpVectors(prev,p,.5);q.quaternion.setFromUnitVectors(V(0,1,0),p.clone().sub(prev).normalize())
+   prev=p
+  }
+ }
+ const waves=Array.from({length:5},(_,i)=>{
+  const mat=new T.MeshBasicMaterial({color:i%2?0xffef9d:0x62ffb2,transparent:true,depthWrite:false})
+  return ring(m.p,mat,0,0,0,.064)
+ })
+ const particles=Array.from({length:18},(_,i)=>ball(m.p,waves[i%5].material,0,0,0,.009))
+ function wave(from,to,phase,power){
+  const dir=to.clone().sub(from)
+  if(dir.lengthSq()<.00001||power<=0)return
+  const normal=dir.normalize()
+  waves.forEach((w,i)=>{
+   const u=T.MathUtils.clamp(phase*1.39-i*.097,0,1)
+   w.visible=u>0&&u<1
+   w.position.lerpVectors(from,to,u)
+   w.scale.setScalar(.036+.089*sin(PI*u)+.013*cos(i*3.7))
+   w.quaternion.setFromUnitVectors(V(0,0,1),normal)
+   w.material.opacity=.86*power*Math.pow(sin(PI*u),.4)
+  })
+  particles.forEach((p,i)=>{
+   const u=T.MathUtils.clamp(phase*1.39-i*.021,0,1)
+   p.visible=u>0&&u<1
+   p.position.lerpVectors(from,to,u).add(V(.099*cos(i*2.65),.124*sin(i*2.65),.056*sin(i)))
+  })
+ }
+ const props=[sword,crown,shield,wig,horns,coins]
+ function reset(){
+  for(const g of props){g.visible=false;g.rotation.set(0,0,0);g.scale.setScalar(1)}
+  for(const g of waves)g.visible=false
+  for(const g of particles)g.visible=false
+ }
+ return {sword,crown,shield,wig,horns,coins,wave,waves,reset}
+}
+
+return {requisites};})();
+modules["greeting"]=(()=>{
+// La plazuela. Las acciones se resuelven en el tiempo local del plano para
+// conservar las miradas, las manos y la utilería también al mover el cabezal.
+const {V,at,PI,sin,cos} = modules["market"];
+
+const up=V(0,1,0)
+const aim=(p,x,z,yaw,w,size=1,y=0)=>[
+ ...p.clone().sub(V(x,y,z)).applyAxisAngle(up,-yaw).divideScalar(size).toArray(),w
+]
+const chestPose=u=>({
+ lean:.51+.049*sin(u*3.6),headPitch:.38,headYaw:.09*sin(u*2),
+ rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]
+})
+const step=(p,pace,move)=>Object.assign(p,{pose:'walk',pace,move})
+const shift=(v,x,y,z)=>v.clone().add(V(x,y,z))
+
+// La tabla antigua y la nueva comparten el mango, tanto al levantarlo como
+// al dejarlo. El giro de la hoja se hace alrededor de los dedos.
+function sword(kit,D,grasp,lift,turn,raise){
+ const s=kit.sword
+ s.visible=true
+ s.position.set(-30.255,.879,-31.669).lerp(at(D.right.grasp),grasp)
+ const edge=V(.955,-.215,.194).lerp(V(-.16,.94,.39),lift)
+ edge.x-=.27*turn+.36*raise
+ edge.y-=.24*raise
+ edge.z+=.16*raise
+ edge.applyAxisAngle(up,PI+turn*(PI-.41))
+ s.quaternion.setFromUnitVectors(up,edge.normalize())
+}
+
+function greeting(ctx){
+ const {n,t,A,B,D,actor,extra,kit,theatre,E,W,mood,cam,shot,own,path,sp}=ctx
+ const {chair,lid}=theatre
+ const a={},b={}
+ let d={},x=-30.18,z=-29.09,yaw=-2.91,bx=-31.49,bz=-29.27,byaw=-3.58
+ let dx=-30.58,dz=-30.99,dyaw=PI,height=.4
+ let grasp=0,lift=0,turn=0,raise=0,spell=0
+ const glance=.032*sin(2.18*t),beat=.041*cos(2.82*t)
+ lid.rotation.x=-1.72
+
+ if(n===17){
+  // Distancia, cadencia y encuadre prolongan el paso del segundo 78 de la 16.
+  const last=1-E(0,.38),coast=t<.38?t*(1-t/.76):.19
+  const open=E(.36,1.59),look=E(.18,2.04),point=W(5.13,7.86,.56)
+  x=-30.31+.13*open;z=-29.48-1.1*coast+.599*open
+  bx=-31.41-.08*open;bz=-30.02-1.1*coast+.959*open
+  yaw=-PI+(PI-2.91)*open;byaw=-PI+(PI-3.58)*open
+  step(a,16.3+1.1*coast+.61*open,last+W(.36,1.71,.31))
+  step(b,16.59+1.1*coast+.96*open,last+W(.36,1.71,.31))
+  if(t>.36){a.pose='back';b.pose='back'}
+  a.emotion=mood(0,'worried',1.68,'curious',3.73,'surprised')
+  b.emotion='happy'
+  a.headPitch=.055*sin(2.39*(t+78))-.28*look+.13*point
+  b.headPitch=.035*sin(1.68*(t+78))-.19*look
+  a.headYaw=.42*W(4.72,6.31,.53)-.14*look
+  b.headYaw=-.64*W(2.91,5.4,.74)+.08*look
+  a.gazeY=.51*look;b.gazeY=.32*look
+  b.rh=[-.18,1.145,.355,point,1.34,.2,-1.05]
+  b.aimR=aim(V(dx,1.58,dz),bx,bz,byaw,point,.97)
+  d=chestPose(t)
+  d.rh[0]+=.16*sin(t*2)*W(.1,7.94,.71)
+  d.rh[1]-=.16*W(1.04,3.92,.82)
+  d.lh[2]+=.08*W(4.08,6.59,.64)
+ }else if(n===18){
+  const grab=E(.49,1.63),rise=E(1.79,3.61),returning=E(40.47,42.02)
+  const search=grab-rise+E(41.82,42.69)
+  const hear=E(4.31,4.94),recognize=E(5.57,6.84),bow=W(8.68,10.12,.65)
+  const shrug=W(12.51,14.87,.59),curious=W(22.75,29.97,.89)
+  const ears=W(29.45,32.23,.57),joke=W(32.67,35.69,.61),laugh=W(35.54,37.75,.55)
+  const back=E(41.15,42.64)
+  grasp=E(1.44,1.67)-E(42.65,42.93)
+  lift=E(1.79,3.59)-E(41.79,42.72)
+  turn=E(5.05,6.74)-returning
+  raise=W(7.02,10.77,.54)+.51*shrug
+  const visit=E(15.75,19.1)-E(39.71,41.2)
+  dyaw=PI+(PI-.41)*turn+.53*visit
+  dz+=.31*visit
+  d=chestPose(8+t)
+  d.lean=d.lean*(1-rise+back)+.36*bow+.27*curious+.073*joke
+  d.emotion=mood(0,'determined',4.27,'curious',6.24,'happy',12.36,'playful',20.52,'curious',29.97,'playful',34.3,'happy',39.69,'neutral')
+  d.headPitch=.38*(1-rise+back)+.18*turn-.24*bow-.12*curious-.12*hear*(1-turn)+.064*sin(6*t)*(shrug+joke)
+  d.headYaw=.97*(hear-recognize)-.37*W(11.79,14.93)+.085*visit+.24*ears-.84*W(39.98,42.16,.8)
+  d.headRoll=-.13*curious+.092*joke-.07*shrug
+  d.turnLag=-.91*W(4.45,7.49,1.18)+.18*W(7.41,8,.28)+.87*W(40.71,42.93,.91)
+  d.gazeY=-.46*turn+.67*ears
+  d.gazeX=.58*(hear-recognize)+.46*ears-.45*W(39.84,41.42)
+  d.earFlick=W(32.12,32.65,.21)+.52*W(32.61,32.96,.14)
+  d.browLift=.79*curious+.42*shrug+.26*ears
+  d.weight=.049*shrug-.033*bow-.042*visit
+  d.rh=[-.18-.15*search-.21*lift-.13*raise,.824-.234*search+.211*rise-.215*back+.103*raise,
+   .46+.15*search-.21*lift,1,2.29-1.15*lift,.33+.63*grasp,-1.18*lift]
+  const waist=W(18.03,30.08,.83)
+  d.lh=[.176+.11*waist+.19*shrug+.139*joke,.738+.53*shrug+.49*joke-.037*waist,.399-.294*waist,
+   1-rise+back+shrug+joke+waist,2.21-.66*shrug-.71*joke,.4-.26*(shrug+joke)]
+  d.pinchL=.41*joke
+  const wow=W(15.52,23.57,1.07),flinch=W(26.62,30.21,.41),shame=W(35.91,42.7,.78)
+  const sigh=W(10.1,12.21,.8)
+  a.emotion=mood(0,'surprised',14.91,'curious',20.24,'surprised',27.08,'shy',30.1,'worried',34.34,'shy')
+  a.headYaw=-.16+.175*W(18.24,19.83)+.21*ears+.47*W(36.5,38.43,.75)+beat
+  a.headPitch=-.18-.117*wow+.214*W(21.13,24.66,.83)-.133*flinch+.51*shame
+  a.gazeX=.89*ears+.76*W(17.34,19.43)-.62*shame
+  a.gazeY=.44+.38*wow+.39*ears-1.19*shame
+  a.eyesOpen=1+.17*wow;a.blink=W(26.9,27.15,.105)||undefined
+  a.lean=.092*wow-.12*flinch+.17*shame
+  a.rh=[-.266-.161*shame,1.13+.136*shame,.321-.412*shame,flinch+shame,.22+.75*shame,.11+.41*shame,-2.82+1.18*shame]
+  a.lh=[.296,1.059,.345,flinch,.23,.14,2.79]
+  b.emotion=mood(0,'happy',9.96,'tired',12.39,'confused',15.63,'happy',23.8,'curious',31.67,'happy')
+  b.headYaw=-.14-.77*W(16.17,18.44,.72)-.86*W(25.56,30.71,.68)-.72*laugh+glance
+  b.headPitch=-.18+.49*sigh+.069*sin(t*14)*laugh
+  b.lean=.11*sigh+.167*laugh+.041*sin(t*14)*laugh
+  b.blink=.83*sigh||undefined
+  b.rh=[-.073,.862,.28,sigh+W(35.58,37.89),1,.53]
+  b.mouth=.63*laugh
+ }else{
+  const toSide=E(.19,1.24),close=E(1.32,2.09),stairs=E(2.07,3.67)
+  const descend=E(3.53,5.07),around=E(5.02,6.12),arrive=E(5.85,7.43)
+  // Los cuatro apoyos de la escalera tienen las alturas de las tablas reales.
+  height=.4-.1*(E(3.78,4.04)+E(4.04,4.29)+E(4.29,4.57)+E(4.57,4.85))
+  dx+=.752*toSide+.578*stairs-.58*around-1.02*arrive
+  dz+=-.663*toSide+1.444*stairs+1.246*descend-.728*around-.219*arrive
+  x+=.054*descend-.174*arrive
+  z+=.336*descend-.058*arrive-.208*E(58.39,60.04)
+  bx+=.09*arrive;bz+=.23*stairs
+  const alarm=E(42.64,43.24)-E(47.4,49.1)
+  z+=.232*alarm
+  const toward=E(6.62,8.32),friend=W(9.19,13.65,.83)
+  const suggest=W(18.95,22.29,.81),remind=W(21.87,25.76,.67),magic=W(26.42,28.08,.41)
+  const wait=W(14.76,19.51,.71),turnChair=W(32.71,53.11,.94)
+  const circle=W(35.69,38.43,.55),cast=W(35.62,51.75,.72)
+  const laugh=W(45.39,46.42,.36),explain=W(51.86,59.67,.75),realize=E(59.68,61.31)
+  const lookChair=W(35.51,55.49,1.14)+W(57.41,60.57,.83)
+  spell=W(36.63,51.74,.55)
+  dyaw=PI-1.04*toSide+.94*close-3.04*stairs-2.39*E(4.63,5.7)+1.83*arrive
+   +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(52,54.63)
+  yaw+=.49*toward+.57*friend-.47*W(30.31,31.96)-.54*lookChair
+  byaw-=.123*toward+.64*friend-.39*lookChair
+  lid.rotation.x=-1.72*(1-close)
+  const reach=W(.97,2.22,.23)
+  const corner=at(lid,.32,.051,.58)
+  const grab=aim(corner,dx,dz,dyaw,reach,1,height)
+  const first=W(5.98,8.89,.62)
+  const eyebrow=W(14.83,18.29,.63)+.81*magic+.64*W(33.58,35.5)
+  const toss=W(38.47,42.02,.5)+W(48.27,50.73,.41)
+  const flourish=W(55.41,59.46,.79)
+  const hands=W(0,2.54,.33)
+  d.emotion=mood(0,'neutral',3.79,'happy',7.95,'curious',14.99,'playful',21.58,'curious',29.73,'confused',
+   33.95,'playful',36.16,'determined',39.87,'playful',45.43,'happy',46.85,'playful',51.48,'happy',57.39,'curious')
+  d.headPitch=.38*(1-toSide)+.28*stairs*(1-arrive)+.026*turnChair-.21*cast-.14*wait+.15*laugh+beat
+  d.headYaw=-.34*toSide*(1-stairs)+.58*arrive-.54*toward-.47*friend+.78*W(31.27,32.55)
+    -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+glance
+  d.browLift=eyebrow
+  d.lean=.51*(1-toSide)+.08*reach+.102*wait+.19*magic+.122*laugh+.045*sin(16*t)*laugh+.09*flourish
+  d.turnLag=.71*W(2.09,3.82,.74)+.76*W(4.69,6.07,.39)-.51*W(6.28,7.62,.58)+.42*W(32.72,34.21,.49)
+  d.weight=-.045*wait+.041*magic+.047*flourish
+  d.gazeX=-.59*W(31.04,31.81)+.58*W(31.84,32.52)-.81*turnChair+.81*W(44.53,47.91,.71)
+  d.gazeY=.29*reach-.51*stairs*(1-arrive)-.57*cast
+  d.charm=W(36.08,51.46,.59)*(.81+.19*sin(t*14))
+  d.mouth=.42*laugh
+  step(d,.99*toSide+1.58*stairs+1.246*descend+.96*around+1.04*arrive,W(.14,1.31)+W(2,7.61,.51))
+  const arc=(t-35.68)*5.29
+  const gesture=V(-.31+.106*circle*cos(arc),1.125+.092*circle*sin(arc)+.045*toss,.32)
+  d.rh=[-.296,.715,.075,wait,2.33,.4,-1.33]
+  d.lh=[.286,.701,.075,wait,2.33,.4,1.33]
+  if(t<2.57){
+   d.rh=[-.213,.637,.507,hands,2.28,.32,-.81]
+   d.lh=[grab[0],grab[1],grab[2],reach,1.68,.5,2.19]
+  }else if(first>0)d.lh=[.369,1.044,.278,first,1.37,.12]
+  else if(magic>0)d.rh=[-.067,.955,.336,magic,.78,.31]
+  else if(cast>0){
+   d.rh=[...gesture.toArray(),cast,.97,.32,-1.33]
+   d.aimR=aim(V(-33.21,1.19,-31.1),dx,dz,dyaw,cast,1,height)
+   d.pointR=cast
+   d.lh=[.082,.998,.329,W(46.02,47.92,.39),1.19,.48]
+  }else if(explain>0){
+   d.rh=[-.276-.135*flourish,.961+.068*sin(t*4.1),.335-.119*flourish,explain,1.44,.17]
+   d.lh=[.24+.097*flourish,.929+.065*cos(t*3),.301,explain,1.19,.21]
+  }
+  a.emotion=mood(0,'shy',5.49,'happy',9.98,'confused',14.96,'shy',22.92,'worried',27.34,'neutral',
+   31.33,'curious',36.73,'surprised',42.62,'scared',45.79,'confused',49.52,'surprised',52.83,'curious',59.89,'determined')
+  a.headYaw=-.16+.72*W(2.76,6.1,.71)+.15*friend+.18*suggest+.51*lookChair+glance
+  a.headPitch=-.27+.27*arrive+.21*W(15.37,19.67,.8)+.134*alarm+.087*lookChair+.62*realize+beat
+  a.gazeX=-.43*W(2.76,6.1,.71)+.53*lookChair-.44*realize
+  a.gazeY=.15*cast-.94*realize
+  a.eyesOpen=1+.22*alarm
+  a.lean=.063*suggest+.092*circle-.219*alarm+.068*realize
+  a.rh=[-.084,.942,.29,suggest,1.29,.23]
+  if(alarm>0){
+   a.rh=[-.312,1.16,.273,alarm,.48,.1,-2.57]
+   a.lh=[.303,1.08,.281,alarm,.66,.09,2.67]
+  }else if(t>27)a.lh=[.298,.992,.315,W(28.58,31.76,.62),1.34,.19]
+  a.weight=-.052*alarm
+  if(t<7.7)step(a,.346*descend+.181*arrive,W(3.92,7.55,.48))
+  if(t>42.54&&t<43.42)Object.assign(a,{pose:'back',pace:.232*alarm,move:W(42.54,43.42,.24)})
+  if(t>58.34)step(a,.208*E(58.39,60.04),W(58.34,60.14,.48))
+  b.emotion=mood(0,'happy',8.99,'neutral',10.07,'confused',14.57,'shy',20.47,'determined',26.37,'neutral',36,'happy')
+  b.headYaw=.13-.57*friend-.32*W(19.59,21.98)+.67*lookChair+beat
+  b.headPitch=-.22+.24*arrive+.26*friend+.13*remind+.15*lookChair+.062*sin(14*t)*laugh+glance
+  b.lean=.078*remind+.12*laugh
+  b.lh=[.266,1.019,.29,remind,1.29,.21]
+  b.rh=[-.258,.946,.286,W(11.04,14.73,.5)+W(20.51,22.39,.47),1.23,.13]
+  if(t<7.62)step(b,.23*stairs+.09*arrive,W(2.18,3.81,.5)+W(5.91,7.31,.4))
+ }
+
+ actor(A,'Viajero',x,z,yaw,a)
+ extra(B,true,'Teo',bx,bz,byaw,b)
+ extra(D,true,'Lira',dx,dz,dyaw,d,height)
+ D.shadow.position.y=height+.014
+ if(n!==19||t<2.09)sword(kit,D,grasp,lift,turn,raise)
+ if(n===19){
+  const fatigue=W(37.84,51.46,.42)
+  const complaint=W(38.52,42.69,.36)+W(48.48,50.93,.39)
+  const tilt=fatigue*(.047*sin(5*t)+.034)+complaint*.075*sin(10.32*t)
+  chair.rotation.set(.069*fatigue*sin(5*t),.17*fatigue,tilt)
+  chair.position.y=.4+.266*Math.abs(sin(tilt))+.22*Math.abs(sin(chair.rotation.x))
+  if(spell>0){
+   const finger=at(D.right.indexTip)
+   const back=at(chair,0,.872,-.18)
+   kit.wave(finger,back,E(36.64,38.35),spell*(1-.42*W(38.65,51.37,.73)))
+  }
+ }
+
+ const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5),face=at(D.head)
+ const close=(p,dx,dy,dz,angle=42)=>shot(shift(p,dx,dy,dz),shift(p,0,-.048,0),angle)
+ const group=path(mid,face,.49)
+ if(n===17){
+  if(t<4.84){
+   const u=E(0,4.84)
+   shot(shift(mid,.25-.24*u,.29+1.06*u,3.7-1.68*u),shift(mid,-.21*u,-.18+.16*u,-1.2-.47*u),45+9*u)
+  }else cam(-30.49,1.80,-28.51,path(te,face,.54),55)
+ }else if(n===18){
+  if(t<4.02){
+   const u=E(0,4.02)
+   cam(-31.69-.49*u,1.571+.54*u,-29.58-.29*u,path(face,kit.sword.position,.47-.14*u),48)
+  }else if(t<7.07){
+   const u=E(4.02,7.07)
+   cam(-32.08+1.04*u,1.846+.092*u,-29.97+.317*u,shift(face,0,-.125,0),44)
+  }else if(t<10.08)close(face,-.58+.41*E(7.07,10.08),.11,1.86,46)
+  else if(t<12.18)cam(-31.65,1.62,-30.72,path(te,eye,.19),42)
+  else if(t<15.72)close(face,-.64,-.038,1.56,43)
+  else if(t<18.08)close(eye,.69,.05,-1.53)
+  else if(t<23.22){
+   const ear=at(D.earRight,-.285,.16,.02),hair=at(D.head,-.284,.159,.13)
+   const pendant=D.pendant?at(D.pendant):at(D.spine,0,.34,.215)
+   const focus=path(path(path(ear,hair,E(18.79,19.67)),face,E(19.71,20.65)),pendant,E(21.29,22.75))
+   own(focus,26+5*W(19.89,22.27,.82))
+  }else if(t<26.78){
+   const target=path(at(D.spine,0,.37,.209),at(D.head,0,.024,.29),E(24.53,24.96))
+   own(target,32+9*E(24.52,25.06))
+  }else if(t<30.03)close(eye,-.43,.047,-1.56,40)
+  else if(t<35.64){
+   const u=W(31.52,33.82,.86)
+   cam( -30.94-.18*u,1.917,-29.34-.26*u,at(D.head,-.24*u,-.018,.09),43-7*u)
+  }else if(t<40.64)cam(-31.31,1.62,-30.75,path(te,eye,.28+.44*E(36.1,37.77)),46)
+  else cam(-32.11,2.08,-29.17,path(face,kit.sword.position,.38),46)
+ }else{
+  const chairBack=at(chair,0,.785,-.106)
+  if(t<6.32){
+   const u=E(1.02,6.31)
+   cam(-28.56+1.47*u,2.56-.72*u,-29.1+.82*u,path(shift(face,0,-.41,0),mid,.32*u),50+5*u)
+  }else if(t<8.79)close(face,-.26,.11,1.5)
+  else if(t<15.1)cam(-31.81,1.54,-30.42,path(te,eye,.18+.18*W(9.52,11.7,.56)),44)
+  else if(t<18.86)cam(-30.98,1.52,-28.74,shift(face,0,-.23,0),49)
+  else if(t<22.17)cam(-30.72,1.54,-30.7,path(eye,te,.22+.56*E(20.49,21.49)),48)
+  else if(t<28.22)cam(-28.27,1.74,-29.95+.98*E(22.17,28.22),shift(group,0,-.176,0),43)
+  else if(t<32.18)cam(-29.58,1.44,-30.43,path(eye,te,.117),42)
+  else if(t<35.54)cam(-30.83,1.52,-28.77,shift(face,0,-.08,0),46)
+  else if(t<38.45){
+   const u=E(36.62,38.44),finger=at(D.right.indexTip)
+   const focus=path(path(face,finger,.61),chairBack,.63*u)
+   cam(-30.14-.79*u,1.65+.38*u,-28.76+1.18*u,focus,43+8*u)
+  }else if(t<42.57)cam(-32.68-.19*E(38.45,42.57),1.113,-29.24,shift(chairBack,0,-.14,0),45)
+  else if(t<45.49)cam(-29.24,1.44,-30.51,path(eye,te,.15),47)
+  else if(t<48.17)close(face,.42,.19,1.62,40)
+  else if(t<51.06)cam(-32.84,1.09,-29.51,shift(chairBack,0,-.176,0),46)
+  else if(t<59.67)cam(-32.39+.18*E(51.06,59.67),1.677,-28.96+.62*E(51.06,59.67),shift(face,0,-.201,0),45)
+  else cam(-30.11,1.534-.52*E(60.36,62.73),-30.42+.18*E(60.36,62.73),path(eye,at(A.pocket,0,0,.044),E(60.36,62.73)),38)
+ }
+}
+
+return {greeting};})();
+modules["offer"]=(()=>{
+const T = FNLib;
+const {V,at,PI,sin,cos} = modules["market"];
+
+// La coordinación se hace en metros. Convertir el centro deseado de la piedra
+// a la muñeca local permite que ambas palmas coincidan en el mismo fotograma.
+function palm(root,yaw,point,rx,ry,curl){
+ const offset=V(0,.035,-.108+.012*curl).applyEuler(new T.Euler(rx,ry,0))
+ const hand=point.clone().sub(root).applyAxisAngle(V(0,1,0),-yaw).sub(offset)
+ return [hand.x,hand.y,hand.z,1,rx,curl,ry]
+}
+const blend=(a,b,k)=>a.map((v,i)=>v+((b[i]??0)-v)*k)
+const place=(g,p,x=0,y=0,z=0)=>{
+ g.visible=true;g.position.copy(p);g.rotation.set(x,y,z)
+}
+const walk=(o,pace,k,pose='walk')=>Object.assign(o,{pose,pace,move:k})
+
+function offer(ctx){
+ const {n,t,A,B,D,theatre:h,kit,m,prop,extra,actor,E,W,I,mood,path,shot,f}=ctx
+ const a={headYaw:.08*cos(2*t),headPitch:.05*sin(1.5*t)}
+ const b={headYaw:.07*sin(1.81*t),headPitch:.06*cos(t)}
+ const d={headPitch:.043*cos(1.9*t),headYaw:.076*sin(t*1.7)}
+ const p=V(-30.30,0,-29.02),q=V(-31.40,0,-29.04),r=V(-30.85,0,-29.91)
+ let yaw=-2.42,byaw=2.58,dyaw=.4
+ const read=n===20,deal=n===21
+ const dream=n===22&&I(12.99,15.1)
+ const trade=read?W(17.91,21.5,1.19):deal?W(-.06,2.32,.79):0
+ const give=read?E(19.25,19.89):deal?1-E(.89,1.42):0
+ const pocket=read?1-E(1.04,2.91):E(2.15,3.73)
+ const reach=read?E(.12,.91):1-E(3.84,4.72)
+ const lift=read?W(21.35,32.57,1.44)+W(41.16,57.53,1.38):0
+ const study=read?W(23.14,27.33,1)+W(42.13,46.71,1.02)+W(54.48,56.74,.46):0
+ const interrupted=read?W(55.48,56.75,.14):0
+ const magic=study*(1-.8*interrupted*Math.abs(sin(28*t)))
+ const step=read?E(52.33,53.15):deal?1-E(2.39,3.92):0
+ const twist=deal?W(15.43,20.56,.68):0
+ const payment=deal?W(25.35,46.49,.79):0
+ const turn=deal?E(46.37,47.13):0
+ if(read||deal){
+  p.x-=.117*trade+.053*step;p.z-=.118*trade+.128*step
+  r.x+=.082*trade;r.z+=.093*trade
+  yaw-=.27*trade
+  dyaw+=.14*trade
+  if(read){
+   const protect=W(8.67,17.88,1),seek=W(11.21,16.38,.94),blush=W(30.82,35.37,.81)
+   a.emotion=mood(0,'curious',7.1,'worried',13.86,'determined',20.52,'worried',30.97,'shy',35,'determined',45.1,'worried',48.94,'surprised',52.63,'happy',55.49,'confused',57.42,'worried',62.78,'happy',66.7,'confused')
+   a.headPitch+=.64*pocket+.42*protect-.35*seek+.22*blush-.21*lift+.135*step
+   a.headYaw+=.27-.99*seek+.34*blush-1.39*W(66.89,71.23,.75)
+   a.gazeY=-.78*pocket-.53*protect+.5*lift
+   a.lean=.18*step+.065*trade-.12*blush
+   a.eyesOpen=1+.21*W(48.65,55)
+   if(I(52.3,53.35))walk(a,.18*step,W(52.3,53.35))
+   a.lh=[-.049,.792,.238,Math.max(pocket*reach,W(37.38,41.46,.89)),.69,.38,.69]
+   a.pinchL=pocket*reach
+   if(t>30)a.lh=[.29,1.06,.31,W(37.38,41.62),1.32,.21,.31]
+   b.emotion=mood(0,'neutral',10,'happy',20.3,'curious',31,'playful',42.9,'curious',55.5,'worried',62.3,'happy')
+   b.headYaw+=.72*W(10.51,17.88)-.37*W(18,30)+.43*W(31,37)
+   b.headPitch+=.24*W(13.35,14.48,.45)-.095*W(14.48,15.35)+.31*trade
+   b.headRoll=.097*W(33,39)
+   const search=W(66.13,71.24,.87)
+   d.emotion=mood(0,'playful',4.21,'curious',8.78,'neutral',18.31,'curious',29.65,'playful',36.21,'curious',45,'confused',49.51,'curious',54.8,'determined',56.81,'worried',60.48,'neutral',65.78,'curious',70.91,'playful')
+   d.browLift=.71*W(4.4,7)+W(43.3,47.18)+E(70.26,71.88)
+   d.charm=magic;d.earFlick=W(66.91,67.39,.21)
+   d.lean=.084*W(3.67,10)+.18*trade+.11*study
+   d.headPitch+=.36*W(3,8.22)+.41*trade+.25*W(43.23,58.37)
+   d.headYaw-=.49*lift+.93*search
+   d.headRoll=.119*W(30,33)-.127*W(43,46.5)
+   dyaw-=.53*search
+   d.turnLag=.24*W(66.39,67.32)-.19*W(70.66,71.72)
+   d.rh=[-.112+.078*cos(5*t),1.13+.063*sin(5*t),.364,study,1.14,.15]
+   d.pointR=study
+   d.pinchR=interrupted
+  }else{
+   const weigh=W(29,41.44,1),look=W(29.34,33.27,.68)
+   a.emotion=mood(0,'curious',3.92,'confused',14.33,'surprised',16.93,'scared',20.4,'worried',24.31,'neutral',29.18,'shy',33.61,'worried',37.92,'curious',41.27,'determined',45.83,'surprised')
+   a.headYaw+=.48-.94*W(18.87,22.86,.9)-1.29*look+.52*turn
+   a.headPitch+=.34*W(.26,4.91)-.21*look+.58*W(33.29,37.59)+.28*W(37.91,41.36)+.25*W(41.49,42.27)-.38*turn
+   a.lean=-.13*twist-.11*weigh+.089*W(41.13,42.55)
+   a.gazeX=.85*sin(t*2.9)*look
+   a.lh=[-.043,.767,.237,reach*pocket,.68,.41,.6]
+   b.emotion=mood(0,'happy',10.43,'curious',14.61,'shy',18.77,'worried',24.32,'neutral',41.22,'happy')
+   b.headYaw+=.76*W(19.29,23.47,.8)-.84*twist+.44*turn
+   b.lh=[.239,.91,.343,W(10.52,12.77),1.37,.17]
+   d.emotion=mood(0,'playful',11.34,'shy',15.92,'angry',20.27,'neutral',22.69,'playful',30.48,'curious',42.99,'happy')
+   d.headYaw-=.88*W(10.15,12.75)+.46*twist-.83*W(12.83,14.98)
+   d.headPitch+=.23*trade+.14*W(13.04,14.65)-.21*twist+.23*W(45.46,46.62)
+   d.turnLag=.51*W(15.56,16.71)-.49*W(20.16,21.33)-.43*W(46.78,47.82)
+   d.browLift=W(6.37,8.33)+.73*W(29,44)
+   d.lean=.19*twist+.44*W(45.39,46.68,.52)
+   dyaw-=2.12*twist
+   d.rh=[-.254,1.106+.066*sin(t*3),.315,W(5.78,10.56)+twist,1.47,.14]
+   d.aimR=[-.18,1.48,.97,twist]
+   if(t>23){
+    d.rh=[-.166,1.14+.057*cos(3*t),.357,payment,.67,.36,.59]
+    d.pinchR=payment
+    d.lh=[.23,.761,.061,W(28.9,44.61),2.93,.41,1.54]
+   }
+   if(t>=46.37){
+    const toSteps=E(46.72,48.31),up=E(48.23,49.38),cross=E(49.22,51)
+    r.set(-30.85+1.60*toSteps-1.33*cross,.4*up,-29.91+.96*toSteps-1.68*up-.36*cross)
+    dyaw=.4+.94*turn+1.802*E(47.8,48.56)+1.14*W(49.17,50.94,.42)
+    walk(d,1.87*toSteps+1.68*up+1.39*cross,W(46.56,51,.24),'run')
+    d.turnLag-=.31*W(48.07,49.31)
+   }
+  }
+  // Se aproxima primero la mano que recibe. Solo se retira la que entrega
+  // después de haber desplazado el peso al nuevo punto de apoyo.
+  const rendezvous=V(-30.426,1.061,-29.519)
+  const withdraw=read?W(8.68,17.89,.7):0
+  const show=[-.21,.961+.049*withdraw,.365-.131*withdraw,reach,1.52,.29+.43*withdraw,0]
+  const inside=[-.246,.715,.234,reach,.39,.62,-.73]
+  const clamp=read?1-E(19.47,20):E(.79,1.24)
+  const loose=read?1-E(19.9,21.74):1
+  a.rh=blend(blend(show,inside,pocket),palm(p,yaw,rendezvous,1.56,-1.32,.27*clamp),trade)
+  a.rh[3]*=loose
+  if(deal&&t>30)a.rh=[-.188,.743,.204,W(33.24,37.61,.72),.19,.34,-.45]
+  a.gemGrip=reach*loose
+  if(read||t<3.15){
+   const take=read?E(6.61,7.54):1-E(1.48,2.89)
+   const roll=.28*sin(3.3*t)*lift
+   d.lh=blend([.164,1.018+.217*lift,.386,take,1.5-.17*lift,.12+.43*give,roll],
+    palm(r,dyaw,rendezvous,PI/2,0,.12+.43*give),trade)
+   d.gemGripL=take
+  }
+  const drift=deal?E(47.64,50.53):0
+  p.z-=.32*drift;q.z-=.34*drift
+  yaw-=.39*drift;byaw-=.23*drift
+ }else{
+  p.z-=.32;q.z-=.34
+  yaw=-2.81;byaw=2.35
+  const open=E(.23,1.24),appear=E(24.43,26.94)
+  h.lid.rotation.x=-1.72*open
+  const turnBack=W(14.06,23.94,.97)
+  const show=E(26.77,29.24)
+  const closer=E(34.84,38.83)
+  r.set(-30.58-.411*show+.419*closer,.4,-30.99+.484*show+.163*closer)
+  dyaw=PI-2.84*turnBack-2.68*show-.33*closer
+  d.turnLag=.4*W(14.42,15.72)-.33*W(23.38,24.52)+.51*W(26.95,28.72)
+  d.emotion=mood(0,'happy',15,'curious',18.28,'surprised',21.17,'playful',25,'happy',29.37,'playful',36.2,'happy')
+  d.browLift=W(18.28,21.73)+W(29.38,31.91)
+  d.headYaw=.21*sin(t*2.9)*W(0,12)-.88*W(19.41,22.51)-.28*closer
+  d.headPitch=.32-.26*turnBack+.097*show
+  const dip=[1.63,3.85,5.9,7.52,25.52].reduce((v,x)=>v+W(x-.8,x+.88,.67),0)
+  d.lean=.13+.51*dip-.13*show
+  d.rh=[-.16,.69+.35*(1-dip)+.243*appear,.419,W(.02,12.86,.51)+E(24.58,25.07),1.31,.67]
+  d.lh=[.219,.692,.396,W(.07,8.24)+W(24.93,35.09),1.49,.43]
+  if(t>35.09)d.lh=[.31,1.21+.051*sin(t*3),.372,W(35.3,46.84,.45),1.57,.1,-PI]
+  if(I(26.8,29.31)||I(34.83,38.86))walk(d,.64*show+.451*closer,W(26.8,29.31)+W(34.83,38.86))
+  a.emotion=mood(0,'curious',3.66,'surprised',8.94,'happy',12.99,'determined',15.1,'happy',19.75,'confused',24.08,'worried',28.76,'surprised',30,'scared',33.77,'confused',38.78,'tired')
+  a.headYaw=.36*W(3.52,12.62)-.46*W(22.54,25.8)+.41*W(28.71,34.36)
+  a.headPitch=-.26+.24*W(4.07,10.57)-.19*W(15.17,20.62)+.36*W(38.49,40.55)
+  a.lean=.103*W(6.58,12.47)-.13*W(29.71,34.88)+.086*W(38.92,41.54)
+  a.eyesOpen=1+.19*W(28.27,34.76)
+  a.rh=[-.21,1.058,.285,W(33.49,35.64),.17,.13]
+  a.aimR=[0,.994,.13,W(33.49,35.64)]
+  b.emotion=mood(0,'curious',19,'happy',25.82,'shy',31.29,'happy')
+  b.headPitch=-.26+.17*W(31.95,37.47)
+  b.headYaw=.48*W(17.8,21.09)+.77*W(30.6,35.43)
+  b.lean=.046*sin(t*15.47)*W(32.82,37.48)
+  b.rh=[-.094,1.177,.344,W(32.57,38.36,.86),.34,.63]
+  if(dream){
+   p.set(-31.44,.4,-30.65);yaw=.27
+   a.rh=[-.41,1.36,.29,1,.41,.94]
+   a.lh=[.237,.72,.135,1,2.83,.47];a.headPitch=-.13
+  }
+ }
+ actor(A,'Viajero',p.x,p.z,yaw,a,p.y)
+ extra(B,!dream,'Teo',q.x,q.z,byaw,b)
+ extra(D,!dream,'Lira',r.x,r.z,dyaw,d,r.y)
+ const head=at(A.head),teo=at(B.head),lira=at(D.head)
+ const gem=prop.root
+ if(read||deal){
+  const visible=read?t>=1.04:t<3.73
+  gem.visible=visible
+  if(visible){
+   const from=at(A.grip),to=at(D.left.hand,0,.035,-.108+.012*(d.lh?.[5]??0))
+   const slide=read?1-E(1.04,1.63):E(3.13,3.73)
+   gem.position.copy(path(from,to,give)).lerp(at(A.pocket,0,-.084,-.019),slide)
+   gem.rotation.set(.21*lift,.14+1.98*lift+.26*sin(3.3*t)*lift,.18*lift)
+   const pulse=read?W(26.36,26.81,.15)+W(26.93,27.41,.15):0
+   const vibration=interrupted*(.014*sin(73*t)+.009*cos(41*t))
+   gem.position.x+=vibration;gem.position.y+=vibration*.51
+   const glow=.04+.29*pulse+.045*magic+.073*W(27.52,30.23)+interrupted*.15*(.5+.5*sin(47*t))
+   prop.halo.scale.setScalar(.35+.22*pulse);prop.halo.material.opacity=.17+glow
+   m.light.position.copy(gem.position);m.light.intensity=glow
+   f.custody=give===0?'Viajero':give===1?'Lira':'Entrega'
+   if(magic>0)kit.wave(at(D.right.indexTip),gem.position,(t*1.19)%1,magic)
+  }
+  if(payment)place(kit.coins,at(D.right.pinch),-.12,dyaw+.21,.17)
+ }else{
+  f.dream=dream
+  const floor=[
+   [kit.crown,1.56,V(-31.37,.405,-31.47),0],
+   [kit.sword,3.78,V(-30.16,.478,-31.14),1.57],
+   [kit.shield,5.87,V(-31.49,.492,-30.95),-1.57],
+   [kit.wig,7.49,V(-30.02,.666,-31.54),0]
+  ]
+  for(const [obj,start,rest,angle] of floor){
+   if(t<start||dream)continue
+   const rise=E(start,start+.57),put=E(start+.85,start+1.68)
+   const held=at(D.right.grasp)
+   const pos=path(path(V(-30.54,.77,-31.86),held,rise),rest,put)
+   pos.y+=.145*sin(put*PI)
+   place(obj,pos,.32*(1-put)+angle*put,1.54*put,.21*(1-put))
+  }
+  if(dream)place(kit.sword,at(A.right.grasp),.14,.39,.53)
+  if(t>25.37){
+   const k=E(25.37,26.23)
+   const base=path(V(-30.58,.693,-31.72),at(D.right.grasp),k)
+   place(kit.horns,base,-.17,dyaw+.18*sin(3*t),.043*cos(3*t))
+  }
+ }
+ cameras(ctx,head,teo,lira,gem.position,dream)
+}
+
+// La línea escénica permanece entre Lira y sus dos interlocutores. El cambio
+// de eje se hace sobre un detalle o sobre la persona del público que interviene.
+function cameras({n,t,A,D,kit,theatre:h,cam,shot,path,E,W},a,b,d,gem,dream){
+ const offset=(p,x,y,z)=>p.clone().add(V(x,y,z))
+ function close(p,x,y,z,fov=39,dy=-.076){
+  shot(offset(p,x,y,z),offset(p,0,dy,0),fov)
+ }
+ const hero=(zoom=0)=>close(a,-.171,.053,-1.76+.37*zoom,41)
+ const lira=(zoom=0)=>close(d,1.39-.31*zoom,.075,1.42-.27*zoom,40)
+ const pair=path(a,d,.5)
+ const group=path(path(a,b,.5),d,.36)
+ const groupShot=k=>cam(-28.34-.31*k,1.84-.16*k,-28.53-.39*k,offset(group,0,-.229,0),45)
+ const insert=(v,dx,dy,dz,fov=40)=>shot(offset(v,dx,dy,dz),v,fov)
+ if(n===20){
+  if(t<2.67)cam(-29.91,1.15,-30.19,path(at(A.pocket),gem,.98*E(1,2.67)),43)
+  else if(t<4.39)insert(gem,.47,.28,-.371,37)
+  else if(t<8.83)lira(E(4.39,6.61))
+  else if(t<12.93)hero(.34)
+  else if(t<16.98)close(b,-.216,.066,-1.67,42)
+  else if(t<20.96)shot(offset(gem,.924,.46,-.047),offset(gem,.019,-.01,0),40)
+  else if(t<25.33)shot(offset(d,1.34,.02,1.46),path(d,gem,.39),39)
+  else if(t<30.32)insert(gem,.44,.12,.46,41)
+  else if(t<35.48)cam(-28.75,1.46,-29.64,path(d,a,.34+.3*E(32.33,33.24)),45)
+  else if(t<42.12)hero(E(37.1,41.96))
+  else if(t<46.97)lira(E(42.12,45.12))
+  else if(t<52.36)groupShot(E(47,52))
+  else if(t<54.67)hero(.67)
+  else if(t<57.04)insert(gem,.56,.21,.52,39)
+  else if(t<66.11)cam(-28.65,1.58,-29.68,path(offset(pair,0,-.13,0),a,.39*E(62.2,64.78)),42)
+  else if(t<69.87){
+   const child=at(h.kid.head)
+   shot(offset(child,.92,.41,-1.37),offset(child,0,.032,0),41)
+  }else lira(.72*E(70,74))
+ }else if(n===21){
+  if(t<3.63)cam(-29.39,1.36,-29.68,path(gem,at(A.pocket),E(2.17,3.42)),35)
+  else if(t<10.42)groupShot(E(3.63,9))
+  else if(t<14.7)cam(-32.76,1.68,-29.52,path(b,d,.18+.56*E(12.25,13.36)),47)
+  else if(t<16.39)close(at(h.heckler.head),.82,.04,-1.34,43)
+  else if(t<19.63)close(d,-1.69,.071,.245,40)
+  else if(t<22.85)cam(-30.86,1.57,-31.15,path(a,b,.43),48)
+  else if(t<28.78)lira(.22)
+  else if(t<33.37){
+   const pan=E(29.47,32.33)
+   cam(-30.87,2.33,-30.94,path(V(-33.22,1.09,-31.01),V(-33.64,1.06,-27.26),pan),57)
+  }else if(t<37.75)cam(-29.87,1.29,-30.29,path(a,at(A.pocket),.89*E(33.71,35.85)),41)
+  else if(t<41.13)insert(kit.coins.position,.214,.052,.433,34)
+  else if(t<46.69)cam(-28.89,1.53,-29.44,path(a,d,.29+.42*E(44.37,45.52)),48)
+  else cam(-28.35,2.26,-27.54,path(offset(pair,0,-.42,0),offset(d,0,-.21,0),E(47.71,50.98)),49)
+ }else{
+  const box=at(h.chest,0,.77,.12)
+  if(t<3.49)cam(-28.53,2.74,-30.24,path(box,d,.36),43)
+  else if(t<5.64)cam(-31.71,2.24,-30.28,path(box,at(kit.sword,0,.28,0),.68),47)
+  else if(t<8.87)cam(-29.12,2.61,-30.41,path(box,d,.36),46)
+  else if(t<12.99)hero(E(9.43,12.34))
+  else if(dream)cam(-30.12-1.37*E(13,15),1.44,-28.49,offset(a,0,-.24,0),54)
+  else if(t<18.18)hero(.23)
+  else if(t<21.34)cam(-31.43,1.68,-29.82,d,46)
+  else if(t<25.24)cam(-28.94,2.34,-29.49,offset(d,0,-.217,0),41)
+  else if(t<27.68)cam(-29.14,2.07,-30.42,path(d,at(kit.horns,0,.26,0),.51),41)
+  else if(t<29.73){
+   const k=E(28.37,29.66)
+   const prop=at(kit.horns,0,.254,0)
+   shot(path(offset(prop,.39,.12,.924),offset(a,-.24,.09,-1.45),k),path(prop,a,k),41)
+  }else if(t<33.21)cam(-29.87,1.94,-29.11,path(d,at(kit.horns,0,.23,0),.32),45)
+  else if(t<35.49)cam(-30.73,1.58,-31.22,path(a,b,.37),46)
+  else if(t<38.56)cam(-29.07,1.95,-29.48,offset(pair,0,-.083,0),49)
+  else{
+   const k=E(38.56,46)
+   cam(-28.49+.89*k,1.94+1.28*k,-28.67+3.24*k,offset(group,-.21*k,-.18-.16*k,0),45+4*k)
+  }
+ }
+}
+
+return {offer};})();
 modules["sequence"]=(()=>{
 const T = FNLib;
-const {market,V,put,line,at,sin,cos} = modules["market"];
+const {market,V,put,line,at,sin,cos,ball} = modules["market"];
 const {cueAt,score,marks} = modules["cues"];
 const {solarSet,solarScene} = modules["solar"];
 const {intro} = modules["intro"];
 const {plaza} = modules["plaza"];
+const {Actor,liraDesign} = modules["actor"];
+const {theatre:makeTheatre} = modules["theatre"];
+const {requisites} = modules["requisites"];
+const {greeting} = modules["greeting"];
+const {offer} = modules["offer"];
 const {friendship} = modules["friendship"];
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
@@ -9868,13 +11148,18 @@ const wardrobe=['skin','hair','cape','tunic']
 function stage(world){
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m)
- const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const D=new Actor(liraDesign)
+ D.shadow=ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.29,depthWrite:false}),0,.013,0,.44,.012,.30)
+ m.p.add(D.root)
+ const theatre=makeTheatre(m),kit=requisites(m)
+ const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
  const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
   for(const a of cast)a.root.visible=a.shadow.visible=false
   for(const name of hidden)if(m[name])m[name].visible=false
   for(const bit of bits)bit.visible=false
+  kit.reset()
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
   m.man.setClipPlane(null)
@@ -9961,7 +11246,7 @@ function stage(world){
    shot(at(A.eyes,0,.03,.115),target,angle)
   }
   // Tendero gruñón en el primer puesto (pociones y animales), visible al salir del callejón y caminar por el mercado.
-  const showGrumpy=(n===4&&t>=18)||(n>=5&&!(n===16&&t>=63))
+  const showGrumpy=(n===4&&t>=18)||(n>=5&&n<=16&&!(n===16&&t>=63))
   extra(m.grumpy,showGrumpy,'-',-3.68,-12.92,-2.45,{
    emotion:'angry',lean:.06,headYaw:-.24+.28*sin(time*.85),headPitch:.08+.06*cos(time*1.3),
    rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
@@ -9969,7 +11254,7 @@ function stage(world){
   })
   // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
   const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
-  const showRoofer=n>=4
+  const showRoofer=n>=4&&n<=16
   m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
   if(showRoofer){
    put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
@@ -9990,8 +11275,17 @@ function stage(world){
    m.roofer.root.updateMatrixWorld(true)
    line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
   }
-  const run=n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  run({t:local,solar,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
+  const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  const ctx={t:local,time,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  theatre.animate(ctx)
+  if(n===16&&t>=63){
+   theatre.lid.rotation.x=-1.72
+   extra(D,true,'Lira',-30.58,-30.99,Math.PI,{lean:.51+.049*sin((t-78)*3.6),headPitch:.38,
+    rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
+  }
+  run(ctx)
+  if(D.root.visible)D.shadow.position.y=D.root.position.y+.014
+  theatre.cull?.(camera)
   if(m.cart.visible){
    const {x,z}=m.cart.position
    for(const w of m.wheels)w.rotation.z=-x/.55
@@ -10004,9 +11298,9 @@ function stage(world){
    const j=.079*W(2.5,3.25,.09)
    camera.translateY(j*sin(t*64));camera.translateX(j*cos(t*38));camera.rotateZ(j*sin(t*29))
   }
-  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16)
+  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
  }
- return {m,direct}
+ return {m,direct,theatre,kit,lira:D}
 }
 
 return {stage};})();
@@ -10491,7 +11785,7 @@ function present(film,f){
  el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  '+marks.length:''
  const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
  el('frame').classList.toggle('manga',manga)
- canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
+ canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':film&&f.dream?'sepia(.3) brightness(1.13) saturate(1.19)':''
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height

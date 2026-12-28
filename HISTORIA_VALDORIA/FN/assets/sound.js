@@ -122,6 +122,9 @@ export class Sound {
     case 'jump':case 'blow':noise(810,.53,.095,0,.51);break
     case 'stomach':for(let i=0;i<6;i++){tone(82+12*Math.sin(i),.34,.094,56,.146*i,'triangle');noise(207,.29,.15,.141*i)}break
     case 'laugh':for(let i=0;i<3;i++)noise(491,.24,.055,i*.21,3);break
+    case 'coins':tone(2460,.23,.053,2320);tone(3350,.18,.027,3260,.072);break
+    case 'hinge':noise(490,.46,.063);tone(204,.39,.024,320,0,'triangle');noise(218,.17,.13,.4);break
+    case 'breakMagic':tone(580,.39,.045,87);noise(1253,.18,.068,.18);tone(98,.2,.066,48,.3);break
     case 'tin':tone(1790,.44,.086);tone(2600,.17,.032);break
     case 'pulse':tone(114,.32,.119,84);tone(433,.26,.023);break
     case 'echo':tone(1154,.59,.034);tone(1722,.81,.017,1730,.114);break

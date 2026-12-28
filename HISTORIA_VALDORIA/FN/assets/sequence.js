@@ -1,9 +1,14 @@
 import * as T from 'three'
-import {market,V,put,line,at,sin,cos} from './market.js'
+import {market,V,put,line,at,sin,cos,ball} from './market.js'
 import {cueAt,score,marks} from './cues.js'
 import {solarSet,solarScene} from './solar.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
+import {Actor,liraDesign} from './actor.js'
+import {theatre as makeTheatre} from './theatre.js'
+import {requisites} from './requisites.js'
+import {greeting} from './greeting.js'
+import {offer} from './offer.js'
 import {friendship} from './friendship.js'
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
@@ -12,13 +17,18 @@ const wardrobe=['skin','hair','cape','tunic']
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m)
- const cast=[B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const D=new Actor(liraDesign)
+ D.shadow=ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.29,depthWrite:false}),0,.013,0,.44,.012,.30)
+ m.p.add(D.root)
+ const theatre=makeTheatre(m),kit=requisites(m)
+ const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
  const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
   for(const a of cast)a.root.visible=a.shadow.visible=false
   for(const name of hidden)if(m[name])m[name].visible=false
   for(const bit of bits)bit.visible=false
+  kit.reset()
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
   m.man.setClipPlane(null)
@@ -105,7 +115,7 @@ export function stage(world){
    shot(at(A.eyes,0,.03,.115),target,angle)
   }
   // Tendero gruñón en el primer puesto (pociones y animales), visible al salir del callejón y caminar por el mercado.
-  const showGrumpy=(n===4&&t>=18)||(n>=5&&!(n===16&&t>=63))
+  const showGrumpy=(n===4&&t>=18)||(n>=5&&n<=16&&!(n===16&&t>=63))
   extra(m.grumpy,showGrumpy,'-',-3.68,-12.92,-2.45,{
    emotion:'angry',lean:.06,headYaw:-.24+.28*sin(time*.85),headPitch:.08+.06*cos(time*1.3),
    rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
@@ -113,7 +123,7 @@ export function stage(world){
   })
   // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
   const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
-  const showRoofer=n>=4
+  const showRoofer=n>=4&&n<=16
   m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
   if(showRoofer){
    put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
@@ -134,8 +144,17 @@ export function stage(world){
    m.roofer.root.updateMatrixWorld(true)
    line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
   }
-  const run=n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  run({t:local,solar,n,A,B,M,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path})
+  const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  const ctx={t:local,time,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  theatre.animate(ctx)
+  if(n===16&&t>=63){
+   theatre.lid.rotation.x=-1.72
+   extra(D,true,'Lira',-30.58,-30.99,Math.PI,{lean:.51+.049*sin((t-78)*3.6),headPitch:.38,
+    rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
+  }
+  run(ctx)
+  if(D.root.visible)D.shadow.position.y=D.root.position.y+.014
+  theatre.cull?.(camera)
   if(m.cart.visible){
    const {x,z}=m.cart.position
    for(const w of m.wheels)w.rotation.z=-x/.55
@@ -148,7 +167,7 @@ export function stage(world){
    const j=.079*W(2.5,3.25,.09)
    camera.translateY(j*sin(t*64));camera.translateX(j*cos(t*38));camera.rotateZ(j*sin(t*29))
   }
-  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16)
+  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
  }
- return {m,direct}
+ return {m,direct,theatre,kit,lira:D}
 }
