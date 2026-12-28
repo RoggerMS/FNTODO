@@ -1,6 +1,7 @@
 // Flip Nuclear · rig local. Unidades en metros, +Y arriba, +Z delante.
 // Se anima por muestreo absoluto para permitir cortes o rebobinado sin simulación previa.
 import * as T from 'three'
+import {armIK,clavicle,pivot} from './arms.js'
 import {features} from './costume.js'
 
 // Perfil reutilizable. El editor y el reparto usan exactamente este diseño.
@@ -312,7 +313,7 @@ function makeHand(a,i,elbow,hand){
   const pinch=group(hand),grasp=group(hand,0,.046,-.067)
   return {fingers,thumb,thumbTip,surface,pinch,grasp,indexTip:fingers[0].pad}
 }
-function animateFingers(d,curl,point,pinch,gem,test,weapon){
+export function animateFingers(d,curl,point,pinch,gem,test,weapon){
   const {i}=d
   const close=clamp(curl),squeeze=clamp(.14+close*.91)
   for(const [j,{knuckle,middle,tip,x,y}] of d.fingers.entries()){
@@ -368,7 +369,10 @@ function animateFingers(d,curl,point,pinch,gem,test,weapon){
 }
 function makeSide(a,i){
   const c=a.c,hip=group(a.pelvis,i*.097,0,0),knee=group(hip),foot=group(knee)
-  const shoulder=group(a.spine,i*.225,.359,0),elbow=group(shoulder),hand=group(elbow)
+  const clavicle=group(a.spine,0,.359,0),shoulder=group(clavicle,i*.225,0,0)
+  const elbow=group(shoulder),hand=group(elbow)
+  const upperSleeve=group(shoulder),lowerSleeve=group(elbow)
+  const side=()=>({i,hip,knee,foot,clavicle,shoulder,elbow,hand,upperSleeve,lowerSleeve,...makeHand(a,i,lowerSleeve,hand)})
   oval(hip,c.pants,0,-.145,0,.091,.217,.093,.005)
   oval(knee,c.pants,0,-.092,0,.082,.168,.081)
   tube(knee,c.boot,-.21,.088,.069,.19)
@@ -378,19 +382,19 @@ function makeSide(a,i){
   oval(foot,c.dark,0,-.065,.044,.094,.024,.141,.003)
   oval(foot,c.boot,0,.003,0,.081,.086,.09)
   if(a.dressed){
-    oval(shoulder,c.tunic,0,-.102,0,.092,.159,.094,.004)
-    tube(shoulder,c.cape,-.19,.088,.074,.054)
-    tube(shoulder,c.gold,-.206,.081,.078,.011)
-    oval(elbow,c.tunic,0,-.083,0,.07,.148,.071,.004)
-    tube(elbow,c.leather,-.159,.071,.059,.068)
-    tube(elbow,c.gold,-.17,.067,.063,.012)
-    return {i,hip,knee,foot,shoulder,elbow,hand,...makeHand(a,i,elbow,hand)}
+    oval(upperSleeve,c.tunic,0,-.102,0,.092,.159,.094,.004)
+    tube(upperSleeve,c.cape,-.19,.088,.074,.054)
+    tube(upperSleeve,c.gold,-.206,.081,.078,.011)
+    oval(lowerSleeve,c.tunic,0,-.083,0,.07,.148,.071,.004)
+    tube(lowerSleeve,c.leather,-.159,.071,.059,.068)
+    tube(lowerSleeve,c.gold,-.17,.067,.063,.012)
+    return side()
   }
-  oval(shoulder,c.cape,0,-.116,0,.084,.195,.084,.005)
-  oval(elbow,c.cape,0,-.093,0,.069,.155,.068,.004)
-  tube(elbow,c.trim,-.144,.076,.073,.052)
-  tube(elbow,c.gold,-.159,.075,.075,.009)
-  return {i,hip,knee,foot,shoulder,elbow,hand,...makeHand(a,i,elbow,hand)}
+  oval(upperSleeve,c.cape,0,-.116,0,.084,.195,.084,.005)
+  oval(lowerSleeve,c.cape,0,-.093,0,.069,.155,.068,.004)
+  tube(lowerSleeve,c.trim,-.144,.076,.073,.052)
+  tube(lowerSleeve,c.gold,-.159,.075,.075,.009)
+  return side()
 }
 let pulseMap
 function pocketMap(){
@@ -441,10 +445,11 @@ function makeSuit(a){
 // Los extremos son los controladores de IK. Las articulaciones intermedias se
 // resuelven en el sistema de coordenadas de la pelvis o del torso.
 function ik(side,isArm,goal,pole,rotation){
-  const chain=isArm?[side.shoulder,side.elbow,side.hand]:[side.hip,side.knee,side.foot]
+  if(isArm)return armIK(side,goal,pole,rotation)
+  const chain=[side.hip,side.knee,side.foot]
   const base=chain[0].parent
   const qi=base.quaternion.clone().invert()
-  solve(...chain,chain[0].position,goal.clone().sub(base.position).applyQuaternion(qi),pole.applyQuaternion(qi),...(isArm?[.239,.255]:[.305,.301]))
+  solve(...chain,chain[0].position,goal.clone().sub(base.position).applyQuaternion(qi),pole.applyQuaternion(qi),.305,.301)
   chain[2].quaternion.multiply(qi).multiply(new T.Quaternion().setFromEuler(rotation))
 }
 // Estilos de marcha por personaje para diferenciar amplitud, ritmo y porte sin alterar al viajero.
@@ -491,7 +496,7 @@ function animateArm(a,d,b,s,t){
   const {i}=d,R=i===-1
   const {wave,run,move,swing,weapon,magic,holding,take,reach,collect,inspect,strike,pull,combat,lying,sit,getup,low,pose,jump,gait:g}=b
   const u=i*swing
-  const joint=d.shoulder.position.clone().applyQuaternion(a.spine.quaternion).add(a.spine.position)
+  const joint=pivot(d).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
   const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
   const rot=new T.Euler(PI-.15-move*(.24*u+g.elbow*.32),i*1.26,i*(.072+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
@@ -570,6 +575,8 @@ function animateArm(a,d,b,s,t){
     }
     rot.setFromQuaternion(q.slerp(aim,clamp(aimAt[3]??1)))
   }
+  const custom=R?s.poleR:s.poleL
+  if(custom)pole.lerp(v(...custom),clamp(custom[3]??1))
   ik(d,true,goal,pole,rot)
   animateFingers(d,bend,point,pinch,gem,s.thumbR??0,R&&weapon)
 }
@@ -709,8 +716,11 @@ export class Actor{
       this.fold.scale.set(.291,.11,.18)
       this.fold.visible=s.hood===false
     }
-    for(const d of [this.right,this.left])d.shoulder.position.y=.359+(s.shrug||0)
-    this.neck.position.y=.423-(s.tuck||0)
+    for(const d of [this.right,this.left]){
+      const key=d.i<0?'R':'L'
+      clavicle(d,s['lift'+key]??s.shrug??0,s['stretch'+key]??0)
+    }
+    this.neck.position.y=.423
     this.hood.position.set(0,0,0);this.hood.scale.setScalar(1);this.hood.rotation.x=0
     this.head.visible=!s.first
     this.hood.visible=!this.dressed&&!this.fold.visible

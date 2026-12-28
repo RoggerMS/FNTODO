@@ -20,7 +20,7 @@ def bundle(name):
     js=re.sub(r"""\bimport\s*([\w\s,*{}]+?)\s*from\s*['"]([^'"]+)['"];?""",dep,js)
     return 'modules["'+name+'"]=(()=>{\n'+js+'\nreturn {'+','.join(exports)+'};})();\n'
 src='/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('three.min.js')+'\n;(()=>{"use strict";const modules={};\n'
-for f in ('costume','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','bridgeCues','cues','director','speech','sound','market','belfry','solar','intro','plaza','friendship','theatre','requisites','greeting','offer','washroom','troupe','bridgeCamera','bridgeScene','sequence','studio','main'):src+=bundle(f)
+for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','bridgeCues','cues','director','speech','sound','market','belfry','solar','intro','plaza','friendship','theatre','requisites','greeting','offer','washroom','troupe','bridgeCamera','bridgeScene','sequence','studio','main'):src+=bundle(f)
 src+='})();'
 html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
 p=out/'Flip_Nuclear_Valdoria_01-03.html'
