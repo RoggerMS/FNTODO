@@ -5,7 +5,8 @@ import {V,group,ball,cyl,box,ring,line,PI,sin,cos} from './market.js'
 export function requisites(m){
  const wood=0x9a512e,edge=0xf4bd6f,brass=0xd88633,dark=0x5c3130
  const sword=group(m.p),crown=group(m.p),shield=group(m.p),wig=group(m.p)
- const horns=group(m.p),coins=group(m.p)
+ // El origen del accesorio es la punta del aro que empuña Lira.
+ const horns=group(m.p),band=group(horns,-.295,0,0),coins=group(m.p)
  function rod(parent,a,b,r,color){
   const mesh=cyl(parent,color,0,0,0,r,1)
   line(mesh,a,b)
@@ -52,10 +53,10 @@ export function requisites(m){
  // El arco forrado y las clavijas visibles distinguen el atrezo de unos cuernos reales.
  for(let i=0;i<20;i++){
   const arc=j=>V(.295*cos(PI*j/20),.206*sin(PI*j/20),0)
-  rod(horns,arc(i),arc(i+1),.029,i%3?dark:wood)
+  rod(band,arc(i),arc(i+1),.029,i%3?dark:wood)
  }
  for(const side of [-1,1]){
-  const base=group(horns,side*.206,.146,0)
+  const base=group(band,side*.206,.146,0)
   base.rotation.z=-side*.4
   cyl(base,brass,0,.027,0,.107,.05)
   ball(base,edge,0,.025,.108,.018)
@@ -97,5 +98,5 @@ export function requisites(m){
   for(const g of waves)g.visible=false
   for(const g of particles)g.visible=false
  }
- return {sword,crown,shield,wig,horns,coins,wave,waves,reset}
+ return {sword,crown,shield,wig,horns,band,coins,wave,waves,reset}
 }

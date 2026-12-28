@@ -10333,7 +10333,7 @@ function company(root,m){
  const all=[kid,heckler,mother,son,friend,niece,gran]
  // Parte del reparto puede actuar en el mercado antes de llegar a la plazuela.
  const ensemble=[...all,m.lady,m.herald,m.elf,...m.porters]
- function animate({n,t,time,extra}){
+ function animate({n,t,time,extra,quality}){
   for(const a of all)a.root.visible=a.shadow.visible=false
   m.curios.sample.position.set(-4.72,.99,-12.78)
   if(n<16||n===16&&t<63){
@@ -10368,9 +10368,9 @@ function company(root,m){
    headYaw:.74*(1-waiting)+.08*nod,armR:1.38*(1-waiting)+.6*laugh,armL:.63*laugh})
   play(friend,-27.73,-27.3,-2.73-.67*talk,5,{seated:1,headYaw:-.71*talk+.07*nod,
    mouth:talk*(.07+.24*Math.max(0,fidget)),lh:[.29,.71,.231,talk,1.28,.19]},.35)
-  play(niece,-27.56,-28.61,-2.13,6,{pose:'sit',emotion:'happy',headPitch:-.378+.08*sin(1.8*time),
+  if(quality!=='low')play(niece,-27.56,-28.61,-2.13,6,{pose:'sit',emotion:'happy',headPitch:-.378+.08*sin(1.8*time),
    rh:[-.13+.066*fidget,.51,.315,laugh,.57,.1],lh:[.13-.066*fidget,.51,.313,laugh,.52,.12]})
-  play(gran,-27,-26.56,-2.47,7,{lean:.08,headRoll:.12*sin(.69*time),emotion:'happy'})
+  if(quality!=='low')play(gran,-27,-26.56,-2.47,7,{lean:.08,headRoll:.12*sin(.69*time),emotion:'happy'})
   if(n===16)return // Las cinco marcas de llegada se animan en friendship.js.
   const settle=n===17?ease(t,0,1.94):1
   play(m.lady,-34.2,-28.3,2.85,8,{armR:2.71*(1-settle)+.09*nod,emotion:'happy'})
@@ -10463,7 +10463,8 @@ const {V,group,ball,cyl,box,ring,line,PI,sin,cos} = modules["market"];
 function requisites(m){
  const wood=0x9a512e,edge=0xf4bd6f,brass=0xd88633,dark=0x5c3130
  const sword=group(m.p),crown=group(m.p),shield=group(m.p),wig=group(m.p)
- const horns=group(m.p),coins=group(m.p)
+ // El origen del accesorio es la punta del aro que empuña Lira.
+ const horns=group(m.p),band=group(horns,-.295,0,0),coins=group(m.p)
  function rod(parent,a,b,r,color){
   const mesh=cyl(parent,color,0,0,0,r,1)
   line(mesh,a,b)
@@ -10510,10 +10511,10 @@ function requisites(m){
  // El arco forrado y las clavijas visibles distinguen el atrezo de unos cuernos reales.
  for(let i=0;i<20;i++){
   const arc=j=>V(.295*cos(PI*j/20),.206*sin(PI*j/20),0)
-  rod(horns,arc(i),arc(i+1),.029,i%3?dark:wood)
+  rod(band,arc(i),arc(i+1),.029,i%3?dark:wood)
  }
  for(const side of [-1,1]){
-  const base=group(horns,side*.206,.146,0)
+  const base=group(band,side*.206,.146,0)
   base.rotation.z=-side*.4
   cyl(base,brass,0,.027,0,.107,.05)
   ball(base,edge,0,.025,.108,.018)
@@ -10555,7 +10556,7 @@ function requisites(m){
   for(const g of waves)g.visible=false
   for(const g of particles)g.visible=false
  }
- return {sword,crown,shield,wig,horns,coins,wave,waves,reset}
+ return {sword,crown,shield,wig,horns,band,coins,wave,waves,reset}
 }
 
 return {requisites};})();
@@ -10680,19 +10681,19 @@ function greeting(ctx){
   dx+=.752*toSide+.578*stairs-.58*around-1.02*arrive
   dz+=-.663*toSide+1.444*stairs+1.246*descend-.728*around-.219*arrive
   x+=.054*descend-.174*arrive
-  z+=.336*descend-.058*arrive-.208*E(58.39,60.04)
+  z+=.336*descend+.116*W(4.55,6.85,.70)-.058*arrive-.208*E(58.39,60.04)
   bx+=.09*arrive;bz+=.23*stairs
   const alarm=E(42.64,43.24)-E(47.4,49.1)
   z+=.232*alarm
   const toward=E(6.62,8.32),friend=W(9.19,13.65,.83)
   const suggest=W(18.95,22.29,.81),remind=W(21.87,25.76,.67),magic=W(26.42,28.08,.41)
-  const wait=W(14.76,19.51,.71),turnChair=W(32.71,53.11,.94)
+  const wait=W(14.76,19.51,.71),turnChair=W(32.71,52.32,1.12)
   const circle=W(35.69,38.43,.55),cast=W(35.62,51.75,.72)
   const laugh=W(45.39,46.42,.36),explain=W(51.86,59.67,.75),realize=E(59.68,61.31)
   const lookChair=W(35.51,55.49,1.14)+W(57.41,60.57,.83)
   spell=W(36.63,51.74,.55)
   dyaw=PI-1.04*toSide+.94*close-3.04*stairs-2.39*E(4.63,5.7)+1.83*arrive
-   +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(52,54.63)
+   +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(51.18,53.24)
   yaw+=.49*toward+.57*friend-.47*W(30.31,31.96)-.54*lookChair
   byaw-=.123*toward+.64*friend-.39*lookChair
   lid.rotation.x=-1.72*(1-close)
@@ -10708,7 +10709,7 @@ function greeting(ctx){
    33.95,'playful',36.16,'determined',39.87,'playful',45.43,'happy',46.85,'playful',51.48,'happy',57.39,'curious')
   d.headPitch=.38*(1-toSide)+.28*stairs*(1-arrive)+.026*turnChair-.21*cast-.14*wait+.15*laugh+beat
   d.headYaw=-.34*toSide*(1-stairs)+.58*arrive-.54*toward-.47*friend+.78*W(31.27,32.55)
-    -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+glance
+    -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+1.16*W(25.77,30.81,.61)+glance
   d.browLift=eyebrow
   d.lean=.51*(1-toSide)+.08*reach+.102*wait+.19*magic+.122*laugh+.045*sin(16*t)*laugh+.09*flourish
   d.turnLag=.71*W(2.09,3.82,.74)+.76*W(4.69,6.07,.39)-.51*W(6.28,7.62,.58)+.42*W(32.72,34.21,.49)
@@ -10755,7 +10756,7 @@ function greeting(ctx){
   if(t>58.34)step(a,.208*E(58.39,60.04),W(58.34,60.14,.48))
   b.emotion=mood(0,'happy',8.99,'neutral',10.07,'confused',14.57,'shy',20.47,'determined',26.37,'neutral',36,'happy')
   b.headYaw=.13-.57*friend-.32*W(19.59,21.98)+.67*lookChair+beat
-  b.headPitch=-.22+.24*arrive+.26*friend+.13*remind+.15*lookChair+.062*sin(14*t)*laugh+glance
+  b.headPitch=-.22+.24*arrive+.11*friend+.13*remind+.15*lookChair+.062*sin(14*t)*laugh+glance
   b.lean=.078*remind+.12*laugh
   b.lh=[.266,1.019,.29,remind,1.29,.21]
   b.rh=[-.258,.946,.286,W(11.04,14.73,.5)+W(20.51,22.39,.47),1.23,.13]
@@ -10776,7 +10777,7 @@ function greeting(ctx){
   if(spell>0){
    const finger=at(D.right.indexTip)
    const back=at(chair,0,.872,-.18)
-   kit.wave(finger,back,E(36.64,38.35),spell*(1-.42*W(38.65,51.37,.73)))
+   kit.wave(finger,back,E(36.64,38.59),spell*(1-.42*W(38.65,51.37,.73)))
   }
  }
 
@@ -10787,7 +10788,7 @@ function greeting(ctx){
   if(t<4.84){
    const u=E(0,4.84)
    shot(shift(mid,.25-.24*u,.29+1.06*u,3.7-1.68*u),shift(mid,-.21*u,-.18+.16*u,-1.2-.47*u),45+9*u)
-  }else cam(-30.49,1.80,-28.51,path(te,face,.54),55)
+  }else cam(-30.92,1.96,-28.36,path(te,face,.50),55)
  }else if(n===18){
   if(t<4.02){
    const u=E(0,4.02)
@@ -10807,33 +10808,33 @@ function greeting(ctx){
   }else if(t<26.78){
    const target=path(at(D.spine,0,.37,.209),at(D.head,0,.024,.29),E(24.53,24.96))
    own(target,32+9*E(24.52,25.06))
-  }else if(t<30.03)close(eye,-.43,.047,-1.56,40)
+  }else if(t<30.03)close(eye,.52,.057,-1.43,43)
   else if(t<35.64){
    const u=W(31.52,33.82,.86)
    cam( -30.94-.18*u,1.917,-29.34-.26*u,at(D.head,-.24*u,-.018,.09),43-7*u)
-  }else if(t<40.64)cam(-31.31,1.62,-30.75,path(te,eye,.28+.44*E(36.1,37.77)),46)
+  }else if(t<40.64)cam(-30.87,1.47,-30.04,path(te,eye,.27+.46*E(36.1,37.77)),62)
   else cam(-32.11,2.08,-29.17,path(face,kit.sword.position,.38),46)
  }else{
   const chairBack=at(chair,0,.785,-.106)
   if(t<6.32){
    const u=E(1.02,6.31)
-   cam(-28.56+1.47*u,2.56-.72*u,-29.1+.82*u,path(shift(face,0,-.41,0),mid,.32*u),50+5*u)
-  }else if(t<8.79)close(face,-.26,.11,1.5)
-  else if(t<15.1)cam(-31.81,1.54,-30.42,path(te,eye,.18+.18*W(9.52,11.7,.56)),44)
-  else if(t<18.86)cam(-30.98,1.52,-28.74,shift(face,0,-.23,0),49)
-  else if(t<22.17)cam(-30.72,1.54,-30.7,path(eye,te,.22+.56*E(20.49,21.49)),48)
-  else if(t<28.22)cam(-28.27,1.74,-29.95+.98*E(22.17,28.22),shift(group,0,-.176,0),43)
+   cam(-28.56+1.59*u,2.56+.12*u,-29.10-.70*u,path(shift(face,0,-.51,0),mid,.12*u),50+7*u)
+  }else if(t<8.79)cam(-30.86,1.55,-28.97,shift(face,0,-.09,0),57)
+  else if(t<15.1)cam(-30.67,1.48,-29.39,shift(te,0,-.066,0),69)
+  else if(t<18.86)cam(-30.84,1.52,-28.84,shift(face,0,-.22,0),60)
+  else if(t<22.17)cam(-30.86,1.46,-29.41,shift(path(eye,te,.06+.88*E(20.49,21.49)),0,-.025,0),82)
+  else if(t<28.22)cam(-28.27,1.90,-30.03+.58*E(22.17,28.22),shift(group,0,-.176,0),40)
   else if(t<32.18)cam(-29.58,1.44,-30.43,path(eye,te,.117),42)
-  else if(t<35.54)cam(-30.83,1.52,-28.77,shift(face,0,-.08,0),46)
+  else if(t<35.54)cam(-32.13,1.56,-30.43,shift(face,0,-.08,0),46)
   else if(t<38.45){
    const u=E(36.62,38.44),finger=at(D.right.indexTip)
-   const focus=path(path(face,finger,.61),chairBack,.63*u)
-   cam(-30.14-.79*u,1.65+.38*u,-28.76+1.18*u,focus,43+8*u)
+   const focus=path(path(face,finger,.61),chairBack,.77*u)
+   cam(-31.83+.37*u,1.65+.38*u,-31.42-.51*u,focus,43+14*u)
   }else if(t<42.57)cam(-32.68-.19*E(38.45,42.57),1.113,-29.24,shift(chairBack,0,-.14,0),45)
   else if(t<45.49)cam(-29.24,1.44,-30.51,path(eye,te,.15),47)
-  else if(t<48.17)close(face,.42,.19,1.62,40)
+  else if(t<48.17)close(face,-1.36,.08,-.31,43)
   else if(t<51.06)cam(-32.84,1.09,-29.51,shift(chairBack,0,-.176,0),46)
-  else if(t<59.67)cam(-32.39+.18*E(51.06,59.67),1.677,-28.96+.62*E(51.06,59.67),shift(face,0,-.201,0),45)
+  else if(t<59.67)cam(-30.86,1.49,-28.86-.22*E(51.06,59.67),shift(face,0,-.157,0),64)
   else cam(-30.11,1.534-.52*E(60.36,62.73),-30.42+.18*E(60.36,62.73),path(eye,at(A.pocket,0,0,.044),E(60.36,62.73)),38)
  }
 }
@@ -10878,33 +10879,34 @@ function offer(ctx){
  const payment=deal?W(25.35,46.49,.79):0
  const turn=deal?E(46.37,47.13):0
  if(read||deal){
-  p.x-=.117*trade+.053*step;p.z-=.118*trade+.128*step
-  r.x+=.082*trade;r.z+=.093*trade
+  // Los brazos hacen la entrega. Las cabezas conservan espacio para la capucha y el flequillo.
+  p.x-=.029*trade+.011*step;p.z-=.041*trade+.068*step
+  r.x+=.034*trade;r.z+=.042*trade
   yaw-=.27*trade
   dyaw+=.14*trade
   if(read){
    const protect=W(8.67,17.88,1),seek=W(11.21,16.38,.94),blush=W(30.82,35.37,.81)
    a.emotion=mood(0,'curious',7.1,'worried',13.86,'determined',20.52,'worried',30.97,'shy',35,'determined',45.1,'worried',48.94,'surprised',52.63,'happy',55.49,'confused',57.42,'worried',62.78,'happy',66.7,'confused')
    a.headPitch+=.64*pocket+.42*protect-.35*seek+.22*blush-.21*lift+.135*step
-   a.headYaw+=.27-.99*seek+.34*blush-1.39*W(66.89,71.23,.75)
+   a.headYaw+=-.18+.97*seek-.36*blush-1.39*W(66.89,71.23,.75)
    a.gazeY=-.78*pocket-.53*protect+.5*lift
-   a.lean=.18*step+.065*trade-.12*blush
+   a.lean=.045*step-.044*trade-.12*blush
    a.eyesOpen=1+.21*W(48.65,55)
    if(I(52.3,53.35))walk(a,.18*step,W(52.3,53.35))
    a.lh=[-.049,.792,.238,Math.max(pocket*reach,W(37.38,41.46,.89)),.69,.38,.69]
    a.pinchL=pocket*reach
    if(t>30)a.lh=[.29,1.06,.31,W(37.38,41.62),1.32,.21,.31]
    b.emotion=mood(0,'neutral',10,'happy',20.3,'curious',31,'playful',42.9,'curious',55.5,'worried',62.3,'happy')
-   b.headYaw+=.72*W(10.51,17.88)-.37*W(18,30)+.43*W(31,37)
+   b.headYaw+=-.72*W(10.51,17.88)+.14*W(18,30)-.43*W(31,37)
    b.headPitch+=.24*W(13.35,14.48,.45)-.095*W(14.48,15.35)+.31*trade
    b.headRoll=.097*W(33,39)
    const search=W(66.13,71.24,.87)
    d.emotion=mood(0,'playful',4.21,'curious',8.78,'neutral',18.31,'curious',29.65,'playful',36.21,'curious',45,'confused',49.51,'curious',54.8,'determined',56.81,'worried',60.48,'neutral',65.78,'curious',70.91,'playful')
    d.browLift=.71*W(4.4,7)+W(43.3,47.18)+E(70.26,71.88)
    d.charm=magic;d.earFlick=W(66.91,67.39,.21)
-   d.lean=.084*W(3.67,10)+.18*trade+.11*study
+   d.lean=.084*W(3.67,10)+-.059*trade+.049*study
    d.headPitch+=.36*W(3,8.22)+.41*trade+.25*W(43.23,58.37)
-   d.headYaw-=.49*lift+.93*search
+   d.headYaw+=.27*lift-.93*search+.21*W(30.64,33)+.202*W(47.17,53)
    d.headRoll=.119*W(30,33)-.127*W(43,46.5)
    dyaw-=.53*search
    d.turnLag=.24*W(66.39,67.32)-.19*W(70.66,71.72)
@@ -10914,20 +10916,23 @@ function offer(ctx){
   }else{
    const weigh=W(29,41.44,1),look=W(29.34,33.27,.68)
    a.emotion=mood(0,'curious',3.92,'confused',14.33,'surprised',16.93,'scared',20.4,'worried',24.31,'neutral',29.18,'shy',33.61,'worried',37.92,'curious',41.27,'determined',45.83,'surprised')
-   a.headYaw+=.48-.94*W(18.87,22.86,.9)-1.29*look+.52*turn
+   a.headYaw+=-.11+.94*W(18.87,22.86,.9)-1.29*look+.52*turn
    a.headPitch+=.34*W(.26,4.91)-.21*look+.58*W(33.29,37.59)+.28*W(37.91,41.36)+.25*W(41.49,42.27)-.38*turn
    a.lean=-.13*twist-.11*weigh+.089*W(41.13,42.55)
    a.gazeX=.85*sin(t*2.9)*look
    a.lh=[-.043,.767,.237,reach*pocket,.68,.41,.6]
    b.emotion=mood(0,'happy',10.43,'curious',14.61,'shy',18.77,'worried',24.32,'neutral',41.22,'happy')
-   b.headYaw+=.76*W(19.29,23.47,.8)-.84*twist+.44*turn
+   b.headYaw-=.76*W(19.29,23.47,.8)+.84*twist-.44*turn
+   // Contraplano subjetivo desde los ojos de Lira. La capucha del viajero
+   // y la cara de Teo quedan a ambos lados de la misma línea de mirada.
+   d.first=I(19.63,22.85)
    b.lh=[.239,.91,.343,W(10.52,12.77),1.37,.17]
    d.emotion=mood(0,'playful',11.34,'shy',15.92,'angry',20.27,'neutral',22.69,'playful',30.48,'curious',42.99,'happy')
    d.headYaw-=.88*W(10.15,12.75)+.46*twist-.83*W(12.83,14.98)
    d.headPitch+=.23*trade+.14*W(13.04,14.65)-.21*twist+.23*W(45.46,46.62)
    d.turnLag=.51*W(15.56,16.71)-.49*W(20.16,21.33)-.43*W(46.78,47.82)
    d.browLift=W(6.37,8.33)+.73*W(29,44)
-   d.lean=.19*twist+.44*W(45.39,46.68,.52)
+   d.lean=-.078*trade+.19*twist+.16*W(45.39,46.68,.52)
    dyaw-=2.12*twist
    d.rh=[-.254,1.106+.066*sin(t*3),.315,W(5.78,10.56)+twist,1.47,.14]
    d.aimR=[-.18,1.48,.97,twist]
@@ -10938,8 +10943,10 @@ function offer(ctx){
    }
    if(t>=46.37){
     const toSteps=E(46.72,48.31),up=E(48.23,49.38),cross=E(49.22,51)
-    r.set(-30.85+1.60*toSteps-1.33*cross,.4*up,-29.91+.96*toSteps-1.68*up-.36*cross)
-    dyaw=.4+.94*turn+1.802*E(47.8,48.56)+1.14*W(49.17,50.94,.42)
+    // Dobla la esquina del escenario antes de cruzar hacia los escalones.
+    const side=E(46.72,47.81),round=E(47.48,48.32)
+    r.set(-30.85+1.60*side-1.33*cross,.4*up,-29.91+.96*round-1.68*up-.36*cross)
+    dyaw=.4+1.17*turn-1.57*E(47.31,47.96)+PI*E(48.12,48.53)+1.14*W(49.17,50.94,.42)
     walk(d,1.87*toSteps+1.68*up+1.39*cross,W(46.56,51,.24),'run')
     d.turnLag-=.31*W(48.07,49.31)
    }
@@ -10972,23 +10979,23 @@ function offer(ctx){
   const open=E(.23,1.24),appear=E(24.43,26.94)
   h.lid.rotation.x=-1.72*open
   const turnBack=W(14.06,23.94,.97)
-  const show=E(26.77,29.24)
+  const show=E(26.27,27.98)
   const closer=E(34.84,38.83)
   r.set(-30.58-.411*show+.419*closer,.4,-30.99+.484*show+.163*closer)
   dyaw=PI-2.84*turnBack-2.68*show-.33*closer
-  d.turnLag=.4*W(14.42,15.72)-.33*W(23.38,24.52)+.51*W(26.95,28.72)
+  d.turnLag=.4*W(14.42,15.72)-.33*W(23.38,24.52)+.51*W(26.47,28.09)
   d.emotion=mood(0,'happy',15,'curious',18.28,'surprised',21.17,'playful',25,'happy',29.37,'playful',36.2,'happy')
   d.browLift=W(18.28,21.73)+W(29.38,31.91)
   d.headYaw=.21*sin(t*2.9)*W(0,12)-.88*W(19.41,22.51)-.28*closer
-  d.headPitch=.32-.26*turnBack+.097*show
+  d.headPitch=.32-.26*turnBack-.125*show+.131*closer
   const dip=[1.63,3.85,5.9,7.52,25.52].reduce((v,x)=>v+W(x-.8,x+.88,.67),0)
   d.lean=.13+.51*dip-.13*show
-  d.rh=[-.16,.69+.35*(1-dip)+.243*appear,.419,W(.02,12.86,.51)+E(24.58,25.07),1.31,.67]
+  d.rh=[-.16-.077*appear,.69+.35*(1-dip)+.119*appear,.419,W(.02,12.86,.51)+E(24.58,25.07),1.31,.67]
   d.lh=[.219,.692,.396,W(.07,8.24)+W(24.93,35.09),1.49,.43]
   if(t>35.09)d.lh=[.31,1.21+.051*sin(t*3),.372,W(35.3,46.84,.45),1.57,.1,-PI]
-  if(I(26.8,29.31)||I(34.83,38.86))walk(d,.64*show+.451*closer,W(26.8,29.31)+W(34.83,38.86))
+  if(I(26.27,28.03)||I(34.83,38.86))walk(d,.64*show+.451*closer,W(26.27,28.03)+W(34.83,38.86))
   a.emotion=mood(0,'curious',3.66,'surprised',8.94,'happy',12.99,'determined',15.1,'happy',19.75,'confused',24.08,'worried',28.76,'surprised',30,'scared',33.77,'confused',38.78,'tired')
-  a.headYaw=.36*W(3.52,12.62)-.46*W(22.54,25.8)+.41*W(28.71,34.36)
+  a.headYaw=-.28*W(3.52,12.62)-.46*W(22.54,25.8)-.12*W(28.71,34.36)
   a.headPitch=-.26+.24*W(4.07,10.57)-.19*W(15.17,20.62)+.36*W(38.49,40.55)
   a.lean=.103*W(6.58,12.47)-.13*W(29.71,34.88)+.086*W(38.92,41.54)
   a.eyesOpen=1+.19*W(28.27,34.76)
@@ -11042,13 +11049,15 @@ function offer(ctx){
    const held=at(D.right.grasp)
    const pos=path(path(V(-30.54,.77,-31.86),held,rise),rest,put)
    pos.y+=.145*sin(put*PI)
-   place(obj,pos,.32*(1-put)+angle*put,1.54*put,.21*(1-put))
+   // Al sacar la espada, la punta sale por el costado libre del baúl.
+   const blade=obj===kit.sword
+   place(obj,pos,(blade?-.52:.14)*(1-put)+angle*put,1.54*put,(blade?-.72:.11)*(1-put))
   }
   if(dream)place(kit.sword,at(A.right.grasp),.14,.39,.53)
   if(t>25.37){
    const k=E(25.37,26.23)
    const base=path(V(-30.58,.693,-31.72),at(D.right.grasp),k)
-   place(kit.horns,base,-.17,dyaw+.18*sin(3*t),.043*cos(3*t))
+   place(kit.horns,base,.105,dyaw+.095*sin(3*t),.062*cos(3*t))
   }
  }
  cameras(ctx,head,teo,lira,gem.position,dream)
@@ -11061,68 +11070,73 @@ function cameras({n,t,A,D,kit,theatre:h,cam,shot,path,E,W},a,b,d,gem,dream){
  function close(p,x,y,z,fov=39,dy=-.076){
   shot(offset(p,x,y,z),offset(p,0,dy,0),fov)
  }
- const hero=(zoom=0)=>close(a,-.171,.053,-1.76+.37*zoom,41)
- const lira=(zoom=0)=>close(d,1.39-.31*zoom,.075,1.42-.27*zoom,40)
+ // El espacio entre Teo y el viajero queda libre para el contraplano de Lira.
+ const hero=(zoom=0)=>close(a,n===22?.38:.645,.088,-1.53+.255*zoom,42)
+ const lira=(zoom=0)=>close(d,-.018,.026,.965-.124*zoom,57)
  const pair=path(a,d,.5)
  const group=path(path(a,b,.5),d,.36)
- const groupShot=k=>cam(-28.34-.31*k,1.84-.16*k,-28.53-.39*k,offset(group,0,-.229,0),45)
+ const groupShot=k=>cam(-28.26-.31*k,1.96-.16*k,-30.2+.37*k,offset(group,0,-.18,0),42)
  const insert=(v,dx,dy,dz,fov=40)=>shot(offset(v,dx,dy,dz),v,fov)
  if(n===20){
-  if(t<2.67)cam(-29.91,1.15,-30.19,path(at(A.pocket),gem,.98*E(1,2.67)),43)
+  if(t<2.67)cam(-29.91,1.15,-30.19,path(at(A.pocket),gem,.98*E(1.04,2.67)),43)
   else if(t<4.39)insert(gem,.47,.28,-.371,37)
   else if(t<8.83)lira(E(4.39,6.61))
   else if(t<12.93)hero(.34)
-  else if(t<16.98)close(b,-.216,.066,-1.67,42)
-  else if(t<20.96)shot(offset(gem,.924,.46,-.047),offset(gem,.019,-.01,0),40)
-  else if(t<25.33)shot(offset(d,1.34,.02,1.46),path(d,gem,.39),39)
-  else if(t<30.32)insert(gem,.44,.12,.46,41)
-  else if(t<35.48)cam(-28.75,1.46,-29.64,path(d,a,.34+.3*E(32.33,33.24)),45)
+  else if(t<16.98)close(b,-.31,.066,-1.35,45)
+  else if(t<20.96)shot(offset(gem,.749,.329,-.184),offset(gem,.019,-.01,0),40)
+  else if(t<25.33)shot(offset(d,-.026,.019,1.078),path(d,gem,.39),54)
+  else if(t<30.32)insert(gem,-.17,.083,.404,44)
+  else if(t<35.48)cam(-28.61,1.56,-29.91-.37*E(32.33,33.24),path(d,a,.34+.3*E(32.33,33.24)),45)
+  else if(t<36.95)lira(.44)
   else if(t<42.12)hero(E(37.1,41.96))
   else if(t<46.97)lira(E(42.12,45.12))
   else if(t<52.36)groupShot(E(47,52))
   else if(t<54.67)hero(.67)
-  else if(t<57.04)insert(gem,.56,.21,.52,39)
-  else if(t<66.11)cam(-28.65,1.58,-29.68,path(offset(pair,0,-.13,0),a,.39*E(62.2,64.78)),42)
+  else if(t<57.04)insert(gem,-.193,.08,.42,45)
+  else if(t<66.11)cam(-28.77,1.58,-30.42,path(offset(pair,0,-.13,0),a,.39*E(62.2,64.78)),42)
   else if(t<69.87){
    const child=at(h.kid.head)
-   shot(offset(child,.92,.41,-1.37),offset(child,0,.032,0),41)
+   shot(offset(child,.21,.26,-1.07),offset(child,0,.032,0),41)
   }else lira(.72*E(70,74))
  }else if(n===21){
   if(t<3.63)cam(-29.39,1.36,-29.68,path(gem,at(A.pocket),E(2.17,3.42)),35)
   else if(t<10.42)groupShot(E(3.63,9))
   else if(t<14.7)cam(-32.76,1.68,-29.52,path(b,d,.18+.56*E(12.25,13.36)),47)
-  else if(t<16.39)close(at(h.heckler.head),.82,.04,-1.34,43)
+  else if(t<16.39)close(at(h.heckler.head),.03,.04,-1.11,51)
   else if(t<19.63)close(d,-1.69,.071,.245,40)
-  else if(t<22.85)cam(-30.86,1.57,-31.15,path(a,b,.43),48)
+  else if(t<22.85)shot(offset(d,0,.055,.035),path(a,b,.43),66)
   else if(t<28.78)lira(.22)
   else if(t<33.37){
    const pan=E(29.47,32.33)
    cam(-30.87,2.33,-30.94,path(V(-33.22,1.09,-31.01),V(-33.64,1.06,-27.26),pan),57)
   }else if(t<37.75)cam(-29.87,1.29,-30.29,path(a,at(A.pocket),.89*E(33.71,35.85)),41)
   else if(t<41.13)insert(kit.coins.position,.214,.052,.433,34)
-  else if(t<46.69)cam(-28.89,1.53,-29.44,path(a,d,.29+.42*E(44.37,45.52)),48)
-  else cam(-28.35,2.26,-27.54,path(offset(pair,0,-.42,0),offset(d,0,-.21,0),E(47.71,50.98)),49)
+  else if(t<46.69)cam(-28.63,1.53,-30.14,path(a,d,.29+.42*E(44.37,45.52)),48)
+  else cam(-27.77,2.66,-28.29,path(offset(pair,0,-.42,0),offset(d,0,-.21,0),E(47.71,50.98)),49)
  }else{
   const box=at(h.chest,0,.77,.12)
-  if(t<3.49)cam(-28.53,2.74,-30.24,path(box,d,.36),43)
-  else if(t<5.64)cam(-31.71,2.24,-30.28,path(box,at(kit.sword,0,.28,0),.68),47)
-  else if(t<8.87)cam(-29.12,2.61,-30.41,path(box,d,.36),46)
+  if(t<3.49)cam(-28.75,2.57,-31.86,path(box,d,.36),43)
+  else if(t<5.64)cam(-29.17,2.13,-31.89,path(box,at(kit.sword,0,.28,0),.56*E(3.83,4.46)),51)
+  else if(t<8.87)cam(-29.12,2.61,-31.83,path(box,d,.36),46)
   else if(t<12.99)hero(E(9.43,12.34))
   else if(dream)cam(-30.12-1.37*E(13,15),1.44,-28.49,offset(a,0,-.24,0),54)
   else if(t<18.18)hero(.23)
-  else if(t<21.34)cam(-31.43,1.68,-29.82,d,46)
+  else if(t<21.34)cam(-30.32,1.95,-29.78,offset(d,0,-.07,0),47)
   else if(t<25.24)cam(-28.94,2.34,-29.49,offset(d,0,-.217,0),41)
-  else if(t<27.68)cam(-29.14,2.07,-30.42,path(d,at(kit.horns,0,.26,0),.51),41)
+  else if(t<27.68)cam(-29.09,2.31,-31.8,path(d,kit.horns.visible?at(kit.band,0,.26,0):box,.51),45)
   else if(t<29.73){
    const k=E(28.37,29.66)
-   const prop=at(kit.horns,0,.254,0)
-   shot(path(offset(prop,.39,.12,.924),offset(a,-.24,.09,-1.45),k),path(prop,a,k),41)
-  }else if(t<33.21)cam(-29.87,1.94,-29.11,path(d,at(kit.horns,0,.23,0),.32),45)
-  else if(t<35.49)cam(-30.73,1.58,-31.22,path(a,b,.37),46)
-  else if(t<38.56)cam(-29.07,1.95,-29.48,offset(pair,0,-.083,0),49)
+   const prop=at(kit.band,0,.272,0)
+   // La cámara libra el borde superior de la capucha al cambiar el foco.
+   const eye=path(offset(prop,.51,.135,.866),offset(a,.52,.12,-1.18),k)
+   eye.y+=.32*sin(k*PI)
+   shot(eye,path(prop,a,k),45+9*sin(k*PI))
+  }else if(t<33.21)cam(-30.63,2.12,-28.91,path(d,at(kit.band,0,.23,0),.32),46)
+  else if(t<35.49)cam(-30.16,1.59,-30.62,path(a,b,.37),49)
+  else if(t<38.56)cam(-28.61,1.95,-30.21,offset(pair,0,-.083,0),49)
   else{
    const k=E(38.56,46)
-   cam(-28.49+.89*k,1.94+1.28*k,-28.67+3.24*k,offset(group,-.21*k,-.18-.16*k,0),45+4*k)
+   cam(-28.43+.58*sin(PI*k)-.11*k,2.12+1.94*k,-30.74+4.82*k,offset(group,-.21*k,-.18-.16*k,0),45+4*k)
   }
  }
 }
@@ -11194,7 +11208,7 @@ function stage(world){
   prop.root.visible=false;prop.root.rotation.x=prop.root.rotation.z=0
   prop.halo.scale.setScalar(.5)
  }
- function direct(time,A,f,camera,prop,speaking=true){
+ function direct(time,A,f,camera,prop,speaking=true,quality='medium'){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
@@ -11276,7 +11290,7 @@ function stage(world){
    line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
   }
   const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -11629,7 +11643,7 @@ function paint(now=performance.now()){
   if(play)narrator.play(q,+el('rate').value)
   const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
   world.night=s.day==='night'
-  filmSet.direct(time,actor,f,camera,prop,speaking)
+  filmSet.direct(time,actor,f,camera,prop,speaking,s.quality)
   const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
   world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   if((f.scene===7||f.scene===11)&&!world.night)world.sun.position.copy(world.sun.target.position).add(V(0,23,-5.98))

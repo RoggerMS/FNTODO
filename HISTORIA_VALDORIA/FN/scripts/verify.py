@@ -21,7 +21,8 @@ with sync_playwright() as p:
     page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
     page.set_content(src.read_text(encoding="utf8"))
     page.wait_for_function("!!window.Flip")
-    assert page.locator("#chapters button").count() == 16
+    assert page.locator("#chapters button").count() == 22
+    assert page.locator("#parts button").count() == 4
     page.evaluate("Flip.state.quality='low'; Flip.state.shadows=false; Flip.edit('quality')")
     page.click("#demo")
     page.wait_for_function("Flip.time>0 && Flip.playing")
@@ -45,19 +46,27 @@ with sync_playwright() as p:
             const check=(valid,what)=>{if(!valid)throw Error(what+' en '+scene+' / '+t)}
             check(eye && scene===n+1,'Escena')
             check(F.actor.hood.visible && !F.actor.bare.visible,'Capucha')
-            const gem=(scene===3 && t<81.62)||(scene===16 && t>23.53 && t<55.32)
+            const gem=(scene===3 && t<81.62)||(scene===16 && t>23.53 && t<55.32)||
+                      (scene===20 && t>=1.04)||(scene===21 && t<3.73)
             check(F.prop.root.visible===gem,'Cristal')
-            check(held===(gem && (scene===16 || t>=25.29)),'Mano')
+            check(held===(gem && (scene!==3 || t>=25.29)),'Mano')
             check(state.talk===(line?.[3]==='Viajero'),'Boca')
             check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
             check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
+            check(F.filmSet.kit.horns.visible===(scene===22 && t>25.37),'Diadema')
+            if(scene>=17){
+              check(F.frame.part===3 && F.filmSet.theatre.root.visible,'Plazuela')
+              check(el('subtitle').dataset.voice===(line?.[3]||''),'Voz de los subtítulos')
+              check(!!el('subtitle').textContent===!!line,'Texto de los subtítulos')
+            }
             total++
           }
         }
         const point=o=>o.getWorldPosition(new F.T.Vector3())
         const cut=(n,t)=>F.cut(Math.round((F.score[n-1].start+t)*10000)/10000)
-        const hero=F.actor
-        for(const actor of [hero,...Object.values(F.filmSet.m).flat().filter(o=>o instanceof F.Actor)]){
+        const hero=F.actor, {lira,kit,theatre,m}=F.filmSet
+        const actors=new Set([hero,lira,...theatre.spectators,...Object.values(m).flat().filter(o=>o instanceof F.Actor)])
+        for(const actor of actors){
           for(const hand of [actor.left,actor.right]){
             const mat=actor===hero?actor.c.glove:actor.c.skin
             if(hand.fingers.length!==4||!hand.thumbTip||hand.surface.some(part=>part.material!==mat))
@@ -73,6 +82,64 @@ with sync_playwright() as p:
           cut(3,t)
           if(point(hero.grip).distanceTo(F.prop.root.position)>.001)throw Error('Piedra fuera de la palma en '+t)
         }
+        // El travelling de entrada y la posición del reparto continúan en la parte 4.
+        if(theatre.spectators.length<10||theatre.spectators.length>15)throw Error('Aforo de la plazuela')
+        const staging=()=>[hero,m.teo,lira].map(a=>a.root.position.clone())
+        for(let n=16;n<22;n++){
+          cut(n,F.score[n-1].duration-.0001)
+          const last=staging(),eye=F.frame.eye,aim=F.frame.aim,gem=F.prop.root.position.clone()
+          cut(n+1,0)
+          if(staging().some((v,i)=>v.distanceTo(last[i])>.01))throw Error('Salto de posición al salir de '+n)
+          if(n===16&&(eye.distanceTo(F.frame.eye)>.001||aim.distanceTo(F.frame.aim)>.001))
+            throw Error('Corte al entrar en la plazuela')
+          if(n===20&&gem.distanceTo(F.prop.root.position)>.01)throw Error('Salto en la devolución del cristal')
+        }
+        for(const [n,t] of [[18,28],[19,36],[20,28],[21,20.55],[22,10],[22,29.55]]){
+          cut(n,t)
+          for(const a of [hero,m.teo,lira]){
+            if(a.root.visible&&a.head.visible&&F.camera.position.distanceTo(point(a.head))<.36)
+              throw Error('Cámara dentro de una cabeza en '+n+'/'+t)
+          }
+        }
+        cut(18,8)
+        if(!kit.sword.visible||point(lira.right.grasp).distanceTo(kit.sword.position)>.001)
+          throw Error('Espada fuera de la mano de Lira')
+        cut(19,37.4)
+        if(!kit.waves.some(o=>o.visible))throw Error('Falta la magia de la silla')
+        cut(19,40)
+        if(theatre.chair.position.y<=.4)throw Error('La silla no se eleva')
+        cut(19,52)
+        if(kit.waves.some(o=>o.visible)||theatre.chair.position.y!==.4)throw Error('Magia residual')
+        // Antes, durante y después de los dos traspasos. La mano que entrega
+        // sigue en contacto hasta que la otra sostiene la piedra.
+        for(const [n,t,owner] of [[20,3,'Viajero'],[20,17,'Viajero'],[20,19.57,'Entrega'],
+                                 [20,24,'Lira'],[20,73,'Lira'],[21,0,'Lira'],
+                                 [21,1.13,'Entrega'],[21,2.1,'Viajero'],[21,3,'Viajero']]){
+          cut(n,t)
+          const gem=F.prop.root.position
+          if(owner==='Entrega'&&point(hero.head).distanceTo(point(lira.head))<.81)
+            throw Error('Se solapan la capucha y el pelo en '+n+'/'+t)
+          if(!F.prop.root.visible||F.frame.custody!==owner)throw Error('Posesión del cristal en '+n+'/'+t)
+          if(owner!=='Lira'&&point(hero.grip).distanceTo(gem)>.005)throw Error('Cristal fuera del guante en '+n+'/'+t)
+          if(owner!=='Viajero'&&point(lira.left.hand).distanceTo(gem)>.12)throw Error('Cristal fuera de la mano en '+n+'/'+t)
+        }
+        cut(20,26.58)
+        const first=m.light.intensity
+        cut(20,26.86)
+        const between=m.light.intensity
+        cut(20,27.14)
+        if(Math.min(first,m.light.intensity)<between+.15)throw Error('Faltan los dos pulsos del cristal')
+        cut(21,39)
+        if(!kit.coins.visible||point(lira.right.pinch).distanceTo(kit.coins.position)>.001)throw Error('Pago en cobres')
+        cut(22,14)
+        if(!F.frame.dream||!kit.sword.visible||point(hero.right.grasp).distanceTo(kit.sword.position)>.001)
+          throw Error('Fantasía de Aldren')
+        cut(22,41)
+        if(!kit.horns.visible||point(lira.right.grasp).distanceTo(kit.horns.position)>.001)
+          throw Error('La diadema debe seguir en la mano de Lira')
+        cut(1,1)
+        if(theatre.root.visible||lira.root.visible||kit.horns.visible||kit.coins.visible||F.frame.dream)
+          throw Error('La utilería de la parte 4 invade el callejón')
         // Comprobar que al llegar al puesto y entregar el trapo húmedo nadie golpea ni atraviesa el poste ni la mesa.
         const hitsBox=(p,x0,x1,z0,z1,r=.17)=>p.x>x0-r&&p.x<x1+r&&p.z>z0-r&&p.z<z1+r
         for(let t=22.5;t<=48.9;t+=.2){
@@ -113,7 +180,9 @@ with sync_playwright() as p:
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
-    frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3, 562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 562.16, 203.9, 90.09]
+    frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3,
+              562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
+              972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
     history = {}
     for time in frames:
         result = page.evaluate("""t=>{
@@ -122,7 +191,9 @@ with sync_playwright() as p:
           F.world.scene.traverseVisible(o=>{
             if(!o.matrixWorld.elements.every(Number.isFinite))throw Error('Geometría en '+t)
           })
+          const gem=F.prop.root
           return [F.camera.position.toArray(),F.camera.quaternion.toArray(),F.frame.shot,
+                  gem.visible?gem.position.toArray():null,F.filmSet.kit.horns.visible,
                   F.actor.head.visible,F.prop.root.visible,document.querySelector('#subtitle').textContent]
         }""", time)
         if time in history:

@@ -1,7 +1,13 @@
 // Simula la API de voz para ensayar el montaje aun en equipos sin voces instaladas.
 import assert from 'node:assert/strict'
-import {voices, score, cueAt, duration} from '../assets/cues.js'
+import {voices, score, cueAt, duration, parts, partStart} from '../assets/cues.js'
 import {Narration} from '../assets/speech.js'
+import {Sound} from '../assets/sound.js'
+
+assert.equal(parts.length,4)
+assert.equal(score.length,22)
+assert.equal(partStart[3],score[16].start)
+assert.ok(score.slice(16).every(scene=>scene.part===3))
 
 const locals=Array.from({length:7},(_,n)=>({name:'voz '+n,lang:'es-ES',localService:true}))
 let available=[], current, paused=false, cancelled=0
@@ -56,9 +62,24 @@ assert.equal(hero.pitch,roles.get('Cristal').pitch)
 assert.equal(hero.voice,roles.get('Pensamiento').voice)
 assert.ok(hero.volume>roles.get('Pensamiento').volume)
 assert.equal(new Set(['Narrador','Viajero','Teo','Milo','Bram','Lira'].map(r=>roles.get(r).voice)).size,6)
+const lira=roles.get('Lira'), chair=roles.get('Silla')
+assert.equal(chair.voice,lira.voice)
+assert.ok(chair.pitch<lira.pitch && chair.rate<lira.rate)
+assert.ok(roles.get('Niño').pitch>roles.get('Espectador').pitch)
+const echoes=voices.filter(([a,,,role])=>a>=partStart[3]&&role==='Cristal')
+assert.deepEqual(echoes.map(q=>q[2]),['Probando… uno, dos…'])
 assert.ok(!voices.some(q=>q[2].includes('de tu especie') || (q[0]<8 && q[1]>7.2)))
 const nostalgia=score[12].lines
 assert.equal(nostalgia[4][0]-nostalgia[3][1],3)
+// Cambiar el orden de las voces no debe hacer que Lira pierda su voz local.
+const female={name:'Microsoft Elvira',lang:'es-ES',localService:true}
+available=[{...female,localService:false},...locals,female]
+n.load()
+for(const role of ['Lira','Silla']){
+ n.play(voices.find(q=>q[3]===role),1)
+ assert.equal(current.voice,female)
+ current.onend()
+}
 n.play(voices[0],1)
 const previous=current
 n.cancel()
@@ -70,3 +91,24 @@ assert.ok(n.fallback && !warning.hidden)
 n.toggle()
 assert.ok(!n.enabled && warning.hidden)
 console.log('OK ·',voices.length,'intervenciones con motor simulado, pausas, saltos y errores')
+
+// AudioContext mínimo para detectar efectos de la plazuela sin fuente sonora.
+const sound=new Sound()
+let starts=0
+const param={setTargetAtTime(){},setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}}
+const node=()=>({gain:param,frequency:param,Q:{},connect(next){return next},start(){starts++},stop(){}})
+sound.ctx={currentTime:0,createOscillator:node,createBufferSource:node,createBiquadFilter:node,createGain:node}
+sound.on=true
+sound.resetBus()
+sound.air()
+const fx=sound.fx.filter(([at])=>at>=partStart[3])
+for(const kind of ['hinge','coins','breakMagic','echo','pulse','magic','laugh'])
+ assert.ok(fx.some(([,name])=>name===kind),'Falta el efecto '+kind)
+for(const [at,kind] of fx){
+ const scene=score.findLast(s=>s.start<=at),before=starts
+ assert.ok(at<scene.start+scene.duration)
+ sound.prev=at-.00001
+ sound.sample(at,1,!!cueAt(at),score.indexOf(scene)+1,at-scene.start)
+ assert.ok(starts>before,'Efecto sin audio '+kind+' en '+at)
+}
+console.log('OK ·',fx.length,'efectos de la plazuela')
