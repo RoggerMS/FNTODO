@@ -1,15 +1,17 @@
-# Valdoria · Partes 1–3
+# Valdoria · Partes 1–4
 
-El montaje de Flip Nuclear dura 13 min 57,8 s a velocidad normal, con 16 escenas, 161 planos y 190 intervenciones. Termina mientras el viajero y Teo caminan hacia la plazuela. Se conserva el motor Three.js y la edición en el navegador.
+El montaje de Flip Nuclear dura 18 min 44,8 s a velocidad normal, con 22 escenas, 233 planos y 260 intervenciones. La parte 4, **Se busca un demonio**, empieza en 13:57,80. La representación queda pendiente. Se conserva el motor Three.js y la edición en el navegador.
 
 ## Ver la animación
 
-Descarga `Flip_Nuclear_Valdoria_01-03.html` desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet.
+Descarga `Flip_Nuclear_Valdoria_01-03.html` desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. El HTML, los guiones y el ZIP conservan los nombres anteriores para mantener los enlaces existentes. Para ir a la parte 4 selecciona **04 · Los Juglares** y pulsa **P**.
 
 - **Desde el inicio** reproduce la historia con voces, subtítulos y ambiente activados. Pulsa **P** o la imagen para pausar y reanudar.
 - **Voces**, **CC** y el altavoz controlan por separado la narración, los subtítulos y el ambiente con efectos. La voz depende de las voces locales en español instaladas en el dispositivo. El reparto combina timbre, tono, ritmo y volumen. Si no hay una voz compatible, se muestra un aviso y se mantienen los subtítulos mientras se soliciten voces.
-- Las tres partes y la tira de escenas permiten saltar en pausa. **R** vuelve al comienzo y las flechas avanzan o retroceden 1/30 s. **Tab** oculta la interfaz y **Esc** la recupera.
+- Las cuatro partes y la tira de escenas permiten saltar en pausa. **R** vuelve al comienzo y las flechas avanzan o retroceden 1/30 s. **Tab** oculta la interfaz y **Esc** la recupera.
 - **Estudio 3D** abre las herramientas del personaje, la cámara, la iluminación y la resolución. Si el equipo tiene dificultades para reproducir el mercado, prueba la calidad baja y desactiva las sombras. **Volver al montaje** recupera el instante anterior.
+
+En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten una voz local española, preferentemente femenina si el sistema la identifica. La silla habla más despacio y en un registro más grave.
 
 ## Editar y compilar
 
@@ -25,13 +27,17 @@ La primera orden regenera el guion de animación y el técnico a partir de los t
 | Archivos de assets | Función |
 |---|---|
 | introCues.js, plazaCues.js, friendshipCues.js | Intervenciones, planos y efectos en segundos desde el inicio de cada escena, agrupados en las escenas 1–4, 5–10 y 11–16 |
+| greetingCues.js, offerCues.js | Diálogos, planos y efectos de las escenas 17–19 y 20–22 |
+| greeting.js, offer.js | Actuación, transferencias entre manos y cámaras de la plazuela |
+| theatre.js, requisites.js | Tarima, espectadores, magia sonora y utilería |
+| costume.js, actor.js | Peinados, vestuario, fisonomía, gestos y movimiento secundario |
 | cues.js, director.js | Reloj acumulado, partes, índice de escenas y recorrido por el callejón |
 | intro.js, plaza.js, friendship.js | Actuación, objetos y cámaras de los tres grupos de escenas |
 | solar.js | Puesto, lona, cinemática y cámaras de las frutas solares en las escenas 07 y 11 |
 | sequence.js, actor.js, market.js | Restablecimiento al saltar en el tiempo, gestos y utilería |
 | speech.js, sound.js, main.js | Voces, ambiente, efectos, subtítulos y reproducción |
 
-Las intervenciones largas pueden prolongar la reproducción hasta que el dispositivo termine de leer. El pensamiento comparte la voz del viajero sin activar la boca. El cristal repite únicamente palabras que él ya pronunció. Se guarda durante la escena 03 y solo vuelve a asomar en la 16. La capucha sigue puesta durante toda la película.
+Las intervenciones largas pueden prolongar la reproducción hasta que el dispositivo termine de leer. El pensamiento comparte la voz del viajero sin activar la boca. El cristal repite únicamente palabras que él ya pronunció. Se guarda durante la escena 03 y vuelve a asomar en la 16. Lira lo examina en la 20 y lo devuelve en la 21. La capucha sigue puesta durante toda la película.
 
 ## Comprobación
 

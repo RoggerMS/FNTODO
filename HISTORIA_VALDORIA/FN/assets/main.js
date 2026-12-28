@@ -375,7 +375,7 @@ function present(film,f){
  el('angle').textContent=film?'C'+String(f.shot).padStart(2,'0')+'  /  '+marks.length:''
  const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
  el('frame').classList.toggle('manga',manga)
- canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':''
+ canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':film&&f.dream?'sepia(.3) brightness(1.13) saturate(1.19)':''
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height

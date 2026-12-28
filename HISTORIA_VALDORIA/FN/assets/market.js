@@ -62,8 +62,8 @@ function roll(p){
  for(let i of [-1,0,1])ball(g,0xffcb72,.073*i,.118-.013*Math.abs(i),0,.014,.009,.038).rotation.y=.49
  return g
 }
-function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset){
- const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset})
+export function figure(p,skin,hair,cape,tunic,size=1,ears=false,gait='brisk',phaseOffset,design={}){
+ const a=new Actor({horns:false,skin,hair,cape,tunic,ears,gait,phaseOffset,...design})
  a.root.scale.setScalar(size);p.add(a.root)
  a.shadow=ball(p,new T.MeshBasicMaterial({color:0x301930,transparent:true,opacity:.32,depthWrite:false}),0,.012,0,.44*size,.012,.3*size)
  return a
@@ -102,7 +102,7 @@ function curiosStall(p){
   [-5.26,.99,-12.82,0x45b8ff,.2,.08],[-4.5,.99,-12.55,0xc66cff,.24,.09],
   [-5.5,.99,-12.6,0xffc83b,.22,.082],[-6.08,.99,-12.86,0x57fff2,.19,.076]
  ]
- for(const [x,y,z,c,h,r] of frontPotions)potion(root,x,y,z,c,h,r)
+ const bottles=frontPotions.map(([x,y,z,c,h,r])=>potion(root,x,y,z,c,h,r))
  const shelfPotions=[
   [-4.55,1.58,-11.72,0xff5a78,.24,.088],[-4.95,1.58,-11.72,0x49f29c,.28,.092],
   [-5.35,1.58,-11.72,0x58c2ff,.2,.078],[-5.95,1.58,-11.72,0xd378ff,.26,.09],
@@ -173,7 +173,7 @@ function curiosStall(p){
  ball(bird,0x47b9ff,0,0,0,.068,.058,.082)
  ball(bird,0xffdf59,0,.045,-.06,.048)
  obj(bird,new T.ConeGeometry(.016,.045,4),0xf29a2e,0,.04,-.115,1,1,1).rotation.x=-PI/2
- return {root,owl,owlHead,cat,catHead,catTail,frog,cage,bird}
+ return {root,sample:bottles[0],owl,owlHead,cat,catHead,catTail,frog,cage,bird}
 }
 export function market(world){
  const p=group(world.scene);p.name='Rodaje'
@@ -187,22 +187,25 @@ export function market(world){
  box(grumpy.spine,0x664030,0,.12,.175,.39,.48,.075)
  potion(grumpy.right.hand,0,.075,-.065,0x44f58f,.16,.065)
  const curios=curiosStall(p)
- const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14)
- const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62)
+ const mom=figure(p,'#eca36f','#61304a','#2a827f','#e87f48',.94,false,'bunny',.14,{feminine:true,styleHair:'braid',outfit:'dress',freckles:true})
+ const kid=figure(p,'#eca36f','#703545','#efab2a','#ffd47b',.61,false,'bunny',.62,{feminine:true,styleHair:'bob',outfit:'skirt',cheeks:.22})
  bunny(mom);bunny(kid)
  const basket=barrel(mom.left.hand,.055,-.104,.04,.216)
  ring(basket,brass,0,.127,0,.15)
  for(let j=-1;j<=1;j++)ball(basket,0xe7a342,j*.092,.107,0,.06,.165,.07).rotation.z=-j*.28
- const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61)
- ball(elf.right.hand,glow(0xb4ffff),0,.22,0,.101)
+ const elf=figure(p,'#d5a378','#dcdff8','#7468bc','#63acbf',.94,true,'graceful',.61,{feminine:true,styleHair:'elf',outfit:'cape'})
+ ball(elf.grip,glow(0xb4ffff),0,0,0,.071)
  ball(elf.left.hand,cedar,0,-.131,0,.21,.19,.11)
  const man=figure(p,'#a36a4c','#27192b','#37437b','#975fad',1,false,'brisk',.52)
  const bram=figure(p,'#eda86a','#422136','#80462f','#c5a448',.77,false,'merchant',.1)
  moustache(bram);hat(bram.head,0x633339)
- const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23)
+ const lady=figure(p,'#c8865a','#6a3147','#993264','#b69760',.92,false,'graceful',.23,{feminine:true,styleHair:'bun',outfit:'apron'})
  const herald=figure(p,'#e6975d','#241d39','#a8333e','#395076',1,false,'brisk',.11)
  hat(herald.head,0x46477a)
- const porters=[0,1].map(i=>figure(p,'#b87547',i?'#754238':'#421f2a','#3b6861','#a47940',1,false,'brisk',i?.7:.2))
+ const porters=[
+  figure(p,'#93533c','#321f2a','#396661','#d6984f',1,false,'brisk',.2,{styleHair:'curly',outfit:'vest'}),
+  figure(p,'#e5ab7a','#854831','#6d3b61','#a75549',.96,false,'brisk',.7,{styleHair:'swept',outfit:'tunic'})
+ ]
  const plank=box(p,0xb06d41,0,0,0,3.38,.147,.215)
  const cart=world.layers.city.getObjectByName('carriage'),legs=[],wheels=[]
  cart.traverse(g=>{if(g.name==='hoof')legs.push(g);if(g.name==='wheel')wheels.push(g)})
@@ -429,12 +432,15 @@ export function market(world){
   box(p,0x922343,x,2.07,-30,.85,3.36,.12)
   for(let h of [.52,3.73])box(p,gold,x,h,-29.927,.89,.072,.02)
  }
+ const pennants=[]
  for(let j=0;j<17;j++){
   const y=3.94-.6*sin(PI*j/16),x=-36.4+j*.61
-  obj(p,new T.ConeGeometry(.29,.45,4),[0xe85745,0x2f9ea1,0xffc451][j%3],x,y,-30,.95,1,.2).rotation.z=PI
+  const flag=group(p,x,y+.225,-30)
+  obj(flag,new T.ConeGeometry(.29,.45,4),[0xe85745,0x2f9ea1,0xffc451][j%3],0,-.225,0,.95,1,.2).rotation.z=PI
+  pennants.push(flag)
   if(j)line(cyl(p,cedar,0,0,0,.023,1),V(x-.61,4.15-.6*sin(PI*(j-1)/16),-30),V(x,y+.21,-30))
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

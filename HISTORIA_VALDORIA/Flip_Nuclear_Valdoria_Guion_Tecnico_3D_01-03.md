@@ -1,8 +1,8 @@
 # Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?
 
-## Valdoria · Guion técnico 3D 01–03
+## Valdoria · Guion técnico 3D 01–04
 
-**13:57,80** de montaje base · 16 escenas · 161 planos · 190 intervenciones
+**18:44,80** de montaje base · 22 escenas · 233 planos · 260 intervenciones
 
 Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.
 
@@ -15,7 +15,7 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema de madera sigue separada de la capucha.
 
 ### Lectura de la tabla
 
@@ -528,6 +528,206 @@ La segunda interrupción del nombre le recuerda que tiene una pista. Teo conoce 
 
 **Efectos** · 12:46,45 Tela · 12:48,92 Vibración bajo la tela · 12:49,56 Vibración bajo la tela · 12:50,17 Resonancia del cristal · 13:03,28 Tela · 13:35,05 Tela · 13:40,03 Pisada · 13:42,83 Golpe de madera · 13:43,21 Golpe de madera · 13:43,59 Golpe de madera · 13:51,68 Pisada
 
+## Parte 4 · Se busca un demonio
+
+**13:57,80–18:44,80**
+
+### 17 · La plazuela de los Juglares · 13:57,80–14:05,80
+
+Teo reconoce a Lira. El viajero se abre paso entre los espectadores para ver qué sucede en la tarima.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 13:57,80–14:02,64 | C162 | Continuación del travelling de la calle. La cámara rebasa a los espectadores por el centro, gana altura y descubre el tablado. |
+| 14:00,34–14:02,23 | Pensamiento | ¿Una obra de teatro? |
+| 14:02,64–14:05,80 | C163 | Teo señala a la mujer que rebusca en el baúl. El viajero sigue su dedo. |
+| 14:03,97–14:05,08 | Teo | Es ella. |
+
+**Efectos** · 13:58,03 Paso · 13:58,49 Paso · 13:59,00 Aire de la risa · 14:00,31 Caja · 14:01,98 Tela · 14:04,66 Caja
+
+### 18 · Primera aparición de Lira · 14:05,80–14:48,80
+
+Al viajero le fascina ver a una elfa de cerca. Lira se da cuenta y bromea con él para romper el hielo.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 14:05,80–14:09,82 | C164 | De espaldas al público, Lira rebusca entre los disfraces. Cierra los dedos sobre una empuñadura de madera y saca la espada. |
+| 14:09,82–14:12,87 | C165 | Al oír su nombre mira sobre el hombro. Gira el cuerpo y el cabello sigue el giro. La cámara pasa de tres cuartos a frontal. |
+| 14:09,91–14:10,78 | Teo | ¡Lira! |
+| 14:12,87–14:15,88 | C166 | Lira reconoce a Teo, sonríe y lo saluda con una pequeña reverencia de actriz. |
+| 14:13,09–14:15,66 | Lira | ¡Pero si es mi caballero favorito! |
+| 14:15,88–14:17,98 | C167 | Teo exhala, baja los hombros y la corrige. El viajero se olvida de parpadear. |
+| 14:16,72–14:17,64 | Teo | Escudero. |
+| 14:17,98–14:21,52 | C168 | Lira se encoge de hombros y ofrece una sonrisa burlona al público. Se oyen risas. |
+| 14:18,38–14:20,46 | Lira | Bueno, nadie es perfecto. |
+| 14:21,52–14:23,88 | C169 | Primer plano del viajero, que examina los rasgos de la desconocida. |
+| 14:22,14–14:23,74 | Pensamiento | Una elfa… |
+| 14:23,88–14:29,02 | C170 | Subjetiva. La mirada pasa de la punta de una oreja al pelo cobrizo, los ojos verdes y el cristal del colgante. |
+| 14:26,54–14:28,47 | Pensamiento | ¡Una elfa de verdad! |
+| 14:29,02–14:32,58 | C171 | Ella advierte el escrutinio, alza una ceja y se inclina. Él alza la mirada de golpe. |
+| 14:30,27–14:32,23 | Lira | ¿Tengo algo en la cara? |
+| 14:32,58–14:35,83 | C172 | El viajero levanta las palmas para disculparse y vuelve a desviarse hacia la oreja. |
+| 14:33,07–14:35,43 | Protagonista | ¡No! No, perdón. Es que… |
+| 14:35,83–14:41,44 | C173 | Lira descubre el motivo. Una oreja se mueve por separado mientras ella espera el momento de rematar el chiste. |
+| 14:36,84–14:38,19 | Lira | Ah, las orejas. |
+| 14:39,46–14:41,34 | Lira | Sí, vienen incluidas. |
+| 14:41,44–14:46,44 | C174 | Teo se ríe. El viajero esconde la mirada y se frota la nuca, todavía bajo la capucha. |
+| 14:43,36–14:47,74 | Pensamiento | Excelente. Cinco segundos y ya hice el ridículo. |
+| 14:46,44–14:48,80 | C175 | Lira vuelve al baúl y apoya la espada entre los disfraces. |
+
+**Efectos** · 14:06,85 Tela · 14:07,57 Caja · 14:09,00 Paso · 14:11,43 Tela · 14:12,24 Paso · 14:20,58 Aire de la risa · 14:20,94 Aire de la risa · 14:33,16 Tela · 14:41,62 Aire de la risa · 14:42,03 Aire de la risa · 14:47,58 Tela · 14:48,44 Caja
+
+### 19 · La silla que habla · 14:48,80–15:52,80
+
+Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capacidad que tiene el cristal.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 14:48,80–14:55,12 | C176 | La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos. |
+| 14:55,12–14:57,59 | C177 | Lira se acerca y pregunta por el desconocido. |
+| 14:55,34–14:57,28 | Lira | ¿Y quién es tu amigo? |
+| 14:57,59–15:03,90 | C178 | Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe. |
+| 14:57,83–14:58,61 | Teo | Pues… |
+| 14:59,86–15:03,73 | Teo | Ahora que lo pienso, todavía no sé cómo se llama. |
+| 15:03,90–15:07,66 | C179 | Lira apoya las manos en la cintura y levanta una ceja. |
+| 15:04,34–15:07,46 | Lira | Veo que han desarrollado una amistad muy profunda. |
+| 15:07,66–15:10,97 | C180 | El viajero se dispone a responder. Teo cae en la cuenta de lo que venían a pedir y toma la palabra. |
+| 15:08,01–15:09,12 | Protagonista | Bueno, yo… |
+| 15:09,79–15:14,71 | Teo | Necesitamos tu ayuda con una cosa. Creo que tiene que ver con tu magia. |
+| 15:10,97–15:17,02 | C181 | Plano de los tres. Teo señala el colgante y la curiosidad de Lira reemplaza su gesto burlón. |
+| 15:15,27–15:16,76 | Lira | ¿Con mi magia? |
+| 15:17,02–15:20,98 | C182 | Él menciona lo que le contó Teo. Lira mira primero al escudero y luego a su amigo. |
+| 15:17,29–15:20,76 | Protagonista | Me dijo que puedes hacer hablar hasta a las sillas. |
+| 15:20,98–15:24,34 | C183 | La mirada de Lira llega a la silla sobre la tarima. Deja una pausa antes de responder. |
+| 15:22,71–15:24,16 | Lira | ¿Eso te dijo? |
+| 15:24,34–15:27,25 | C184 | Lira traza un círculo con un dedo. El colgante verde se ilumina. Anillos concéntricos viajan hasta el respaldo. |
+| 15:27,25–15:31,37 | C185 | Una pata de la silla se despega del suelo. La madera se balancea al ritmo de la queja cansada. |
+| 15:27,39–15:31,36 | Silla | ¿Podrían dejar de sentarse encima de mí cinco minutos? |
+| 15:31,37–15:34,29 | C186 | El viajero retrocede medio paso, con los ojos redondos. Los niños se ríen. |
+| 15:32,26–15:34,09 | Protagonista | ¡¿LA SILLA HABLA?! |
+| 15:34,29–15:36,97 | C187 | A Lira se le escapa la risa. Se señala a sí misma sin deshacer el hechizo. |
+| 15:34,71–15:36,72 | Lira | Bueno, técnicamente soy yo. |
+| 15:36,97–15:39,86 | C188 | La silla protesta por última vez y se posa sobre sus cuatro patas. |
+| 15:37,35–15:39,45 | Silla | Pero tengo derecho a quejarme. |
+| 15:39,86–15:48,47 | C189 | Ella baja la mano, deja que se apaguen los anillos y explica cómo guarda sonidos en los objetos. |
+| 15:40,61–15:48,17 | Lira | Puedo guardar sonidos en algunos objetos y reproducirlos cuando quiera. Es bastante útil para las actuaciones. |
+| 15:48,47–15:52,80 | C190 | El viajero aparta la vista de la silla. Seguimos sus ojos hasta el bolsillo interior derecho. |
+| 15:49,17–15:52,51 | Pensamiento | ¡Eso es exactamente lo que hace mi cristal! |
+
+**Efectos** · 14:49,22 Tela · 14:50,84 Caja · 14:51,29 Paso · 14:51,75 Paso · 14:52,13 Paso · 14:52,61 Caja · 14:52,96 Caja · 14:53,32 Caja · 14:53,69 Paso · 14:54,03 Paso · 14:54,50 Paso · 14:54,99 Paso · 14:55,49 Paso · 14:55,94 Paso · 15:04,06 Tela · 15:24,98 Brillo del emblema · 15:25,75 Magia · 15:26,75 Caja · 15:27,23 Vibración bajo la tela · 15:31,54 Paso · 15:31,89 Aire de la risa · 15:32,25 Aire de la risa · 15:34,38 Aire de la risa · 15:37,28 Vibración bajo la tela · 15:39,67 Aire de la risa · 15:40,05 Caja
+
+### 20 · El cristal misterioso · 15:52,80–17:07,80
+
+La piedra es su única pista. El asentimiento de Teo lo anima a prestársela a Lira. Hay más sonidos, pero ella necesita sus herramientas para recuperarlos.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 15:52,80–15:55,47 | C191 | La mano enguantada entra en el bolsillo. El viajero extrae su única pista. |
+| 15:53,49–15:56,68 | Protagonista | Entonces, tal vez puedas ayudarme con esto. |
+| 15:55,47–15:57,19 | C192 | Inserto del cristal sobre la palma abierta. La luz turquesa se refleja en los dedos. |
+| 15:57,19–16:01,63 | C193 | Lira baja la mirada y deja de sonreír. Ofrece la mano y espera permiso. |
+| 15:57,69–15:58,63 | Lira | Oh… |
+| 15:59,80–16:01,42 | Lira | ¿Me permites? |
+| 16:01,63–16:05,73 | C194 | Él protege la piedra contra el pecho, mira a Teo y espera una señal. |
+| 16:01,87–16:05,91 | Pensamiento | Es lo único que tengo para averiguar cómo llegué aquí… |
+| 16:05,73–16:09,78 | C195 | El escudero responde con una sonrisa y asiente sin apresurarlo. |
+| 16:07,53–16:09,99 | Pensamiento | Bueno, si Teo confía en ella… |
+| 16:09,78–16:13,76 | C196 | El viajero estira el brazo. Las palmas se encuentran y Lira recoge la piedra por debajo. |
+| 16:10,49–16:11,98 | Protagonista | Sí, pero ten cuidado. |
+| 16:13,76–16:18,13 | C197 | Lira la lleva a la altura de sus ojos, la ladea para examinar las facetas y prueba su magia. |
+| 16:18,13–16:23,12 | C198 | Dos pulsos. El cristal devuelve la prueba de voz que el viajero hizo en el callejón. |
+| 16:20,42–16:22,96 | Cristal | Probando… uno, dos… |
+| 16:23,12–16:28,28 | C199 | La elfa sonríe. Él aparta la mirada, incómodo con el cumplido. |
+| 16:23,66–16:25,04 | Lira | Bonita voz. |
+| 16:25,68–16:28,03 | Protagonista | Eso no es lo que quiero escuchar. |
+| 16:28,28–16:34,92 | C200 | El viajero explica qué grabación busca. Lira vuelve a mirar la piedra. |
+| 16:28,63–16:29,65 | Lira | ¿Entonces? |
+| 16:30,17–16:34,83 | Protagonista | Quiero saber si puedes escuchar algo que haya grabado antes de eso. |
+| 16:34,92–16:39,77 | C201 | Más cerca de los ojos de Lira. Cesa la broma. Sus dedos tantean una segunda resonancia. |
+| 16:37,85–16:39,62 | Lira | Qué extraño… |
+| 16:39,77–16:45,16 | C202 | El viajero se inclina para escuchar. Lira confirma que hay algo más. |
+| 16:39,99–16:41,09 | Protagonista | ¿Qué pasa? |
+| 16:41,74–16:44,97 | Lira | Parece que hay más sonidos guardados aquí dentro. |
+| 16:45,16–16:47,47 | C203 | Medio paso de impaciencia. Él sigue el movimiento del índice de Lira. |
+| 16:45,51–16:47,43 | Protagonista | ¡¿Puedes reproducirlos?! |
+| 16:47,47–16:49,84 | C204 | La piedra vibra a destiempo. Los anillos verdes se cortan sin dejar oír ningún recuerdo. |
+| 16:49,84–16:58,91 | C205 | Lira relaja los hombros. La posibilidad de ir al taller devuelve la sonrisa al viajero. |
+| 16:50,24–16:53,02 | Lira | Mmm… necesitaría mis herramientas. |
+| 16:53,33–16:54,45 | Protagonista | ¿Las tienes? |
+| 16:54,84–16:56,09 | Lira | En mi taller. |
+| 16:56,51–16:58,71 | Protagonista | ¡Perfecto! ¿Podemos ir? |
+| 16:58,91–17:02,67 | C206 | La elfa mira a la tarima. Un niño levanta la mano entre los espectadores. |
+| 16:59,67–17:02,51 | Niño | ¡Señorita Lira! ¿Ya va a empezar? |
+| 17:02,67–17:07,80 | C207 | Del público al viajero. Una ceja se alza y se dibuja una sonrisa de actriz. |
+| 17:04,84–17:07,26 | Lira | Podríamos llegar a un acuerdo. |
+
+**Efectos** · 15:53,47 Roce de la capa · 15:55,53 Destello · 16:12,43 Tela · 16:17,23 Magia · 16:19,16 Vibración bajo la tela · 16:19,73 Vibración bajo la tela · 16:20,42 Resonancia del cristal · 16:35,92 Magia · 16:45,44 Paso · 16:47,78 Magia · 16:48,31 Vibración bajo la tela · 16:48,79 Vibración bajo la tela · 16:48,99 Vibración bajo la tela · 16:49,52 Interrupción del hechizo
+
+### 21 · Una oferta inesperada · 17:07,80–17:58,80
+
+El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la visita al taller de Lira.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 17:07,80–17:11,43 | C208 | Lira devuelve el cristal. El viajero lo revisa entre los dedos y lo guarda en el bolsillo derecho. |
+| 17:11,43–17:18,22 | C209 | Se presiona la tela y levanta la vista. Lira le propone un intercambio. |
+| 17:11,61–17:13,36 | Protagonista | ¿Qué clase de acuerdo? |
+| 17:13,93–17:17,97 | Lira | Tú me ayudas con mi pequeño problema y yo te ayudo con el tuyo. |
+| 17:18,22–17:22,50 | C210 | Teo interviene. La actriz mira de reojo al público y esquiva su pregunta. |
+| 17:18,52–17:20,60 | Teo | ¿Qué pasó con tu otro actor? |
+| 17:20,98–17:22,32 | Lira | Diferencias artísticas. |
+| 17:22,50–17:24,19 | C211 | Un espectador levanta la voz desde la izquierda de la tarima. |
+| 17:22,78–17:24,07 | Espectador | ¡SE ROMPIÓ UNA PIERNA! |
+| 17:24,19–17:27,43 | C212 | Giro fulminante de Lira. El pelo sigue la curva. Un instante de silencio tras su réplica. |
+| 17:24,62–17:26,47 | Lira | ¡PORQUE NO SABÍA CAER! |
+| 17:27,43–17:30,65 | C213 | El viajero cruza una mirada con Teo, recordando el anuncio. |
+| 17:28,35–17:30,36 | Pensamiento | Ahora entiendo lo de antes. |
+| 17:30,65–17:36,58 | C214 | Lira recompone la sonrisa y presenta sus condiciones con dos cobres entre los dedos. |
+| 17:31,04–17:36,54 | Lira | Son solamente diez minutos. Te pago dos cobres y después vamos a mi taller. |
+| 17:36,58–17:41,17 | C215 | La mirada recorre la tarima y las caras expectantes. Él se encoge al imaginar la vergüenza. |
+| 17:38,49–17:40,87 | Pensamiento | Nunca he actuado en mi vida. |
+| 17:41,17–17:45,55 | C216 | La mano enguantada vuelve al bolsillo. Aún necesita esa grabación. |
+| 17:41,52–17:45,18 | Pensamiento | Pero si realmente puede recuperar lo que tiene grabado… |
+| 17:45,55–17:48,93 | C217 | Primer plano de las dos monedas. La duda se convierte en un suspiro. |
+| 17:45,97–17:48,71 | Pensamiento | Y tampoco es que me sobre el dinero. |
+| 17:48,93–17:54,49 | C218 | El viajero se decide. Lira celebra con una reverencia, guarda el dinero y gira. |
+| 17:49,92–17:52,56 | Protagonista | Está bien. ¿Qué tengo que hacer? |
+| 17:52,94–17:54,42 | Lira | ¡Maravilloso! |
+| 17:54,49–17:58,80 | C219 | Corre hasta los escalones laterales y sube al tablado. Los amigos se acercan al borde. |
+
+**Efectos** · 17:09,19 Tela · 17:11,07 Roce de la capa · 17:24,26 Tela · 17:33,59 Tintineo de cobres · 17:46,08 Tintineo de cobres · 17:49,05 Soplido · 17:54,06 Roce de la capa · 17:54,74 Paso · 17:55,16 Paso · 17:55,55 Paso · 17:55,98 Paso · 17:56,37 Caja · 17:56,70 Caja · 17:57,14 Caja · 17:57,62 Caja · 17:58,05 Caja
+
+### 22 · El papel perfecto · 17:58,80–18:44,80
+
+Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 17:58,80–18:02,29 | C220 | La tapa se abre. Lira saca una corona tallada y la apoya en las tablas. |
+| 18:02,29–18:04,44 | C221 | De la empuñadura a los ojos del viajero. La espada es de madera. |
+| 18:04,44–18:07,67 | C222 | Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada. |
+| 18:07,67–18:11,79 | C223 | Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa. |
+| 18:07,77–18:11,68 | Pensamiento | Espera… ¿y si me toca interpretar al héroe? |
+| 18:11,79–18:13,90 | C224 | Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público. |
+| 18:13,90–18:16,98 | C225 | Regreso al pie de la tarima. Pregunta si va a interpretar a Aldren. |
+| 18:14,47–18:16,71 | Protagonista | ¿Tengo que interpretar a Aldren? |
+| 18:16,98–18:20,14 | C226 | Lira se detiene y compara al viajero con Teo. |
+| 18:18,35–18:19,24 | Lira | ¿Tú? |
+| 18:20,14–18:24,04 | C227 | Ella descarta la idea y se vuelve al baúl para buscar el accesorio que falta. |
+| 18:20,61–18:23,48 | Lira | No, querido. El héroe ya lo tenemos. |
+| 18:24,04–18:26,48 | C228 | Levanta una diadema forrada y dos cuernos tallados en madera, pintados de rojo. |
+| 18:26,48–18:28,53 | C229 | Detalle de las clavijas y el aro. Cambia el foco hacia el rostro del viajero. |
+| 18:28,53–18:32,01 | C230 | Lira asigna el papel. Un segundo de silencio. Teo se esfuerza por no soltar la risa. |
+| 18:28,74–18:30,93 | Lira | Tú vas a ser el demonio. |
+| 18:32,01–18:34,29 | C231 | El viajero se señala. Teo aprieta los labios y vuelve la cara. |
+| 18:33,24–18:34,04 | Protagonista | ¿Yo? |
+| 18:34,29–18:37,36 | C232 | Lira mide su estatura con la mano y acerca la diadema sin llegar a ponérsela. |
+| 18:34,62–18:36,96 | Lira | Sí. Tienes la estatura perfecta. |
+| 18:37,36–18:44,80 | C233 | La cámara retrocede junto al escenario. El viajero suspira mientras Lira empieza a explicarle el papel. |
+| 18:37,72–18:44,15 | Pensamiento | Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo. |
+
+**Efectos** · 17:59,11 Bisagra del baúl · 18:00,43 Caja · 18:02,67 Caja · 18:04,61 Caja · 18:06,41 Tela · 18:11,82 Destello · 18:13,88 Tela · 18:24,29 Caja · 18:26,92 Tela · 18:37,36 Soplido
+
 ### Fuentes de esta versión
 
-El índice temporal se calcula en `FN/assets/cues.js` desde los tres bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js` y `friendship.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.
+El índice temporal se calcula en `FN/assets/cues.js` desde los cinco bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js` y `offer.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.
