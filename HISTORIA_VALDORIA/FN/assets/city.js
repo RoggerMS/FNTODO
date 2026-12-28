@@ -34,10 +34,13 @@ function atelier(group,blocks){
   }
   function instance(name,make,c,x,y,z,w,h,d,rot,mat='lit'){
     if(!geo.has(name))geo.set(name,make());
-    let key=name+mat;
-    if(!pools.has(key))pools.set(key,{mesh:geo.get(name),mat,items:[]});
+
     const q=rot?.isQuaternion?rot:new T.Quaternion().setFromEuler(new T.Euler(...(rot||[0,0,0]),'YXZ'));
     const m=new T.Matrix4().compose(vector(x,y,z),q,vector(w,h,d)).premultiply(frame);
+    // Zonas independientes para descartar barrios completos fuera del encuadre.
+    const cell=mat==='lit'?Math.floor(m.elements[12]/22)+','+Math.floor(m.elements[14]/22):''
+    const key=name+mat+cell
+    if(!pools.has(key))pools.set(key,{mesh:geo.get(name),mat,items:[]})
     pools.get(key).items.push([m,C(c)]);
   }
   function box(x,y,z,w,h,d,c,rot,mat){instance('b',()=>new T.BoxGeometry(),c,x,y,z,w,h,d,rot,mat)}
@@ -340,7 +343,7 @@ export function city(group,blocks){
   box(-31.5,.2,-31.5,10,.4,3,cedar);obstacle(-31.5,-31.5,10,3);
   for(const x of [-36,-35.17,-27.08]){cyl(x,.7,-32.52,.35,.6,scarlet,12);cyl(x,1.03,-32.52,.37,.06,ivory,12)}
   for(const x of [-37.3,-31.5,-25.7])at(x,0,-34.2,0,()=>shop(5.7,6));
-  for(const x of [-39,-24])for(const z of [-23,-30])lantern(x,z);
+  for(const x of [-39,-24])for(const z of [-23,-30])lantern(x===-24&&z===-30?-23.15:x,z);
   // Barrio de tabernas: letreros y barriles pegados a las fachadas.
   for(const x of [28.9,40.1]){
     box(x,3.3,-20.25,1.5,1,.15,timber);box(x,3.25,-20.14,.45,.6,.08,gold);
@@ -440,9 +443,12 @@ export function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
+  floor(-8.67,-30,12.1,10.2)
+  obstacle(-8.67,-30,8.36,2.79)
+  obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
-  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x,0,z,a,()=>shop(5.8,4.6+2*rand()));
+  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x+(z>-36?Math.sign(x+8.7)*3.54:0),0,z,a,()=>shop(5.8,4.6+2*rand()));
   for(let z=-64;z>-122;z-=4)for(const x of [-13,-4.5])tree(x+(rand()-.5),z,.8+.5*rand());
   // Detalles en los rincones: tierra caída, piedras, tablones y matas.
   function debris(x,z){

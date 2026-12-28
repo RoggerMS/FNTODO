@@ -236,7 +236,15 @@ function paint(now=performance.now()){
  if(override)override(t,frame)
  bridge(camera,world.sky,f,film)
  world.sky.position.copy(camera.position)
- renderer.render(world.scene,camera)
+ // Con la puerta cerrada el interior opaco ocluye ambos barrios, también en el espejo.
+ const indoor=film&&f.inside
+ const exterior=indoor?[world.layers.alley,world.layers.city,filmSet.theatre.root,filmSet.bridge.show.stage]:[]
+ const visible=exterior.map(o=>o.visible)
+ try{
+  for(const o of exterior)o.visible=false
+  if(film&&(indoor||filmSet.bridge.bath.door.rotation.y>0))filmSet.bridge.bath.reflect(renderer,world,camera,s.quality)
+  renderer.render(world.scene,camera)
+ }finally{exterior.forEach((o,i)=>o.visible=visible[i])}
  el('loading').hidden=true
  el('tc').textContent=timecode(t)
  el('seek').value=t;bar(el('seek'))

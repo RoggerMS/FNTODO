@@ -11,7 +11,7 @@ export function friendship(ctx){
  const isPay=n===12,finish=n===16
  const seated=isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
- let x=-8.04+DX,z=-13.55,yaw=PI+.51,bx=-9.02+DX,bz=-13.55,byaw=PI-.51
+ let x=-8.04+DX,z=-13.78,yaw=PI+.23,bx=-9.02+DX,bz=-13.78,byaw=PI-.23
  let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
  let smile=0
@@ -24,15 +24,15 @@ export function friendship(ctx){
  if(isPay){
   const offer=E(20.24,21.67),turn=E(5.59,7.04),gone=W(4.41,18.25,2.82)
   const split=E(18.24,19.42),weigh=W(19.02,21.08,.39)*sin((t-19)*5),bite=W(3.56,6.41,.77)
-  const approach=W(15.85,30.24,2.85)
-  const stride=E(30.19,34.28),go=W(29.7,34.41,.67)
-  const distance=3.08*stride
-  x=-5.15+DX-distance-.26*approach+ .19*stride
-  z=-14+.45*stride
-  bx=-6.63+DX-.97*gone+.19*approach-2.39*stride
-  bz=-13.95-.45*gone+.4*stride
-  yaw=1.48+3.08*turn+.16*go-1.42*stride+.51*seated
-  byaw=1.1-2.71*W(3.44,16.89,1.1)-2.78*go+1.53*stride
+  const approach=E(15.85,18.7)
+  // Salir al pasillo antes de cruzar el cajón alto de las frutas (x = −14.02).
+  const first=E(30.31,33.08),follow=E(30.98,33.64)
+  x=-5.15+DX-.26*approach-2.63*follow
+  bx=-6.63+DX-.97*gone+.19*approach-2.58*first
+  z=-14-.41*E(30.43,31.41)+.25*E(33.63,34.18)+.38*seated
+  bz=-13.95-.45*gone-.46*E(29.71,30.51)+.25*E(33.2,34.18)+.38*seated
+  yaw=1.48+3.08*turn+.15*E(29.7,31)-1.3384*E(33.3,34.16)
+  byaw=1.1-2.71*W(3.44,16.89,1.1)+3.61*E(29.22,30.46)-1.7984*E(32.95,34.11)
   baked=true;leftover=split
   smile=W(28.87,30.43)
   Object.assign(a,{
@@ -51,7 +51,14 @@ export function friendship(ctx){
    lh:[.082,.95-.407*seated,.37,W(21,37,.56),1.2,.48]
   })
   if(I(4,7.4)||I(16,18.35))walk(b,1.04*(t<8?gone:1-gone),.75*(W(4,7.4)+W(16,18.35)))
-  if(I(29.7,34.41)){walk(a,distance,go);walk(b,distance*.78,go)}
+  if(t>=29.22){
+   walk(a,.41*E(30.43,31.41)+2.63*follow+.28*E(33.3,34.16),W(30.36,34.17,.55))
+   walk(b,.46*E(29.71,30.51)+2.58*first+.28*E(32.95,34.11),W(29.36,34.16,.66))
+   for(const [person,lag] of [[a,.36],[b,0]]){
+    person.headPitch+=.38*W(29+lag,30.35+lag)+.36*W(33+lag,34.94)
+    person.headYaw+=.65*W(29+lag,30.54+lag)+.79*W(33+lag,34.81)
+   }
+  }
   milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.47]
   milo.headPitch=.21*W(0,2.53)
  }else{
@@ -132,10 +139,10 @@ export function friendship(ctx){
    b.lean=.21*W(23.84,34.97,.95)
    b.rh=[-.37,.65,.28,W(45.04,49.8),1.45,.09]
    if(t>=58.7){
-    const go=E(59.42,60.43),fast=Math.max(0,t-60.04)
+    const go=E(60.14,60.82),fast=Math.max(0,t-60.54)
     x-=1.126*fast;bx-=1.126*fast
-    z-=.64*go;bz-=.77*go
-    yaw=PI+.51+1.06*go;byaw=PI-.51+2.08*go
+    z-=.38*(1-seated)+.25*go;bz-=.38*(1-seated)+.29*go
+    yaw+=1.34*go;byaw+=1.80*go
     a.headYaw=-.37*go;b.headYaw=.38*go
     walk(a,fast*1.126,go);walk(b,fast*1.126,go)
     if(road){
@@ -150,9 +157,20 @@ export function friendship(ctx){
    }
   }
  }
- a.seated=b.seated=seated
- actor(A,'Viajero',x,z,yaw,a,.315*seated)
- extra(B,true,'Teo',bx,bz,byaw,b,.315*seated)
+ // La raíz sigue en el suelo. Las botas quedan en el borde exterior mientras retrocede la pelvis.
+ for(const [state,scale] of [[a,1],[b,.97]]){
+  state.seated=seated;state.crate=true
+  state.hipOffset=(.452/scale-.139)*seated
+  state.lean=(state.lean||0)+.18*sin(PI*seated)
+  state.flutter=.29*seated
+  if(seated){
+   for(const h of [state.rh,state.lh])if(h)h[1]+=.315*seated
+   for(const side of [-1,1])state[side<0?'footR':'footL']=[
+    .115*side,.091,.38*seated/scale,1,side*.09]
+  }
+ }
+ actor(A,'Viajero',x,z,yaw,a)
+ extra(B,true,'Teo',bx,bz,byaw,b)
  extra(M,!road,'Milo',mx,mz,myaw,milo)
  if(road){
   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
@@ -217,7 +235,7 @@ export function friendship(ctx){
   }else if(t<17)pair(2.77,.12,-.13,45)
   else if(t<21.44)cam(-6+DX,1.45,-15.76,path(path(m.bread.position,m.half.position,.5),eye,.22),39)
   else if(t<30.43)pair(2.29,.06,.37-.73*E(21.44,30.42),47)
-  else pair(3.24,.26,.16,47)
+  else cam(mid.x+.92,1.64,mid.z-3.04,V(mid.x,.84,mid.z),44)
  }else if(n===13){
   if(t<5)own(m.bread.position,64)
   else if(t<9.6)detail(at(A.spine,.165,.123,.209),-.62,.041,-.85,39)

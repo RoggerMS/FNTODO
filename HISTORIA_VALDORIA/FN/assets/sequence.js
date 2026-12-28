@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {belfry} from './belfry.js'
 import {market,V,put,line,at,sin,cos,ball} from './market.js'
 import {cueAt,score,marks} from './cues.js'
 import {solarSet,solarScene} from './solar.js'
@@ -8,27 +9,29 @@ import {Actor,liraDesign} from './actor.js'
 import {theatre as makeTheatre} from './theatre.js'
 import {requisites} from './requisites.js'
 import {greeting} from './greeting.js'
+import {bridgeScene,bridgeSet} from './bridgeScene.js'
 import {offer} from './offer.js'
 import {friendship} from './friendship.js'
 
 const path=(a,b,k)=>a.clone().lerp(b,k)
-const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival','scaffold','safetyL','safetyR']
+const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival']
 const wardrobe=['skin','hair','cape','tunic']
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
- const solar=solarSet(m)
+ const solar=solarSet(m),tower=belfry(world,m)
  const D=new Actor(liraDesign)
  D.shadow=ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.29,depthWrite:false}),0,.013,0,.44,.012,.30)
  m.p.add(D.root)
  const theatre=makeTheatre(m),kit=requisites(m)
- const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters,m.roofer]
+ const bridge=bridgeSet(m,kit,theatre)
+ const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters]
  const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
   // Una muestra no hereda utilería ni siluetas del plano que se vio antes.
   for(const a of cast)a.root.visible=a.shadow.visible=false
   for(const name of hidden)if(m[name])m[name].visible=false
   for(const bit of bits)bit.visible=false
-  kit.reset()
+  kit.reset();bridge.reset(n)
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
   m.man.setClipPlane(null)
@@ -68,7 +71,9 @@ export function stage(world){
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
+  // Sólo el rescate y las escenas posteriores conservan la fase anterior.
   const local=n===7&&t>=42.19?t-20:t
+  if(n>=8)time-=13
   if(n>=7)time-=16
   if(n>=8||local!==t)time-=20
   if(n>=12)time-=34
@@ -121,31 +126,9 @@ export function stage(world){
    rh:[-.18,.98+.045*sin(time*2.2),.34,1,1.35,.72],
    lh:[.26,.88,.18,1,1.85,.65]
   })
-  // Andamio colgante de madera bajo la campana central: dos cuerdas al alero, balde apoyado y obrero intentando pintar arriba.
-  const sway=sin(time*1.95),reach=.5+.5*sin(time*1.45),tilt=-.075+.05*sway
-  const showRoofer=n>=4&&n<=16
-  m.scaffold.visible=m.bucket.visible=m.safety.visible=m.safetyL.visible=m.safetyR.visible=showRoofer
-  if(showRoofer){
-   put(m.scaffold,-8.67+.14*sway,5.58+.03*sin(time*1.4),-28.04)
-   m.scaffold.rotation.set(0,0,tilt)
-   m.scaffold.updateMatrixWorld(true)
-   const leftRing=at(m.scaffold,-.86,.11,0),rightRing=at(m.scaffold,.86,.11,0)
-   line(m.safetyL,V(-8.67-.86,9.44,-28.04),leftRing)
-   line(m.safetyR,V(-8.67+.86,9.44,-28.04),rightRing)
-   const bucketPos=at(m.scaffold,-.62,.042,0)
-   m.bucket.position.copy(bucketPos);m.bucket.rotation.set(0,0,tilt)
-   const workerBase=at(m.scaffold,.22,.042,.02)
-   extra(m.roofer,true,'-',workerBase.x,workerBase.z,-.32+.12*sin(time*1.2),{
-    emotion:'worried',lean:-.06+.08*reach,headPitch:-.48-.12*reach,headYaw:-.12+.14*sin(time*1.1),
-    rh:[-.24+.06*sin(time*2.8),1.26+.24*reach,.22,1,.32-.18*reach,.88],
-    lh:[.48,.98+.08*sway,.05,1,.85,.82]
-   },workerBase.y)
-   m.roofer.shadow.visible=false
-   m.roofer.root.updateMatrixWorld(true)
-   line(m.safety,V(-8.67,9.44,-28.22),at(m.roofer.pelvis,0,.08,-.12))
-  }
-  const run=n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit}
+  tower.paint(n===9?t-20.5:time)
+  const run=n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,speaking}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -169,5 +152,5 @@ export function stage(world){
   }
   f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
  }
- return {m,direct,theatre,kit,lira:D}
+ return {bridge,tower,m,direct,theatre,kit,lira:D}
 }

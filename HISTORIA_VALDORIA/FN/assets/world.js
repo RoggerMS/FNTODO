@@ -77,7 +77,7 @@ export class World {
  allowed(x,z,r=.26){
   if(this.mode==='palace'){if(Math.abs(x)>7.5-r||z>9-r||z< -10+r)return false}
   // Zonas transitables [x0,x1,z0,z1]: callejón, mercado, juglares, camino, calle del mesón y plaza.
-  else if(![[-3.26,3.26,-12,19],[-168,168,-20.3,-11],[-11,-6.4,-120,-19],[-39,-24,-33,-19],[13,22,-149,-19],[-12,31,18,23.7],[29,57,11,39],[-42,-11,11,39]]
+  else if(![[-3.26,3.26,-12,19],[-168,168,-20.3,-11],[-13.9,-3.4,-34.6,-25.4],[-11,-6.4,-120,-19],[-39,-24,-33,-19],[13,22,-149,-19],[-12,31,18,23.7],[29,57,11,39],[-42,-11,11,39]]
    .some(([a,b,c,d])=>x>=a+r&&x<=b-r&&z>=c+r&&z<=d-r))return false
   return !this.blocks.some(([l,h,n,f])=>x>l-r&&x<h+r&&z>n-r&&z<f+r)
  }

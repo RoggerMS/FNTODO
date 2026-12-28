@@ -21,8 +21,8 @@ with sync_playwright() as p:
     page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
     page.set_content(src.read_text(encoding="utf8"))
     page.wait_for_function("!!window.Flip")
-    assert page.locator("#chapters button").count() == 22
-    assert page.locator("#parts button").count() == 4
+    assert page.locator("#chapters button").count() == 30
+    assert page.locator("#parts button").count() == 5
     page.evaluate("Flip.state.quality='low'; Flip.state.shadows=false; Flip.edit('quality')")
     page.click("#demo")
     page.wait_for_function("Flip.time>0 && Flip.playing")
@@ -45,7 +45,9 @@ with sync_playwright() as p:
             const {s:state,scene,sceneTime:t,line,eye,held}=F.frame
             const check=(valid,what)=>{if(!valid)throw Error(what+' en '+scene+' / '+t)}
             check(eye && scene===n+1,'Escena')
-            check(F.actor.hood.visible && !F.actor.bare.visible,'Capucha')
+            const uncovered=(scene===25&&t>=10.77)||(scene===26&&(t<5||t>=10))||(scene===27&&t<=22.4)
+            check(F.actor.hood.visible===!uncovered,'Capucha')
+            if(uncovered||scene<25||scene>27)check(F.actor.bare.visible===uncovered,'Cuernos reales')
             const gem=(scene===3 && t<81.62)||(scene===16 && t>23.53 && t<55.32)||
                       (scene===20 && t>=1.04)||(scene===21 && t<3.73)
             check(F.prop.root.visible===gem,'Cristal')
@@ -53,9 +55,9 @@ with sync_playwright() as p:
             check(state.talk===(line?.[3]==='Viajero'),'Boca')
             check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
             check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
-            check(F.filmSet.kit.horns.visible===(scene===22 && t>25.37),'Diadema')
+            check(F.filmSet.kit.horns.visible===((scene===22 && t>25.37)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
             if(scene>=17){
-              check(F.frame.part===3 && F.filmSet.theatre.root.visible,'Plazuela')
+              check(F.frame.part===(scene<23?3:4) && F.filmSet.theatre.root.visible,'Plazuela')
               check(el('subtitle').dataset.voice===(line?.[3]||''),'Voz de los subtítulos')
               check(!!el('subtitle').textContent===!!line,'Texto de los subtítulos')
             }
@@ -85,7 +87,7 @@ with sync_playwright() as p:
         // El travelling de entrada y la posición del reparto continúan en la parte 4.
         if(theatre.spectators.length<10||theatre.spectators.length>15)throw Error('Aforo de la plazuela')
         const staging=()=>[hero,m.teo,lira].map(a=>a.root.position.clone())
-        for(let n=16;n<22;n++){
+        for(let n=16;n<30;n++){
           cut(n,F.score[n-1].duration-.0001)
           const last=staging(),eye=F.frame.eye,aim=F.frame.aim,gem=F.prop.root.position.clone()
           cut(n+1,0)
@@ -177,12 +179,16 @@ with sync_playwright() as p:
       } finally { F.renderer.render=saved }
       return total
     }""")
+    page.evaluate(Path(__file__).with_name("bridgeChecks.js").read_text(encoding="utf8"))
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
     frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3,
               562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
               972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
+    frames += page.evaluate('''()=>[[7,68],[9,24],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
+        [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[30,41.8],[30,45.8],[1,0],[27,35.4],[25,14]]
+        .map(([n,t])=>+(Flip.score[n-1].start+t).toFixed(4))''')
     history = {}
     for time in frames:
         result = page.evaluate("""t=>{
@@ -199,10 +205,30 @@ with sync_playwright() as p:
         if time in history:
             assert history[time] == result, (time, result, history[time])
         history[time] = result
+    cursor = page.evaluate("Flip.time")
     page.click("#study")
     page.wait_for_function("Flip.state.cam==='manual'")
+    page.evaluate("""()=>{
+      const F=Flip,{world,filmSet:m,T}=F
+      F.location('city');F.render()
+      if(!m.tower.base.visible || !m.m.roofer.root.visible || m.m.p.visible ||
+         ![m.tower.base,m.m.roofer.root,m.m.brush,m.m.bucket,m.m.scaffold].every(o=>world.layers.city.getObjectById(o.id)))throw Error('Falta el campanario en Estudio')
+      let p=new T.Vector3(0,0,-17)
+      for(const [x,z] of [[-8.5,-17],[-8.5,-26.4],[-7.79,-26.4],[-7.79,-28.21],
+                         [-7.79,-26.4],[-3.91,-26.4],[-3.91,-32.43],[-13.42,-32.43],
+                         [-13.42,-26.4],[-8.5,-26.4],[-8.5,-17]]){
+        const goal=new T.Vector3(x,0,z)
+        p=world.constrain(p,goal)
+        if(p.distanceTo(goal)>.001)throw Error('Paso bloqueado hacia '+x+', '+z)
+      }
+    }""")
     page.click("#study")
     page.wait_for_function("Flip.state.cam==='movie'")
+    assert abs(page.evaluate("Flip.time")-cursor)<.0001
+    page.keyboard.press("ArrowRight")
+    assert abs(page.evaluate("Flip.time")-round(cursor*30+1)/30)<.0001
+    page.keyboard.press("ArrowLeft")
+    assert abs(page.evaluate("Flip.time")-round(cursor*30)/30)<.0001
     assert not errors, errors
     browser.close()
     print(f"OK · {samples} muestras de actuación y {len(frames)} renders WebGL sin red")

@@ -11,6 +11,7 @@ const stamp=n=>timecode(n).replace('.',',')
 const span=(a,b)=>stamp(a)+'–'+stamp(b)
 const who=n=>n==='Viajero'?'Protagonista':n
 const sounds={
+ drip:'Goteo',breath:'Respiración',latch:'Cerrojo',
  coins:'Tintineo de cobres',hinge:'Bisagra del baúl',breakMagic:'Interrupción del hechizo',
  drain:'Descarga solar',charge:'Recarga solar',fray:'Fibras del nudo',land:'Aterrizaje',pulley:'Polea',clap:'Aplausos',
  glitch:'Interferencia digital · 0,80 s',drop:'Gota en el rostro',slip:'Barro y deslizamiento',steps:'Pisada',step:'Paso',pocket:'Roce de la capa',tin:'Rebote del cristal',sparkle:'Destello',heat:'Calor repentino',blow:'Soplido',echo:'Resonancia del cristal',hoof:'Cascos',cloth:'Tela',splash:'Agua',magic:'Magia',portal:'Portal',paper:'Papel',stomach:'Estómago',wood:'Caja',rope:'Cuerda tirante',knock:'Golpe de madera',jump:'Salto',catch:'Captura',bread:'Pan',laugh:'Aire de la risa',bell:'Brillo del emblema',pulse:'Vibración bajo la tela'
@@ -37,19 +38,27 @@ const motives=[
  'Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capacidad que tiene el cristal.',
  'La piedra es su única pista. El asentimiento de Teo lo anima a prestársela a Lira. Hay más sonidos, pero ella necesita sus herramientas para recuperarlos.',
  'El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la visita al taller de Lira.',
- 'Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.'
+ 'Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.',
+ 'La diadema cambia de mano. Se sabe de memoria el libreto del puente, igual que el niño de las gradas.',
+ 'La madre y el niño se han apartado del público. Sus palabras todavía tranquilizan al viajero.',
+ 'El espejo le muestra algo que no coincide con los cuernos de la repisa. Las tres marcas ya estaban en el cartel.',
+ 'La primera persona en quien confía es también la que más teme. Al otro lado de la puerta, Teo solo quiere ayudar.',
+ 'El color del atrezo lo obliga a vestirse exactamente como espera Lira. Las puntas violetas quedan ocultas.',
+ 'Teo nota el nudo suelto y los nervios de su amigo. Cree que es miedo al escenario.',
+ 'Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al público.',
+ 'Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de buscar el teléfono se repite. Daro se prepara para improvisar.'
 ]
 const head='# Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?'
 const timing='**'+stamp(duration)+'** de montaje base · '+score.length+' escenas · '+marks.length+' planos · '+voices.length+' intervenciones'
-const book=[head,'## Valdoria · Guion de animación 01–04',timing,
+const book=[head,'## Valdoria · Guion de animación 01–05',timing,
  'El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.',
- 'El viajero cree ser humano. La capucha permanece puesta. La amistad de Teo es sincera y los dos ignoran el peligro que encierra su promesa.']
-const tech=[head,'## Valdoria · Guion técnico 3D 01–04',timing,
+ 'Hasta el espejo, el viajero cree ser humano. Solo él ve las franjas violetas. La voz recordada de Teo conserva las palabras de la escena 15.']
+const tech=[head,'## Valdoria · Guion técnico 3D 01–05',timing,
  'Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.',
  '### Continuidad de rodaje',
  '- Cámara entre fachadas y primer plano de gotas. La introducción termina la frase en «los…». No hay palabras ocultas en el audio ni en los subtítulos. El defecto de señal ocupa 00:07,20–00:08,00.\n- Escena 03, segundo local 25,29. La mano derecha toma el cristal tras medio segundo de duda. A los 81,62 s ya está dentro. Durante el rescate, el trabajo y la conversación sobre demonios, ambas manos quedan libres de la piedra.\n- Escena 05. Sacudida entre 2,50 y 3,25 s. El ambiente se retira entre 3,82 y 5,25 s. En la escena 09 el cambio a tinta se aplica al mundo 3D y deja legibles los subtítulos.\n- Escena 13. Tras la pregunta sobre mamá, dejar tres segundos sin voces. Mantener el mercado. Escena 16. Dos destellos detrás de la tela, una repetición conocida y una muestra parcial antes de volver a guardar el cristal.',
  '### Geografía y reparto',
- 'Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema de madera sigue separada de la capucha.',
+ 'Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz.',
  '### Lectura de la tabla',
  'C indica el plano. Las intervenciones llevan tiempo de entrada y de salida. Los efectos puntuales figuran por escena. Se superponen viento y murmullo, ruedas lejanas en la apertura, pasos de marcha y campanas en la salida.']
 let count=0
@@ -67,6 +76,6 @@ for(const [i,s] of score.entries()){
  }
  tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
 }
-book.push('*La cámara retrocede mientras Lira acerca los cuernos de madera y explica el papel. La función aún no ha comenzado.*')
-tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los cinco bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js` y `offer.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
+book.push('*Solo quedan el roce de la tela y una inhalación.*')
+tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
 for(const [name,doc] of [['Partes_1-3',book],['Guion_Tecnico_3D_01-03',tech]])writeFileSync(join(dest,'Flip_Nuclear_Valdoria_'+name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')
