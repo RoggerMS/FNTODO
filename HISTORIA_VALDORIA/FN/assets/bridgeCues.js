@@ -262,7 +262,7 @@ export const bridgeCues=[
    [36.29, "cloth"]
   ],
  },
- {title:'Al otro lado',duration:46,
+ {title:'Al otro lado',duration:76,
   lines:[
    [0.24, 5.94, "Habías leído esa página tantas veces que hasta sabías en qué mano llevaba la espada.", "Narrador"],
    [6.49, 10.3, "Nunca habías visto el puente desde este lado.", "Narrador"],
@@ -271,9 +271,14 @@ export const bridgeCues=[
    [15.09, 16.76, "¡Mátalo, Aldren!", "Espectador"],
    [17.23, 20.79, "Estoy rodeado. Y si se cae la capucha…", "Pensamiento"],
    [21.72, 25.79, "¡Demonio! ¿Qué buscas al otro lado del puente?", "Daro", {pitch:.79}],
-   [26.56, 29.56, "Mi cena. Vamos. Dilo.", "Pensamiento"],
-   [37.76, 39.19, "¿Qué buscas?", "Daro", {volume:.5,pace:.89}],
-   [40.62, 42.78, "A mi mamá.", "Viajero"]
+   [26.56, 29.56, "Mi cena… Vamos. Dilo.", "Pensamiento"],
+   [36.08, 37.86, "Mamá…", "Pensamiento", {volume:.42,pace:.8}],
+   [39.02, 42.87, "¿Otra vez leyendo esas cosas mientras desayunas?", "Mamá"],
+   [44.46, 47.04, "Ya, mamá. Solo termino este capítulo.", "Viajero · recuerdo"],
+   [47.71, 50.48, "Eso mismo dijiste hace tres capítulos.", "Mamá"],
+   [54.38, 55.97, "¿Qué buscas…?", "Daro", {volume:.34,pace:.81}],
+   [65.14, 66.83, "¿Qué buscas?", "Daro", {volume:.68,pace:.89}],
+   [68.08, 70.38, "A mi mamá.", "Viajero", {volume:.83,pace:.79}]
   ],
   shots:[
    [0.0, "Lira mueve las varillas detrás del puente"],
@@ -288,12 +293,20 @@ export const bridgeCues=[
    [18.9, "La capucha pesa"],
    [21.0, "Daro planta el escudo y levanta la espada"],
    [26.0, "Teo señala su boca y articula dos palabras sin sonido"],
-   [31.0, "La madre acomoda a su hijo en el cuello"],
-   [34.5, "El guante busca el teléfono y encuentra el cristal apagado"],
-   [37.0, "Daro le sopla la pregunta"],
-   [40.0, "La respuesta en su voz natural"],
-   [43.0, "Silencio en la primera fila"],
-   [44.2, "Daro baja la espada e inspira"]
+   [30.67, "La madre levanta a su hijo. Él se acurruca y ella le alisa el pelo con la mano."],
+   [35.12, "La mirada del viajero se detiene. El público se amortigua. Piensa en su madre sin mover los labios."],
+   [38.0, "El escenario se disuelve en la cocina de su casa. Desde la silla del lector, un teléfono en la mano sin guante y su madre que se acerca."],
+   [42.52, "Baja el teléfono. Su madre deja el plato con pan y queso sobre la mesa."],
+   [46.03, "La mirada vuelve al rostro de mamá. Ella sonríe, le revuelve el pelo y él se ríe."],
+   [50.96, "Mamá regresa a la cocina. Quedan el desayuno y los sonidos de casa. La voz lejana de Daro se adelanta al regreso."],
+   [55.11, "El escenario vuelve poco a poco. El viajero parpadea."],
+   [58.42, "La espectadora aún sostiene a su pequeño."],
+   [61.02, "Su mano busca por costumbre el teléfono y se detiene sobre el cristal guardado."],
+   [64.31, "Daro se acerca y repite la pregunta."],
+   [67.12, "El viajero responde sin interpretar el papel. El público enmudece."],
+   [71.26, "Teo deja de pronunciar la frase."],
+   [72.31, "Lira vuelve la mirada hacia el viajero."],
+   [73.51, "Daro baja la espada y toma aire para improvisar."]
   ],
   fx:[
    [1.0, "wood"],
@@ -301,11 +314,18 @@ export const bridgeCues=[
    [11.0, "step"],
    [12.0, "wood"],
    [21.3, "wood"],
-   [34.82, "pocket"],
-   [37.0, "cloth"],
-   [40.41, "breath"],
-   [44.4, "cloth"],
-   [45.2, "breath"]
+   [31.66, "cloth"],
+   [35.15, "breath"],
+   [38.76, "kitchen"],
+   [43.98, "plate"],
+   [46.97, "cloth"],
+   [50.63, "laugh"],
+   [53.11, "kitchen"],
+   [62.88, "pocket"],
+   [64.88, "step"],
+   [67.33, "breath"],
+   [73.51, "cloth"],
+   [74.98, "breath"]
   ],
  },
 ]

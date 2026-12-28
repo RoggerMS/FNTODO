@@ -2,7 +2,7 @@
 
 ## Valdoria · Guion de animación 01–05
 
-**23:57,80** de montaje base · 30 escenas · 328 planos · 320 intervenciones
+**24:27,80** de montaje base · 30 escenas · 336 planos · 325 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
@@ -1062,15 +1062,15 @@ El viajero acepta actuar pese a su vergüenza. El trato incluye dos cobres y la 
 
 Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los tres creen que la diadema es un simple accesorio de teatro.
 
-*La tapa se abre. Lira saca una corona tallada y la apoya en las tablas.*
+*La tapa se abre. Lira sujeta la corona por el aro, la levanta por encima del borde y la posa en la bandeja derecha.*
 
-*De la empuñadura a los ojos del viajero. La espada es de madera.*
+*El viajero sigue la espada con la mirada. Lira gira la empuñadura y encaja el pomo en su soporte.*
 
-*Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada.*
-
-*Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.*
+*A dos manos lleva el escudo al estante izquierdo. Acomoda encima la peluca blanca.*
 
 **PENSAMIENTO**<br>Espera… ¿y si me toca interpretar al héroe?
+
+*Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.*
 
 *Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público.*
 
@@ -1108,7 +1108,7 @@ Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los
 
 ## Parte 5 · Al otro lado del puente
 
-**18:57,80–23:57,80**
+**18:57,80–24:27,80**
 
 ### 23 · Dos palabras · 18:57,80–19:31,80
 
@@ -1384,7 +1384,7 @@ Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al 
 
 *Dos dedos dan la entrada*
 
-### 30 · Al otro lado · 23:11,80–23:57,80
+### 30 · Al otro lado · 23:11,80–24:27,80
 
 Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de buscar el teléfono se repite. Daro se prepara para improvisar.
 
@@ -1426,22 +1426,48 @@ Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de bus
 
 *Teo señala su boca y articula dos palabras sin sonido*
 
-**PENSAMIENTO**<br>Mi cena. Vamos. Dilo.
+**PENSAMIENTO**<br>Mi cena… Vamos. Dilo.
 
-*La madre acomoda a su hijo en el cuello*
+*La madre levanta a su hijo. Él se acurruca y ella le alisa el pelo con la mano.*
 
-*El guante busca el teléfono y encuentra el cristal apagado*
+*La mirada del viajero se detiene. El público se amortigua. Piensa en su madre sin mover los labios.*
 
-*Daro le sopla la pregunta*
+**PENSAMIENTO**<br>Mamá…
+
+*El escenario se disuelve en la cocina de su casa. Desde la silla del lector, un teléfono en la mano sin guante y su madre que se acerca.*
+
+**MAMÁ**<br>¿Otra vez leyendo esas cosas mientras desayunas?
+
+*Baja el teléfono. Su madre deja el plato con pan y queso sobre la mesa.*
+
+**VIAJERO · RECUERDO**<br>Ya, mamá. Solo termino este capítulo.
+
+*La mirada vuelve al rostro de mamá. Ella sonríe, le revuelve el pelo y él se ríe.*
+
+**MAMÁ**<br>Eso mismo dijiste hace tres capítulos.
+
+*Mamá regresa a la cocina. Quedan el desayuno y los sonidos de casa. La voz lejana de Daro se adelanta al regreso.*
+
+**DARO**<br>¿Qué buscas…?
+
+*El escenario vuelve poco a poco. El viajero parpadea.*
+
+*La espectadora aún sostiene a su pequeño.*
+
+*Su mano busca por costumbre el teléfono y se detiene sobre el cristal guardado.*
+
+*Daro se acerca y repite la pregunta.*
 
 **DARO**<br>¿Qué buscas?
 
-*La respuesta en su voz natural*
+*El viajero responde sin interpretar el papel. El público enmudece.*
 
 **PROTAGONISTA**<br>A mi mamá.
 
-*Silencio en la primera fila*
+*Teo deja de pronunciar la frase.*
 
-*Daro baja la espada e inspira*
+*Lira vuelve la mirada hacia el viajero.*
+
+*Daro baja la espada y toma aire para improvisar.*
 
 *Solo quedan el roce de la tela y una inhalación.*

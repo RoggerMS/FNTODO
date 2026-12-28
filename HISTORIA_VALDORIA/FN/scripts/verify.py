@@ -55,7 +55,7 @@ with sync_playwright() as p:
             check(state.talk===(line?.[3]==='Viajero'),'Boca')
             check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
             check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
-            check(F.filmSet.kit.horns.visible===((scene===22 && t>25.37)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
+            check(F.filmSet.kit.horns.visible===((scene===22 && !F.frame.dream)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
             if(scene>=17){
               check(F.frame.part===(scene<23?3:4) && F.filmSet.theatre.root.visible,'Plazuela')
               check(el('subtitle').dataset.voice===(line?.[3]||''),'Voz de los subtítulos')

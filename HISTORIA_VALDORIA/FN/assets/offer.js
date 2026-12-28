@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {searchChest,showHeadband} from './chest.js'
 import {V,at,PI,sin,cos} from './market.js'
 
 // La coordinación se hace en metros. Convertir el centro deseado de la piedra
@@ -133,10 +134,9 @@ export function offer(ctx){
  }else{
   p.z-=.32;q.z-=.34
   yaw=-2.81;byaw=2.35
-  const open=E(.23,1.24),appear=E(24.43,26.94)
-  h.lid.rotation.x=-1.72*open
+  const appear=E(24.43,26.94)
   const turnBack=W(14.06,23.94,.97)
-  const show=E(26.27,27.98)
+  const show=E(27.06,28.43)
   const closer=E(34.84,38.83)
   r.set(-30.58-.411*show+.419*closer,.4,-30.99+.484*show+.163*closer)
   dyaw=PI-2.84*turnBack-2.68*show-.33*closer
@@ -145,12 +145,13 @@ export function offer(ctx){
   d.browLift=W(18.28,21.73)+W(29.38,31.91)
   d.headYaw=.21*sin(t*2.9)*W(0,12)-.88*W(19.41,22.51)-.28*closer
   d.headPitch=.32-.26*turnBack-.125*show+.131*closer
-  const dip=[1.63,3.85,5.9,7.52,25.52].reduce((v,x)=>v+W(x-.8,x+.88,.67),0)
-  d.lean=.13+.51*dip-.13*show
-  d.rh=[-.16-.077*appear,.69+.35*(1-dip)+.119*appear,.419,W(.02,12.86,.51)+E(24.58,25.07),1.31,.67]
+  const dip=W(24.71,26.24,.67)
+  d.lean=.13+.51*dip-.13*show-.108*W(26.67,28.53,.35)
+  d.rh=[-.16-.077*appear-.093*W(26.34,28.83,.71),.69+.35*(1-dip)+.119*appear,.419,W(.02,12.86,.51)+E(24.58,25.07),1.31,.67]
   d.lh=[.219,.692,.396,W(.07,8.24)+W(24.93,35.09),1.49,.43]
   if(t>35.09)d.lh=[.31,1.21+.051*sin(t*3),.372,W(35.3,46.84,.45),1.57,.1,-PI]
-  if(I(26.27,28.03)||I(34.83,38.86))walk(d,.64*show+.451*closer,W(26.27,28.03)+W(34.83,38.86))
+  if(I(27.06,28.43)||I(34.83,38.86))walk(d,.64*show+.451*closer,W(27.06,28.43)+W(34.83,38.86))
+  searchChest(ctx,r,dyaw,d)
   a.emotion=mood(0,'curious',3.66,'surprised',8.94,'happy',12.99,'determined',15.1,'happy',19.75,'confused',24.08,'worried',28.76,'surprised',30,'scared',33.77,'confused',38.78,'tired')
   a.headYaw=-.28*W(3.52,12.62)-.46*W(22.54,25.8)-.12*W(28.71,34.36)
   a.headPitch=-.26+.24*W(4.07,10.57)-.19*W(15.17,20.62)+.36*W(38.49,40.55)
@@ -194,28 +195,8 @@ export function offer(ctx){
   if(payment)place(kit.coins,at(D.right.pinch),-.12,dyaw+.21,.17)
  }else{
   f.dream=dream
-  const floor=[
-   [kit.crown,1.56,V(-31.37,.405,-31.47),0],
-   [kit.sword,3.78,V(-30.16,.478,-31.14),1.57],
-   [kit.shield,5.87,V(-31.49,.492,-30.95),-1.57],
-   [kit.wig,7.49,V(-30.02,.666,-31.54),0]
-  ]
-  for(const [obj,start,rest,angle] of floor){
-   if(t<start||dream)continue
-   const rise=E(start,start+.57),put=E(start+.85,start+1.68)
-   const held=at(D.right.grasp)
-   const pos=path(path(V(-30.54,.77,-31.86),held,rise),rest,put)
-   pos.y+=.145*sin(put*PI)
-   // Al sacar la espada, la punta sale por el costado libre del baúl.
-   const blade=obj===kit.sword
-   place(obj,pos,(blade?-.52:.14)*(1-put)+angle*put,1.54*put,(blade?-.72:.11)*(1-put))
-  }
   if(dream)place(kit.sword,at(A.right.grasp),.14,.39,.53)
-  if(t>25.37){
-   const k=E(25.37,26.23)
-   const base=path(V(-30.58,.693,-31.72),at(D.right.grasp),k)
-   place(kit.horns,base,.105,dyaw+.095*sin(3*t),.062*cos(3*t))
-  }
+  else showHeadband(ctx,dyaw)
  }
  cameras(ctx,head,teo,lira,gem.position,dream)
 }
@@ -272,15 +253,15 @@ function cameras({n,t,A,D,kit,theatre:h,cam,shot,path,E,W},a,b,d,gem,dream){
   else cam(-27.77,2.66,-28.29,path(offset(pair,0,-.42,0),offset(d,0,-.21,0),E(47.71,50.98)),49)
  }else{
   const box=at(h.chest,0,.77,.12)
-  if(t<3.49)cam(-28.75,2.57,-31.86,path(box,d,.36),43)
-  else if(t<5.64)cam(-29.17,2.13,-31.89,path(box,at(kit.sword,0,.28,0),.56*E(3.83,4.46)),51)
-  else if(t<8.87)cam(-29.12,2.61,-31.83,path(box,d,.36),46)
+  if(t<3.49)cam(-28.205,3.15,-31.28,path(path(box,d,.28),at(kit.crown),.46),43)
+  else if(t<6.25)cam(-31.927,3.09,-32.61,path(d,at(kit.sword,0,.24,0),.67),48)
+  else if(t<11.74)cam(-32.89,3.41,-31.45,path(d,path(at(kit.shield),at(kit.wig),E(9.03,9.76)),.51),48)
   else if(t<12.99)hero(E(9.43,12.34))
   else if(dream)cam(-30.12-1.37*E(13,15),1.44,-28.49,offset(a,0,-.24,0),54)
   else if(t<18.18)hero(.23)
   else if(t<21.34)cam(-30.32,1.95,-29.78,offset(d,0,-.07,0),47)
   else if(t<25.24)cam(-28.94,2.34,-29.49,offset(d,0,-.217,0),41)
-  else if(t<27.68)cam(-29.09,2.31,-31.8,path(d,kit.horns.visible?at(kit.band,0,.26,0):box,.51),45)
+  else if(t<27.68)cam(-31.79,3.41,-31.77,path(d,at(kit.band,0,.26,0),.56),46)
   else if(t<29.73){
    const k=E(28.37,29.66)
    const prop=at(kit.band,0,.272,0)

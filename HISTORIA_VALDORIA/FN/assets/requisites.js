@@ -93,11 +93,53 @@ export function requisites(m){
    p.position.lerpVectors(from,to,u).add(V(.099*cos(i*2.65),.124*sin(i*2.65),.056*sin(i)))
   })
  }
- const props=[sword,crown,shield,wig,horns,coins]
+ // Medidas desde el suelo del cofre. La corona se toma por el aro,
+ // el escudo por dos puntos del canto y la peluca por un mechón frontal.
+ // Cada anclaje está en coordenadas de su propia malla.
+ const velvet=group(m.p)
+ box(velvet,0x531b37,0,0,0,1.60,.026,.742)
+ box(velvet,0xe2aa5c,0,.022,.328,1.574,.019,.021)
+ const table=[
+  {id:'crown',mesh:crown,hand:'R',pin:V(0,.044,.205),
+   rest:V(.545,.337,-.007),seat:V(1.113,.662,.005),spin:[0,0,0],placed:[0,.124,0]},
+  {id:'sword',mesh:sword,hand:'R',pin:V(),
+   rest:V(.239,.546,.266),seat:V(1.425,.895,.301),spin:[.35,0,PI/2],placed:[0,PI/2,0]},
+  {id:'shield',mesh:shield,hand:'RL',pin:V(.178,-.204,0),
+   rest:V(0,.37,.038),seat:V(-1.181,.581,.084),spin:[-PI/2,0,0],placed:[-PI/2,0,.1]},
+  {id:'wig',mesh:wig,hand:'L',pin:V(0,.072,.219),size:.78,
+   rest:V(-.553,.525,.002),seat:V(-1.181,.842,.084),spin:[0,0,0],placed:[0,-.17,0]},
+  {id:'horns',mesh:horns,hand:'R',pin:V(),
+   rest:V(.295,.208,.285),spin:[-PI/2,0,0]}
+ ]
+ function park(piece,chest,out=false){
+  const {mesh,spin,placed,rest,seat,size}=piece
+  mesh.visible=true
+  mesh.position.copy(chest.position).add(out?seat:rest)
+  mesh.scale.setScalar(size||1)
+  mesh.rotation.set(...(out?placed:spin))
+ }
+ function rack(n,t,chest){
+  const lid=chest.userData.hinge
+  chest.userData.front.position.y=-.24*T.MathUtils.smoothstep(-lid.rotation.x,.085,1.34)
+  if(n>=17&&n<=21){
+   // La espada tiene pista propia en la presentación. No duplicarla.
+   for(const piece of table)if(piece.id!=='horns'&&(piece.id!=='sword'||!sword.visible))park(piece,chest)
+   cloth(chest,0)
+  }
+  // Los objetos siguen apoyados después del corte a la parte 5, hasta
+  // que la cámara entra al baño y se cambia la escenografía de la obra.
+  if(n===23||n===24)for(const piece of table)if(piece.seat)park(piece,chest,true)
+ }
+ function cloth(chest,u){
+  velvet.visible=u<1
+  velvet.position.copy(chest.position).add(V(0,.317,-.37*u))
+  velvet.scale.z=1-u
+ }
+ const props=[sword,crown,shield,wig,horns,coins,velvet]
  function reset(){
   for(const g of props){g.visible=false;g.rotation.set(0,0,0);g.scale.setScalar(1)}
   for(const g of waves)g.visible=false
   for(const g of particles)g.visible=false
  }
- return {sword,crown,shield,wig,horns,band,coins,wave,waves,reset}
+ return {sword,crown,shield,wig,horns,band,coins,wave,waves,reset,table,rack,cloth,park}
 }

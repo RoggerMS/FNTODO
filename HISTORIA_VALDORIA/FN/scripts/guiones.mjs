@@ -11,6 +11,7 @@ const stamp=n=>timecode(n).replace('.',',')
 const span=(a,b)=>stamp(a)+'–'+stamp(b)
 const who=n=>n==='Viajero'?'Protagonista':n
 const sounds={
+ plate:'Plato sobre la mesa',kitchen:'Ambiente de cocina',
  drip:'Goteo',breath:'Respiración',latch:'Cerrojo',
  coins:'Tintineo de cobres',hinge:'Bisagra del baúl',breakMagic:'Interrupción del hechizo',
  drain:'Descarga solar',charge:'Recarga solar',fray:'Fibras del nudo',land:'Aterrizaje',pulley:'Polea',clap:'Aplausos',

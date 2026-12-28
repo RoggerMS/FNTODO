@@ -111,7 +111,9 @@ export function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,gua
   wrist.applyQuaternion(basis).add(a.spine.position)
   const rest=a.root.getWorldQuaternion(Q()).invert().multiply(d.hand.getWorldQuaternion(Q()))
   const rot=rest.slerp(q,weight)
-  const guide=pole.clone().applyQuaternion(basis)
+  // El polo arranca en el plano del brazo de la pose de reposo.
+  const old=local(d.elbow).sub(local(d.shoulder))
+  const guide=old.normalize().lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.02,.52))
   armIK(d,wrist,guide,rot,guard)
   d.contact={kind,target:target.clone(),anchor,weight}
 }

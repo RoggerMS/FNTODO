@@ -721,6 +721,8 @@ export class Actor{
       clavicle(d,s['lift'+key]??s.shrug??0,s['stretch'+key]??0)
     }
     this.neck.position.y=.423
+    if(this.stitch)this.stitch()
+    this.hoodProgress=s.hood===false?1:0
     this.hood.position.set(0,0,0);this.hood.scale.setScalar(1);this.hood.rotation.x=0
     this.head.visible=!s.first
     this.hood.visible=!this.dressed&&!this.fold.visible
@@ -749,7 +751,7 @@ export class Actor{
       ik(d,false,pos,kneel&&d.i<0?v(-1.04,-1,.55):v(d.i*(.14+.68*low),0,1),rot)
       animateArm(this,d,b,s,t)
     }
-    for(const lock of this.locks)lock.rotation.x=s.hairLag||0
+    for(const lock of this.locks){lock.rotation.x=s.hairLag||0;lock.scale.y=.16}
     if(this.style)this.style(b,t,s)
     else animateCloth(this,b,t,s)
     return this

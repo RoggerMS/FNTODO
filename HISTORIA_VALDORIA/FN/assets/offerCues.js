@@ -92,10 +92,10 @@ export const offerCues=[
    [38.92,45.35,'Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo.','Pensamiento']
   ],
   shots:[
-   [0,'La tapa se abre. Lira saca una corona tallada y la apoya en las tablas.'],
-   [3.49,'De la empuñadura a los ojos del viajero. La espada es de madera.'],
-   [5.64,'Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada.'],
-   [8.87,'Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.'],
+   [0,'La tapa se abre. Lira sujeta la corona por el aro, la levanta por encima del borde y la posa en la bandeja derecha.'],
+   [3.49,'El viajero sigue la espada con la mirada. Lira gira la empuñadura y encaja el pomo en su soporte.'],
+   [6.25,'A dos manos lleva el escudo al estante izquierdo. Acomoda encima la peluca blanca.'],
+   [11.74,'Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa.'],
    [12.99,'Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público.'],
    [15.1,'Regreso al pie de la tarima. Pregunta si va a interpretar a Aldren.'],
    [18.18,'Lira se detiene y compara al viajero con Teo.'],
@@ -107,6 +107,6 @@ export const offerCues=[
    [35.49,'Lira mide su estatura con la mano y acerca la diadema sin llegar a ponérsela.'],
    [38.56,'La cámara retrocede junto al escenario. El viajero suspira mientras Lira empieza a explicarle el papel.']
   ],
-  fx:[[.31,'hinge'],[1.63,'wood'],[3.87,'wood'],[5.81,'wood'],[7.61,'cloth'],[13.02,'sparkle'],[15.08,'cloth'],[25.49,'wood'],[28.12,'cloth'],[38.56,'blow']]
+  fx:[[.31,'hinge'],[3.03,'wood'],[6.04,'wood'],[9.03,'wood'],[11.54,'cloth'],[13.02,'sparkle'],[15.08,'cloth'],[25.49,'wood'],[28.12,'cloth'],[38.56,'blow']]
  }
 ]
