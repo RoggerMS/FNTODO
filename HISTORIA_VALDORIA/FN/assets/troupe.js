@@ -98,18 +98,13 @@ export function troupe(parent,kit){
  const knot=group(kit.band,0,-.19,-.636)
  for(const s of [-1,1]){
   ball(knot,red,.074*s,0,0,.096,.057,.042).rotation.z=s*.29
-  for(let i=0;i<12;i++){
-   const k=i/12
-   const start=V(.29*s,.02,0),finish=V(0,-.19,-.636)
-   const point=q=>start.clone().lerp(finish,q).add(V(s*.327*sin(q*PI),-.052*sin(q*PI),-.119*sin(q*PI)))
-   line(cyl(knot,red,0,0,0,.026,1),point(k).sub(knot.position),point(k+1/12).sub(knot.position))
-  }
  }
  ball(knot,0xf34b41,0,0,-.03,.065)
  const tail=group(knot)
  box(tail,red,.241,0,0,.49,.071,.038)
- const braid=group(root)
- for(let i=0;i<2;i++)cyl(braid,red,0,0,0,.026,1)
+ // Doce tramos por lado. Heredan el giro del aro, nunca la escala del nudo.
+ const braid=group(kit.band)
+ for(let i=0;i<24;i++)cyl(braid,red,0,0,0,.026,1)
  const shield=group(kit.shield)
  sun(shield,0,0,.115,.191)
  const patch=group(kit.sword)

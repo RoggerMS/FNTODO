@@ -2,7 +2,7 @@
 
 ## Valdoria · Guion técnico 3D 01–05
 
-**23:57,80** de montaje base · 30 escenas · 328 planos · 320 intervenciones
+**24:27,80** de montaje base · 30 escenas · 336 planos · 325 intervenciones
 
 Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.
 
@@ -15,7 +15,7 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
 
 ### Lectura de la tabla
 
@@ -707,11 +707,11 @@ Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 18:11,80–18:15,29 | C221 | La tapa se abre. Lira saca una corona tallada y la apoya en las tablas. |
-| 18:15,29–18:17,44 | C222 | De la empuñadura a los ojos del viajero. La espada es de madera. |
-| 18:17,44–18:20,67 | C223 | Saca un escudo y una peluca blanca. El viajero solo tiene ojos para la espada. |
-| 18:20,67–18:24,79 | C224 | Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa. |
+| 18:11,80–18:15,29 | C221 | La tapa se abre. Lira sujeta la corona por el aro, la levanta por encima del borde y la posa en la bandeja derecha. |
+| 18:15,29–18:18,05 | C222 | El viajero sigue la espada con la mirada. Lira gira la empuñadura y encaja el pomo en su soporte. |
+| 18:18,05–18:23,54 | C223 | A dos manos lleva el escudo al estante izquierdo. Acomoda encima la peluca blanca. |
 | 18:20,77–18:24,68 | Pensamiento | Espera… ¿y si me toca interpretar al héroe? |
+| 18:23,54–18:24,79 | C224 | Alza la barbilla, se imagina ocupando el lugar de su héroe y esboza una sonrisa. |
 | 18:24,79–18:26,90 | C225 | Visión fugaz en luz cálida. El viajero imagina el peso de la espada ante el público. |
 | 18:26,90–18:29,98 | C226 | Regreso al pie de la tarima. Pregunta si va a interpretar a Aldren. |
 | 18:27,47–18:29,71 | Protagonista | ¿Tengo que interpretar a Aldren? |
@@ -730,11 +730,11 @@ Por un instante se imagina como Aldren. Lira le ofrece el papel del enemigo. Los
 | 18:50,36–18:57,80 | C234 | La cámara retrocede junto al escenario. El viajero suspira mientras Lira empieza a explicarle el papel. |
 | 18:50,72–18:57,15 | Pensamiento | Genial… Termino dentro de mi manga favorito y lo primero que me toca hacer es interpretar al enemigo. |
 
-**Efectos** · 18:12,11 Bisagra del baúl · 18:13,43 Caja · 18:15,67 Caja · 18:17,61 Caja · 18:19,41 Tela · 18:24,82 Destello · 18:26,88 Tela · 18:37,29 Caja · 18:39,92 Tela · 18:50,36 Soplido
+**Efectos** · 18:12,11 Bisagra del baúl · 18:14,83 Caja · 18:17,84 Caja · 18:20,83 Caja · 18:23,34 Tela · 18:24,82 Destello · 18:26,88 Tela · 18:37,29 Caja · 18:39,92 Tela · 18:50,36 Soplido
 
 ## Parte 5 · Al otro lado del puente
 
-**18:57,80–23:57,80**
+**18:57,80–24:27,80**
 
 ### 23 · Dos palabras · 18:57,80–19:31,80
 
@@ -796,8 +796,8 @@ El espejo le muestra algo que no coincide con los cuernos de la repisa. Las tres
 | 20:13,80–20:16,20 | C255 | Las yemas buscan el aro |
 | 20:14,91–20:18,22 | Pensamiento | Pero si todavía no me los he puesto. |
 | 20:16,20–20:19,80 | C256 | Los cuernos se mueven con él |
-| 20:19,80–20:22,80 | C257 | Busca la diadema en la nuca |
-| 20:22,80–20:26,80 | C258 | Sigue la raíz y tira. Dolor contenido |
+| 20:19,80–20:22,80 | C257 | Inclina la cabeza a la derecha. El índice localiza la punta del cuerno |
+| 20:22,80–20:26,80 | C258 | Recorre el cuerno hasta la raíz, tira, cierra los ojos y retira la mano |
 | 20:24,36–20:24,97 | Protagonista | ¡Au! |
 | 20:26,80–20:28,40 | C259 | Inserto de las franjas |
 | 20:27,96–20:30,80 | Pensamiento | Esas marcas… Las del cartel. |
@@ -817,7 +817,7 @@ La primera persona en quien confía es también la que más teme. Al otro lado d
 | 20:35,80–20:38,80 | C263 | Gira y busca la salida |
 | 20:37,96–20:39,14 | Protagonista | Teo… |
 | 20:38,80–20:40,80 | C264 | Detalle del pulgar en el cerrojo |
-| 20:40,80–20:43,10 | C265 | Recuerdo del sol bordado |
+| 20:40,80–20:43,10 | C265 | El sol de la cantimplora da paso a los dos amigos sentados en el puesto |
 | 20:41,21–20:45,36 | Teo · recuerdo | Si alguna vez ves uno, tú corre hacia mí. ¿Ya? |
 | 20:43,10–20:45,80 | C266 | La mano de Teo en el hombro |
 | 20:45,80–20:47,80 | C267 | Suelta el metal |
@@ -826,7 +826,7 @@ La primera persona en quien confía es también la que más teme. Al otro lado d
 | 20:50,80–20:55,80 | C269 | Teo cruza la galería con la cinta |
 | 20:51,04–20:57,24 | Pensamiento | Humanos, elfos, gente bestia… Todos nos odian. Hasta yo quería que Aldren nos matara. |
 | 20:55,80–20:57,80 | C270 | El viajero escucha |
-| 20:57,80–21:01,80 | C271 | Dos golpes. Las manos cubren las puntas |
+| 20:57,80–21:01,80 | C271 | Dos golpes. Retrocede y protege las sienes con ambas palmas |
 | 20:59,34–21:01,37 | Teo | Oye, ¿todo bien ahí? |
 | 21:01,80–21:06,80 | C272 | Baja la voz mirando al espejo |
 | 21:02,24–21:06,35 | Protagonista | Sí… Es que tengo un problema con los cuernos. |
@@ -922,9 +922,9 @@ Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al 
 
 **Efectos** · 22:34,80 Paso · 22:35,80 Paso · 22:36,80 Paso · 22:37,80 Paso · 22:50,23 Tela · 22:51,10 Paso · 22:52,00 Caja · 22:52,80 Caja · 22:55,12 Paso · 22:59,80 Caja · 23:03,20 Tela · 23:04,80 Paso · 23:05,80 Aplausos · 23:07,80 Aplausos · 23:10,09 Tela
 
-### 30 · Al otro lado · 23:11,80–23:57,80
+### 30 · Al otro lado · 23:11,80–24:27,80
 
-Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de buscar el teléfono se repite. Daro se prepara para improvisar.
+Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa, busca su teléfono y encuentra la piedra. Por primera vez responde con lo que de verdad quiere encontrar. Daro toma aire para improvisar.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
@@ -946,19 +946,32 @@ Desde el lado del enemigo el viajero ve a una madre con su hijo. El gesto de bus
 | 23:30,70–23:32,80 | C320 | La capucha pesa |
 | 23:32,80–23:37,80 | C321 | Daro planta el escudo y levanta la espada |
 | 23:33,52–23:37,59 | Daro | ¡Demonio! ¿Qué buscas al otro lado del puente? |
-| 23:37,80–23:42,80 | C322 | Teo señala su boca y articula dos palabras sin sonido |
-| 23:38,36–23:41,36 | Pensamiento | Mi cena. Vamos. Dilo. |
-| 23:42,80–23:46,30 | C323 | La madre acomoda a su hijo en el cuello |
-| 23:46,30–23:48,80 | C324 | El guante busca el teléfono y encuentra el cristal apagado |
-| 23:48,80–23:51,80 | C325 | Daro le sopla la pregunta |
-| 23:49,56–23:50,99 | Daro | ¿Qué buscas? |
-| 23:51,80–23:54,80 | C326 | La respuesta en su voz natural |
-| 23:52,42–23:54,58 | Protagonista | A mi mamá. |
-| 23:54,80–23:56,00 | C327 | Silencio en la primera fila |
-| 23:56,00–23:57,80 | C328 | Daro baja la espada e inspira |
+| 23:37,80–23:42,47 | C322 | Teo señala su boca y articula dos palabras sin sonido |
+| 23:38,36–23:41,36 | Pensamiento | Mi cena… Vamos. Dilo. |
+| 23:42,47–23:46,92 | C323 | La madre levanta a su hijo. Él se acurruca y ella le alisa el pelo con la mano. |
+| 23:46,92–23:49,80 | C324 | La mirada del viajero se detiene. El público se amortigua. Piensa en su madre sin mover los labios. |
+| 23:47,88–23:49,66 | Pensamiento | Mamá… |
+| 23:49,80–23:54,32 | C325 | El escenario se disuelve en la cocina de su casa. Desde la silla del lector, un teléfono en la mano sin guante y su madre que se acerca. |
+| 23:50,82–23:54,67 | Mamá | ¿Otra vez leyendo esas cosas mientras desayunas? |
+| 23:54,32–23:57,83 | C326 | Baja el teléfono. Su madre deja el plato con pan y queso sobre la mesa. |
+| 23:56,26–23:58,84 | Viajero · recuerdo | Ya, mamá. Solo termino este capítulo. |
+| 23:57,83–24:02,76 | C327 | La mirada vuelve al rostro de mamá. Ella sonríe, le revuelve el pelo y él se ríe. |
+| 23:59,51–24:02,28 | Mamá | Eso mismo dijiste hace tres capítulos. |
+| 24:02,76–24:06,91 | C328 | Mamá regresa a la cocina. Quedan el desayuno y los sonidos de casa. La voz lejana de Daro se adelanta al regreso. |
+| 24:06,18–24:07,77 | Daro | ¿Qué buscas…? |
+| 24:06,91–24:10,22 | C329 | El escenario vuelve poco a poco. El viajero parpadea. |
+| 24:10,22–24:12,82 | C330 | La espectadora aún sostiene a su pequeño. |
+| 24:12,82–24:16,11 | C331 | Su mano busca por costumbre el teléfono y se detiene sobre el cristal guardado. |
+| 24:16,11–24:18,92 | C332 | Daro se acerca y repite la pregunta. |
+| 24:16,94–24:18,63 | Daro | ¿Qué buscas? |
+| 24:18,92–24:23,06 | C333 | El viajero responde sin interpretar el papel. El público enmudece. |
+| 24:19,88–24:22,18 | Protagonista | A mi mamá. |
+| 24:23,06–24:24,11 | C334 | Teo deja de pronunciar la frase. |
+| 24:24,11–24:25,31 | C335 | Lira vuelve la mirada hacia el viajero. |
+| 24:25,31–24:27,80 | C336 | Daro baja la espada y toma aire para improvisar. |
 
-**Efectos** · 23:12,80 Caja · 23:15,80 Tela · 23:22,80 Paso · 23:23,80 Caja · 23:33,10 Caja · 23:46,62 Roce de la capa · 23:48,80 Tela · 23:52,21 Respiración · 23:56,20 Tela · 23:57,00 Respiración
+**Efectos** · 23:12,80 Caja · 23:15,80 Tela · 23:22,80 Paso · 23:23,80 Caja · 23:33,10 Caja · 23:43,46 Tela · 23:46,95 Respiración · 23:50,56 Ambiente de cocina · 23:55,78 Plato sobre la mesa · 23:58,77 Tela · 24:02,43 Aire de la risa · 24:04,91 Ambiente de cocina · 24:14,68 Roce de la capa · 24:16,68 Paso · 24:19,13 Respiración · 24:25,31 Tela · 24:26,78 Respiración
 
 ### Fuentes de esta versión
 
-El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.
+El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.

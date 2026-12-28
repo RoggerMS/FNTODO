@@ -243,7 +243,8 @@ function paint(now=performance.now()){
  try{
   for(const o of exterior)o.visible=false
   if(film&&(indoor||filmSet.bridge.bath.door.rotation.y>0))filmSet.bridge.bath.reflect(renderer,world,camera,s.quality)
-  renderer.render(world.scene,camera)
+  if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)
+  else renderer.render(world.scene,camera)
  }finally{exterior.forEach((o,i)=>o.visible=visible[i])}
  el('loading').hidden=true
  el('tc').textContent=timecode(t)
@@ -384,6 +385,7 @@ function present(film,f){
  const manga=film&&f.scene===9&&f.sceneTime>=14.35&&f.sceneTime<30.15
  el('frame').classList.toggle('manga',manga)
  canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':film&&f.dream?'sepia(.3) brightness(1.13) saturate(1.19)':''
+ if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height

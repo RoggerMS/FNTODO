@@ -47,12 +47,16 @@ export function armIK(d,goal,pole,rotation,guard){
   if(length<1e-7)axis.copy(DOWN)
   else axis.divideScalar(length)
   // Redondear el arranque de la extensión, sin salto en el codo al cruzar el límite.
-  const extra=length/limit-1
+  // Al pasar junto al pómulo hay que conservar flexión para rodear la
+  // cabeza. Se calcula la longitud de dos tramos con ese margen de codo.
+  const bend=guard?.224*(1-T.MathUtils.smoothstep(clearance(start,goal.clone().sub(parent.position).applyQuaternion(inv),guard[0][1]),.39,.501)):0
+  const extra=Math.hypot(length,bend)/limit-1
   const stretch=1+min(d.stretch,extra<-.025?0:extra<.025?(extra+.025)**2/.1:extra)
   const L=armSize.upper*stretch,B=armSize.lower*stretch
   const reach=clamp(length,sqrt(L*L+B*B+2*L*B*cos(2.66)),L+B-.0001)
   const h=(L*L-B*B+reach*reach)/(2*reach),r=sqrt(max(0,L*L-h*h))
   const guide=pole.clone().applyQuaternion(inv)
+  if(!guard)d.restPole=pole.clone()
   guide.addScaledVector(axis,-guide.dot(axis))
   const side=V(d.i,0,0)
   // Si el polo está alineado con el objetivo, preferir el exterior del cuerpo.
@@ -110,8 +114,17 @@ export function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,gua
   }
   wrist.applyQuaternion(basis).add(a.spine.position)
   const rest=a.root.getWorldQuaternion(Q()).invert().multiply(d.hand.getWorldQuaternion(Q()))
-  const rot=rest.slerp(q,weight)
-  const guide=pole.clone().applyQuaternion(basis)
+  // La palma gira por delante al pasar del reposo a la sien. El punto
+  // intermedio evita el salto entre dos arcos de 180 grados equivalentes.
+  const midway=Q().setFromEuler(new T.Euler(1.48,d.i*1.09,d.i*.28))
+  const rot=weight<.5?rest.slerp(midway,T.MathUtils.smoothstep(weight,0,.5)):
+    midway.slerp(q,T.MathUtils.smoothstep(weight,.5,1))
+  // El polo arranca en el plano del brazo de la pose de reposo.
+  // El codo pasa por debajo de la muñeca cuando ésta describe el arco lateral.
+  // Evita la singularidad al alinear hombro, pole y mano en la retirada.
+  const low=V(.32*d.i,-1,-.91).applyQuaternion(basis)
+  const guide=d.restPole.clone().normalize().lerp(low,T.MathUtils.smoothstep(weight,0,.38))
+    .lerp(pole.clone().applyQuaternion(basis),T.MathUtils.smoothstep(weight,.54,.98))
   armIK(d,wrist,guide,rot,guard)
   d.contact={kind,target:target.clone(),anchor,weight}
 }

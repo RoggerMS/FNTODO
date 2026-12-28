@@ -66,14 +66,18 @@ export class Sound {
   const c=this.ctx,now=c.currentTime
   if(!this.loops.length)this.air()
   const inside=n===24&&local>17.7||n===25||n===26&&!(local>=15&&local<20||local>=31&&local<38.3)||n===27
-  const busy=inside?.13:n===30&&local>39?.025:n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
+  // Al reconocer el gesto de la madre se apagan primero las voces agudas.
+  // En el flashback solo hay aire doméstico y ruidos de cocina.
+  const fade=(a,b)=>Math.min(1,Math.max(0,(local-a)/(b-a)))
+  const hush=n===30?fade(32.7,38.3)-fade(55.24,57.62):0
+  const busy=inside?.13:n===30&&local>33?(1-hush)*(1-.991*fade(68.18,70.34)):n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
   const silent=n===5&&local>=3.82&&local<5.25
   this.bus.gain.setTargetAtTime(silent?0:1,now,.016)
   this.bed.gain.setTargetAtTime(talking?.26:t>=7.2&&t<8?.04:1,now,.055)
   this.loops.forEach(({gain,filter,hz},i)=>{
    const drift=Math.sin(t*(i+1)*2.37)
-   filter.frequency.setTargetAtTime(hz*(1+.14*drift),now,.14)
-   gain.gain.setTargetAtTime(i?busy*(.036+.018*drift)*(1+.4*Math.sin(t*9+i)):.052+.012*drift,now,.11)
+   filter.frequency.setTargetAtTime(hz*(1+.14*drift)*(1-.72*hush),now,.14)
+   gain.gain.setTargetAtTime(i?busy*(.036+.018*drift)*(1+.4*Math.sin(t*9+i)):(.052+.012*drift)*(1-.71*hush),now,.11)
   })
   if(this.prev<0||t<this.prev)this.prev=t-.05
   const play=(source,output,delay,d,a,rise=.008,bus=this.bus)=>{
@@ -101,6 +105,8 @@ export class Sound {
   for(const [at,kind] of this.fx){
    if(at<=this.prev||at>t)continue
    switch(kind){
+    case 'plate':noise(479,.084,.09);tone(1264,.21,.044,1226);tone(2401,.14,.022,2345,.049);break
+    case 'kitchen':noise(826,.84,.031);tone(1448,.21,.016,1433,.18);tone(2007,.18,.019,1992,.27);noise(338,.49,.039,.52);break
     case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break
     case 'breath':noise(663,.69,.082,0,.62);noise(1340,.43,.045,.16);break
     case 'glitch':

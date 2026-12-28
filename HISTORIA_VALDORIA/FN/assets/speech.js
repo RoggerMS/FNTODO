@@ -3,6 +3,7 @@ import {voices} from './cues.js'
 // Índice preferido, tono, cadencia y proyección. El eco conserva la toma vocal del viajero.
 const cast={
  'Milo · recuerdo':[3,.77,.91,.62],
+ 'Viajero · recuerdo':[0,1.04,1.02,.98], Mamá:[7,.995,.95,.96],
  Viajero:[0,1.04,1,.98], Pensamiento:[0,1.04,.92,.76], Cristal:[0,1.04,1,.91],
  Narrador:[1,.86,.93,1], Teo:[2,1.17,1.03,.96], Milo:[3,.77,.96,1],
  Vendedor:[3,.77,.96,.57], Bram:[4,.69,1.08,1], Lira:[5,1.19,1.03,.99],
@@ -69,7 +70,8 @@ export class Narration {
   const u=this.utterance=new SpeechSynthesisUtterance(text)
   // La silla es una interpretación de Lira, con su mismo timbre y otra cadencia.
   const lira=person==='Lira'||person==='Silla'
-  const preferred=lira&&this.voices.find(v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name))
+  const feminine=v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name)
+  const preferred=person==='Mamá'?this.voices.filter(feminine).at(-1):lira&&this.voices.find(feminine)
   u.voice=preferred||this.voices[index%this.voices.length];u.lang=u.voice.lang
   u.pitch=direction.pitch??pitch
   u.rate=(direction.pace??pace)*Math.max(.72,Math.min(1.18,rate))

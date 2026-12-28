@@ -215,21 +215,53 @@ function furniture(chair,chest,lid){
  box(wood,oak,0,.987,-.19,.53,.059,.069)
  star(wood,0,.903,-.146,.075)
  batch(wood)
+ // La boca del baúl deja 1,64 × 0,77 m entre las tablas. Las bandejas
+ // auxiliares tienen superficies independientes para mantener libre la tapa.
  const panels=group(chest)
- box(panels,walnut,0,.038,0,1.13,.076,.622)
+ panels.scale.set(1.59,1.45,1.4)
+ lid.scale.set(1.59,1,1.4)
+ const shelves=group(chest)
+ for(const side of [-1,1]){
+  const cx=1.208*side,y=side>0?.655:.552
+  box(shelves,walnut,cx,y/2,0,.603,y-.018,.71)
+  box(shelves,oak,cx,y-.03,0,.612,.06,.736)
+  for(let j=0;j<3;j++){
+   box(shelves,cedar,cx,.085+(y-.171)*j/2,.36,.571,(y-.23)/3,.02)
+   ball(shelves,gold,cx,.085+(y-.171)*j/2,.383,.026)
+  }
+  for(const s of [-1,1])box(shelves,brass,cx+.275*s,y/2,.37,.025,y,.017)
+ }
+ // Soporte cóncavo para el pomo. La espada queda vertical, sujeta por la horquilla.
+ cyl(shelves,walnut,1.425,.687,.301,.082,.064)
+ for(const side of [-1,1])cyl(shelves,brass,1.425+side*.053,.804,.301,.017,.194)
+ batch(shelves)
+ // La mitad superior del frente corre por las dos guías al abrir.
+ // El antebrazo queda libre incluso al alcanzar el forro del fondo.
+ const front=group(panels)
+ chest.userData.front=front
+ chest.userData.hinge=lid
+ box(panels,walnut,0,.016,0,1.13,.032,.622)
+ for(const s of [-1,1])box(panels,brass,s*.512,.12,0,.006,.24,.039)
  for(const s of [-1,1]){
   box(panels,cedar,s*.538,.254,0,.044,.506,.62)
-  for(let j=0;j<4;j++)box(panels,j%2?cedar:0x85462d,0,.068+.123*j,s*.292,1.117,.119,.036)
-  box(panels,brass,0,.483,s*.302,1.132,.055,.034)
+  const high=s===1?front:panels
+  for(let j=0;j<4;j++)box(j<2?panels:high,j%2?cedar:0x85462d,0,.068+.123*j,s*.292+(s>0&&j>=2?.039:0),1.117,.119,.036)
+  box(high,brass,0,.483,s>0?.341:-.302,1.132,.055,.034)
   for(const u of [-1,1]){
-   box(panels,walnut,.378*u,.253,s*.314,.081,.506,.02)
-   for(const h of [.092,.44])ball(panels,gold,.378*u,h,s*.33,.019)
+   box(panels,walnut,.378*u,.123,s*.314,.081,.246,.02)
+   box(high,walnut,.378*u,.377,s>0?.354:-.314,.081,.255,.02)
+   ball(panels,gold,.378*u,.092,s*.33,.019)
+   ball(high,gold,.378*u,.44,s>0?.37:-.33,.019)
   }
  }
- box(panels,gold,0,.409,.326,.127,.132,.024)
- ball(panels,walnut,0,.424,.344,.019)
- box(panels,walnut,0,.401,.344,.019,.038,.008)
+ box(front,gold,0,.409,.366,.127,.132,.024)
+ ball(front,walnut,0,.424,.384,.019)
+ box(front,walnut,0,.401,.384,.019,.038,.008)
+ batch(front)
+ // La parte móvil no se incluye en el lote estático del baúl.
+ panels.remove(front)
  batch(panels)
+ panels.add(front)
  box(lid,oak,0,.037,.31,1.12,.074,.62)
  for(let j=-3;j<=3;j++){
   const y=.127-j*j*.006
@@ -347,7 +379,7 @@ function marketLife({n,t,time,extra,mother,friend,gran,m}){
 export function theatre(m){
  const root=group(m.p)
  const chair=group(root,-33.2,.4,-31.05)
- const chest=group(root,-30.6,.4,-31.8),lid=group(chest,0,.51,-.31)
+ const chest=group(root,-30.6,.4,-31.8),lid=group(chest,0,.7395,-.434)
  furniture(chair,chest,lid)
  const drapes=stage(root)
  const crowd=group(m.p)

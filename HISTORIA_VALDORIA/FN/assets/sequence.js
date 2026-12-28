@@ -136,6 +136,7 @@ export function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  kit.rack?.(n,t,theatre.chest)
   if(D.root.visible)D.shadow.position.y=D.root.position.y+.014
   theatre.cull?.(camera)
   if(m.cart.visible){

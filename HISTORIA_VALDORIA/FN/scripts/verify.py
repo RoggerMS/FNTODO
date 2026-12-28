@@ -55,7 +55,7 @@ with sync_playwright() as p:
             check(state.talk===(line?.[3]==='Viajero'),'Boca')
             check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
             check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
-            check(F.filmSet.kit.horns.visible===((scene===22 && t>25.37)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
+            check(F.filmSet.kit.horns.visible===((scene===22 && !F.frame.dream)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
             if(scene>=17){
               check(F.frame.part===(scene<23?3:4) && F.filmSet.theatre.root.visible,'Plazuela')
               check(el('subtitle').dataset.voice===(line?.[3]||''),'Voz de los subtítulos')
@@ -182,12 +182,15 @@ with sync_playwright() as p:
     page.evaluate(Path(__file__).with_name("bridgeChecks.js").read_text(encoding="utf8"))
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
+    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js"):
+        result = page.evaluate(Path(__file__).with_name(suite).read_text(encoding="utf8"))
+        print(f"OK · {suite} · {result}", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
     frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3,
               562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
               972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
     frames += page.evaluate('''()=>[[7,68],[9,24],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
-        [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[30,41.8],[30,45.8],[1,0],[27,35.4],[25,14]]
+        [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[25,6.3],[25,8.42],[25,23.22],[26,24],[27,25.8],[27,32.9],[30,41.8],[30,45.8],[30,57.42],[30,69.17],[1,0],[27,35.4],[25,14]]
         .map(([n,t])=>+(Flip.score[n-1].start+t).toFixed(4))''')
     history = {}
     for time in frames:
