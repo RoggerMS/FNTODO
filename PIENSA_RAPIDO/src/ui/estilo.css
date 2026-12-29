@@ -1,0 +1,27 @@
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; background: #0d0f14; color: #e8eaf0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+.app { display: flex; gap: 24px; height: 100%; padding: 20px; align-items: center; justify-content: center; background: #0d0f14; }
+.video { height: 100%; max-height: calc(100vh - 40px); aspect-ratio: 9 / 16; background: #000; border-radius: 14px; overflow: hidden; box-shadow: 0 20px 60px #0008; flex: none; }
+.panel { width: 400px; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 14px; background: #171a22; border: 1px solid #262b37; border-radius: 16px; padding: 20px; }
+header b { display: block; color: #ffd21f; font-size: 22px; letter-spacing: 1px; }
+header span { color: #9aa3b5; font-size: 14px; }
+.linea { position: relative; }
+.linea input { width: 100%; margin: 0; accent-color: #ffd21f; }
+.marcas { position: relative; height: 6px; margin: 2px 8px 0; }
+.marcas i { position: absolute; width: 2px; height: 6px; background: #566079; }
+.tiempo { font-variant-numeric: tabular-nums; color: #b9c0cf; font-size: 14px; }
+.fila { display: flex; flex-wrap: wrap; gap: 6px; }
+.fila button { padding: 8px 8px; font-size: 13px; flex: 1 0 auto; }
+button, select { background: #232837; color: #e8eaf0; border: 1px solid #323a4c; border-radius: 9px; padding: 8px 10px; font: inherit; font-size: 14px; cursor: pointer; }
+button:hover { background: #2c3346; }
+button.principal { background: #ffd21f; color: #111; border-color: #ffd21f; font-weight: 700; }
+button.activo { border-color: #ffd21f; color: #ffd21f; }
+.ctrl { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.ctrl input { flex: 1; accent-color: #ffd21f; }
+.ctrl span { width: 40px; text-align: right; }
+.escenas { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.escenas button { width: 100%; display: flex; justify-content: space-between; }
+.escenas em { font-style: normal; opacity: .6; }
+.ayuda { margin: 0; font-size: 12px; color: #7c8598; }
+.full .video { max-height: calc(100vh - 40px); }
+@media (max-width: 800px) { .app { flex-direction: column; overflow: auto; justify-content: flex-start; padding: 10px; } .video { height: 70vh; } .panel { width: 100%; overflow: visible; } }

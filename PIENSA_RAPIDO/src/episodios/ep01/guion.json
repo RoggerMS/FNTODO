@@ -1,0 +1,27 @@
+{
+  "voces": {
+    "narrador": { "voz": "es-MX-JorgeNeural", "tono": "+6Hz" },
+    "companero": { "voz": "es-CO-GonzaloNeural", "tono": "-4Hz" }
+  },
+  "lineas": [
+    { "id": "s1a", "escena": 1, "voz": "narrador", "texto": "¡Piensa rápido!", "velocidad": 18 },
+    { "id": "s1b", "escena": 1, "voz": "narrador", "texto": "¿Te sujetas a la antena o saltas hacia la plataforma de abajo?", "velocidad": 16 },
+    { "id": "s2a", "escena": 2, "voz": "narrador", "texto": "Hace unas horas, tú y tu mejor amigo subieron a una torre abandonada de 600 metros", "velocidad": 12 },
+    { "id": "s2b", "escena": 2, "voz": "narrador", "texto": "para grabar un video.", "velocidad": 10 },
+    { "id": "s3a", "escena": 3, "voz": "narrador", "texto": "Pero una tormenta arrancó la escalera", "velocidad": 10 },
+    { "id": "s3b", "escena": 3, "voz": "narrador", "texto": "y destruyó su única salida.", "velocidad": 8 },
+    { "id": "s4a", "escena": 4, "voz": "narrador", "texto": "Sin señal. Apenas te queda agua.", "velocidad": 8 },
+    { "id": "s4b", "escena": 4, "voz": "narrador", "texto": "Y nadie sabe dónde estás.", "velocidad": 6 },
+    { "id": "s5a", "escena": 5, "voz": "narrador", "texto": "Tu amigo te convence de esperar hasta el amanecer.", "velocidad": 12 },
+    { "id": "s5b", "escena": 5, "voz": "companero", "texto": "Tranquilo, hermano. Vamos a salir de esta.", "velocidad": 6 },
+    { "id": "s5c", "escena": 5, "voz": "narrador", "texto": "Jura que alguien vendrá a buscarlos.", "velocidad": 10 },
+    { "id": "s6a", "escena": 6, "voz": "narrador", "texto": "Pero notas algo extraño.", "velocidad": 4 },
+    { "id": "s6b", "escena": 6, "voz": "narrador", "texto": "Tu amigo no ha bebido agua,", "velocidad": 8 },
+    { "id": "s6c", "escena": 6, "voz": "narrador", "texto": "no tiene frío", "velocidad": 6 },
+    { "id": "s6d", "escena": 6, "voz": "narrador", "texto": "y no proyecta sombra.", "velocidad": 2 },
+    { "id": "s7a", "escena": 7, "voz": "narrador", "texto": "Revisas la grabación y descubres algo aterrador.", "velocidad": 10 },
+    { "id": "s7b", "escena": 7, "voz": "narrador", "texto": "Tu amigo cayó durante la tormenta.", "velocidad": 6 },
+    { "id": "s7c", "escena": 7, "voz": "narrador", "texto": "Todo este tiempo... estabas solo.", "velocidad": 0 },
+    { "id": "s8a", "escena": 8, "voz": "companero", "texto": "Esta vez... confía en mí.", "velocidad": -6 }
+  ]
+}
