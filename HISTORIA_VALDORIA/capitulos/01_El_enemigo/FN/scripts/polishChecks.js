@@ -51,6 +51,11 @@
   sample(30,55,61,()=>head(m.teo))
   sample(33,9,14,()=>head(end.publicSet.child))
   sample(33,50,54,()=>head(m.teo))
+  const {mom,helm}=end.publicSet
+  sample(33,280.9,283.3,()=>{
+   gap('casco',.01-at(mom.left.grasp).distanceTo(at(helm,-.29,.314,.065)))
+   head(mom)
+  })
   for(const [name,value] of Object.entries(stats)){
    if(value<-.0001)throw Error(name+' en '+spot[name]+' · '+value)
   }
