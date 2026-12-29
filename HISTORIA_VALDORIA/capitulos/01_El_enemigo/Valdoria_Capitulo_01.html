@@ -6517,10 +6517,10 @@ function city(group,blocks){
   box(0,-.35,0,1100,.3,1100,0x6f8a5a);
   // Calle del mercado. Huecos: plazuela de juglares (-X) y camino al castillo (+X).
   for(const s of sides){
-    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.6,5.8+rand()));
+    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.09,5.8+rand()));
     for(const x of [2.9,8.7,14.5,20.3,26.1,31.9,37.7,43.5]){
-      if(s>0?(x>13&&x<22):((x>23&&x<39)||x===8.7))continue;
-      at(s*x,0,-20.6,0,()=>shop(5.6,5.8+rand()));
+      if(s>0?(x>13&&x<22):((x>23&&x<39)||x<=14.5))continue;
+      at(s*x,0,-20.6,0,()=>shop(5.09,5.8+rand()));
     }
     for(const [x,z,a,c] of [[5.6,-12.3,pi,scarlet],[12.4,-12.3,pi,0x3287a9],[3.6,-19.4,0,0x994394],[9.8,-19.4,0,0xc95335]]){
       if(!(s<0&&x===9.8)){
@@ -6637,12 +6637,13 @@ function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
-  floor(-8.67,-30,12.1,10.2)
+  floor(-8.67,-28,22.5,17.6)
+  for(const side of [-1,1])obstacle(-8.67+5.98*side,-33.08,8.59,8.59)
   obstacle(-8.67,-30,8.36,2.79)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
-  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x+(z>-36?Math.sign(x+8.7)*3.54:0),0,z,a,()=>shop(5.8,4.6+2*rand()));
+  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-41;z>-60;z-=6.56)at(x,0,z,a,()=>shop(5.54,4.6+2*rand()));
   for(let z=-64;z>-122;z-=4)for(const x of [-13,-4.5])tree(x+(rand()-.5),z,.8+.5*rand());
   // Detalles en los rincones: tierra caída, piedras, tablones y matas.
   function debris(x,z){
@@ -9388,13 +9389,57 @@ function arch(p,x,y,z,r,c){
  a.position.set(x,y,z);p.add(a)
  box(p,cream,x,y+r,z,.17,.26,.24)
 }
+// Las dos campanas mayores miden 5,88 m sin contar el badajo.
+// La fábrica retrocede para alinear las tres fachadas con el andamio.
+function greatTower(base,side,shape,metal){
+ const g=group(base,side*5.98,0,-3.08)
+ const blue=new T.MeshStandardMaterial({color:slate})
+ box(g,stone,0,4.14,0,8.28,8.28,8.28)
+ for(const y of [.31,4.36,8.23,16.43]){
+  box(g,block,0,y,0,8.68,.34,8.68)
+  box(g,cream,0,y+.23,0,8.79,.14,8.79)
+ }
+ for(let j=0;j<4;j++){
+  const face=group(g)
+  face.rotation.y=PI*j/2
+  box(face,cream,3.99,8.24,3.99,.57,16.48,.57)
+  for(const y of [4.45,8.4,15.96])box(face,wood,0,y,4.16,8.46,.31,.29)
+  for(const x of [-2.51,0,2.51])for(const y of [1.86,5.91]){
+   box(face,iron,x,y,4.15,1.21,2.09,.081)
+   ball(face,iron,x,y+1.04,4.15,.606,.606,.04)
+   arch(face,x,y+1.04,4.22,.641,cream)
+   for(const s of [-1,1])box(face,cream,x+.64*s,y,4.22,.154,2.11,.14)
+   box(face,slate,x,y,4.209,.88,1.97,.072)
+   box(face,cream,x,y-.061,4.27,.1,2.01,.106)
+   box(face,cream,x,y-1.12,4.22,1.66,.17,.31)
+  }
+  for(const s of [-1,1]){
+   box(face,wood,s*3.05,15.12,4.05,.23,2.64,.31).rotation.z=-s*.83
+   box(face,cream,s*3.95,12.19,4.04,.58,7.67,.57)
+  }
+ }
+ const bell=group(g,0,9.64,0)
+ bell.scale.setScalar(7)
+ bell.add(new T.Mesh(shape,metal))
+ for(const [r,y] of [[.49,.104],[.38,.25],[.31,.644],[.304,.677]])ring(bell,metal,0,y,0,r).rotation.x=PI/2
+ cyl(bell,iron,0,.312,0,.026,.82)
+ ball(bell,metal,0,-.073,0,.075)
+ box(g,wood,0,15.73,0,8.26,.51,1.26)
+ for(const i of [-1,1])box(g,iron,i*.88,15.62,0,.26,1.13,1.37)
+ for(let j=0;j<3;j++){
+  const roof=new T.Mesh(new T.ConeGeometry(6.88-1.67*j,5.85-1.48*j,4),blue)
+  roof.rotation.y=PI/4;roof.position.y=19.44+.82*j;g.add(roof)
+ }
+ cyl(g,metal,0,22.61,0,.104,1.87);ball(g,metal,0,23.46,0,.28)
+}
 function towers(parent){
  const base=group(parent,-8.67,0,-30)
  const metal=new T.MeshStandardMaterial({color:0xec9e39,metalness:.42,roughness:.32})
  const shape=new T.LatheGeometry(profile.map(q=>new T.Vector2(...q)),32)
  box(base,block,0,.14,0,8.3,.3,2.64)
  for(const i of [-1,0,1]){
-  const g=group(base,i*2.79),h=i?12.1:9.6,f=h-2.48
+  if(i){greatTower(base,i,shape,metal);continue}
+  const g=group(base),h=9.6,f=h-2.48
   box(g,stone,0,f/2,0,2.28,f,2.28)
   for(const y of [.45,2.83,f-.21,f,h]){
    box(g,y===h?wood:block,0,y,0,2.57,.17,2.57)
@@ -9408,7 +9453,7 @@ function towers(parent){
    for(let j=0;j<6;j++)box(w,block,j%2?.87:-.87,.71+j*.33,1.145,.34,.135,.062)
    arch(w,0,h-.91,1.035,.84,cream)
    box(w,wood,0,h-.12,1.04,2.39,.25,.25)
-   for(const y of (i?[1.45,4.25,7.35]:[1.45,4.25,6.09])){
+   for(const y of [1.45,4.25,6.09]){
     const door=k===0&&y===1.45
     const r=door?.59:.35
     box(w,iron,0,y-.18,1.148,2*r,door?2.46:1.34,.057)
@@ -9440,13 +9485,7 @@ function towers(parent){
   ball(bell,metal,0,-.13,0,.11)
   for(const y of [.105,.65])ring(bell,metal,0,y,0,y<.2?.49:.328).rotation.x=PI/2
   cyl(g,wood,.56,f+.76,.085,.018,1.52)
-  if(i){
-   for(let j=0;j<3;j++){
-    const roof=new T.Mesh(new T.ConeGeometry(2.04-.51*j,3.94-j,4),new T.MeshStandardMaterial({color:j%2?0x357198:slate}))
-    roof.rotation.y=PI/4;roof.position.y=h+2+.51*j;g.add(roof)
-   }
-   cyl(g,metal,0,h+4,0,.048,.88);ball(g,metal,0,h+4.32,0,.13)
-  }else{
+  {
    for(const s of [-1,1])for(const z of [-1,0,1])
     box(g,wood,.64*s,h+.8,z,.14,2.18,.15).rotation.z=s*.71
    box(g,wood,0,h+1.62,0,.18,.17,2.59)
@@ -10844,13 +10883,13 @@ function plaza(ctx){
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
-  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,10.5,-30),E(12.24,15.14)),64-16*E(12,15))
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,11.35,-31.5),E(12.24,15.14)),64-16*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,8.02,-30),58)
+  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,10.2,-31.54),75)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.57,1.85,-16.98,V(-8.67,9.59,-30),48)
+  else cam(-8.57,1.85,-16.98,V(-8.67,12.15,-32.4),65)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)

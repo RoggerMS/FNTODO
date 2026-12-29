@@ -323,10 +323,10 @@ export function city(group,blocks){
   box(0,-.35,0,1100,.3,1100,0x6f8a5a);
   // Calle del mercado. Huecos: plazuela de juglares (-X) y camino al castillo (+X).
   for(const s of sides){
-    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.6,5.8+rand()));
+    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.09,5.8+rand()));
     for(const x of [2.9,8.7,14.5,20.3,26.1,31.9,37.7,43.5]){
-      if(s>0?(x>13&&x<22):((x>23&&x<39)||x===8.7))continue;
-      at(s*x,0,-20.6,0,()=>shop(5.6,5.8+rand()));
+      if(s>0?(x>13&&x<22):((x>23&&x<39)||x<=14.5))continue;
+      at(s*x,0,-20.6,0,()=>shop(5.09,5.8+rand()));
     }
     for(const [x,z,a,c] of [[5.6,-12.3,pi,scarlet],[12.4,-12.3,pi,0x3287a9],[3.6,-19.4,0,0x994394],[9.8,-19.4,0,0xc95335]]){
       if(!(s<0&&x===9.8)){
@@ -443,12 +443,13 @@ export function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
-  floor(-8.67,-30,12.1,10.2)
+  floor(-8.67,-28,22.5,17.6)
+  for(const side of [-1,1])obstacle(-8.67+5.98*side,-33.08,8.59,8.59)
   obstacle(-8.67,-30,8.36,2.79)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
-  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x+(z>-36?Math.sign(x+8.7)*3.54:0),0,z,a,()=>shop(5.8,4.6+2*rand()));
+  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-41;z>-60;z-=6.56)at(x,0,z,a,()=>shop(5.54,4.6+2*rand()));
   for(let z=-64;z>-122;z-=4)for(const x of [-13,-4.5])tree(x+(rand()-.5),z,.8+.5*rand());
   // Detalles en los rincones: tierra caída, piedras, tablones y matas.
   function debris(x,z){

@@ -10,13 +10,57 @@ function arch(p,x,y,z,r,c){
  a.position.set(x,y,z);p.add(a)
  box(p,cream,x,y+r,z,.17,.26,.24)
 }
+// Las dos campanas mayores miden 5,88 m sin contar el badajo.
+// La fábrica retrocede para alinear las tres fachadas con el andamio.
+function greatTower(base,side,shape,metal){
+ const g=group(base,side*5.98,0,-3.08)
+ const blue=new T.MeshStandardMaterial({color:slate})
+ box(g,stone,0,4.14,0,8.28,8.28,8.28)
+ for(const y of [.31,4.36,8.23,16.43]){
+  box(g,block,0,y,0,8.68,.34,8.68)
+  box(g,cream,0,y+.23,0,8.79,.14,8.79)
+ }
+ for(let j=0;j<4;j++){
+  const face=group(g)
+  face.rotation.y=PI*j/2
+  box(face,cream,3.99,8.24,3.99,.57,16.48,.57)
+  for(const y of [4.45,8.4,15.96])box(face,wood,0,y,4.16,8.46,.31,.29)
+  for(const x of [-2.51,0,2.51])for(const y of [1.86,5.91]){
+   box(face,iron,x,y,4.15,1.21,2.09,.081)
+   ball(face,iron,x,y+1.04,4.15,.606,.606,.04)
+   arch(face,x,y+1.04,4.22,.641,cream)
+   for(const s of [-1,1])box(face,cream,x+.64*s,y,4.22,.154,2.11,.14)
+   box(face,slate,x,y,4.209,.88,1.97,.072)
+   box(face,cream,x,y-.061,4.27,.1,2.01,.106)
+   box(face,cream,x,y-1.12,4.22,1.66,.17,.31)
+  }
+  for(const s of [-1,1]){
+   box(face,wood,s*3.05,15.12,4.05,.23,2.64,.31).rotation.z=-s*.83
+   box(face,cream,s*3.95,12.19,4.04,.58,7.67,.57)
+  }
+ }
+ const bell=group(g,0,9.64,0)
+ bell.scale.setScalar(7)
+ bell.add(new T.Mesh(shape,metal))
+ for(const [r,y] of [[.49,.104],[.38,.25],[.31,.644],[.304,.677]])ring(bell,metal,0,y,0,r).rotation.x=PI/2
+ cyl(bell,iron,0,.312,0,.026,.82)
+ ball(bell,metal,0,-.073,0,.075)
+ box(g,wood,0,15.73,0,8.26,.51,1.26)
+ for(const i of [-1,1])box(g,iron,i*.88,15.62,0,.26,1.13,1.37)
+ for(let j=0;j<3;j++){
+  const roof=new T.Mesh(new T.ConeGeometry(6.88-1.67*j,5.85-1.48*j,4),blue)
+  roof.rotation.y=PI/4;roof.position.y=19.44+.82*j;g.add(roof)
+ }
+ cyl(g,metal,0,22.61,0,.104,1.87);ball(g,metal,0,23.46,0,.28)
+}
 function towers(parent){
  const base=group(parent,-8.67,0,-30)
  const metal=new T.MeshStandardMaterial({color:0xec9e39,metalness:.42,roughness:.32})
  const shape=new T.LatheGeometry(profile.map(q=>new T.Vector2(...q)),32)
  box(base,block,0,.14,0,8.3,.3,2.64)
  for(const i of [-1,0,1]){
-  const g=group(base,i*2.79),h=i?12.1:9.6,f=h-2.48
+  if(i){greatTower(base,i,shape,metal);continue}
+  const g=group(base),h=9.6,f=h-2.48
   box(g,stone,0,f/2,0,2.28,f,2.28)
   for(const y of [.45,2.83,f-.21,f,h]){
    box(g,y===h?wood:block,0,y,0,2.57,.17,2.57)
@@ -30,7 +74,7 @@ function towers(parent){
    for(let j=0;j<6;j++)box(w,block,j%2?.87:-.87,.71+j*.33,1.145,.34,.135,.062)
    arch(w,0,h-.91,1.035,.84,cream)
    box(w,wood,0,h-.12,1.04,2.39,.25,.25)
-   for(const y of (i?[1.45,4.25,7.35]:[1.45,4.25,6.09])){
+   for(const y of [1.45,4.25,6.09]){
     const door=k===0&&y===1.45
     const r=door?.59:.35
     box(w,iron,0,y-.18,1.148,2*r,door?2.46:1.34,.057)
@@ -62,13 +106,7 @@ function towers(parent){
   ball(bell,metal,0,-.13,0,.11)
   for(const y of [.105,.65])ring(bell,metal,0,y,0,y<.2?.49:.328).rotation.x=PI/2
   cyl(g,wood,.56,f+.76,.085,.018,1.52)
-  if(i){
-   for(let j=0;j<3;j++){
-    const roof=new T.Mesh(new T.ConeGeometry(2.04-.51*j,3.94-j,4),new T.MeshStandardMaterial({color:j%2?0x357198:slate}))
-    roof.rotation.y=PI/4;roof.position.y=h+2+.51*j;g.add(roof)
-   }
-   cyl(g,metal,0,h+4,0,.048,.88);ball(g,metal,0,h+4.32,0,.13)
-  }else{
+  {
    for(const s of [-1,1])for(const z of [-1,0,1])
     box(g,wood,.64*s,h+.8,z,.14,2.18,.15).rotation.z=s*.71
    box(g,wood,0,h+1.62,0,.18,.17,2.59)
