@@ -5,7 +5,7 @@ Duración total: **57.40 s** · Vertical 1080 × 1920 · 30 FPS (60 opcional al 
 Los tiempos se calculan a partir de la voz actual. Si sustituyes la narración, vuelve a generar este documento con `npm run guion`.
 
 - Detalle emocional: los dos amigos llevan la misma pulsera roja. Se presenta en el choque de puños de la escena 2 y acompaña a ambos durante toda la historia.
-- Pistas para quien repita el video: desde la escena 5 el amigo no proyecta sombra y su ropa no se mueve con el viento en la escena 6; justo antes del destello del accidente el amigo sigue sujeto a la escalera que se desprende; un pañuelo del mismo rojo queda atado en la baranda.
+- Justo antes del destello del accidente, el protagonista atrapa la mano del amigo. Un pañuelo del mismo rojo que las pulseras queda atado a la baranda. Desde la escena 5 el amigo no proyecta sombra y, en la escena 6, su ropa permanece inmóvil a pesar del viento.
 - La física es determinista y balística con gravedad real. Los cables están precalculados.
 
 | Escena | Inicio | Fin |
@@ -92,9 +92,9 @@ La tormenta sacude la torre y arranca el tramo superior de la escalera.
 | Tiempo | Cámara | Acción |
 | --- | --- | --- |
 | 0:12.50–0:14.00 | Sobre el hombro del protagonista hacia el hueco de la escalera | El amigo, aún en la escalera, se asusta mientras el protagonista le tiende la mano |
-| 0:14.00–0:15.40 | Plano general lateral con sacudida | La escalera se desprende, el protagonista pierde el equilibrio y un relámpago blanco oculta lo que pasa con el amigo |
-| 0:15.40–0:17.10 | Cenital descendente | El protagonista queda arrodillado junto al hueco vacío. Rótulo SIN ESCAPATORIA |
-| 0:17.10–0:19.50 | Primer plano con avance lento | Respira agitado y su expresión pasa del pánico a la desesperación |
+| 0:14.00–0:15.40 | Plano general lateral con sacudida | La escalera se desprende. El protagonista se lanza al borde y agarra la mano de su amigo antes del relámpago |
+| 0:15.40–0:17.10 | Cenital descendente | El amigo queda colgando, sujeto por el protagonista mientras la escalera cae. Rótulo SIN ESCAPATORIA |
+| 0:17.10–0:19.50 | Plano lateral corto con avance lento | Sin soltarle la mano, el protagonista intenta subir a su amigo. Se ve la preocupación en su cara |
 
 **Efectos de sonido**
 

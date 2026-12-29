@@ -5,7 +5,7 @@ import { toma, travelling, orbita, dollyZoom, impacto } from "../../camara/camar
 import { Cuerpo, dePie, caminar, escalar, sentado, desequilibrio, agachado } from "../../personajes/movimientos";
 import { qMano } from "../../personajes/personaje";
 import { ALTO, ANTENA, BAJA, CUB, ESC } from "../../escenarios/torre";
-import { ambas, claves, clavesV, fbm1, lerp, lt, lv, pulso, rango, sale, suave, V, v3, type V3 } from "../../motor/mate";
+import { ambas, claves, fbm1, lerp, lt, lv, pulso, rango, sale, suave, V, v3, type V3 } from "../../motor/mate";
 import { caidaRigida, balistica } from "../../fisica/fisica";
 import { D, pernosEn, type Escenario } from "./mundo";
 
@@ -88,10 +88,24 @@ export function gancho(ctx: Ctx) {
   const ant = v3(D(ANTENA[0], 1.2, ANTENA[2])), baja = v3(D(BAJA[0], BAJA[1], BAJA[2]));
   const d0 = (x: V3) => A3(v3(x).sub(ojos).normalize());
   const dd = (x: THREE.Vector3, o: V3 = [0, 0, 0]) => A3(x.clone().add(v3(o)).sub(ojos).normalize());
-  const mira = clavesV(t, [
-    [0, d0(A3(yo.w(0, -0.6, 1.3)))], [0.7, d0(A3(yo.w(0, -3.2, 1.6)))], [1.15, d0(A3(yo.w(0.1, -3.1, 1.6)))],
+  // Giro de cabeza en dos ejes: primero levanta la vista y después gira. Si se interpola el vector
+  // directo, la cámara pasa mirando a los pies y se ve el cuerpo hueco (en primera persona no hay torso).
+  const abajo0 = d0(A3(yo.w(0, -0.6, 1.3))), abajo1 = d0(A3(yo.w(0, -3.2, 1.6))), abajo2 = d0(A3(yo.w(0.1, -3.1, 1.6)));
+  const claveDir: [number, V3][] = [[0, abajo0], [0.7, abajo1], [1.15, abajo2],
     [1.65, dd(ant)], [2.3, dd(ant, [0, 0.3, 0])],
-    [2.9, dd(baja, [0, 0.9, 0])], [4.3, dd(baja, [0.2, 0.6, 0])], [5, dd(baja, [0.1, 0.3, 0])]]).normalize();
+    [2.9, dd(baja, [0, 0.9, 0])], [4.3, dd(baja, [0.2, 0.6, 0])], [5, dd(baja, [0.1, 0.3, 0])]];
+  let previo = 0;
+  const ang = claveDir.map(([k, d], i) => {
+    const n = v3(d).normalize();
+    let g = Math.atan2(n.x, n.z);
+    if (i) g -= Math.round((g - previo) / (Math.PI * 2)) * Math.PI * 2; // giro por el lado corto
+    previo = g;
+    return { k, g, e: Math.asin(n.y) };
+  });
+  // en el giro rápido la elevación se adelanta y el giro horizontal se retrasa
+  const elev = claves(t, ang.map((a, i): [number, number] => [i === 3 ? 1.42 : a.k, a.e]));
+  const rumbo = claves(t, ang.flatMap((a, i): [number, number][] => i === 2 ? [[a.k, a.g], [1.32, a.g]] : [[a.k, a.g]]));
+  const mira = V(Math.sin(rumbo) * Math.cos(elev), Math.sin(elev), Math.cos(rumbo) * Math.cos(elev));
   const fov = claves(t, [[0, 96], [0.7, 86], [1.65, 70], [2.9, 74], [5, 82]]);
   const dist = t > 1.4 && t < 2.6 ? ojos.distanceTo(ant) : t >= 2.6 ? ojos.distanceTo(baja) : 1.6;
   c.toma = toma(ojos, ojos.clone().addScaledVector(mira, dist), fov, { mano: 1.6, temblor: 0.35 + impacto(t, 1.0, 2) + impacto(t, 3.6, 0.8), giro: Math.sin(t * 2.2) * 0.05 + 0.03, near: 0.04 });
@@ -191,18 +205,58 @@ function tormenta(S: Escenario, c: Cuadro, t: number) {
   S.m.luz.rayo = Math.max(rayo(t, 0.5), rayo(t, 1.9)) * 0.7;
   S.torre.escalera.visible = true;
 }
-/** Arrodillado sobre una rodilla con las manos en el suelo. */
-function arrodillado(b: Cuerpo, t: number) {
-  const P = b.P;
-  P.cadera.set(0, -0.48 + Math.sin(t * 7) * 0.008, -0.05);
-  P.inclin = 0.55; P.pelvisInclin = 0.1;
-  b.pie(0, 0.15, 0, 0.3); P.pies[0].polo = b.dir(0.2, 0.5, 1);
-  b.pie(1, -0.12, 0.02, -0.42, 1.4); P.pies[1].polo = b.dir(-0.1, -0.8, 1);
-  b.mano(0, 0.16, 0.5, 0.3, 0.4, [0, -0.4, 1], [0.3, 1, 0]); P.manos[0].polo = b.dir(1, 0, -0.3);
-  b.mano(1, -0.16, 0.42, 0.22, 0.4, [0, -0.8, 0.6], [-1, 0.3, 0.2]); P.manos[1].polo = b.dir(-1, 0, -0.5);
+function mover(b: Cuerpo, d: THREE.Vector3) { b.P.pos.add(d); for (const q of [...b.P.manos, ...b.P.pies]) q.p.add(d); }
+
+/** Las dos palmas se cierran sobre el mismo punto mientras sube el amigo. */
+function manoRescate(punto: THREE.Vector3, i: 0 | 1, polo: THREE.Vector3) {
+  const lado = i === 1 ? 1 : -1;
+  const q = qMano(V(0, -0.8, 0.6).multiplyScalar(lado), V(-0.6, 0.48, 0.64).multiplyScalar(lado), i);
+  const local = V(lado * 0.014, -0.064, 0.004);
+  const p = punto.clone().sub(local.clone().applyQuaternion(q));
+  return { p, q, agarre: 0.65, polo, contacto: { punto, local } };
+}
+
+/** El amigo colgando dentro del hueco: una mano agarrada por `yo` y la otra en el borde. `sube` = 0..1. */
+function colgando(S: Escenario, t: number, sube: number, punto: THREE.Vector3) {
+  const x = 0.75, z = 0.7, y = lerp(-1.72, -1.5, sube) + Math.sin(t * 2.6) * 0.012 * (1 - sube);
+  const b = new Cuerpo(Dw(S, x, y, z), Math.PI), P = b.P;
+  const balanceo = Math.sin(t * 3.1) * 0.07 * (1 - sube * 0.6);
+  for (const i of [0, 1]) {
+    const s = i ? -1 : 1;
+    b.pie(i, s * 0.11, 0.1 + (i ? sube * 0.3 : 0), 0.02 + balanceo + (i ? sube * 0.22 : -0.06), 0.5);
+    P.pies[i].polo = b.dir(s * 0.2, 0, 1);
+  }
+  P.manos[0] = manoRescate(punto, 0, b.dir(1, -0.6, -0.2));
+  P.manos[1] = { p: Dw(S, 1.11, 0.05, 0.68), q: qMano(V(1, 0.1, 0), V(0, 1, 0), 1), agarre: 0.75, polo: b.dir(-0.6, -1, -0.3) };
+  P.inclin = lerp(0.02, 0.16, sube); P.sinContacto = true; P.viento = 1; P.respir = 1;
   return b;
 }
-function mover(b: Cuerpo, d: THREE.Vector3) { b.P.pos.add(d); for (const q of [...b.P.manos, ...b.P.pies]) q.p.add(d); }
+/** El protagonista se apoya en la izquierda y tira del amigo con la derecha. */
+function sujetando(S: Escenario, tira: number, punto: THREE.Vector3) {
+  const yo = sobre(S, "yo", 0.62, -0.25, 0), P = yo.P;
+  P.cadera.set(0, lerp(-0.69, -0.62, tira), lerp(0.02, -0.04, tira));
+  P.inclin = lerp(1.38, 1.18, tira); P.pelvisInclin = 0.15;
+  for (const i of [0, 1]) { const s = i ? -1 : 1; yo.pie(i, s * 0.17, 0.02, -0.5, 1.4); P.pies[i].polo = yo.dir(s * 0.15, -0.6, 1); }
+  P.manos[1] = manoRescate(punto, 1, yo.dir(-1, 0.2, -0.2));
+  P.manos[0] = { p: Dw(S, 0.90, 0.05, 0.01), q: qMano(yo.dir(0.2, 0, 1), yo.dir(0, 1, 0), 0), agarre: 0.6, polo: yo.dir(1, 0.3, -0.3) };
+  return yo;
+}
+/** Mezcla de dos poses (misma orientación). */
+function fundir(a: Cuerpo, b: Cuerpo, k: number) {
+  const P = a.P, Q = b.P;
+  P.pos.lerp(Q.pos, k); P.cadera.lerp(Q.cadera, k);
+  P.inclin = lerp(P.inclin, Q.inclin, k); P.pelvisInclin = lerp(P.pelvisInclin, Q.pelvisInclin, k);
+  P.lado = lerp(P.lado, Q.lado, k); P.giro = lerp(P.giro, Q.giro, k);
+  for (const i of [0, 1]) {
+    const m = P.manos[i], n = Q.manos[i], f = P.pies[i], g = Q.pies[i];
+    m.p.lerp(n.p, k); m.agarre = lerp(m.agarre, n.agarre, k);
+    if (n.q) m.q = m.q ? m.q.clone().slerp(n.q, k) : n.q.clone();
+    if (k === 1) m.contacto = n.contacto;
+    if (k > 0.5) { m.polo = n.polo; f.polo = g.polo; }
+    f.p.lerp(g.p, k); f.pitch = lerp(f.pitch ?? 0, g.pitch ?? 0, k);
+  }
+  return a;
+}
 
 export function accidente(ctx: Ctx) {
   const { S, c, t } = ctx, T = S.torre;
@@ -211,9 +265,9 @@ export function accidente(ctx: Ctx) {
   T.inclinar(0.008 + fbm1(t * 9) * 0.005 + impacto(t, te) * 0.04, fbm1(t * 20) * 0.004);
   S.soltar(PERNOS3, t, 1.5);
   const k = Math.max(0, t - te);
-  const caida = balistica(V(), V(0.6, 0.4, 1.6), Math.max(0, k - 0.45), 1);
+  const caida = balistica(V(), V(-0.8, 0.4, -1.2), Math.max(0, k - 0.45), 1);
   T.escalera.position.add(caida);
-  T.escalera.rotation.set(0.25 * suave(k, 0, 0.5) + Math.max(0, k - 0.45) * 1.3, 0.2 * k, 0.2 * k);
+  T.escalera.rotation.set(0.25 * suave(k, 0, 0.5) + Math.max(0, k - 0.45) * 1.3, 0.2 * k, -0.2 * k);
   if (t < te) T.escalera.position.x += fbm1(t * 25, 3) * 0.012 * suave(t, 0.4, te);
   const am = escalador(ALTO - 1.8, 0.15 + Math.min(t, 1.2) * 0.1, t);
   c.fin.negro = (1 - suave(t, 0, 0.2)) * 0.8;
@@ -230,42 +284,51 @@ export function accidente(ctx: Ctx) {
     return;
   }
   luzCub(c, 0.7, 0.5, 0.3);
+  c.radioSombra = 3;
+  T.escalera.visible = t < 4.2;
+  const contacto = te + 0.45;
+  const cae = suave(t, te + 0.05, contacto);
+  const lanza = suave(t, te, contacto);
+  const sube = suave(t, 5.4, 6.9);             // tira de él: está a punto de subir
+  const punto = Dw(S, 0.48, lerp(0.01, 0.16, sube), lerp(0.46, 0.4, sube));
+  const amigo = cae > 0 ? fundir(am, colgando(S, t, sube, punto), cae) : am;
+  amigo.cara("panico", "preocupada", sube);
+  let yo: Cuerpo;
+  if (t < te) {
+    const u = t - 1.5;
+    yo = dePie(sobre(S, "yo", 0.6, -0.2 - suave(u, 0.2, 0.65) * 0.1, 0.25 * (1 - suave(u, 0.2, 0.65))), t);
+    agachado(yo, 0.55);
+    yo.mano(1, -0.1, 0.7, 0.62, 0.1, [0, -0.5, 1], [0, 1, 0.5]);
+    yo.cara("miedo"); yo.P.mira = am.w(0, 1.4, 0); yo.P.viento = 1.2;
+  } else {
+    const antes = agachado(dePie(sobre(S, "yo", 0.6, -0.3, 0), t), 0.55);
+    antes.mano(1, -0.1, 0.7, 0.62, 0.1, [0, -0.5, 1], [0, 1, 0.5]);
+    yo = fundir(antes, sujetando(S, sube, punto), lanza);
+    yo.P.temblor = 0.5; yo.P.respir = 1; yo.P.viento = 1.1; yo.P.mira = Dw(S, 0.55, lerp(-0.12, 0.05, sube), 0.8);
+    yo.cara("panico", "preocupada", suave(t, 4.6, 5.6));
+    amigo.P.mira = yo.w(0, 1.0, 0.3);
+  }
+  c.poses.yo = yo.fin(); c.poses.amigo = amigo.fin();
   if (t < 2.9) {
     const u = t - 1.5;
-    const yo = dePie(sobre(S, "yo", 0.6, -0.2, 0.25 + suave(u, 0.6, 1.2) * 0.5), t);
-    agachado(yo, 0.55 * (1 - suave(t, te, te + 0.3)));
-    yo.mano(1, -0.1, 0.7, 0.62, 0.1, [0, -0.5, 1], [0, 1, 0.5]);
-    desequilibrio(yo, t, suave(t, te, te + 0.25));
-    yo.cara("miedo", "panico", suave(t, te - 0.1, te + 0.2)); yo.P.respir = 1; yo.P.viento = 1.2;
-    yo.P.mira = v3(D(ESC.x, -1, ESC.z));
-    am.cara("panico");
-    if (k > 0) { desequilibrio(am, t, suave(k, 0.1, 0.5)); mover(am, caida.clone().add(V(0, 0, 0.3 * suave(k, 0, 0.5)))); }
-    am.P.visible = t < 2.7;
-    c.poses.yo = yo.fin(); c.poses.amigo = am.fin();
-    c.toma = travelling(u, 1.4, [D(3.4, 2.0, 1.1), D(0.6, 0.4, 0.35)], [D(3.2, 1.9, 1.0), D(0.6, 0.45, 0.3)], [60, 58], ambas, { temblor: 0.5 + impacto(t, te, 1.5), mano: 1 });
-    c.fin.flash = suave(t, 2.62, 2.75); S.m.luz.rayo = Math.max(S.m.luz.rayo, suave(t, 2.5, 2.7));
+    c.toma = travelling(u, 1.4, [D(3.0, 2.0, 0.9), D(0.6, 0.4, 0.4)], [D(2.3, 2.2, 0.5), D(0.62, -0.1, 0.55)], [60, 56], ambas, { temblor: 0.5 + impacto(t, te, 1.5), mano: 1 });
+    c.fin.flash = pulso(t, 2.62, 2.75, 2.9, 3.0) * 0.6; S.m.luz.rayo = Math.max(S.m.luz.rayo, pulso(t, 2.5, 2.7, 2.85, 3.0));
     return;
   }
-  T.escalera.visible = false;
-  const yo = arrodillado(sobre(S, "yo", 0.7, -0.4, 0.1), t);
-  yo.P.viento = 1; yo.P.respir = 1; yo.P.temblor = 0.6;
   if (t < 4.6) {
     const u = t - 2.9;
-    yo.cara("panico"); yo.P.mira = v3(D(ESC.x, -2, ESC.z));
-    c.poses.yo = yo.fin();
-    c.fin.flash = 1 - suave(t, 2.9, 3.5);
+    c.fin.flash = (1 - suave(t, 2.9, 3.2)) * 0.6;
     S.soltar(PERNOS3, 2.4 + u, 1.5);
     const kk = ambas(u / 1.7);
-    c.toma = toma(lt(D(2.2, 4.0, 2.4), D(1.9, 3.3, 2.0), kk), lt(D(0.7, 0, 0.2), D(0.65, -0.4, 0.4), kk), 58, { temblor: 0.4, mano: 0.8 });
+    c.toma = toma(lt(D(1.9, 2.5, 1.7), D(1.6, 2.1, 1.6), kk), lt(D(0.65, -0.3, 0.45), D(0.65, -0.35, 0.5), kk), 56, { temblor: 0.4, mano: 0.8, near: 0.04 });
     return;
   }
-  const u = t - 4.6, w = suave(u, 0.3, 1.5);
-  yo.cara("panico", "desesperada", w);
-  yo.P.mira = v3(D(lerp(0.6, 1.4, w), lerp(-1, 1.0, w), lerp(0.8, 1.2, w))); yo.P.inclin = lerp(0.55, 0.3, w); yo.P.inclin = lerp(0.5, 0.25, w);
-  c.poses.yo = yo.fin();
+  const u = t - 4.6;
   S.lluviaNivel = 1 - suave(t, 5.8, 7) * 0.7;
   ambiente(c, "tormenta", "tarde", suave(t, 6.0, 7) * 0.3);
-  c.toma = toma(yo.w(lerp(1.0, 0.8, u / 2.4), lerp(1.1, 1.1, u / 2.4), lerp(1.9, 1.5, u / 2.4)), yo.w(0, 0.8, 0.2), 46, { dof: 0.6, mano: 0.8, temblor: 0.2 });
+  // Desde el lado de las manos se ven el agarre y la reacción sin añadir otro plano.
+  const k2 = ambas(u / 2.4);
+  c.toma = toma(lt(D(-0.94, 0.72, 1.03), D(-0.81, 0.53, 1.09), k2), lt(D(0.6, 0.09, 0.53), D(0.6, 0.25, 0.535), k2), 49, { dof: 0.4, mano: 0.8, temblor: 0.2, near: 0.04 });
   c.fin.negro = suave(t, 6.7, 7) * 0.9;
 }
 

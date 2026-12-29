@@ -2,7 +2,7 @@
   "titulo": "PIENSA RÁPIDO · Episodio 01 — ¿Sobrevivirías a 600 metros de altura?",
   "notas": [
     "Detalle emocional: los dos amigos llevan la misma pulsera roja. Se presenta en el choque de puños de la escena 2 y acompaña a ambos durante toda la historia.",
-    "Pistas para quien repita el video: desde la escena 5 el amigo no proyecta sombra y su ropa no se mueve con el viento en la escena 6; justo antes del destello del accidente el amigo sigue sujeto a la escalera que se desprende; un pañuelo del mismo rojo queda atado en la baranda.",
+    "Justo antes del destello del accidente, el protagonista atrapa la mano del amigo. Un pañuelo del mismo rojo que las pulseras queda atado a la baranda. Desde la escena 5 el amigo no proyecta sombra y, en la escena 6, su ropa permanece inmóvil a pesar del viento.",
     "La física es determinista y balística con gravedad real. Los cables están precalculados."
   ],
   "escenas": [
@@ -34,9 +34,9 @@
       "descripcion": "La tormenta sacude la torre y arranca el tramo superior de la escalera.",
       "planos": [
         { "a": 0, "b": 1.5, "camara": "Sobre el hombro del protagonista hacia el hueco de la escalera", "accion": "El amigo, aún en la escalera, se asusta mientras el protagonista le tiende la mano" },
-        { "a": 1.5, "b": 2.9, "camara": "Plano general lateral con sacudida", "accion": "La escalera se desprende, el protagonista pierde el equilibrio y un relámpago blanco oculta lo que pasa con el amigo" },
-        { "a": 2.9, "b": 4.6, "camara": "Cenital descendente", "accion": "El protagonista queda arrodillado junto al hueco vacío. Rótulo SIN ESCAPATORIA" },
-        { "a": 4.6, "b": 7, "camara": "Primer plano con avance lento", "accion": "Respira agitado y su expresión pasa del pánico a la desesperación" }
+        { "a": 1.5, "b": 2.9, "camara": "Plano general lateral con sacudida", "accion": "La escalera se desprende. El protagonista se lanza al borde y agarra la mano de su amigo antes del relámpago" },
+        { "a": 2.9, "b": 4.6, "camara": "Cenital descendente", "accion": "El amigo queda colgando, sujeto por el protagonista mientras la escalera cae. Rótulo SIN ESCAPATORIA" },
+        { "a": 4.6, "b": 7, "camara": "Plano lateral corto con avance lento", "accion": "Sin soltarle la mano, el protagonista intenta subir a su amigo. Se ve la preocupación en su cara" }
       ],
       "transicion": "Entra desde negro. Interrupción blanca a mitad de escena. Sale con fundido a negro."
     },
