@@ -69,7 +69,11 @@ La primera vez que el viajero haga magia de verdad debe tener una escena propia.
 
 Son bloques de cinco partes para organizar la producción. Unos veinte minutos por bloque sirven de referencia. Una escena puede extender el bloque a veinticinco o lo que necesite. El primer hito de una hora no obliga a cerrar la serie, ni a matar a nadie en ese instante.
 
-### Próximas decisiones que merecen una escena
+### Revisión del teatro
+
+La [parte 6](06_Guion.md) recoge la improvisación de Daro, el cierre del capítulo 1 en la escena 33 y la conversación de los amigos en la 42. Los [pendientes del teatro](06_Guion.md#pendientes-del-teatro) actualizan las ideas 1, 3 y 4 de abajo. Uno de los cuernos de madera se rompe antes de la segunda función. El viajero propone llevar los suyos. La ciudad sigue creyendo que son postizos.
+
+### Ideas de trabajo anteriores
 
 1. **El mismo día.** Daro puede tapar el error improvisando «¿Y cómo voy a reconocerla?» y obligar al viajero a describir a su madre. Lira recupera la función con una intervención de la silla. Para el público sigue siendo teatro. El primer triunfo es sostener la mentira y cumplir el trato.
 2. **En el taller.** Entregar una pista verificable sin revelar la reencarnación. Por ejemplo, una secuencia de golpes y una campana que el viajero reconoce, pero tocados en un orden que nadie usa en la plaza. Comprobar ese orden antes de fijar el dato como definitivo. El cristal no revela pensamientos ni le explica quién debe ser.
