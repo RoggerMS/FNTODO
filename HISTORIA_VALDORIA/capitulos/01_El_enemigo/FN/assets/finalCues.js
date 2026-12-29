@@ -24,7 +24,7 @@ export const finaleCues=[
   [17.43,'Daro se acerca y oculta la corrección con el escudo.','pair']
  ]},
  {title:'¿Cerramos el telón?',duration:38,lines:[
-  [3.1,11.7,"Con eso ni pago el tablado. Cierro, saco la silla, los distraigo un momento y volvemos a empezar desde el puente.",'Lira · pensamiento'],
+  [3.1,11.7,"¿Solo cuatro cobres? No alcanza para el alquiler. Bajo el telón, los entretengo con la silla parlante y repetimos la escena del puente.",'Lira · pensamiento'],
   [14.8,17.7,"Más te vale que tengas algo bueno.",'Lira · pensamiento'],
   [18.6,21.35,"Oye. Mírame. ¿Puedes seguir?",'Daro',{volume:.67,pace:.96}],
   [21.85,27.45,"Si me voy ahora, ¿qué hago con la piedra? Necesito llegar a ese taller.",'Pensamiento'],

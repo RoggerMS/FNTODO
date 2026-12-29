@@ -95,7 +95,7 @@ function weapons(p,s){
  star(board,0,0,.159,.152)
 }
 function sign(p){
- const panel=group(p,-35.71,0,-29.09)
+ const panel=group(p,-37.15,0,-29.09)
  panel.rotation.y=.29
  const board=group(panel)
  for(const s of [-1,1]){
@@ -187,7 +187,10 @@ function stage(root){
  cyl(hat,indigo,0,.115,0,.28,.038)
  cyl(hat,0x190f25,0,.142,0,.178,.027)
  for(let i=0;i<4;i++){
-  const coin=cyl(hat,0xf0a049,.103*sin(PI*i/2+.43),.162+.002*i,.1*cos(PI*i/2+.43),.039,.012)
+  const coin=group(hat,...[[-.08,.164,.055],[.016,.169,.095],[.083,.167,-.031],[-.034,.17,-.068]][i])
+  cyl(coin,0xc16b34,0,0,0,.048,.015)
+  cyl(coin,0xf0a049,0,.008,0,.041,.005)
+  box(coin,0x9a4929,0,.012,0,.025,.003,.025).rotation.y=.79
   coin.rotation.z=.2*sin(i)
  }
  batch(fixed)
@@ -376,13 +379,14 @@ export function theatre(m){
  const chair=group(root,-33.2,.4,-31.05)
  const chest=group(root,-30.6,.4,-31.8),lid=group(chest,0,.7395,-.434)
  furniture(chair,chest,lid)
+ const pull=cyl(root,0xdca64a,0,0,0,.014,1)
  const drapes=stage(root)
  const crowd=group(m.p)
  const people=company(crowd,m)
  function animate(ctx){
   const {n,t,time}=ctx
   root.visible=n>=17||(n===16&&t>=63)
-  lid.rotation.x=0
+  lid.rotation.x=0;pull.visible=false
   chair.position.set(-33.2,.4,-31.05);chair.rotation.set(0,0,0)
   people.animate(ctx)
   for(const [j,flag] of m.pennants.entries()){
@@ -405,5 +409,5 @@ export function theatre(m){
    if(!frustum.intersectsSphere(bounds))a.root.visible=a.shadow.visible=false
   }
  }
- return {root,chair,chest,lid,animate,cull,kid:people.kid,heckler:people.heckler,spectators:people.ensemble}
+ return {root,chair,chest,lid,pull,animate,cull,kid:people.kid,heckler:people.heckler,spectators:people.ensemble}
 }

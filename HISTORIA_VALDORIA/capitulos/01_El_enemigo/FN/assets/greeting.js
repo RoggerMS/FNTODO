@@ -1,6 +1,7 @@
 // La plazuela. Las acciones se resuelven en el tiempo local del plano para
 // conservar las miradas, las manos y la utilería también al mover el cabezal.
-import {V,at,PI,sin,cos} from './market.js'
+import {contact} from './actor.js'
+import {V,at,line,PI,sin,cos} from './market.js'
 
 const up=V(0,1,0)
 const aim=(p,x,z,yaw,w,size=1,y=0)=>[
@@ -115,8 +116,8 @@ export function greeting(ctx){
   const descend=E(3.53,5.07),around=E(5.02,6.12),arrive=E(5.85,7.43)
   // Los cuatro apoyos de la escalera tienen las alturas de las tablas reales.
   height=.4-.1*(E(3.78,4.04)+E(4.04,4.29)+E(4.29,4.57)+E(4.57,4.85))
-  dx+=.752*toSide+.578*stairs-.58*around-1.02*arrive
-  dz+=-.663*toSide+1.444*stairs+1.246*descend-.728*around-.219*arrive
+  dx+=.27*toSide+1.06*stairs-.58*around-1.02*arrive
+  dz+=.085*toSide+.696*stairs+1.246*descend-.728*around-.219*arrive
   x+=.054*descend-.174*arrive
   z+=.336*descend+.116*W(4.55,6.85,.70)-.058*arrive-.208*E(58.39,60.04)
   bx+=.09*arrive;bz+=.23*stairs
@@ -129,13 +130,13 @@ export function greeting(ctx){
   const laugh=W(45.39,46.42,.36),explain=W(51.86,59.67,.75),realize=E(59.68,61.31)
   const lookChair=W(35.51,55.49,1.14)+W(57.41,60.57,.83)
   spell=W(36.63,51.74,.55)
-  dyaw=PI-1.04*toSide+.94*close-3.04*stairs-2.39*E(4.63,5.7)+1.83*arrive
+  dyaw=PI-.17*toSide-(PI-.17)*stairs-2.39*E(4.63,5.7)+1.83*arrive
    +.96*W(8.76,15.82,.92)-1.62*turnChair+.69*W(33.82,35.6,.59)+.52*W(45.31,48.41,.58)+(4.1-PI)*E(51.18,53.24)
   yaw+=.49*toward+.57*friend-.47*W(30.31,31.96)-.54*lookChair
   byaw-=.123*toward+.64*friend-.39*lookChair
   lid.rotation.x=-1.72*(1-close)
-  const reach=W(.97,2.22,.23)
-  const corner=at(lid,.32,.051,.58)
+  const reach=W(1,2.36,.32)
+  const corner=V(-30.49,1.67-.369*close,-31.31+.129*close)
   const grab=aim(corner,dx,dz,dyaw,reach,1,height)
   const first=W(5.98,8.89,.62)
   const eyebrow=W(14.83,18.29,.63)+.81*magic+.64*W(33.58,35.5)
@@ -148,20 +149,20 @@ export function greeting(ctx){
   d.headYaw=-.34*toSide*(1-stairs)+.58*arrive-.54*toward-.47*friend+.78*W(31.27,32.55)
     -.75*W(32.67,34.06)+.55*W(34.09,35.79)-.27*cast+.89*W(44.53,47.91,.71)+1.16*W(25.77,30.81,.61)+glance
   d.browLift=eyebrow
-  d.lean=.51*(1-toSide)+.08*reach+.102*wait+.19*magic+.122*laugh+.045*sin(16*t)*laugh+.09*flourish
+  d.lean=.51*(1-toSide)-.17*reach+.102*wait+.19*magic+.122*laugh+.045*sin(16*t)*laugh+.09*flourish
   d.turnLag=.71*W(2.09,3.82,.74)+.76*W(4.69,6.07,.39)-.51*W(6.28,7.62,.58)+.42*W(32.72,34.21,.49)
   d.weight=-.045*wait+.041*magic+.047*flourish
   d.gazeX=-.59*W(31.04,31.81)+.58*W(31.84,32.52)-.81*turnChair+.81*W(44.53,47.91,.71)
   d.gazeY=.29*reach-.51*stairs*(1-arrive)-.57*cast
   d.charm=W(36.08,51.46,.59)*(.81+.19*sin(t*14))
   d.mouth=.42*laugh
-  step(d,.99*toSide+1.58*stairs+1.246*descend+.96*around+1.04*arrive,W(.14,1.31)+W(2,7.61,.51))
+  step(d,.28*toSide+1.27*stairs+1.246*descend+.96*around+1.04*arrive,W(.14,1.31)+W(2,7.61,.51))
   const arc=(t-35.68)*5.29
   const gesture=V(-.31+.106*circle*cos(arc),1.125+.092*circle*sin(arc)+.045*toss,.32)
   d.rh=[-.296,.715,.075,wait,2.33,.4,-1.33]
   d.lh=[.286,.701,.075,wait,2.33,.4,1.33]
   if(t<2.57){
-   d.rh=[-.213,.637,.507,hands,2.28,.32,-.81]
+   d.rh=[-.29,.641,.075,hands,2.28,.32,-.81]
    d.lh=[grab[0],grab[1],grab[2],reach,1.68,.5,2.19]
   }else if(first>0)d.lh=[.369,1.044,.278,first,1.37,.12]
   else if(magic>0)d.rh=[-.067,.955,.336,magic,.78,.31]
@@ -206,6 +207,12 @@ export function greeting(ctx){
  D.shadow.position.y=height+.014
  if(n!==19||t<2.09)sword(kit,D,grasp,lift,turn,raise)
  if(n===19){
+  // Tirador textil del centro. Lira cierra la tapa sin pisar los cajones laterales.
+  const draw=E(1.32,2.09)
+  contact(D,D.left,V(-30.49,1.67-.369*draw,-31.31+.129*draw),W(1,2.36,.32),1.54)
+  const tie=at(lid,.064,.136,.596)
+  theatre.pull.visible=t<2.39
+  line(theatre.pull,tie,path(tie,at(D.left.grasp),W(.3,2.39,.29)))
   const fatigue=W(37.84,51.46,.42)
   const complaint=W(38.52,42.69,.36)+W(48.48,50.93,.39)
   const tilt=fatigue*(.047*sin(5*t)+.034)+complaint*.075*sin(10.32*t)

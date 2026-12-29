@@ -1003,7 +1003,7 @@ Cuatro cobres en el sombrero. Una señal evita que Lira cierre el telón. Daro p
 |---|---|---|
 | 24:46,80–24:49,69 | C344 | Dos miradas. La mujer toma su cesta y se incorpora. |
 | 24:49,69–24:52,48 | C345 | Cuatro cobres en el sombrero. |
-| 24:49,90–24:58,50 | Lira · pensamiento | Con eso ni pago el tablado. Cierro, saco la silla, los distraigo un momento y volvemos a empezar desde el puente. |
+| 24:49,90–24:58,50 | Lira · pensamiento | ¿Solo cuatro cobres? No alcanza para el alquiler. Bajo el telón, los entretengo con la silla parlante y repetimos la escena del puente. |
 | 24:52,48–24:55,95 | C346 | Lira aparta el libreto, suelta las varillas y mira la cuerda. |
 | 24:55,95–24:57,90 | C347 | Los dedos se cierran sobre el cabo. |
 | 24:57,90–25:00,92 | C348 | Detrás del escudo, Daro le pide un instante. |

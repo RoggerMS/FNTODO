@@ -1,6 +1,7 @@
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-import {DX,V,put,at,grip,PI,sin,cos} from './market.js'
+import {contact} from './actor.js'
+import {pin,DX,V,put,at,grip,PI,sin,cos} from './market.js'
 
 export function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -59,7 +60,10 @@ export function friendship(ctx){
     person.headYaw+=.65*W(29+lag,30.54+lag)+.79*W(33+lag,34.81)
    }
   }
-  milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.47]
+  const pay=W(-.55,3.75,.77)
+  mx-=.427*pay;myaw+=.51*pay;x+=.121*pay
+  a.rh[5]=.14;milo.lean=.15*pay
+  milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.13]
   milo.headPitch=.21*W(0,2.53)
  }else{
   // Los objetos permanecen en la misma mano mientras cambian las miradas.
@@ -149,6 +153,9 @@ export function friendship(ctx){
      const u=t-63,turn=E(63,65),stride=Math.max(0,u-.9)
      x=-29.52-.79*turn;bx=-30.84-.57*turn
      z=-13.97-stride*1.1;bz=-14-stride*1.1-.51*E(68,74)
+     // Pasillo central y curva entre las dos sillas de primera fila.
+     const dodge=W(73.36,77.71,1.23)
+     x-=.53*dodge;bx-=.18*dodge
      yaw=byaw=-PI/2-PI/2*turn
      a.headYaw=.59*sin(u*3.86)*W(63,65.04)+.69*W(72.86,76.16)
      b.headYaw=-.61*W(72.89,74.72)
@@ -188,13 +195,21 @@ export function friendship(ctx){
   const portion=isPay?1:n===13?1-.32*E(1.64,2.46):.68-.29*E(12.27,13.1)-.39*E(31.41,32.28)
   const remain=n===14?1-.29*E(19.83,20.56)-.71*E(28.24,29.12):1
   const toMouth=isPay?W(3.56,6.41,.77):n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
-  const lifted=path(right,at(A.head,0,-.18,.434),.79*toMouth)
-  const take=isPay?E(.55,2.46):1
-  move(m.bread,path(grip(M),lifted,take))
+  // Palmas abiertas debajo de la corteza. Primero se juntan los apoyos,
+  // después se transfiere el peso y solo entonces se retira la otra mano.
+  const tray=V(-11.314,1.02,-13.91)
+  if(isPay){
+   contact(M,M.right,tray.clone().add(V(.107,0,0)),W(-.1,2.56,.55),1.52)
+   contact(A,A.right,tray.clone().add(V(-.107,0,0)),W(.47,3,.67),1.52)
+  }
+  const carry=(arm,scale,dx=0)=>at(arm.grasp).add(V(dx,.089*scale,0))
+  const lifted=carry(A.right,(1-.34*leftover)*remain,.107*(1-E(2.1,2.96))*(isPay?1:0))
+  const take=isPay?E(1.28,1.83):1
+  pin(m.bread,V(),path(carry(M.right,1,-.107*E(0,.49)),lifted,take))
   m.bread.visible=remain>.01
   m.bread.scale.setScalar((1-.34*leftover)*remain)
   m.half.visible=leftover>.01&&portion>.01
-  move(m.half,path(path(lifted,left,leftover),teoL,share))
+  move(m.half,path(path(lifted,carry(A.left,.81),leftover),carry(B.left,.81*portion),share))
   m.half.scale.setScalar(.81*leftover*portion)
  }
  if(water){
