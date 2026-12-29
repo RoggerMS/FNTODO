@@ -129,3 +129,49 @@ export function reachFor(a,d,{target,weight,anchor=d.grasp,normal,up=UP,pole,gua
   armIK(d,wrist,guide,rot,guard)
   d.contact={kind,target:target.clone(),anchor,weight}
 }
+
+// Protección común para poses libres y contactos. El equipo de cabeza usa
+// reachFor con sus propios volúmenes móviles y anclajes sobre la tela.
+export function protectHead(a,d){
+  const neck=a.neck,center=a.head.position.clone().applyQuaternion(neck.quaternion).add(neck.position)
+  const upper=d.clavicle.quaternion.clone().multiply(d.shoulder.quaternion)
+  const fore=upper.clone().multiply(d.elbow.quaternion)
+  const elbow=d.elbow.position.clone().applyQuaternion(upper).add(pivot(d))
+  const hand=d.hand.position.clone().applyQuaternion(fore).add(elbow)
+  if(hand.y<center.y-.63&&elbow.y<center.y-.52)return
+  const basis=a.spine.quaternion,rot=fore.multiply(d.hand.quaternion)
+  const guard=volumes(a,a.hood.visible?1:0).filter(([name])=>!['cuello','pecho','cintura'].includes(name))
+  const samples=[[V(),.073]]
+  if(hand.distanceToSquared(center)<.39){
+    for(const f of d.fingers){
+      const q=rot.clone().multiply(f.knuckle.quaternion)
+      const joint=f.knuckle.position.clone().applyQuaternion(rot).add(f.middle.position.clone().applyQuaternion(q))
+      const tip=f.tip.position.clone().applyQuaternion(q.multiply(f.middle.quaternion)).add(joint)
+      samples.push([joint,.023],[tip,.021],[f.pad.position.clone().applyQuaternion(q.multiply(f.tip.quaternion)).add(tip),.019])
+    }
+    const thumb=d.thumb.position.clone().applyQuaternion(rot)
+    const q=rot.clone().multiply(d.thumb.quaternion)
+    thumb.add(d.thumbTip.position.clone().applyQuaternion(q))
+    samples.push([thumb.clone(),.026],[thumb.add(V(0,.047,0).applyQuaternion(q.multiply(d.thumbTip.quaternion))),.02])
+  }
+  let moved=false
+  for(const [,c,r] of guard){
+    if(clearance(elbow,hand,c)<r+.066)moved=true
+    for(const [offset,size] of samples){
+      const delta=hand.clone().add(offset).sub(c),gap=r+size
+      if(delta.lengthSq()>=gap*gap)continue
+      // Si la meta cae dentro, salir por la sien del mismo lado o por delante.
+      if(delta.x*d.i<0)delta.x=0
+      if(delta.z<0&&delta.z>-.1)delta.z=0
+      delta.add(V(.025*d.i,0,.02)).normalize()
+      hand.copy(c).addScaledVector(delta,gap+.002).sub(offset)
+      moved=true
+    }
+  }
+  if(!moved)return
+  const saved=d.stretch
+  d.stretch=armSize.stretch
+  armIK(d,hand.applyQuaternion(basis).add(a.spine.position),V(d.i,-.4,.19).applyQuaternion(basis),
+    rot.premultiply(basis),guard)
+  d.stretch=saved
+}

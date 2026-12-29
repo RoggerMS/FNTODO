@@ -22,6 +22,11 @@ export function line(m,a,b){
  const D=b.clone().sub(a);m.position.copy(a).lerp(b,.5);m.scale.y=Math.max(.0001,D.length());if(D.length()>1e-5)m.quaternion.setFromUnitVectors(V(0,1,0),D.normalize())
 }
 export function at(p,x=0,y=0,z=0){return p.localToWorld(V(x,y,z))}
+// Un mismo punto material sobre la palma o el borde, también entre dos dueños.
+export function pin(object,local,target){
+ const offset=local.clone().multiply(object.scale).applyQuaternion(object.quaternion)
+ object.position.copy(object.parent.worldToLocal(target.clone())).sub(offset)
+}
 export function grip(a,l=false){return at(l?a.left.hand:a.right.hand,0,.079,.018)}
 const gold=0xf8bc4e,brass=0xa55a26,cedar=0x884022,dark=0x49283a,cream=0xffe4a9
 export function glow(c){return new T.MeshBasicMaterial({color:c})}
@@ -371,8 +376,9 @@ export function market(world){
  cyl(glove,trimMat,-.01,0,0,.083,.058).rotation.z=PI/2
  cyl(glove,cuffMat,.02,0,0,.085,.018).rotation.z=PI/2
  ball(glove,handMat,.095,0,0,.072,.048,.068)
- for(let j=-1.5;j<=1.5;j++)ball(glove,handMat,.178,-.01,.026*j,.045,.017,.016).rotation.z=-.24
- ball(glove,handMat,.125,-.03,.065,.038,.018,.017).rotation.y=-.45
+ for(let j=-1.5;j<=1.5;j++)ball(glove,handMat,.178,-.014,.026*j,.055,.017,.016).rotation.z=-.1
+ ball(glove,handMat,.128,-.056,.044,.065,.022,.021).rotation.z=-.98
+ glove.userData.thumb=ball(glove,handMat,.18,-.094,.035,.044,.018,.017)
  glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
  const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
  // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.

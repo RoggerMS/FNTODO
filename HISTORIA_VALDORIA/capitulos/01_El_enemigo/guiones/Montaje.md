@@ -1506,7 +1506,7 @@ Cuatro cobres en el sombrero. Una señal evita que Lira cierre el telón. Daro p
 
 *Cuatro cobres en el sombrero.*
 
-**LIRA · PENSAMIENTO**<br>Con eso ni pago el tablado. Cierro, saco la silla, los distraigo un momento y volvemos a empezar desde el puente.
+**LIRA · PENSAMIENTO**<br>¿Solo cuatro cobres? No alcanza para el alquiler. Bajo el telón, los entretengo con la silla parlante y repetimos la escena del puente.
 
 *Lira aparta el libreto, suelta las varillas y mira la cuerda.*
 

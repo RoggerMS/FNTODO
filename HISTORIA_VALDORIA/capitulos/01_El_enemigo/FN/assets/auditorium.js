@@ -30,7 +30,7 @@ export function seating(root){
  ]
  for(const row of marks)seat(bank,...row)
  for(const s of [-1,1])for(let j=0;j<4;j++)for(let i=0;i<6;i++){
-  seat(bank,-31.36+s*(1.01+i*.879),-24.52+j*1.19-.12*i,PI+s*.065*i)
+  seat(bank,-30.86+s*(1.53+i*.879),-24.52+j*1.19-.12*i,PI+s*.065*i)
  }
  batch(bank)
  return {bank,marks,capacity:marks.length+48}
@@ -113,22 +113,23 @@ export function audienceProps(m,theatre){
    seated:seat,crate:true,hipOffset:seat*.245/.674,lean:.16*sin(up*PI)+.076*calling,
    footR:[-.129,.091,.398*seat],footL:[.129,.091,.398*seat],
    emotion:slip>.41?'surprised':calling?'determined':u>28?'happy':'curious',
-   headPitch:-.15-.21*alert+.42*slip+.071*sin(time*2.1),headYaw:-.11-.45*turn+.071*sin(time),
+   headPitch:-.15-.21*alert+.19*slip+.071*sin(time*2.1),headYaw:-.11-.45*turn+.071*sin(time),
    mouth:cheer?.63:0,pointL:calling*(1-fix),stretchL:.135*fix,
    rh:[-.075-.234*up+.17*two,.61+.194*up+.222*raise+.07*calling,.334+.064*two,1,.44,.94],
    lh:[.29,.91+.45*calling,.367,Math.max(calling,two,fix),.56,.47]})
-  helm.position.y=-.225*slip
-  helm.rotation.set(.215*slip,0,.043*sin(3*time)+.174*slip)
+  // La visera bascula alrededor de las orejas, con la copa siempre por fuera.
+  helm.position.set(0,.028*slip,.022*slip)
+  helm.rotation.set(.74*slip,0,.043*sin(3*time)+.104*slip)
   toy.position.copy(at(child.right.grasp))
-  toy.rotation.set(.085-.28*seat+.09*raise,-2.8-1.39*turn, .52*up-.32*raise-.89*help+.16*sin(time*3)*raise,'YXZ')
+  toy.rotation.set(.085-.28*seat+.09*raise,-2.8-1.39*turn, .52*up-.32*raise-.17*help+.16*sin(time*3)*raise,'YXZ')
   contact(child,child.left,at(toy,0,.061,0),two,.58)
   contact(child,child.left,at(helm,.204,.182,.412),fix,.41)
-  extra(mom,true,'-',-29.17-.206*help,-26.95-.107*help,-2.68+.83*help,{
+  extra(mom,true,'-',-29.17-.112*help,-26.95-.344*help,-2.68+.83*help,{
    seated:1,hipOffset:.348/.959,crate:true,footR:[-.14,.091,.42],footL:[.14,.091,.42],
    headYaw:.71*(turn+help)+.09*sin(time),headPitch:-.179+.34*(turn+help)+.05*cos(2*time),
    lean:.25*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
    lh:[.42,.914,.31,help,.86,.3]})
-  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.45)
+  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.23)
   const lady=theatre.spectators[7],friend=theatre.spectators[4]
   const lift=W(-37.45,-3,.9)
   basket.position.copy(V(-35.314,.378,-28.321).lerp(at(lady.right.grasp),lift))

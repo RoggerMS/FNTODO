@@ -1,7 +1,7 @@
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
 import * as T from 'three'
-import {DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
+import {pin,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 
 export function plaza(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -180,7 +180,7 @@ export function plaza(ctx){
    m.man.setClipPlane(open1>0?m.portalPlane:null)
    if(dist<.32)m.man.shadow.visible=false
    // Sombrero apoyado sobre la cabeza real hasta tocar el borde del portal, luego cae y es recogido.
-   const landPos=pCenter.clone().addScaledVector(normal,.78);landPos.y=.032
+   const landPos=pCenter.clone().addScaledVector(normal,.78);landPos.y=.033+.03*E(7.74,8.19)
    const reach=W(6.72,10.12,1.15)
    const pullBack=E(8.42,10.02)
    const capShow=t<10.18
@@ -193,13 +193,13 @@ export function plaza(ctx){
      m.cap.quaternion.copy(m.man.head.getWorldQuaternion(new T.Quaternion()))
     }else if(t<8.42){
      const fall=E(3.75,5.08)
-     const startPos=pCenter.clone().addScaledVector(normal,.45);startPos.y=1.66
+     const startPos=pCenter.clone().addScaledVector(normal,.124);startPos.y=1.616
      m.cap.position.copy(startPos).lerp(landPos,fall)
      m.cap.position.y+=.26*sin(PI*fall)
      m.cap.rotation.set(.45*sin(PI*fall),pYaw,-.28*sin(PI*fall))
     }else{
      const pullPos=landPos.clone().addScaledVector(normal,-1.32*pullBack)
-     pullPos.y=.032+.36*sin(PI*.5*pullBack)
+     pullPos.y=.063+.36*sin(PI*.5*pullBack)
      m.cap.position.copy(pullPos)
      m.cap.rotation.set(.32*pullBack,pYaw,.22*pullBack)
     }
@@ -210,11 +210,11 @@ export function plaza(ctx){
    const armShow=t>=6.55&&t<=10.22&&reach>0
    m.glove.visible=armShow
    if(armShow){
-    const out=-.32+.96*reach
-    const armPos=pCenter.clone().addScaledVector(normal,out)
-    armPos.y=.48-.21*reach+.2*pullBack
-    m.glove.position.copy(armPos)
-    m.glove.rotation.set(0,Math.atan2(-nz,nx),-.24*reach+.2*pullBack)
+    const hold=E(6.72,8.18)
+    const edge=at(m.cap,.332,0,-.285)
+    m.glove.quaternion.copy(m.cap.quaternion).multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),-PI/2))
+    m.glove.userData.thumb.position.y=-.12+.026*E(7.94,8.34)
+    pin(m.glove,V(.18,-.054,0),pCenter.clone().addScaledVector(normal,-.31).lerp(edge,hold))
     m.glove.scale.setScalar(1)
     if(m.glove.userData.mats)for(const mt of m.glove.userData.mats)mt.clippingPlanes=[m.portalPlane]
    }

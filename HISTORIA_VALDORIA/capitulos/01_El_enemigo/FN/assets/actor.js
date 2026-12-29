@@ -1,7 +1,7 @@
 // Flip Nuclear · rig local. Unidades en metros, +Y arriba, +Z delante.
 // Se anima por muestreo absoluto para permitir cortes o rebobinado sin simulación previa.
 import * as T from 'three'
-import {armIK,clavicle,pivot} from './arms.js'
+import {armIK,clavicle,pivot,protectHead} from './arms.js'
 import {features} from './costume.js'
 
 // Perfil reutilizable. El editor y el reparto usan exactamente este diseño.
@@ -469,6 +469,7 @@ export function contact(a,d,world,weight=1,angle=1.26){
   const rot=new T.Euler(angle,0,0)
   const wrist=grip.lerp(local(world),weight).sub(d.grasp.position.clone().applyEuler(rot))
   ik(d,true,wrist,v(d.i*.77,-.36,.26),rot)
+  protectHead(a,d)
 }
 function stepTarget(i,b){
   const {phase,move,run,speed,frequency,back,sit,low,kneel,combat,jump,gait:g}=b
@@ -579,6 +580,7 @@ function animateArm(a,d,b,s,t){
   if(custom)pole.lerp(v(...custom),clamp(custom[3]??1))
   ik(d,true,goal,pole,rot)
   animateFingers(d,bend,point,pinch,gem,s.thumbR??0,R&&weapon)
+  protectHead(a,d)
 }
 function animateCloth(a,b,t,s){
   const {run,move,lying,sit,low,swing}=b

@@ -158,7 +158,7 @@ function aldren(c,u,E,W){
  sword.rotation.set(1.52+1.391*W(-41,4,.98)-1.42*declaim-.923*tap+.21*play*sin(time*1.52),yaw,-.36+.81*turn+.39*tap+.38*hide+.367*play*cos(time*.88)+.91*stop,'YXZ')
 }
 function crowd(c,u,E,W){
- const {theatre,sp,time}=c
+ const {theatre,sp,time,m}=c
  const [kid,heckler,mother,son,friend,niece,gran,lady]=theatre.spectators
  const done=(a,b)=>T.MathUtils.smoothstep(300,a,b)
  const toLift=W(-37.45,-3,.9)
@@ -170,6 +170,7 @@ function crowd(c,u,E,W){
   s.emotion=u<-35?'confused':u<28?'curious':'happy'
   if(a===kid){role='Niño del libreto';s.headYaw+=.92*W(-57,-54,.51)}
   if(a===friend){s.headPitch+=.67*W(173,193,1.92);s.lean+=.32*W(187.3,192,1.74)}
+  if(a===m.elf)x+=.64*toLift
   if(a===lady){
    const stand=E(-37.6,-35.7)-E(-6,-3)
    s.lean=.24*toLift;s.hipOffset=-.17*sin(stand*PI);s.rh=[-.293,.54+.31*stand,.14,toLift,1.47,.71]
