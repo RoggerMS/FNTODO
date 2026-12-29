@@ -8,6 +8,8 @@ Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver el cierre, selecc
 
 La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
 
+[Ver los planos revisados con sus tiempos](capturas/cierre/README.md)
+
 ## Orden de lectura
 
 | Escenas | Parte | Inicio en el HTML |
@@ -29,7 +31,7 @@ El [guion del montaje](guiones/Montaje.md) y el [guion técnico](guiones/Tecnico
 | 32 | 24:46,80 | ¿Cerramos el telón? |
 | 33 | 25:24,80 | La trampa del demonio |
 
-Dentro de la escena 33, el selector superior permite volver al puente o ir a cualquiera de sus nueve apartados. **33.6 · Los tres golpes de Neral** abre el dormitorio en 30:48,52. **33.9 · La última súplica** comienza en 35:02,26. El negro y el silencio a partir de 35:45,64 forman parte del relato. La última voz termina a las 35:56,19.
+Dentro de la escena 33, el selector superior permite volver al puente o ir a cualquiera de sus nueve apartados. **33.6 · Los tres golpes de Neral** abre el dormitorio en 30:48,52. **33.9 · La última súplica** comienza en 35:02,26. El negro y el silencio a partir de 35:45,64 forman parte del relato. Durante la súplica, una línea de luz se abre en diagonal. La última voz termina a las 35:56,19.
 
 [Guion de autor del cierre](guiones/31-33_Parte_06.md) · [Capturas de las escenas 31–33](capturas/cierre/README.md)
 

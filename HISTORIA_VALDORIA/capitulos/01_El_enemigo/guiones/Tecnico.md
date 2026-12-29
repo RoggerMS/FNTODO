@@ -15,7 +15,11 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El puesto de Milo, los cajones, el aviso y las torres conservan su ubicación. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. Los dos campanarios mayores flanquean el andamio. En la entrega del pan, las palmas de Milo y el viajero coinciden bajo la corteza antes de separarse. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
+
+### Color y movimiento del cierre
+
+En la plaza, los gestos secundarios se ralentizan. El pensamiento toma un tono frío y la voz del narrador un tono sepia. El libro conserva su propia paleta. En Neral giran las aspas y los vecinos cruzan el umbral de la empalizada. El guardia vigila con la lámpara en la mano. El niño tiembla ante la puerta. El mismo par de manos aparece al volver a la página. Con la última súplica se abre una luz diagonal y el plano corta a negro.
 
 ### Lectura de la tabla
 
@@ -587,7 +591,7 @@ Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capaci
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 15:01,80–15:08,12 | C177 | La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos. |
+| 15:01,80–15:08,12 | C177 | La espada queda en el baúl. Lira tira del cordón de la tapa desde el frente, rodea a sus amigos por los escalones laterales y se reúne con ellos. |
 | 15:08,12–15:10,59 | C178 | Lira se acerca y pregunta por el desconocido. |
 | 15:08,34–15:10,28 | Lira | ¿Y quién es tu amigo? |
 | 15:10,59–15:16,90 | C179 | Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe. |
@@ -1271,7 +1275,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
 | 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
 | 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
-| 35:48,64–35:56,20 | C494 | Solo para el espectador. La última súplica ante otra puerta. |
+| 35:48,64–35:56,20 | C494 | Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro. |
 | 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
 | 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
 | 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |

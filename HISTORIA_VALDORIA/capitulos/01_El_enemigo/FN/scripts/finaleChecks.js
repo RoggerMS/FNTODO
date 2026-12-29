@@ -61,6 +61,17 @@
    cut(t)
    check(F.frame.room===room&&room.bed.root.visible===inBed&&room.desk.visible===inDesk,'Cuarto equivocado')
   }
+  // Medir los píxeles de la hoja, al margen de los movimientos de cámara.
+  const page=t=>{
+   cut(t)
+   const sheet=room.book.root.children.find(o=>o.material?.map?.userData.tick)
+   return sheet.material.map.image.toDataURL()
+  }
+  for(const t of [346,355,369,390,402,459,614]){
+   const first=page(t)
+   check(first!==page(t+.71),'La ilustración permanece inmóvil')
+   check(first===page(t),'La ilustración cambia al rebobinar')
+  }
   const select=document.querySelector('#sections')
   check(!select.hidden&&select.options.length===10,'Apartados de la escena 33')
   select.selectedIndex=6
@@ -71,10 +82,16 @@
    cut(t)
    check(F.frame.dark===1&&!F.frame.line,'Silencio en negro')
   }
+  const beam=document.querySelector('#beam')
+  check(beam.hidden,'Luz antes de la súplica')
+  cut(627)
+  const line=beam.style.clipPath
+  check(!beam.hidden&&line.startsWith('polygon'),'Falta la diagonal')
   cut(630)
+  check(!beam.hidden&&line!==beam.style.clipPath,'La abertura no avanza')
   check(F.frame.dark===1&&F.frame.line[2]==='¡DÉJEME SALIR!'&&!F.frame.s.talk,'Última súplica')
   F.cut(F.duration)
-  check(!F.playing&&!F.frame.line&&F.frame.dark===1,'Fin del capítulo')
+  check(!F.playing&&!F.frame.line&&F.frame.dark===1&&beam.hidden,'Fin del capítulo')
   cut(69,30)
   check(select.hidden&&!F.frame.room&&!F.frame.dark&&F.frame.line[2]==='A mi mamá.','Volver a la plaza')
   cut(0,1)

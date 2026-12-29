@@ -26,7 +26,7 @@ export function seating(root){
  const marks=[
   [-32.38,-28.33,2.47,.221,.46,.36],[-34.95,-27.3,2.53],[-33.78,-27.22,2.79],
   [-33.34,-28.04,2.78,.197,.43,.35],[-27.73,-27.3,-2.73],
-  [-27.71,-28.38,-2.56,.203,.62,.85],[-29.94,-26.91,-2.8,.245,.49,.4],[-29.17,-26.95,-2.68]
+  [-27.71,-28.38,-2.56,.203,.62,.85],[-29.94,-26.91,-2.8,.245,.49,.4],[-29.17,-27.16,-2.68]
  ]
  for(const row of marks)seat(bank,...row)
  for(const s of [-1,1])for(let j=0;j<4;j++)for(let i=0;i<6;i++){
@@ -123,13 +123,13 @@ export function audienceProps(m,theatre){
   toy.position.copy(at(child.right.grasp))
   toy.rotation.set(.085-.28*seat+.09*raise,-2.8-1.39*turn, .52*up-.32*raise-.17*help+.16*sin(time*3)*raise,'YXZ')
   contact(child,child.left,at(toy,0,.061,0),two,.58)
-  contact(child,child.left,at(helm,.204,.182,.412),fix,.41)
-  extra(mom,true,'-',-29.17-.112*help,-26.95-.344*help,-2.68+.83*help,{
+  contact(child,child.left,at(helm,.384,.087,.235),fix,.41)
+  extra(mom,true,'-',-29.17-.142*help,-27.16-.184*help,-2.68+.83*help,{
    seated:1,hipOffset:.348/.959,crate:true,footR:[-.14,.091,.42],footL:[.14,.091,.42],
    headYaw:.71*(turn+help)+.09*sin(time),headPitch:-.179+.34*(turn+help)+.05*cos(2*time),
-   lean:.25*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
+   lean:.18*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
    lh:[.42,.914,.31,help,.86,.3]})
-  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.23)
+  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.06)
   const lady=theatre.spectators[7],friend=theatre.spectators[4]
   const lift=W(-37.45,-3,.9)
   basket.position.copy(V(-35.314,.378,-28.321).lerp(at(lady.right.grasp),lift))

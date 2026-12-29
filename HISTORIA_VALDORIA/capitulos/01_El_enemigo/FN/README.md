@@ -13,9 +13,15 @@ Descarga [Valdoria_Capitulo_01.html](../Valdoria_Capitulo_01.html?raw=true) desd
 
 En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten una voz local española, preferentemente femenina si el sistema la identifica. La silla habla más despacio y en un registro más grave. La plazuela empieza con doce espectadores. El caballerito y su madre se incorporan para la función. El bebé va en brazos. Hay 56 sillas de público. En calidad baja se reduce el número de figurantes lejanos. Se conservan los que intervienen en cada plano.
 
+### Animar un contacto
+
+Usa `contact(actor, lado, objetivo, peso, ángulo)` para acercar el centro del agarre a un punto de mundo. La palma y los dedos mantienen su tamaño al variar la longitud de las mangas. La protección de la cabeza en `arms.js` comprueba el antebrazo y las falanges después de aplicar el límite de extensión. Los contactos con tela y cuernos tienen sus propios recorridos en `headwear.js`.
+
+Para alinear una pieza móvil con una mano, `pin(objeto, puntoLocal, destinoMundo)` en `market.js` toma en cuenta el padre, el giro y la escala. En el portal el anclaje es el borde del ala. En el desayuno cada palma tiene un apoyo diferente. El traspaso del peso ocurre entre 1,28 y 1,83 segundos de la escena 12, mientras los dos apoyos coinciden con la base del pan.
+
 ### Inspeccionar el campanario
 
-En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. A la altura de Z ≈ −26,4 se puede rodear la base por cualquiera de los dos lados. La cámara libre permite subir a la altura de las campanas. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
+En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. Las campanas mayores miden 5,88 m de alto sin contar el badajo. Sus soportales dejan pasar la cámara. A la altura de Z ≈ −26,4 se puede rodear la base por cualquiera de los dos lados. La cámara libre permite subir a la altura de las campanas. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
 
 [Revisión de los gestos y del recuerdo en las partes 4 y 5](../capturas/actual/README.md) · [Capturas anteriores y Estudio](../capturas/anterior/README.md)
 
@@ -70,7 +76,9 @@ En la escena 30 el tiempo del teatro se detiene mientras vemos la cocina. Los di
 
 En la escena 33 los tiempos de `sections`, `lines`, `shots` y `fx` son locales. `stageTime` permite reproducir el mismo movimiento original durante el rebobinado. Los cuatro recuerdos usan los planos de las escenas 5, 12, 21 y 28. La banda del presente continúa debajo de esos cortes.
 
-El cuento de la Corona se ve en las ilustraciones del libro. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
+Sobre la tarima, los pensamientos usan una veladura fría y la narración tiene un tono sepia. El reloj de los gestos secundarios avanza al 42 % y al 29 % respectivamente. La pista de voz, los contactos y la duración de los planos conservan sus tiempos.
+
+El cuento de la Corona usa dibujos 2D sobre las hojas del libro 3D. El reloj de la página actualiza a 10 fotogramas por segundo solo las texturas animadas. El papel conserva su grano y cada vecino cambia de capa al cruzar el umbral. Las manos del niño salen del mismo dibujo en las dos lecturas. Una abertura de luz en diagonal acompaña el grito final. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
 
 ## Comprobación
 
@@ -86,6 +94,7 @@ Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se compl
 | Prueba a 30 Hz | Qué se mide |
 |---|---|
 | `finaleChecks.js` | Distancia de la espada, señales, manos, rebobinado, selector de apartados y corte en negro |
+| `polishChecks.js` | Ala del sombrero, base del pan, pasillo, barrido de la puerta y distancias de los brazos de Lira, Teo y el caballerito |
 | `chestChecks.js` | Contacto de las manos, despeje del baúl, continuidad y apoyo de las piezas al soltarlas |
 | `routeChecks.js` | Distancias entre personajes durante los 330 segundos, apoyos previstos y contraste con la posición de los modelos |
 | `armChecks.js` | Clavícula, cuello, segmentos, límites de extensión, cápsulas frente a la cabeza, contacto de dedos, suelas, vestuario y repetibilidad |

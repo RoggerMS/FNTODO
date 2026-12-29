@@ -120,6 +120,9 @@ body.cinema #track{margin:1px 0 4px}
 #subtitle[data-voice=Silla]{color:#ffdbad}
 #subtitle[data-voice=Milo]{color:#d8ffd7}
 @media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
+
+#beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top left,#e06622 39%,#ffb64c 46%,#fff3bb 49%,#fffdf5 50%,#fff1a6 51%,#faaa44 54%,#c5481d 61%)}
+#frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:#495abf;opacity:var(--thought,0);z-index:1}
 </style>
 </head>
 <body class="cinema">
@@ -134,7 +137,7 @@ body.cinema #track{margin:1px 0 4px}
 <main>
  <section id="stage">
   <div class="strip"><div class="scene"><i></i><span id="title">Callejón de Valdoria</span></div><span id="shot">Vista de estudio</span><select id="sections" hidden aria-label="Tramos de la escena 33"></select><div class="spacer"></div><span id="voiceWarning" role="status" hidden></span><span id="angle"></span><small>16:9</small><button id="full" title="Pantalla completa" aria-label="Pantalla completa" data-icon="full"></button></div>
-  <div id="matte"><div id="frame"><canvas id="view" aria-label="Escena tridimensional de Flip Nuclear"></canvas><canvas id="noise"></canvas><div id="subtitle"></div><div id="loading">Preparando Valdoria…</div></div></div>
+  <div id="matte"><div id="frame"><canvas id="view" aria-label="Escena tridimensional de Flip Nuclear"></canvas><canvas id="noise"></canvas><div id="beam" aria-hidden="true" hidden></div><div id="subtitle"></div><div id="loading">Preparando Valdoria…</div></div></div>
   <section id="deck">
    <div class="transport">
     <span class="clock"><b id="tc">00:00.00</b> / <span id="end">00:30.00</span></span>
@@ -4613,8 +4616,28 @@ function protectHead(a,d){
   if(!moved)return
   const saved=d.stretch
   d.stretch=armSize.stretch
-  armIK(d,hand.applyQuaternion(basis).add(a.spine.position),V(d.i,-.4,.19).applyQuaternion(basis),
-    rot.premultiply(basis),guard)
+  const pole=V(d.i,-.4,.19).applyQuaternion(basis),orientation=rot.premultiply(basis)
+  // El límite de extensión puede haber acortado la ruta y devuelto el
+  // antebrazo al pómulo. Corregir el hueso resuelto, no solo su objetivo.
+  for(let pass=0;pass<5;pass++){
+    const wrist=armIK(d,hand.clone().applyQuaternion(basis).add(a.spine.position),pole,orientation,guard)
+    const joint=d.elbow.position.clone().applyQuaternion(d.shoulder.quaternion)
+      .add(d.shoulder.position).applyQuaternion(d.clavicle.quaternion).add(d.clavicle.position)
+    const arm=new T.Line3(joint,wrist)
+    let depth=0,normal
+    for(const [,c,r] of guard){
+      const delta=arm.closestPointToPoint(c,true,V()).sub(c)
+      const gap=r+.063-delta.length()
+      if(gap>depth){depth=gap;normal=delta}
+      for(const [offset,size] of samples){
+        const p=wrist.clone().add(offset).sub(c),gap=r+size-p.length()
+        if(gap>depth){depth=gap;normal=p}
+      }
+    }
+    if(depth<.0001)break
+    normal.x=d.i*max(.085,normal.x*d.i)
+    hand.copy(wrist).addScaledVector(normal.normalize(),depth*1.6+.001)
+  }
   d.stretch=saved
 }
 
@@ -6517,10 +6540,10 @@ function city(group,blocks){
   box(0,-.35,0,1100,.3,1100,0x6f8a5a);
   // Calle del mercado. Huecos: plazuela de juglares (-X) y camino al castillo (+X).
   for(const s of sides){
-    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.6,5.8+rand()));
+    for(const x of [6.5,12.1,17.7,23.3,28.9,34.5,40.1,45.7])at(s*x,0,-11.1,pi,()=>shop(5.09,5.8+rand()));
     for(const x of [2.9,8.7,14.5,20.3,26.1,31.9,37.7,43.5]){
-      if(s>0?(x>13&&x<22):((x>23&&x<39)||x===8.7))continue;
-      at(s*x,0,-20.6,0,()=>shop(5.6,5.8+rand()));
+      if(s>0?(x>13&&x<22):((x>23&&x<39)||x<=14.5))continue;
+      at(s*x,0,-20.6,0,()=>shop(5.09,5.8+rand()));
     }
     for(const [x,z,a,c] of [[5.6,-12.3,pi,scarlet],[12.4,-12.3,pi,0x3287a9],[3.6,-19.4,0,0x994394],[9.8,-19.4,0,0xc95335]]){
       if(!(s<0&&x===9.8)){
@@ -6637,12 +6660,14 @@ function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
-  floor(-8.67,-30,12.1,10.2)
-  obstacle(-8.67,-30,8.36,2.79)
+  floor(-8.67,-28,22.5,17.6)
+  for(const side of [-1,1])for(const x of [-1,1])for(const z of [-1,1])
+    obstacle(-8.67+5.98*side+3.74*x,-33.08+3.74*z,1.22,1.22)
+  obstacle(-8.67,-30,2.57,2.79)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
-  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-28;z>-60;z-=5.8)at(x+(z>-36?Math.sign(x+8.7)*3.54:0),0,z,a,()=>shop(5.8,4.6+2*rand()));
+  for(const [x,a] of [[-11.2,pi/2],[-6.2,-pi/2]])for(let z=-41;z>-60;z-=6.56)at(x,0,z,a,()=>shop(5.54,4.6+2*rand()));
   for(let z=-64;z>-122;z-=4)for(const x of [-13,-4.5])tree(x+(rand()-.5),z,.8+.5*rand());
   // Detalles en los rincones: tierra caída, piedras, tablones y matas.
   function debris(x,z){
@@ -7648,7 +7673,7 @@ const greetingCues=[
    [60.37,63.71,'¡Eso es exactamente lo que hace mi cristal!','Pensamiento']
   ],
   shots:[
-   [0,'La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos.'],
+   [0,'La espada queda en el baúl. Lira tira del cordón de la tapa desde el frente, rodea a sus amigos por los escalones laterales y se reúne con ellos.'],
    [6.32,'Lira se acerca y pregunta por el desconocido.'],
    [8.79,'Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe.'],
    [15.1,'Lira apoya las manos en la cintura y levanta una ceja.'],
@@ -8432,7 +8457,7 @@ const finaleCues=[
   [604.89,'El niño sin nombre.','stranger'],
   [611.27,'Otra vez las manos. La imagen se apaga antes de oír los golpes.','hands'],
   [620.84,'Negro y tres segundos sin sonido.','black'],
-  [623.84,'Solo para el espectador. La última súplica ante otra puerta.','black']
+  [623.84,'Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro.','black']
  ]}
 ]
 
@@ -9388,13 +9413,62 @@ function arch(p,x,y,z,r,c){
  a.position.set(x,y,z);p.add(a)
  box(p,cream,x,y+r,z,.17,.26,.24)
 }
+// Las dos campanas mayores miden 5,88 m sin contar el badajo.
+// La fábrica retrocede para alinear las tres fachadas con el andamio.
+function greatTower(base,side,shape,metal){
+ const g=group(base,side*5.98,0,-3.08)
+ const blue=new T.MeshStandardMaterial({color:slate})
+ // Soportales transitables bajo las dos cámaras de campanas.
+ box(g,stone,0,6.28,0,8.28,4,8.28)
+ for(const x of [-1,1])for(const z of [-1,1]){
+  box(g,stone,3.74*x,2.16,3.74*z,.96,4.32,.96)
+  for(const y of [.21,3.98])box(g,block,3.74*x,y,3.74*z,1.22,.41,1.22)
+ }
+ for(const y of [4.36,8.23,16.43]){
+  box(g,block,0,y,0,8.68,.34,8.68)
+  box(g,cream,0,y+.23,0,8.79,.14,8.79)
+ }
+ for(let j=0;j<4;j++){
+  const face=group(g)
+  face.rotation.y=PI*j/2
+  box(face,cream,3.99,8.24,3.99,.57,16.48,.57)
+  for(const y of [4.45,8.4,15.96])box(face,wood,0,y,4.16,8.46,.31,.29)
+  for(const x of [-2.51,0,2.51])for(const y of [5.91]){
+   box(face,iron,x,y,4.15,1.21,2.09,.081)
+   ball(face,iron,x,y+1.04,4.15,.606,.606,.04)
+   arch(face,x,y+1.04,4.22,.641,cream)
+   for(const s of [-1,1])box(face,cream,x+.64*s,y,4.22,.154,2.11,.14)
+   box(face,slate,x,y,4.209,.88,1.97,.072)
+   box(face,cream,x,y-.061,4.27,.1,2.01,.106)
+   box(face,cream,x,y-1.12,4.22,1.66,.17,.31)
+  }
+  for(const s of [-1,1]){
+   box(face,wood,s*3.05,15.12,4.05,.23,2.64,.31).rotation.z=-s*.83
+   box(face,cream,s*3.95,12.19,4.04,.58,7.67,.57)
+  }
+ }
+ const bell=group(g,0,9.64,0)
+ bell.scale.setScalar(7)
+ bell.add(new T.Mesh(shape,metal))
+ for(const [r,y] of [[.49,.104],[.38,.25],[.31,.644],[.304,.677]])ring(bell,metal,0,y,0,r).rotation.x=PI/2
+ cyl(bell,iron,0,.312,0,.026,.82)
+ ball(bell,metal,0,-.073,0,.075)
+ box(g,wood,0,15.73,0,8.26,.51,1.26)
+ for(const i of [-1,1])box(g,iron,i*.88,15.62,0,.26,1.13,1.37)
+ for(let j=0;j<3;j++){
+  const roof=new T.Mesh(new T.ConeGeometry(6.88-1.67*j,5.85-1.48*j,4),blue)
+  roof.rotation.y=PI/4;roof.position.y=19.44+.82*j;g.add(roof)
+ }
+ cyl(g,metal,0,22.61,0,.104,1.87);ball(g,metal,0,23.46,0,.28)
+}
 function towers(parent){
  const base=group(parent,-8.67,0,-30)
  const metal=new T.MeshStandardMaterial({color:0xec9e39,metalness:.42,roughness:.32})
  const shape=new T.LatheGeometry(profile.map(q=>new T.Vector2(...q)),32)
  box(base,block,0,.14,0,8.3,.3,2.64)
  for(const i of [-1,0,1]){
-  const g=group(base,i*2.79),h=i?12.1:9.6,f=h-2.48
+  if(i){greatTower(base,i,shape,metal);continue}
+  const g=group(base),h=9.6,f=h-2.48
   box(g,stone,0,f/2,0,2.28,f,2.28)
   for(const y of [.45,2.83,f-.21,f,h]){
    box(g,y===h?wood:block,0,y,0,2.57,.17,2.57)
@@ -9408,7 +9482,7 @@ function towers(parent){
    for(let j=0;j<6;j++)box(w,block,j%2?.87:-.87,.71+j*.33,1.145,.34,.135,.062)
    arch(w,0,h-.91,1.035,.84,cream)
    box(w,wood,0,h-.12,1.04,2.39,.25,.25)
-   for(const y of (i?[1.45,4.25,7.35]:[1.45,4.25,6.09])){
+   for(const y of [1.45,4.25,6.09]){
     const door=k===0&&y===1.45
     const r=door?.59:.35
     box(w,iron,0,y-.18,1.148,2*r,door?2.46:1.34,.057)
@@ -9440,13 +9514,7 @@ function towers(parent){
   ball(bell,metal,0,-.13,0,.11)
   for(const y of [.105,.65])ring(bell,metal,0,y,0,y<.2?.49:.328).rotation.x=PI/2
   cyl(g,wood,.56,f+.76,.085,.018,1.52)
-  if(i){
-   for(let j=0;j<3;j++){
-    const roof=new T.Mesh(new T.ConeGeometry(2.04-.51*j,3.94-j,4),new T.MeshStandardMaterial({color:j%2?0x357198:slate}))
-    roof.rotation.y=PI/4;roof.position.y=h+2+.51*j;g.add(roof)
-   }
-   cyl(g,metal,0,h+4,0,.048,.88);ball(g,metal,0,h+4.32,0,.13)
-  }else{
+  {
    for(const s of [-1,1])for(const z of [-1,0,1])
     box(g,wood,.64*s,h+.8,z,.14,2.18,.15).rotation.z=s*.71
    box(g,wood,0,h+1.62,0,.18,.17,2.59)
@@ -9744,7 +9812,7 @@ function solarSet(m){
   })
   return center
  }
- function reset(t,night){
+ function reset(t,night,restored=false){
   m.night=night
   canopy(0);newLine.mesh.visible=endLine.mesh.visible=main.mesh.visible=tail.mesh.visible=lead.mesh.visible=false
   cluster(pin,t)
@@ -9752,8 +9820,11 @@ function solarSet(m){
   f.position.copy(P(.543+.02*sin(t*1.73),night?1.113:1.654+.021*sin(t*2),-.32))
   f.rotation.set(0,0,0)
   light(f,1,night?'reposo':'amarrada')
-  lead(pin,P(.51,.965,-.206))
-  ties[11](P(.51,.965,-.206),knotAt(f.position,0,0))
+  // Después del trabajo de Teo la duodécima fruta vuelve al racimo.
+  if(restored)f.position.copy(P(.613+.022*sin(t*1.7),night?1.11:1.93,.723))
+  const peg=restored?pin:P(.51,.965,-.206)
+  lead(pin,peg)
+  ties[11](peg,knotAt(f.position,0,0))
  }
  return {reset,canopy,cluster,newLine,endLine,light,knotAt,main,tail,lead,ties}
 }
@@ -10030,7 +10101,7 @@ function merchantJob(ctx,target){
   c.rh=[-.151,.91,.453,pass,PI/2,.18+.11*pass]
   c.lh=[-.005,1.002+.029*sin(12*t),.423,W(84.9,90.57,.61),1.14,.68]
  }
- if(t>=92)c.rh=[-.141,.976,.389,E(92.5,93.69),1.3,.47]
+ if(t>=92)c.rh=[-.141,.976,.389,E(92.5,93.69),1.3,.13]
  const act=place(ctx,M,x,z,yaw,c)
  walk(c,2.68*pick+2.7*restore,W(77.47,83.66)+W(86.49,90.45))
  look(M,c,lerp(lerp(P(.12,1.37,-.2),pin,W(12,74.4)+finish),target,W(34,45.7)+W(68.2,74.69)+W(81.52,91.25)),.79)
@@ -10051,6 +10122,7 @@ function job(ctx){
  // Encuentro de las dos palmas antes de que el vendedor levante la fruta.
  const give=E(84.01,85.24),rise=E(89.53,91.31)
  const base=P(.543+.02*sin(t*1.73),1.654+.021*sin(t*2),-.32)
+ base.lerp(P(.613+.022*sin(t*1.7),1.93,.723),E(89.53,91.31))
  if(give)p.lerp(offered,give).lerp(base,rise)
  const grip=traveler(ctx,p),{anchor,ring,right,left,single,load}=grip
  solar.canopy(u,pressure,p,ring)
@@ -10071,7 +10143,7 @@ function job(ctx){
  const end=lerp(p,loop,loose)
  end.x+=.095*loose*sin((t-34)*13)*Math.exp(-Math.max(0,t-34)*2)
  const knot=solar.knotAt(end,slip,loose)
- const onPeg=1-W(13.61,92.11,.85)
+ const onPeg=1-E(13.61,14.46)
  const tie=lerp(lerp(anchor,P(.51,.965,-.206),onPeg),add(fist(M,true),0,-.042,0),W(76.04,91.3,.93))
  const paid=W(76.04,91.3,.93)
  solar.lead(pin,tie,.072*paid,-.27*paid,(q,k)=>{
@@ -10086,7 +10158,7 @@ function job(ctx){
  solar.light(f,energy+recharge,state,E(68.6,cover)-E(88.55,89.04))
  m.apple.visible=m.delivery.visible=m.bread.visible=true
  m.apple.position.copy(P(.67,1.11,.51));m.delivery.position.copy(P(1.37,1.205,.62))
- m.bread.scale.setScalar(1);m.bread.position.copy(lerp(P(1.14,1.093,.332),add(palm(M),0,.092,0),E(93.65,95.32)))
+ m.bread.scale.setScalar(1);m.bread.position.copy(lerp(P(1.14,1.093,.332),add(at(M.right.grasp),0,.089,0),E(93.65,95.32)))
  const clap=W(75.76,78.17,.23),span=.054+.119*(1-cos((t-76)*2*PI/.32))
  const kid={emotion:'happy',headPitch:-.47,headYaw:-.19}
  for(const s of [-1,1])kid[s<0?'rh':'lh']=[s*span,.996,.356,clap,1.1,.13,s*1.51]
@@ -10844,13 +10916,13 @@ function plaza(ctx){
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
-  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,10.5,-30),E(12.24,15.14)),64-16*E(12,15))
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,11.35,-31.5),E(12.24,15.14)),64-16*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,8.02,-30),58)
+  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,10.2,-31.54),75)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.57,1.85,-16.98,V(-8.67,9.59,-30),48)
+  else cam(-8.57,1.85,-16.98,V(-8.67,12.15,-32.4),65)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
@@ -10943,8 +11015,8 @@ function friendship(ctx){
     person.headYaw+=.65*W(29+lag,30.54+lag)+.79*W(33+lag,34.81)
    }
   }
-  const pay=W(-.55,3.75,.77)
-  mx-=.427*pay;myaw+=.51*pay;x+=.121*pay
+  const pay=W(0,3.75,.7)
+  mx-=.374*pay;myaw+=.51*pay;x+=.087*pay-.079*(1-E(0,.71))
   a.rh[5]=.14;milo.lean=.15*pay
   milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.13]
   milo.headPitch=.21*W(0,2.53)
@@ -11077,12 +11149,11 @@ function friendship(ctx){
   // El mayor trozo viaja de la mano izquierda del viajero a la de Teo.
   const portion=isPay?1:n===13?1-.32*E(1.64,2.46):.68-.29*E(12.27,13.1)-.39*E(31.41,32.28)
   const remain=n===14?1-.29*E(19.83,20.56)-.71*E(28.24,29.12):1
-  const toMouth=isPay?W(3.56,6.41,.77):n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   // Palmas abiertas debajo de la corteza. Primero se juntan los apoyos,
   // después se transfiere el peso y solo entonces se retira la otra mano.
   const tray=V(-11.314,1.02,-13.91)
   if(isPay){
-   contact(M,M.right,tray.clone().add(V(.107,0,0)),W(-.1,2.56,.55),1.52)
+   contact(M,M.right,tray.clone().add(V(.107,0,0)),W(0,2.56,.55),1.52)
    contact(A,A.right,tray.clone().add(V(-.107,0,0)),W(.47,3,.67),1.52)
   }
   const carry=(arm,scale,dx=0)=>at(arm.grasp).add(V(dx,.089*scale,0))
@@ -11125,7 +11196,7 @@ function friendship(ctx){
   shot(p.clone().add(V(dx,dy,dz)),p,angle)
  }
  if(isPay){
-  if(t<4.38)cam(-4.56+DX,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
+  if(t<4.38)cam(-4.56+DX,1.36,-15.91,path(m.bread.position,groupHead(eye,at(M.head)),.45),42)
   else if(t<6.62)cam(-4.01+DX,1.36,-14.97,eye,42)
   else if(t<14.84){
    const focus=path(te,m.bread.position,.91*W(9.28,12.41,1.18))
@@ -12995,7 +13066,7 @@ function homeSet(){
    gazeY:-.46*W(4,6.8)-.19-.29*ruffle,emotion:t<.74?'neutral':t<4.7?'curious':t<7.28?'neutral':t<11.7?'playful':'happy',
    talk:voice==='Mamá',browLift:W(.66,3.51,.64)+.9*W(9.56,11.36,.45),
    lh:[.212+.05*release,.886+.035*release,.323-.085*release,1-E(11.29,12.04),1.54+.08*release,.19,-1.986*release],
-   rh:[-.235+.042*touch,1.327+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
+   rh:[-.267+.022*touch,1.315+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
   })
   // El pulgar se desliza hacia el borde. La muñeca gira por fuera
   // mientras baja el plato, para que la palma quede libre sobre la mesa.
@@ -14001,7 +14072,7 @@ function seating(root){
  const marks=[
   [-32.38,-28.33,2.47,.221,.46,.36],[-34.95,-27.3,2.53],[-33.78,-27.22,2.79],
   [-33.34,-28.04,2.78,.197,.43,.35],[-27.73,-27.3,-2.73],
-  [-27.71,-28.38,-2.56,.203,.62,.85],[-29.94,-26.91,-2.8,.245,.49,.4],[-29.17,-26.95,-2.68]
+  [-27.71,-28.38,-2.56,.203,.62,.85],[-29.94,-26.91,-2.8,.245,.49,.4],[-29.17,-27.16,-2.68]
  ]
  for(const row of marks)seat(bank,...row)
  for(const s of [-1,1])for(let j=0;j<4;j++)for(let i=0;i<6;i++){
@@ -14098,13 +14169,13 @@ function audienceProps(m,theatre){
   toy.position.copy(at(child.right.grasp))
   toy.rotation.set(.085-.28*seat+.09*raise,-2.8-1.39*turn, .52*up-.32*raise-.17*help+.16*sin(time*3)*raise,'YXZ')
   contact(child,child.left,at(toy,0,.061,0),two,.58)
-  contact(child,child.left,at(helm,.204,.182,.412),fix,.41)
-  extra(mom,true,'-',-29.17-.112*help,-26.95-.344*help,-2.68+.83*help,{
+  contact(child,child.left,at(helm,.384,.087,.235),fix,.41)
+  extra(mom,true,'-',-29.17-.142*help,-27.16-.184*help,-2.68+.83*help,{
    seated:1,hipOffset:.348/.959,crate:true,footR:[-.14,.091,.42],footL:[.14,.091,.42],
    headYaw:.71*(turn+help)+.09*sin(time),headPitch:-.179+.34*(turn+help)+.05*cos(2*time),
-   lean:.25*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
+   lean:.18*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
    lh:[.42,.914,.31,help,.86,.3]})
-  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.23)
+  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.06)
   const lady=theatre.spectators[7],friend=theatre.spectators[4]
   const lift=W(-37.45,-3,.9)
   basket.position.copy(V(-35.314,.378,-28.321).lerp(at(lady.right.grasp),lift))
@@ -14191,7 +14262,7 @@ function print(page){
  const canvas=document.createElement('canvas'),w=canvas.width=1440,h=canvas.height=900
  const c=canvas.getContext('2d')
  const gold='#efbe58',ink='#1c2039',paper='#f7e1b1',vermilion='#bf3927',deep='#38243a',snow='#c6e1db'
- let seed=143
+ let seed=143,clock=0
  function rand(){seed=seed*16807%2147483647;return seed/2147483647}
  function rect(x,y,w,h,color){c.fillStyle=color;c.fillRect(x,y,w,h)}
  function oval(x,y,rx,ry,color,r=0){
@@ -14279,10 +14350,29 @@ function print(page){
     rect(-6,-214,12,220,ink)
     rect(4,-208,46,146,vermilion)
     for(let i=0;i<7;i++)rect(3,-207+i*21,43,3,'#e8924f')
-   },j*Math.PI/2+.59)
+   },j*Math.PI/2+.59+(day?.71*clock:0))
    oval(0,0,25,25,deep);oval(0,0,14,14,gold)
   })
   poly(fire?'#a86757':'#efd398',610,895,714,548,760,564,943,895)
+  // El umbral separa los dos planos de profundidad. Tras cruzarlo, la
+  // empalizada y los postes vuelven a ocultar a quien ya está dentro.
+  function traffic(inside){
+   for(let i=0;i<4;i++){
+    const r=(clock*.141+i*.25)%1,enter=i%2===0
+    const u=enter?r:1-r,far=u>.5
+    if(far!==inside)continue
+    const y=963-336*u
+    const x=far?760+(enter?-1:1)*(54+750*(u-.5)):760+(enter?-1:1)*(54+65*(.5-u))
+    c.save()
+    c.globalAlpha=Math.min(1,12*r,12*(1-r))
+    folk(x,y,1.27-.68*u,i)
+    c.restore()
+   }
+  }
+  if(day){
+   for(let j=0;j<4;j++)folk(214+j*304+78*Math.sin(.84*clock+j),644+23*Math.sin(j),.58,j)
+   traffic(true)
+  }
   for(let i=0;i<32;i++){
    if(i>12&&i<19)continue
    const x=i*47,y=687-37*rand()+(fire?130*rand():0)
@@ -14296,6 +14386,7 @@ function print(page){
    if(!day)for(let i=0;i<9;i++)rect(639+28*i,573,26,227,'#703533')
    at(760,549,.56,crown)
   }else for(let i=0;i<33;i++)oval(165+rand()*1180,575-rand()*551,34+rand()*39,124,'#3b203459',.48)
+  if(day)traffic(false)
   for(const x of [69,1332])pine(x,831,2.16,ink)
  }
  function lamp(){
@@ -14319,51 +14410,111 @@ function print(page){
   }
   rect(639,0,24,900,'#1a1429')
  }
+ function folk(x,y,s,index){
+  const beat=clock*5.6+index*1.4
+  oval(x,y,31*s,6*s,'#40203450')
+  at(x,y-14*s*Math.abs(Math.sin(beat)),s,()=>{
+   const coat=['#ce493a','#174760','#458567','#a74464'][index%4]
+   for(const i of [-1,1])oval(i*11,-5,10,7,ink)
+   path('M-26,-10 L-17,-58 Q0,-72 17,-58 L26,-10Z',coat)
+   pen(gold,5,-20,-33,20,-33)
+   oval(0,-72,20,20,'#f2ae6d')
+   oval(0,-86,24,9,deep)
+   oval(0,-93,15,12,coat)
+   for(const i of [-1,1])oval(i*8,-71,2.6,3,ink)
+   oval(-25,-38,8,9,'#edaa71')
+  },.075*Math.sin(beat))
+ }
  function guard(){
   path('M-253,312 L-221,-105 Q-154,-169 11,-117 L99,243Z',deep)
   poly('#366278',-180,-121,10,-116,101,247,-117,280)
-  rect(-157,-284,185,169,'#c27644')
-  path('M-163,-269 L-45,-332 L31,-264 L64,-208 L33,-195 L21,-136 L-58,-94 L-165,-175Z','#ce8757')
-  path('M-163,-257 L-68,-194 L24,-176 L-6,-91 L-97,-62 L-171,-178Z',deep)
-  oval(-20,-233,11,8,ink);pen(deep,9,-53,-248,-13,-261)
-  path('M-193,-275 Q-182,-442 -65,-435 Q39,-425 45,-273Z','#566a7b')
-  pen(ink,27,-211,-258,70,-293);pen(gold,6,-193,-263,57,-297)
-  pen(deep,73,-116,-56,-32,84,128,-42)
-  oval(134,-37,39,34,'#d79157')
-  at(162,80,1,lamp)
+  pen(gold,9,-166,-110,-113,-7,8,-106)
+  oval(-108,-9,23,23,deep);oval(-108,-9,16,16,gold)
+  at(-68,-217,1,()=>{
+   oval(0,0,118,128,deep);oval(9,-17,108,106,'#db8952')
+   oval(-94,5,27,29,'#ee9e61')
+   path('M-98,-22 Q-71,47 48,41 L105,29 Q86,140 1,146 Q-98,118 -98,-22Z','#47283a')
+   for(const j of [-1,1]){
+    const x=27+46*j
+    oval(x,-14,19,21,paper)
+    oval(x+8+3*Math.sin(clock),-14,12,18,ink);oval(x+10,-22,4,5,paper)
+    pen(deep,10,x-22,-41-5*j,x+17,-44+5*j)
+    oval(x,19,22,7,'#cd6144')
+    oval(31+23*j,46,29,13,'#311f33',j*.27)
+   }
+   oval(38,13,20,14,'#f4ad69')
+   pen('#ebaf76',4,18,75,42,71,59,75)
+   path('M-131,-62 Q-138,-216 -18,-217 Q104,-213 117,-63Z','#537793')
+   path('M-37,-208 Q-126,-178 -107,-83 L-86,-84 Q-98,-161 -37,-208Z','#92b8c3')
+   pen(ink,30,-143,-52,135,-73);pen(gold,7,-135,-52,129,-72)
+   oval(24,-66,18,18,gold)
+  },.057*Math.sin(clock*1.77))
+  pen(ink,34,-153,93,-152,-139)
+  pen('#996146',19,-153,93,-152,-139)
+  oval(-151,7,32,37,'#df9356')
+  at(-91,-41,1,()=>{
+   pen(ink,69,0,0,79,119,227,8)
+   pen('#478093',49,0,0,79,119,207,22)
+   at(253,121,1,lamp,.068*Math.sin(clock*2))
+   oval(229,6,39,34,'#e79b5b')
+   for(let j=0;j<3;j++)pen('#b6643d',4,227,4+j*8,259,1+j*7)
+  },.04*Math.cos(clock*2))
  }
- function little(){
+ // Dos poses, un solo par de brazos. En el detalle los puños salen de
+ // las mismas mangas, hasta las dos palmas apoyadas sobre los tablones.
+ function little(reach=false){
+  const shiver=2.3*Math.sin(clock*15),breath=Math.sin(clock*3)
   for(const s of [-1,1]){
    rect(s*48-24,213,46,123,'#b96938')
-   oval(s*49+16,326,48,19,'#bd7845')
+   oval(s*49+16,326,48,19,'#de965f')
    oval(s*49+34,337,36,10,'#613331')
+   for(let j=0;j<3;j++)oval(s*49+30+10*j,326-j*2,7,9,'#efaa6a')
   }
   poly('#72402f',-106,132,88,133,98,274,21,270,-4,214,-18,271,-94,257)
   path('M-83,-25 Q-142,29 -134,186 L114,188 L91,-42Z','#ecd19c')
   path('M-94,-22 L-236,55 L-278,39 L-260,100 L-238,86 L-146,84 L-72,13Z',vermilion)
-  oval(-22,-130,152,157,ink);oval(-2,-119,132,126,'#bb7346')
-  for(let i=0;i<9;i++){
-   const x=-161+31*i
-   poly(ink,x,-212,x+8,-301-(i%2)*19,x+61,-263,x+74,-176+(i%3)*13,x+43,-199,x+36,-161)
-  }
-  path('M-117,-247 Q-241,-306 -159,-448 Q-150,-341 -45,-296Z M54,-271 Q115,-325 116,-445 Q200,-324 119,-226Z','#8257b3')
-  pen('#cc91d7',9,-135,-272,-97,-303);pen('#cc91d7',9,108,-308,145,-274)
+  at(shiver,-137+4*breath,1,()=>{
+   oval(-15,-19,169,166,ink)
+   for(const s of [-1,1]){
+    c.save();c.scale(s,1)
+    path('M73,-138 Q166,-139 151,-233 Q223,-172 163,-109 Q123,-77 73,-138Z','#885698')
+    path('M126,-141 Q166,-163 151,-233 Q185,-167 148,-129Z','#edacb0')
+    pen('#d48bc1',6,124,-143,151,-113)
+    path('M115,39 L189,8 Q185,75 121,66Z','#f3ad79')
+    c.restore()
+   }
+   oval(1,1,147,138,'#e39965')
+   oval(9,23,139,115,'#ffc28b')
+   path('M-151,34 Q-194,-130 -88,-149 Q-27,-208 38,-154 Q126,-174 156,-57 Q113,-61 78,-96 Q86,-56 99,-43 Q29,-49 3,-95 Q-18,-45 -85,-41 L-74,-78 Q-132,-45 -151,34Z','#28233f')
+   path('M-115,-99 Q-52,-172 24,-136 L-9,-126 Q-40,-134 -115,-99Z','#514067')
+   const open=1-.96*Math.pow(Math.max(0,Math.cos(1.67*clock)),130)
+   for(const s of [-1,1]){
+    const x=18+s*62
+    oval(x,64,34,12,'#ef896c')
+    pen(deep,9,x-26*s,-34-6*breath,x+25*s,-19)
+    oval(x,21,34,42*open,paper)
+    oval(x+6,17,28,39*open,ink)
+    if(open>.53){
+     oval(x+8,36,19,13,'#5e5577');oval(x+15,1,10,12,'#fffefa');oval(x,23,5,6,paper)
+    }
+    oval(x,55,27,6,'#d6fffa')
+    oval(x+16*s,69+9*breath,7,16,'#a4e4ee')
+   }
+   oval(25,61,8,5,'#d67e57')
+   oval(25,92,15,7+3*breath+(reach&&clock>407&&clock<418?6*Math.sin(clock*10)**2:0),deep)
+  },-.048+.014*breath)
+  path('M-142,-43 Q-30,25 121,-30 L117,12 Q-14,73 -146,1Z',vermilion)
+  pen('#eb723e',7,-125,-9,-32,14,108,-4)
   for(const s of [-1,1]){
-   const x=19+s*62
-   oval(x,-105,25,37,paper)
-   oval(x+9,-103,16,33,ink);oval(x+15,-118,5,7,paper)
-   pen(deep,12,x-34*s,-131,x+35*s,-161)
-  }
-  oval(44,-41,18,11,deep)
-  path('M-57,-87 Q-89,-31 -55,-33 Q-39,-38 -57,-87Z','#bdede9')
-  path('M-124,-49 Q-24,30 107,-20 L109,26 Q-14,80 -139,3Z',vermilion)
-  for(const s of [-1,1]){
-   const x=154+s*52,y=s===1?10:-49
-   pen('#9d643f',58,53*s,64,x-28,y+61,x+8,y)
-   pen('#fff1bf',45,53*s,58,x-24,y+54)
-   oval(x+13,y-8,28,34,'#d99158')
-   for(let j=0;j<4;j++)oval(x+2+j*10,y-39,6,29-j*3,'#dc955f',.16)
-   pen('#fff4cc',3,x+1,y-48,x+5,y-60)
+   const x=reach?313+s*47+shiver:s*32+shiver,y=reach?-18+s*36+breath:95+breath*4
+   const start=reach?(s===1?-58:79):s*66
+   c.lineJoin="round"
+   pen('#99553d',61,start,68,x-(reach?48:18*s),y+45,x,y+14)
+   pen('#fff1c3',50,start,65,x-(reach?48:18*s),y+42,x-7,y+12)
+   c.lineJoin='miter'
+   oval(x,y,34,37,'#ee9c66')
+   for(let j=0;j<4;j++)oval(x+16*j-23,y-37,8,26+(j===1?7:0),'#f6b578',.09*(j-2))
+   oval(x+31*s,y,11,25,'#ec975b',s*.63)
   }
  }
  function printScene(id){
@@ -14376,31 +14527,19 @@ function print(page){
   }
   if(id==='boy'||id==='hands'){
    sky(false);door()
-   if(id==='boy')at(458,485,.99,little)
-   else{
-    at(293,558,1.36,little)
-    // Ambas manos se leen en contraluz, a la altura del cerrojo.
-    for(let i=0;i<2;i++){
-     const x=693+185*i,y=494+79*i
-     pen('#9e6137',82,379+64*i,627+25*i,x-38,y+86,x,y+37)
-     pen('#fee1a6',62,384+64*i,619+25*i,x-39,y+83)
-     oval(x,y,55,63,'#cf7746')
-     for(let j=0;j<4;j++){
-      oval(x+24*j-35,y-63,13,48+(j===1?14:0),'#e69361',.09*(j-2))
-      oval(x+27*j-39,y-95,6,9,'#f7b380')
-     }
-     oval(x+49,y-5,16,38,'#e69361',.69)
-    }
-   }
+   if(id==='boy')at(458,485,.99,()=>little())
+   else at(359,541,1.29,()=>little(true))
   }
   if(id==='bolt'){
    sky(false);door()
+   c.save();c.translate(-143*T.MathUtils.smoothstep(clock,451,453),0)
    rect(761,399,633,72,ink);rect(798,414,531,17,'#b37844')
    for(const x of [804,1164,1281])rect(x,365,49,152,'#271e2b')
    rect(1030,430,26,132,ink);oval(1042,559,34,34,gold)
    poly('#34566c',0,708,646,502,736,712,115,900)
    poly('#ca7850',627,522,808,476,990,457,1064,504,943,599,720,667)
    for(let j=0;j<4;j++)oval(999+j*30,506+j*9,40,22,'#e8a464',.7)
+   c.restore()
    glow(639,536,246,'#ffc3319c')
   }
   if(id==='trees'){
@@ -14408,7 +14547,7 @@ function print(page){
    for(let j=0;j<20;j++){
     const x=rand()*1440,y=360+rand()*307
     pine(x,y,2.1,ink)
-    at(x,y,.5+rand()*.74,()=>{
+    at(x+11*Math.sin(clock+j),y+7*Math.cos(3*clock+j),.5+rand()*.74,()=>{
      path('M-75,279 Q-71,33 -27,0 Q-86,-30 -62,-131 L-25,-73 L19,-70 L54,-127 Q75,-32 36,-7 Q113,101 119,278Z','#121028')
      for(const s of [-1,1])oval(s*15,-42,8,4,'#ffb544',-.45*s)
     })
@@ -14436,8 +14575,18 @@ function print(page){
    }
   }
  }
+ const grain=document.createElement('canvas')
+ grain.width=360;grain.height=300
+ const dots=grain.getContext('2d')
+ for(let i=0;i<2050;i++){
+  dots.fillStyle=i%2?'#e8ae7217':'#20132216'
+  dots.fillRect(rand()*360,rand()*300,rand()*5,1+rand()*2)
+ }
+ const texture=c.createPattern(grain,'repeat')
+ function draw(){
+ seed=143
  printScene(page)
- for(let i=0;i<24500;i++)rect(rand()*w,rand()*h,rand()*5,1+rand()*2,i%2?'#e8ae7217':'#20132216')
+ rect(0,0,w,h,texture)
  for(const d of [25,42]){
   c.strokeStyle=d===25?ink:gold;c.lineWidth=d===25?31:4;c.strokeRect(d,d,w-d*2,h-d*2)
  }
@@ -14450,7 +14599,20 @@ function print(page){
   for(let i=0;i<data.length;i+=4)data[i]=data[i+1]=data[i+2]=Math.min(255,Math.round((data[i]+data[i+1]+data[i+2])/117)*46)
   c.putImageData(frame,0,0)
  }
+ }
+ draw()
  const map=new T.CanvasTexture(canvas)
+ if(!['manga','cover','ruin'].includes(page)){
+  let last=-1
+  map.userData.tick=t=>{
+   const frame=Math.floor(t*10)
+   if(frame===last)return
+   last=frame;clock=frame/10
+   draw();map.needsUpdate=true
+  }
+  map.generateMipmaps=false
+  map.minFilter=T.LinearFilter
+ }
  map.colorSpace=T.SRGBColorSpace
  return map
 }
@@ -14558,6 +14720,7 @@ function volume(parent){
   const paint=(mesh,id)=>{
    if(!cache.has(id))cache.set(id,print(id))
    mesh.material.map=cache.get(id)
+   mesh.material.map.userData.tick?.(t)
   }
   paint(left,!reverse&&leaf.visible?old:name)
   paint(right,reverse&&leaf.visible?old:name)
@@ -14919,6 +15082,19 @@ const {friendship} = modules["friendship"];
 const path=(a,b,k)=>a.clone().lerp(b,k)
 const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival']
 const wardrobe=['skin','hair','cape','tunic']
+// Integrar el tiempo de actuación, sin frenar el reloj del sonido ni
+// acumular estado por fotograma. La repetición usa los mismos instantes.
+const pauses=score.slice(30).flatMap(({lines},j)=>lines
+ .filter(line=>/pensamiento|narrador/i.test(line[3]))
+ .map(([a,b,,role])=>[a-[57,38,0][j],b-[57,38,0][j],role==='Narrador'?.71:.58]))
+function performanceClock(u){
+ let result=u
+ for(const [a,b,k] of pauses){
+  if(u<=a)break
+  result-=k*(Math.min(u,b)-a)
+ }
+ return result
+}
 function stage(world){
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m),tower=belfry(world,m)
@@ -14949,7 +15125,7 @@ function stage(world){
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
   const sway=sin(2.7*time)
-  solar.reset(time,world.night)
+  solar.reset(time,world.night,n>=12)
   // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
   const cr=m.curios
   cr.root.visible=n>=4
@@ -14985,7 +15161,7 @@ function stage(world){
    return
   }
   const actingTime=n>=31?stageTime(n,t):t
-  if(n>=31)time=score[32].start+actingTime
+  if(n>=31)time=score[32].start+performanceClock(actingTime)
   const local=n===7&&t>=42.19?t-20:t
   if(n>=8)time-=13
   if(n>=7)time-=16
@@ -15559,6 +15735,19 @@ window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,g
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
 el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
+// Hendidura de luz entre dos hojas. La diagonal nace abajo a la izquierda,
+// alcanza el extremo opuesto y abre dos cuñas antes del corte.
+function lastLight(u){
+ const beam=el('beam')
+ beam.hidden=u<=625.4||u>=631.4
+ if(beam.hidden)return
+ const phase=(a,b)=>T.MathUtils.smoothstep(u,a,b)
+ const tip=100*phase(625.4,628.06)
+ const aperture=.18+.91*phase(627.98,629.35)+17*phase(629.71,631.39)
+ const x=100-aperture,y=100-tip
+ beam.style.clipPath='polygon(0 100%, 0 '+x+'%, '+tip+'% '+(y-.09)+'%, '+tip+'% '+(y+aperture)+'%, '+aperture+'% 100%)'
+ beam.style.opacity=phase(625.4,625.91)
+}
 function present(film,f){
  const q=film?f.line:null
  const fallback=film&&narrator.fallback&&narrator.started
@@ -15583,6 +15772,22 @@ function present(film,f){
  if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
  if(film&&f.dark)canvas.style.filter+=' brightness('+(1-f.dark)+')'
  if(film&&f.recall)canvas.style.filter='sepia(.25) saturate(.82) brightness(1.09)'
+ lastLight(film&&f.scene===33?f.sceneTime:0)
+ // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
+ // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
+ el('frame').style.setProperty('--thought','0')
+ if(film&&f.scene>=31&&!f.room&&!manga){
+  let thought=0,narration=0
+  for(const [a,b,,role] of score[f.scene-1].lines){
+   const u=f.sceneTime
+   if(u<a-.34||u>b+.34)continue
+   const k=T.MathUtils.smoothstep(u,a-.34,a)*(1-T.MathUtils.smoothstep(u,b,b+.34))
+   if(role==='Narrador')narration=Math.max(narration,k)
+   else if(/pensamiento/i.test(role))thought=Math.max(thought,k)
+  }
+  if(thought)el('frame').style.setProperty('--thought',String(.24*thought))
+  if(narration||thought)canvas.style.filter+=' sepia('+(.58*narration+.37*thought)+') saturate('+(1-.34*narration-.31*thought)+') hue-rotate('+(-18*thought)+'deg) brightness('+(1+.065*narration)+')'
+ }
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height

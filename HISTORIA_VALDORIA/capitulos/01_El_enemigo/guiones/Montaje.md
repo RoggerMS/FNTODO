@@ -864,7 +864,7 @@ Al viajero le fascina ver a una elfa de cerca. Lira se da cuenta y bromea con é
 
 Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capacidad que tiene el cristal.
 
-*La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos.*
+*La espada queda en el baúl. Lira tira del cordón de la tapa desde el frente, rodea a sus amigos por los escalones laterales y se reúne con ellos.*
 
 *Lira se acerca y pregunta por el desconocido.*
 
@@ -2028,7 +2028,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 *Negro y tres segundos sin sonido.*
 
-*Solo para el espectador. La última súplica ante otra puerta.*
+*Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro.*
 
 **NIÑO · VOZ REAL**<br>¡Señor…!
 
@@ -2036,4 +2036,4 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 **NIÑO · VOZ REAL**<br>¡DÉJEME SALIR!
 
-*Corte inmediato en negro. Fin del capítulo 1.*
+*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*

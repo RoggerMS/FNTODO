@@ -17,6 +17,19 @@ import {friendship} from './friendship.js'
 const path=(a,b,k)=>a.clone().lerp(b,k)
 const hidden=['cart','plank','horse','mud','mudHand','drip','towel','cloth','washRipple','delivery','beam','spark','apple','appleMagic','bag','bread','half','flask','notice','portal','glove','cap','paint','drip0','arrival']
 const wardrobe=['skin','hair','cape','tunic']
+// Integrar el tiempo de actuación, sin frenar el reloj del sonido ni
+// acumular estado por fotograma. La repetición usa los mismos instantes.
+const pauses=score.slice(30).flatMap(({lines},j)=>lines
+ .filter(line=>/pensamiento|narrador/i.test(line[3]))
+ .map(([a,b,,role])=>[a-[57,38,0][j],b-[57,38,0][j],role==='Narrador'?.71:.58]))
+function performanceClock(u){
+ let result=u
+ for(const [a,b,k] of pauses){
+  if(u<=a)break
+  result-=k*(Math.min(u,b)-a)
+ }
+ return result
+}
 export function stage(world){
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m),tower=belfry(world,m)
@@ -47,7 +60,7 @@ export function stage(world){
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
   const sway=sin(2.7*time)
-  solar.reset(time,world.night)
+  solar.reset(time,world.night,n>=12)
   // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
   const cr=m.curios
   cr.root.visible=n>=4
@@ -83,7 +96,7 @@ export function stage(world){
    return
   }
   const actingTime=n>=31?stageTime(n,t):t
-  if(n>=31)time=score[32].start+actingTime
+  if(n>=31)time=score[32].start+performanceClock(actingTime)
   const local=n===7&&t>=42.19?t-20:t
   if(n>=8)time-=13
   if(n>=7)time-=16

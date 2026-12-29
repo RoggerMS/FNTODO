@@ -99,6 +99,7 @@ function volume(parent){
   const paint=(mesh,id)=>{
    if(!cache.has(id))cache.set(id,print(id))
    mesh.material.map=cache.get(id)
+   mesh.material.map.userData.tick?.(t)
   }
   paint(left,!reverse&&leaf.visible?old:name)
   paint(right,reverse&&leaf.visible?old:name)
