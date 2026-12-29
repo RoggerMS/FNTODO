@@ -19,14 +19,14 @@ La Torre Cénit mide 620 metros. Bajo su apariencia de antena abandonada es un p
 4. En modo de inversión, el ciclo se repite cada 25 minutos y tiene tres fases:
    - **Aviso.** Durante dos segundos todo lo que está dentro de la esfera sube suavemente y después cae.
    - **Cuenta atrás.** La consola muestra cinco segundos hasta la descarga principal.
-   - **Descarga principal.** Durante cuatro segundos la gravedad se invierte a la mitad de su fuerza. Una persona puede evitar salir despedida si está anclada a la estructura.
+   - **Descarga principal.** Durante cuatro segundos la gravedad apunta hacia arriba con la mitad de su fuerza normal. Una persona puede evitar salir despedida si está anclada a la estructura.
 5. El núcleo de memoria de la corona está sujeto por un cierre que solo se abre durante una inversión larga. El limitador de fábrica impide esa inversión.
 6. Sin el limitador, el exceso de energía salta de un anillo al siguiente, desde la corona hacia abajo.
 
 ## Escenario
 
 - **Base.** Caseta de obra, paneles solares y furgoneta de Irene, a 90 kilómetros del pueblo más cercano.
-- **Cabina 300.** A 300 metros. Termina ahí el montacargas. Tiene la consola maestra, el canal de radio y una cámara de seguridad. El anillo 3 está ocho metros por encima.
+- **Cabina 300.** A 300 metros. Termina ahí el montacargas. Tiene la consola maestra, el canal de radio y una cámara de seguridad. El anillo 3 está ocho metros por encima. El repetidor de radio está fijado al esqueleto de la torre, fuera de la cabina.
 - **Escalera inferior.** Recorre el exterior de la torre de 0 a 300 metros, paralela al montacargas. Es lenta y está muy oxidada.
 - **Escalera superior.** De 300 a 620 metros, con descansos cada 50 metros.
 - **Corona.** Plataforma circular de ocho metros de diámetro a 620 metros. Anillo 6, consola local, núcleo de memoria, un torno de descenso de emergencia y un contrapeso de acero de 180 kilos.
@@ -39,13 +39,14 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 ## 1. Gancho · La corona (0:00–1:15)
 
-*Tarde quemada. La cámara sube pegada al acero de la torre hasta la corona. Leo está sentado contra el mástil, sin casco, con los labios agrietados y la chaqueta golpeada por el viento. La cámara rodea la plataforma y se inclina sobre el borde: el desierto está seiscientos metros abajo.*
+*Tarde quemada. La cámara sube pegada al acero de la torre hasta la corona. Leo está sentado contra el mástil, sin casco, con los labios agrietados y la chaqueta golpeada por el viento. La cámara rodea la plataforma y se inclina sobre el borde: el desierto está a más de seiscientos metros.*
 
 **En pantalla:** ALTURA 620 m · AGUA 50 ml · BATERÍA 2 % · SEÑAL 0
 
 **NARRADOR:** Seiscientos veinte metros. Un círculo de metal de ocho metros. Y nada más entre tú y el suelo.  
 **NARRADOR:** El viento no para. Lleva horas golpeándote. Ya no recuerdas cómo suena el silencio.  
 **NARRADOR:** Tienes la boca seca y los dedos dormidos de tanto apretar. Tu radio lleva rato callada.  
+**NARRADOR:** Sabes qué llega cada veinticinco minutos. Hoy, además, el suelo cruje distinto.  
 **LEO:** (respiración agitada) Irene... contesta.
 
 *Un zumbido sube desde el anillo 6. La bolsa de agua rota que Leo sostiene empieza a temblar. Las gotas se separan de la boquilla y flotan hacia arriba. Después suben tornillos, polvo, trozos de chapa y una caja de herramientas. Las botas de Leo se despegan del suelo unos centímetros.*
@@ -55,8 +56,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 *El zumbido se corta. Todo cae de golpe. Leo se tira al suelo. La caja golpea la reja, se abre y las herramientas se pierden por el borde. La cámara las sigue hasta que desaparecen. Un contrapeso de acero encajado sobre el torno de descenso vibra, pero sigue sujeto por una abrazadera doblada.*
 
-**LEO:** ¡No, no, no!  
-**NARRADOR:** Sabes lo que viene después. Lo has visto demasiadas veces. Esta vez el suelo cruje distinto.
+**LEO:** ¡No, no, no!
 
 *La consola parpadea en rojo. Un pitido.*
 
@@ -119,13 +119,13 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 **IRENE:** Mira al frente. Abajo no hay nada que necesites.  
 **NARRADOR:** A trescientos se acaba el único ascensor.
 
-*Cabina 300. Irene enciende la consola maestra. La cámara pasa despacio por las pantallas. En una se lee: AVISO AUTOMÁTICO · ACTIVO · REPITE LA ÚLTIMA TRANSMISIÓN CADA 20 MIN. En otra: ANILLO 3 · COMPENSACIÓN 30 %. Irene cambia de pantalla antes de que Leo lo lea. Una cámara de seguridad los graba desde una esquina.*
+*Cabina 300. Irene enciende la consola maestra. La cámara pasa despacio por las pantallas. En una se lee: AVISO AUTOMÁTICO · ACTIVO · REPITE EL ÚLTIMO MENSAJE DE CABINA CADA 20 MIN. En otra hay un esquema de la torre con seis anillos. Irene cambia de pantalla enseguida. Una cámara de seguridad los graba desde una esquina.*
 
-**IRENE:** El aviso automático repite lo último que se dijo por este canal cada veinte minutos. Así el que está fuera sabe que la radio sigue viva. Manías de la empresa.  
+**IRENE:** El aviso automático repite el último mensaje de la cabina cada veinte minutos. Así el que está fuera sabe que la radio sigue viva. Manías de la empresa.  
 **LEO:** ¿No vienes conmigo?  
 **IRENE:** Alguien tiene que vigilar esta consola. Cuando yo te diga, giras la palanca del núcleo y tiras.
 
-*Leo carga la mochila. Irene, de espaldas a él, abre una tapa lateral. Se ve una pieza metálica con una etiqueta: LIMITADOR.*
+*Leo carga la mochila. Irene, de espaldas a él, abre una tapa lateral. Dentro hay un módulo de seguridad precintado. La cámara no alcanza a leer la etiqueta.*
 
 **IRENE:** Leo. Arriba vas a notar algo raro. Es una prueba de calibración. Agárrate y no te asustes.  
 **LEO:** ¿Qué clase de prueba de calibración?
@@ -138,7 +138,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 *Montaje de la subida. Manos en peldaños oxidados. El viento aumenta con cada descanso. La cámara sube por fuera de la torre y mira hacia abajo por el hueco central. Un peldaño cruje. Leo se queda quieto, respirando.*
 
-**En pantalla:** ALTURA 350 m … 450 m … 550 m · 09:05
+**En pantalla:** ALTURA 350 m … 450 m … 550 m · 09:08
 
 **NARRADOR:** Cada peldaño es medio paso más lejos de todo lo que conoces.  
 **NARRADOR:** Pasas junto a anillos del tamaño de una rueda de camión. Calientan el aire a su alrededor.
@@ -164,7 +164,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 **IRENE:** (por radio) Voy a iniciar la calibración. Sujétate al mástil.  
 **LEO:** Sujeto.
 
-*Corte breve a la cabina 300. Irene retira el limitador. La pantalla dice LIMITADOR RETIRADO · INVERSIÓN PROLONGADA. El espectador lo ve, Leo no.*
+*Corte breve a la cabina 300. La mano de Irene extrae el módulo precintado. Una alarma se enciende a su espalda, fuera de foco.*
 
 *Zumbido. La botella, la mochila y el polvo se elevan. Leo, agarrado al mástil, flota de los pies. Todo vuelve a caer. Empieza la cuenta atrás.*
 
@@ -172,7 +172,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 **LEO:** ¡Irene! ¡¿Qué es esto?!
 
-*Descarga principal. Durante cuatro segundos los objetos aceleran hacia el cielo. El núcleo sale de su soporte.*
+*Descarga principal. Durante cuatro segundos los objetos aceleran hacia el cielo. El cierre del núcleo se desbloquea.*
 
 **IRENE:** (por radio) ¡Ahora! ¡Gira y tira!
 
@@ -181,7 +181,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 **NARRADOR:** Primero sube todo. Luego espera cinco segundos. Y luego te arranca del suelo.
 
 **IRENE:** (por radio) ¿Lo tienes?  
-**LEO:** ¡Sí lo tengo! ¡Mi mochila se ha ido! ¡Casi salgo volando yo también!  
+**LEO:** ¡Lo tengo! ¡Mi mochila se ha ido! ¡Casi salgo volando yo también!  
 **IRENE:** (por radio) Lo importante es que lo tienes. Guárdalo bien.
 
 *Leo mira por la trampilla de la escalera. Faltan dieciocho metros de peldaños. Más abajo, la escalera continúa.*
@@ -191,7 +191,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 ## 7. Inventario (6:40–7:40)
 
-*Leo recoge lo que queda. El fondo de la botella rota conserva un poco de agua. La pasa a una bolsa de emergencia que encuentra en una caja de la consola. Comprueba el teléfono. En la consola aparece una hora.*
+*Leo recoge lo que queda. El fondo de la botella rota conserva un poco de agua. La pasa a una bolsa de emergencia que encuentra en una caja de la consola. Comprueba el teléfono. En la consola aparece una cuenta atrás.*
 
 **En pantalla:** AGUA 400 ml · BATERÍA 52 % · PRÓXIMO CICLO 24:10
 
@@ -207,7 +207,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 **LEO:** ¿Por qué vuelve a cargarse? Dijiste que era una prueba.  
 **IRENE:** (por radio) El sistema se ha quedado en bucle. Voy a apagarlo desde aquí. Tiene que haber una forma.
 
-*En la cabina 300, Irene intenta recolocar el limitador. Salta un chispazo. RELÉ DE REINICIO QUEMADO · ANILLO 5 CARGANDO 40 %.*
+*En la cabina 300, Irene intenta encajar de nuevo el módulo. Salta un chispazo. RELÉ DE REINICIO QUEMADO · ANILLO 5 CARGANDO 40 %.*
 
 **IRENE:** (para sí) No...
 
@@ -251,7 +251,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 **LEO:** ¡Nada! ¡No ha salido nada!  
 **NARRADOR:** Has pagado con casi toda tu batería una palabra en rojo.
 
-*Prueba un destello con un trozo de chapa pulida, apuntando hacia la carretera.* A lo lejos cruza un camión diminuto. No se detiene.*
+*Prueba un destello con un trozo de chapa pulida, apuntando hacia la carretera. A lo lejos cruza un camión diminuto. No se detiene.*
 
 **LEO:** Mírame. Mira hacia arriba. Por favor.  
 **NARRADOR:** Un mensaje. Una baliza. Un espejo. El desierto se queda con los tres.
@@ -317,7 +317,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 *Leo ata un cable de acero desde un extremo del contrapeso hasta un soporte que sobresale por fuera de la barandilla. Queda un único pasador en la abrazadera limada.*
 
-**NARRADOR:** Si ese último pasador cede durante una descarga, el bloque subirá solo. El cable lo hará girar hacia fuera.  
+**NARRADOR:** Si ese último pasador cede durante una descarga, el bloque subirá solo. Cuando el cable se tense y empuje el viento, se irá hacia el borde.  
 **LEO:** Uno más. Solo me falta uno.
 
 ## 11. El giro (11:30–12:50)
@@ -363,7 +363,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 ## 12. Otra vez la cuenta atrás (12:50–13:30)
 
-*Volvemos al mismo encuadre del gancho. Leo recoge la radio por pura costumbre y espera apoyado en el mástil, con ella en la mano y la bolsa de agua, ya rajada, sobre las piernas. Las últimas gotas suben. La caja cae y se abre.*
+*Volvemos al mismo encuadre del gancho. Leo recoge la radio por pura costumbre y espera apoyado en el mástil, sujetándola con una mano y con la bolsa de agua, ya rajada, en la otra. Las últimas gotas suben. La caja cae y se abre.*
 
 **En pantalla:** DESCARGA PRINCIPAL EN 5
 
@@ -374,7 +374,7 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 **LEO:** ¡Sube!
 
-*Descarga principal. El contrapeso se eleva. El cable que Leo ató a un extremo lo hace girar hacia fuera, por encima de la barandilla. Leo cuelga invertido, sujeto por el arnés. Acaba la descarga. El contrapeso cae al vacío y revienta el cable. El torno queda libre.*
+*Descarga principal. El contrapeso se eleva. El cable se tensa desde el soporte exterior y, junto con el viento, lleva el bloque por encima de la barandilla. Leo cuelga invertido, sujeto por el arnés. Acaba la descarga. El contrapeso cae al vacío y revienta el cable. El torno queda libre.*
 
 **NARRADOR:** La misma fuerza que te encerró acaba de abrirte la salida.
 
@@ -406,9 +406,9 @@ En una esquina aparece el estado de Leo: **ALTURA**, **AGUA**, **BATERÍA** y **
 
 **RESCATISTA:** ¡Aquí! ¡Tenemos a uno!
 
-*Le dan agua. Leo saca el núcleo de la chaqueta y lo entrega sin decir nada. Mira hacia arriba. Muy arriba, la corona doblada se recorta contra el cielo, ya inmóvil.
+*Le dan agua. Leo saca el núcleo de la chaqueta y lo entrega sin decir nada. Mira hacia arriba. Muy arriba, la corona doblada se recorta contra el cielo, ya inmóvil.*
 
-**RESCATISTA:** Recibimos su baliza al mediodía. Tardamos en dar con la torre.*
+**RESCATISTA:** Recibimos su baliza por la mañana. Tardamos en dar con la torre.
 
 **NARRADOR:** Sobreviviste porque aprendiste sus reglas antes de que se acabara la cuenta.
 
