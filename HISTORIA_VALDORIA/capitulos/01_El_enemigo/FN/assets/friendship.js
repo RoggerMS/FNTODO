@@ -60,8 +60,8 @@ export function friendship(ctx){
     person.headYaw+=.65*W(29+lag,30.54+lag)+.79*W(33+lag,34.81)
    }
   }
-  const pay=W(-.55,3.75,.77)
-  mx-=.427*pay;myaw+=.51*pay;x+=.121*pay
+  const pay=W(0,3.75,.7)
+  mx-=.374*pay;myaw+=.51*pay;x+=.087*pay-.079*(1-E(0,.71))
   a.rh[5]=.14;milo.lean=.15*pay
   milo.rh=[-.141,.976,.389,W(-.54,3.3),1.3,.13]
   milo.headPitch=.21*W(0,2.53)
@@ -194,12 +194,11 @@ export function friendship(ctx){
   // El mayor trozo viaja de la mano izquierda del viajero a la de Teo.
   const portion=isPay?1:n===13?1-.32*E(1.64,2.46):.68-.29*E(12.27,13.1)-.39*E(31.41,32.28)
   const remain=n===14?1-.29*E(19.83,20.56)-.71*E(28.24,29.12):1
-  const toMouth=isPay?W(3.56,6.41,.77):n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   // Palmas abiertas debajo de la corteza. Primero se juntan los apoyos,
   // después se transfiere el peso y solo entonces se retira la otra mano.
   const tray=V(-11.314,1.02,-13.91)
   if(isPay){
-   contact(M,M.right,tray.clone().add(V(.107,0,0)),W(-.1,2.56,.55),1.52)
+   contact(M,M.right,tray.clone().add(V(.107,0,0)),W(0,2.56,.55),1.52)
    contact(A,A.right,tray.clone().add(V(-.107,0,0)),W(.47,3,.67),1.52)
   }
   const carry=(arm,scale,dx=0)=>at(arm.grasp).add(V(dx,.089*scale,0))
@@ -242,7 +241,7 @@ export function friendship(ctx){
   shot(p.clone().add(V(dx,dy,dz)),p,angle)
  }
  if(isPay){
-  if(t<4.38)cam(-4.56+DX,1.5,-15.58,path(m.bread.position,groupHead(eye,at(M.head)),.52),43)
+  if(t<4.38)cam(-4.56+DX,1.36,-15.91,path(m.bread.position,groupHead(eye,at(M.head)),.45),42)
   else if(t<6.62)cam(-4.01+DX,1.36,-14.97,eye,42)
   else if(t<14.84){
    const focus=path(te,m.bread.position,.91*W(9.28,12.41,1.18))

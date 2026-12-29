@@ -171,7 +171,27 @@ export function protectHead(a,d){
   if(!moved)return
   const saved=d.stretch
   d.stretch=armSize.stretch
-  armIK(d,hand.applyQuaternion(basis).add(a.spine.position),V(d.i,-.4,.19).applyQuaternion(basis),
-    rot.premultiply(basis),guard)
+  const pole=V(d.i,-.4,.19).applyQuaternion(basis),orientation=rot.premultiply(basis)
+  // El límite de extensión puede haber acortado la ruta y devuelto el
+  // antebrazo al pómulo. Corregir el hueso resuelto, no solo su objetivo.
+  for(let pass=0;pass<5;pass++){
+    const wrist=armIK(d,hand.clone().applyQuaternion(basis).add(a.spine.position),pole,orientation,guard)
+    const joint=d.elbow.position.clone().applyQuaternion(d.shoulder.quaternion)
+      .add(d.shoulder.position).applyQuaternion(d.clavicle.quaternion).add(d.clavicle.position)
+    const arm=new T.Line3(joint,wrist)
+    let depth=0,normal
+    for(const [,c,r] of guard){
+      const delta=arm.closestPointToPoint(c,true,V()).sub(c)
+      const gap=r+.063-delta.length()
+      if(gap>depth){depth=gap;normal=delta}
+      for(const [offset,size] of samples){
+        const p=wrist.clone().add(offset).sub(c),gap=r+size-p.length()
+        if(gap>depth){depth=gap;normal=p}
+      }
+    }
+    if(depth<.0001)break
+    normal.x=d.i*max(.085,normal.x*d.i)
+    hand.copy(wrist).addScaledVector(normal.normalize(),depth*1.6+.001)
+  }
   d.stretch=saved
 }

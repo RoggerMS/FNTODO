@@ -587,7 +587,7 @@ Lira presta su voz a una silla. El viajero reconoce en ese truco la misma capaci
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 15:01,80–15:08,12 | C177 | La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos. |
+| 15:01,80–15:08,12 | C177 | La espada queda en el baúl. Lira tira del cordón de la tapa desde el frente, rodea a sus amigos por los escalones laterales y se reúne con ellos. |
 | 15:08,12–15:10,59 | C178 | Lira se acerca y pregunta por el desconocido. |
 | 15:08,34–15:10,28 | Lira | ¿Y quién es tu amigo? |
 | 15:10,59–15:16,90 | C179 | Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe. |
@@ -1271,7 +1271,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
 | 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
 | 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
-| 35:48,64–35:56,20 | C494 | Solo para el espectador. La última súplica ante otra puerta. |
+| 35:48,64–35:56,20 | C494 | Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro. |
 | 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
 | 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
 | 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |

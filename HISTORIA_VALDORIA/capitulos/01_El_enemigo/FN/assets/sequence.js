@@ -60,7 +60,7 @@ export function stage(world){
   m.drip.position.y=-.09
   m.seat1.visible=m.seat2.visible=true
   const sway=sin(2.7*time)
-  solar.reset(time,world.night)
+  solar.reset(time,world.night,n>=12)
   // Animación sutil de los animales en el puesto de pociones y mascotas (primer puesto).
   const cr=m.curios
   cr.root.visible=n>=4

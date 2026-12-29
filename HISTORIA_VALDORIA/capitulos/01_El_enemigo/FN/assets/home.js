@@ -279,7 +279,7 @@ export function homeSet(){
    gazeY:-.46*W(4,6.8)-.19-.29*ruffle,emotion:t<.74?'neutral':t<4.7?'curious':t<7.28?'neutral':t<11.7?'playful':'happy',
    talk:voice==='Mamá',browLift:W(.66,3.51,.64)+.9*W(9.56,11.36,.45),
    lh:[.212+.05*release,.886+.035*release,.323-.085*release,1-E(11.29,12.04),1.54+.08*release,.19,-1.986*release],
-   rh:[-.235+.042*touch,1.327+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
+   rh:[-.267+.022*touch,1.315+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
   })
   // El pulgar se desliza hacia el borde. La muñeca gira por fuera
   // mientras baja el plato, para que la palma quede libre sobre la mesa.

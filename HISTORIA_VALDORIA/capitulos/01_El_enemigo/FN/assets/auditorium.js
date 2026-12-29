@@ -123,7 +123,7 @@ export function audienceProps(m,theatre){
   toy.position.copy(at(child.right.grasp))
   toy.rotation.set(.085-.28*seat+.09*raise,-2.8-1.39*turn, .52*up-.32*raise-.17*help+.16*sin(time*3)*raise,'YXZ')
   contact(child,child.left,at(toy,0,.061,0),two,.58)
-  contact(child,child.left,at(helm,.204,.182,.412),fix,.41)
+  contact(child,child.left,at(helm,.384,.087,.235),fix,.41)
   extra(mom,true,'-',-29.17-.112*help,-26.95-.344*help,-2.68+.83*help,{
    seated:1,hipOffset:.348/.959,crate:true,footR:[-.14,.091,.42],footL:[.14,.091,.42],
    headYaw:.71*(turn+help)+.09*sin(time),headPitch:-.179+.34*(turn+help)+.05*cos(2*time),

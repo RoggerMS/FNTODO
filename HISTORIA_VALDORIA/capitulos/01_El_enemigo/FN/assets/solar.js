@@ -208,7 +208,7 @@ export function solarSet(m){
   })
   return center
  }
- function reset(t,night){
+ function reset(t,night,restored=false){
   m.night=night
   canopy(0);newLine.mesh.visible=endLine.mesh.visible=main.mesh.visible=tail.mesh.visible=lead.mesh.visible=false
   cluster(pin,t)
@@ -216,8 +216,11 @@ export function solarSet(m){
   f.position.copy(P(.543+.02*sin(t*1.73),night?1.113:1.654+.021*sin(t*2),-.32))
   f.rotation.set(0,0,0)
   light(f,1,night?'reposo':'amarrada')
-  lead(pin,P(.51,.965,-.206))
-  ties[11](P(.51,.965,-.206),knotAt(f.position,0,0))
+  // Después del trabajo de Teo la duodécima fruta vuelve al racimo.
+  if(restored)f.position.copy(P(.613+.022*sin(t*1.7),night?1.11:1.93,.723))
+  const peg=restored?pin:P(.51,.965,-.206)
+  lead(pin,peg)
+  ties[11](peg,knotAt(f.position,0,0))
  }
  return {reset,canopy,cluster,newLine,endLine,light,knotAt,main,tail,lead,ties}
 }
@@ -494,7 +497,7 @@ function merchantJob(ctx,target){
   c.rh=[-.151,.91,.453,pass,PI/2,.18+.11*pass]
   c.lh=[-.005,1.002+.029*sin(12*t),.423,W(84.9,90.57,.61),1.14,.68]
  }
- if(t>=92)c.rh=[-.141,.976,.389,E(92.5,93.69),1.3,.47]
+ if(t>=92)c.rh=[-.141,.976,.389,E(92.5,93.69),1.3,.13]
  const act=place(ctx,M,x,z,yaw,c)
  walk(c,2.68*pick+2.7*restore,W(77.47,83.66)+W(86.49,90.45))
  look(M,c,lerp(lerp(P(.12,1.37,-.2),pin,W(12,74.4)+finish),target,W(34,45.7)+W(68.2,74.69)+W(81.52,91.25)),.79)
@@ -515,6 +518,7 @@ function job(ctx){
  // Encuentro de las dos palmas antes de que el vendedor levante la fruta.
  const give=E(84.01,85.24),rise=E(89.53,91.31)
  const base=P(.543+.02*sin(t*1.73),1.654+.021*sin(t*2),-.32)
+ base.lerp(P(.613+.022*sin(t*1.7),1.93,.723),E(89.53,91.31))
  if(give)p.lerp(offered,give).lerp(base,rise)
  const grip=traveler(ctx,p),{anchor,ring,right,left,single,load}=grip
  solar.canopy(u,pressure,p,ring)
@@ -535,7 +539,7 @@ function job(ctx){
  const end=lerp(p,loop,loose)
  end.x+=.095*loose*sin((t-34)*13)*Math.exp(-Math.max(0,t-34)*2)
  const knot=solar.knotAt(end,slip,loose)
- const onPeg=1-W(13.61,92.11,.85)
+ const onPeg=1-E(13.61,14.46)
  const tie=lerp(lerp(anchor,P(.51,.965,-.206),onPeg),add(fist(M,true),0,-.042,0),W(76.04,91.3,.93))
  const paid=W(76.04,91.3,.93)
  solar.lead(pin,tie,.072*paid,-.27*paid,(q,k)=>{
@@ -550,7 +554,7 @@ function job(ctx){
  solar.light(f,energy+recharge,state,E(68.6,cover)-E(88.55,89.04))
  m.apple.visible=m.delivery.visible=m.bread.visible=true
  m.apple.position.copy(P(.67,1.11,.51));m.delivery.position.copy(P(1.37,1.205,.62))
- m.bread.scale.setScalar(1);m.bread.position.copy(lerp(P(1.14,1.093,.332),add(palm(M),0,.092,0),E(93.65,95.32)))
+ m.bread.scale.setScalar(1);m.bread.position.copy(lerp(P(1.14,1.093,.332),add(at(M.right.grasp),0,.089,0),E(93.65,95.32)))
  const clap=W(75.76,78.17,.23),span=.054+.119*(1-cos((t-76)*2*PI/.32))
  const kid={emotion:'happy',headPitch:-.47,headYaw:-.19}
  for(const s of [-1,1])kid[s<0?'rh':'lh']=[s*span,.996,.356,clap,1.1,.13,s*1.51]

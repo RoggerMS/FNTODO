@@ -63,7 +63,7 @@ export const greetingCues=[
    [60.37,63.71,'¡Eso es exactamente lo que hace mi cristal!','Pensamiento']
   ],
   shots:[
-   [0,'La espada queda en el baúl. Lira cierra la tapa, rodea a sus amigos por los escalones laterales y se reúne con ellos.'],
+   [0,'La espada queda en el baúl. Lira tira del cordón de la tapa desde el frente, rodea a sus amigos por los escalones laterales y se reúne con ellos.'],
    [6.32,'Lira se acerca y pregunta por el desconocido.'],
    [8.79,'Teo mira al viajero. Busca el nombre sin encontrarlo y admite que no lo sabe.'],
    [15.1,'Lira apoya las manos en la cintura y levanta una ceja.'],

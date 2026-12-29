@@ -252,8 +252,10 @@ export function print(page){
   for(const s of [-1,1]){
    const x=reach?313+s*47+shiver:s*32+shiver,y=reach?-18+s*36+breath:95+breath*4
    const start=reach?(s===1?-58:79):s*66
+   c.lineJoin="round"
    pen('#99553d',61,start,68,x-(reach?48:18*s),y+45,x,y+14)
    pen('#fff1c3',50,start,65,x-(reach?48:18*s),y+42,x-7,y+12)
+   c.lineJoin='miter'
    oval(x,y,34,37,'#ee9c66')
    for(let j=0;j<4;j++)oval(x+16*j-23,y-37,8,26+(j===1?7:0),'#f6b578',.09*(j-2))
    oval(x+31*s,y,11,25,'#ec975b',s*.63)

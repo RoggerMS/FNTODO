@@ -409,6 +409,7 @@ function present(film,f){
  lastLight(film&&f.scene===33?f.sceneTime:0)
  // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
  // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
+ el('frame').style.setProperty('--thought','0')
  if(film&&f.scene>=31&&!f.room&&!manga){
   let thought=0,narration=0
   for(const [a,b,,role] of score[f.scene-1].lines){
@@ -418,7 +419,8 @@ function present(film,f){
    if(role==='Narrador')narration=Math.max(narration,k)
    else if(/pensamiento/i.test(role))thought=Math.max(thought,k)
   }
-  if(narration||thought)canvas.style.filter+=' sepia('+(.58*narration+.37*thought)+') saturate('+(1-.34*narration-.31*thought)+') hue-rotate('+(-168*thought)+'deg) brightness('+(1+.065*narration)+')'
+  if(thought)el('frame').style.setProperty('--thought',String(.24*thought))
+  if(narration||thought)canvas.style.filter+=' sepia('+(.58*narration+.37*thought)+') saturate('+(1-.34*narration-.31*thought)+') hue-rotate('+(-18*thought)+'deg) brightness('+(1+.065*narration)+')'
  }
  noise.hidden=!glitch
  if(glitch){
