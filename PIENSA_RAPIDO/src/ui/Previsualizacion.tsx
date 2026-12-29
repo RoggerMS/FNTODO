@@ -5,12 +5,16 @@ import { EPISODIOS } from "../episodios/indice";
 import { escenaEn } from "../motor/linea";
 import type { Calidad } from "../efectos/post";
 
+// El HTML autónomo solo incluye la mezcla del episodio elegido al compilar.
+declare const __EPISODIO__: string | undefined;
+
 const FPS = 30;
 const mmss = (s: number) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 
 export const Previsualizacion: React.FC = () => {
   const pedido = new URLSearchParams(location.search).get("ep") ?? "";
-  const ep = EPISODIOS[pedido] ? pedido : Object.keys(EPISODIOS)[0], D = EPISODIOS[ep], total = cuadros(ep, FPS);
+  const ep = typeof __EPISODIO__ !== "undefined" ? __EPISODIO__ : (EPISODIOS[pedido]?.id ?? Object.keys(EPISODIOS)[0]);
+  const D = EPISODIOS[ep], total = cuadros(ep, FPS);
   const ref = useRef<PlayerRef>(null), caja = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState(0);
   const [play, setPlay] = useState(false);

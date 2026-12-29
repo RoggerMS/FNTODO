@@ -1,9 +1,10 @@
 // Escribe el guion técnico con los tiempos reales de la línea de tiempo.
 import fs from "node:fs";
 import path from "node:path";
-import { cargarTiempo, ROOT } from "./tiempo.mjs";
+import { cargarTiempo, carpetaEntrega, ROOT } from "./tiempo.mjs";
 
 const ep = process.argv[2] || "ep01";
+const out = path.join(carpetaEntrega(ep), "Guion_tecnico.md");
 const { LINEA, mezcla } = await cargarTiempo(ep);
 const G = JSON.parse(fs.readFileSync(path.join(ROOT, "src/episodios", ep, "guion-tecnico.json"), "utf8"));
 const M = mezcla();
@@ -14,8 +15,9 @@ const aReal = (e, d) => {
   return e.fin;
 };
 
+const comando = ep === "ep01" ? "npm run guion" : `npm run guion -- ${ep}`;
 const o = [`# ${G.titulo}`, "", `Duración total: **${LINEA.dur.toFixed(2)} s** · Vertical 1080 × 1920 · 30 FPS (60 opcional al exportar).`, "",
-  "Los tiempos se calculan a partir de la voz actual. Si sustituyes la narración, vuelve a generar este documento con `npm run guion`.", ""];
+  "Los tiempos se calculan a partir de la voz actual. Si sustituyes la narración, vuelve a generar este documento con `" + comando + "`.", ""];
 for (const n of G.notas) o.push(`- ${n}`);
 o.push("", "| Escena | Inicio | Fin |", "| --- | --- | --- |");
 for (const e of LINEA.escenas) o.push(`| ${e.n}. ${e.titulo} | ${f2(e.inicio)} | ${f2(e.fin)} |`);
@@ -36,7 +38,6 @@ for (const e of LINEA.escenas) {
   for (const s of M.silencios) if (s.a >= e.inicio && s.a < e.fin) o.push(`- silencio del ambiente: ${f2(s.a)}–${f2(s.b)}`);
   o.push("", `**Transición:** ${g.transicion}`);
 }
-const out = path.join(ROOT, "docs", `GUION_TECNICO_${ep}.md`);
 fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, o.join("\n") + "\n");
 console.log(`Creado ${path.relative(ROOT, out)}`);

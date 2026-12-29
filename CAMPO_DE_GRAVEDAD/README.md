@@ -1,10 +1,10 @@
 # Campo de Gravedad: 600 metros
 
-Animación independiente de Valdoria. Es un thriller de altura de unos 14 minutos, narrado en español y hecho con Remotion y Three.js.
+[Índice de historias](../README.md) · [Guion completo](GUION.md) · [Personajes](GUION.md#personajes) · [Escenario](GUION.md#escenario)
 
-**Estado:** guion pendiente de aprobación. El storyboard, el proyecto y el vídeo de prueba se crearán después.
+**Guion pendiente de aprobación.** Thriller de altura de 14 a 15 minutos. La historia sigue a Leo en la Torre Cénit, de 620 metros. El guion recoge las [reglas del campo de gravedad](GUION.md#reglas-del-campo-de-gravedad).
 
-- [Guion completo](./GUION.md)
+El reparto de proporciones humanas pertenece a esta historia. Los diseños de Leo, Irene Vidal y Clara se consultan en el guion. El storyboard, los modelos, el proyecto de Remotion y Three.js y el vídeo de prueba quedan para después de la aprobación.
 
 ## Skills que se adaptarán
 

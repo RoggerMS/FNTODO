@@ -1,10 +1,10 @@
-# Valdoria · Partes 1–5
+# Valdoria · Capítulo 1 · Edición y pruebas
 
 El montaje de Flip Nuclear dura **24 min 27,8 s** a velocidad normal. Incluye 30 escenas, 336 planos y 325 intervenciones. La parte 5, **Al otro lado del puente**, comienza en 18:57,80 y dura cinco minutos y medio. El último plano se detiene en la inhalación de Daro.
 
 ## Ver la animación
 
-Descarga `Flip_Nuclear_Valdoria_01-03.html` desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. El HTML, los guiones y el ZIP conservan los nombres anteriores para mantener los enlaces existentes. Para ir a la parte 5 selecciona **05 · Al otro lado** y pulsa **P**.
+Descarga [Valdoria_Capitulo_01.html](../Valdoria_Capitulo_01.html?raw=true) desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. Para ir a la parte 5 selecciona **05 · Al otro lado** y pulsa **P**.
 
 - **Desde el inicio** reproduce la historia con voces, subtítulos y ambiente activados. Pulsa **P** o la imagen para pausar y reanudar.
 - **Voces**, **CC** y el altavoz controlan por separado la narración, los subtítulos y el ambiente con efectos. La voz depende de las voces locales en español instaladas en el dispositivo. El reparto combina timbre, tono, ritmo y volumen. Si no hay una voz compatible, se muestra un aviso y se mantienen los subtítulos mientras se soliciten voces.
@@ -17,7 +17,7 @@ En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expre
 
 En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. A la altura de Z ≈ −26,4 se puede rodear la base por cualquiera de los dos lados. La cámara libre permite subir a la altura de las campanas. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
 
-[Revisión de los gestos y del recuerdo en las partes 4 y 5](../referencias/pulido/README.md) · [Capturas anteriores y Estudio](../referencias/parte5/README.md)
+[Revisión de los gestos y del recuerdo en las partes 4 y 5](../capturas/actual/README.md) · [Capturas anteriores y Estudio](../capturas/anterior/README.md)
 
 ## Editar y compilar
 
@@ -28,7 +28,9 @@ node scripts/guiones.mjs
 python3 scripts/build.py
 ```
 
-La primera orden regenera el guion de animación y el técnico a partir de los textos, tiempos y planos. La segunda empaqueta los módulos y la licencia de Three.js en el HTML y crea el ZIP de fuentes. Ambas escriben en la carpeta superior y admiten como argumento una carpeta de salida alternativa.
+La primera orden regenera el guion de animación y el técnico a partir de los textos, tiempos y planos. La segunda empaqueta los módulos y la licencia de Three.js en el HTML y crea el ZIP de fuentes. El capítulo recibe el HTML y el ZIP junto a `FN/`. Los guiones automáticos van a `../guiones/Montaje.md` y `../guiones/Tecnico.md`. El guion de la parte 5 y el cierre de las escenas 31–33 se editan a mano. Ningún generador los sobrescribe.
+
+Ambos comandos admiten una carpeta de destino alternativa como primer argumento. La verificación acepta la ruta al HTML. Si descomprimes el ZIP de fuentes en una carpeta vacía, los comandos desde `FN/` reproducen el montaje y sus dos guiones. Los documentos de autor y las capturas se consultan en el repositorio.
 
 | Archivos de assets | Función |
 |---|---|
@@ -79,7 +81,7 @@ Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se compl
 | `armChecks.js` | Clavícula, cuello, segmentos, límites de extensión, cápsulas frente a la cabeza, contacto de dedos, suelas, vestuario y repetibilidad |
 | `memoryChecks.js` | Recuerdo de 18 segundos, plato, caricia, teléfono, voces, labios y continuidad del público |
 
-Los radios de los personajes y las cápsulas de los brazos aproximan el volumen ocupado. Los contactos intencionados, como la caricia y el agarre de la tela, se miden por separado. Para revisar la silueta, compara las vistas de la [galería](../referencias/pulido/README.md).
+Los radios de los personajes y las cápsulas de los brazos aproximan el volumen ocupado. Los contactos intencionados, como la caricia y el agarre de la tela, se miden por separado. Para revisar la silueta, compara las vistas de la [galería](../capturas/actual/README.md).
 
 ## Frutas solares
 

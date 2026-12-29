@@ -1,49 +1,21 @@
-# Valdoria · Partes 1 a 5
+# Valdoria
 
-**[Descargar el HTML 3D completo](./Flip_Nuclear_Valdoria_01-03.html?raw=true)** · [Fuentes en ZIP](./Valdoria_Fuentes_01-03.zip) · [Estudio y compilación](./FN/README.md)
+[Índice de historias](../README.md) · [Personajes](personajes/) · [Cuaderno de producción](produccion/) · [Continuidad](produccion/Continuidad.md)
 
-Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver la parte 5, selecciona **05 · Al otro lado** y pulsa **P**. Las cinco partes duran **24 min 27,8 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención. Los nombres de archivo conservan la numeración anterior para mantener los enlaces.
+**[Descargar el montaje en HTML](capitulos/01_El_enemigo/Valdoria_Capitulo_01.html?raw=true)** · Capítulo 1, partes 1–5 · 24 min 27,8 s. El último plano animado es el de la escena 30.
 
-La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
+## Capítulos en orden de proyección
 
-## Parte 5 · Al otro lado del puente
-
-Lira le entrega los cuernos de madera al viajero. Antes de salir a escena, él pide un momento para ponerse el disfraz. Detrás de la puerta azul hay un espejo.
-
-| Escena | Inicio | Título |
+| Capítulo | Guion | Estado |
 |---|---|---|
-| 23 | 18:57,8 | Dos palabras |
-| 24 | 19:31,8 | La puerta azul |
-| 25 | 19:57,8 | Los de madera |
-| 26 | 20:35,8 | ¿A quién le cuento? |
-| 27 | 21:19,8 | Cuatro cuernos |
-| 28 | 21:57,8 | Una cinta suelta |
-| 29 | 22:33,8 | El papel de Aldren |
-| 30 | 23:11,8 | Al otro lado |
+| [1 · El enemigo](capitulos/01_El_enemigo/) | [01–30](capitulos/01_El_enemigo/guiones/Montaje.md) y [31–33](capitulos/01_El_enemigo/guiones/31-33_Parte_06.md) | HTML disponible hasta la 30. Falta animar el cierre. |
+| [2 · El farol de Neral](capitulos/02_El_farol_de_Neral/) | [N01–N22](capitulos/02_El_farol_de_Neral/guiones/N01-N22_Neral.md) | Seis actos escritos. Animación pendiente. |
+| [3 · El mejor mentiroso de Valdoria](capitulos/03_El_mejor_mentiroso_de_Valdoria/) | [34–42](capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md) y [43–55](capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/43-55_Partes_07-09.md) | Escrito hasta la 55. Animación pendiente. |
 
-La escena 30 incluye un recuerdo de dieciocho segundos entre **23:49,80 y 24:07,80**. El lector vuelve por un instante al desayuno en casa. La respuesta en la tarima llega a los **24:19,88**.
+La numeración de las partes corresponde al trabajo de producción. La [parte 6](produccion/06_Guion.md) abarca el final del capítulo 1 y el regreso a Valdoria en el 3. Entre ambos se proyecta Neral, con numeración propia.
 
-[Ver capturas del baúl, la capucha y los dos recuerdos](./referencias/pulido/README.md) · [Guion de producción de la parte 5](./produccion/05_Guion.md)
+## Edición
 
-En las escenas anteriores se ve quién mueve la manzana de Milo, cómo llegan los dos amigos a sus cajones y qué está pintando el trabajador del campanario. El edificio también se puede recorrer en **Estudio 3D → Valdoria**.
-
-## Parte 4 · Se busca un demonio
-
-Teo lleva al viajero a la plazuela en busca de alguien que pueda escuchar el pasado del cristal. Lira tiene una función a punto de empezar y le falta un actor.
-
-| Escena | Inicio | Título |
-|---|---|---|
-| 17 | 14:10,8 | La plazuela de los Juglares |
-| 18 | 14:18,8 | Primera aparición de Lira |
-| 19 | 15:01,8 | La silla que habla |
-| 20 | 16:05,8 | El cristal misterioso |
-| 21 | 17:20,8 | Una oferta inesperada |
-| 22 | 18:11,8 | El papel perfecto |
-
-[Guion de animación](./Flip_Nuclear_Valdoria_Partes_1-3.md) · [Guion técnico y tiempos de los planos](./Flip_Nuclear_Valdoria_Guion_Tecnico_3D_01-03.md)
-
-## Lira en el Estudio 3D
-
-Elige **Lira · elfa de los Juglares** en el selector de personajes. Arrastra sobre la imagen para girar la cámara y usa la rueda para acercarte. Puedes probar sus gestos y expresiones antes de pulsar **Volver al montaje**.
-
-![Modelo de Lira en WebGL de frente, de tres cuartos, de perfil y de espaldas, con detalle de la expresión](./referencias/Lira.jpg)
+- [FN del capítulo 1](capitulos/01_El_enemigo/FN/) contiene el código del montaje y del Estudio 3D actual. El [guion técnico](capitulos/01_El_enemigo/guiones/Tecnico.md) y las [capturas de revisión](capitulos/01_El_enemigo/capturas/actual/) permiten localizar cada plano.
+- Los guiones de trabajo se editan en la carpeta `guiones/` del capítulo correspondiente. Consulta los [pendientes del teatro](produccion/06_Guion.md#pendientes-del-teatro) antes de continuar.
+- El [archivo de Valdoria](archivo/) conserva los estudios anteriores y el encargo de la parte 5.

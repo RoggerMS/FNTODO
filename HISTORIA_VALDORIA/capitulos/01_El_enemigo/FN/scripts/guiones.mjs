@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
 import {score,voices,duration,marks,parts,partStart} from '../assets/cues.js'
 function timecode(n){const cs=Math.round(n*100);return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100)}
-const dest=process.argv[2]??fileURLToPath(new URL('../..',import.meta.url))
+const dest=process.argv[2]??fileURLToPath(new URL('../../guiones/',import.meta.url))
 mkdirSync(dest,{recursive:true})
 const pad=n=>String(n).padStart(2,'0')
 const stamp=n=>timecode(n).replace('.',',')
@@ -79,4 +79,4 @@ for(const [i,s] of score.entries()){
 }
 book.push('*Solo quedan el roce de la tela y una inhalación.*')
 tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
-for(const [name,doc] of [['Partes_1-3',book],['Guion_Tecnico_3D_01-03',tech]])writeFileSync(join(dest,'Flip_Nuclear_Valdoria_'+name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')
+for(const [name,doc] of [['Montaje',book],['Tecnico',tech]])writeFileSync(join(dest,name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')

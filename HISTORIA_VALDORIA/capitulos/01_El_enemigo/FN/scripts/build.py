@@ -1,10 +1,10 @@
 """Empaqueta los módulos del estudio sin red ni gestor de paquetes. Python 3.9+."""
 from pathlib import Path
-from zipfile import ZipFile, ZIP_DEFLATED
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re,sys
 root=Path(__file__).resolve().parents[1]
 a=root/'assets'
-base=root.parents[2] if root.parent.name=='skills' and root.parent.parent.name=='.agents' else root.parent
+base=root.parent
 out=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else base
 out.mkdir(parents=True,exist_ok=True)
 def read(name):return (a/name).read_text(encoding='utf8')
@@ -23,11 +23,15 @@ src='/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('three.min.js')+'
 for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','bridgeCues','cues','director','speech','sound','market','belfry','solar','intro','plaza','friendship','theatre','requisites','chest','greeting','offer','washroom','troupe','home','headwear','bridgeCamera','bridgeScene','sequence','studio','main'):src+=bundle(f)
 src+='})();'
 html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
-p=out/'Flip_Nuclear_Valdoria_01-03.html'
+p=out/'Valdoria_Capitulo_01.html'
 p.write_text(html,encoding='utf8')
 print(p,p.stat().st_size)
-with ZipFile(out/'Valdoria_Fuentes_01-03.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
-    for f in sorted(root.rglob('*')):
-        if f.is_file() and f.suffix in {'.js','.mjs','.md','.css','.py','.txt','.html','.json'} and f!=p:
-            z.write(f,root.name+'/'+f.relative_to(root).as_posix())
-
+with ZipFile(out/'Valdoria_Capitulo_01_Fuentes.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
+    # Incluir solo el código del capítulo y su documentación, sin recapturar salidas locales.
+    files=[root/'README.md', *a.rglob('*'), *(root/'scripts').rglob('*')]
+    for f in sorted(files):
+        if not f.is_file() or f.suffix not in {'.js','.mjs','.md','.css','.py','.txt','.html','.json'} or f==p:
+            continue
+        # Fecha estable para que dos compilaciones idénticas no cambien el ZIP.
+        name=root.name+'/'+f.relative_to(root).as_posix()
+        z.writestr(ZipInfo(name), f.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

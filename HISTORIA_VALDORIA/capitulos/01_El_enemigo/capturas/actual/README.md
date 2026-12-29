@@ -1,6 +1,6 @@
 # Valdoria · Revisión de las partes 4 y 5
 
-[Película y controles](../../README.md) · [Guion técnico](../../Flip_Nuclear_Valdoria_Guion_Tecnico_3D_01-03.md) · [Pruebas y edición](../../FN/README.md)
+[Película y controles](../../README.md) · [Guion técnico](../../guiones/Tecnico.md) · [Pruebas y edición](../../FN/README.md)
 
 Fotogramas WebGL del HTML autónomo en Chromium sin conexión. Los tiempos corresponden al montaje de **24:27,80**. Para revisar un movimiento en pausa, elige la escena y avanza o retrocede con las flechas. Cada imagen se puede abrir a tamaño completo.
 

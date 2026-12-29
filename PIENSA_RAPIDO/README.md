@@ -1,11 +1,13 @@
 # PIENSA RÁPIDO
 
+[Repositorio de historias](https://github.com/RoggerMS/FNTODO) · [Episodio 01](episodios/ep01/) · [Elenco de la serie](src/personajes/)
+
 Serie de animación 3D generada por código para YouTube Shorts, TikTok y Reels.
 Incluye el motor reutilizable y el **Episodio 01 — ¿Sobrevivirías a 600 metros de altura?** (57,4 s, 1080 × 1920).
 
 ## Ver la animación al instante
 
-Abre `previsualizacion.html` con Chrome o Edge. Contiene toda la animación y el audio en un solo archivo y no necesita instalación.
+Descarga el [HTML del episodio 01](episodios/ep01/Piensa_Rapido_ep01.html?raw=true) y ábrelo con Chrome o Edge. Contiene toda la animación y el audio en un solo archivo y no necesita instalación.
 
 Controles: reproducir, pausar, reiniciar, avanzar y retroceder, barra de tiempo, volumen, subtítulos, pantalla completa, selección de escenas y calidad. Si la reproducción va lenta, elige **Calidad baja**.
 
@@ -19,7 +21,7 @@ Controles: reproducir, pausar, reiniciar, avanzar y retroceder, barra de tiempo,
 
 Para comprobar solo el rescate, abre una consola en esta carpeta y ejecuta `renderizar.bat --desde 12.5 --hasta 19.5 --salida out/accidente.mp4`. Así conservas el MP4 completo.
 
-La vista editable y la exportación leen las escenas de `src/episodios/ep01/escenas.ts`. Después de editar, ejecuta `npm run html` para actualizar también la copia autónoma `previsualizacion.html`.
+La vista editable y la exportación leen las escenas de `src/episodios/ep01/escenas.ts`. Después de editar, ejecuta `npm run html` para actualizar también la copia autónoma `episodios/ep01/Piensa_Rapido_ep01.html`.
 
 Python y FFmpeg solo son necesarios si quieres regenerar la voz, importar grabaciones propias o rehacer los sonidos.
 
@@ -28,7 +30,7 @@ Python y FFmpeg solo son necesarios si quieres regenerar la voz, importar grabac
 | Comando | Qué hace |
 | --- | --- |
 | `npm run preview` | Abre la previsualización interactiva y recarga al editar el código |
-| `npm run html` | Regenera `previsualizacion.html` |
+| `npm run html` | Regenera `episodios/ep01/Piensa_Rapido_ep01.html` |
 | `npm run render` | Exporta el MP4 en calidad alta a 30 FPS |
 | `npm run render -- --fps 60` | Exporta a 60 FPS |
 | `npm run render -- --calidad media --desde 10 --hasta 15` | Exporta solo un tramo |
@@ -52,8 +54,10 @@ Las frases que no grabes conservan la voz anterior. Cada escena se estira o se c
 
 | Carpeta | Contenido |
 | --- | --- |
+| [episodios/ep01](episodios/ep01/) | HTML autónomo y guion técnico del episodio 01 |
+| [public/ep01](public/ep01/) | Voces y mezcla del episodio 01 |
 | `src/motor` | Mundo 3D, lienzo de Remotion, línea de tiempo, geometría, texturas y utilidades |
-| `src/personajes` | Esqueleto e IK, personaje, rostro, expresiones, movimientos y elenco |
+| [src/personajes](src/personajes/) | Esqueleto e IK, personaje, rostro, expresiones, movimientos y elenco |
 | `src/escenarios` | Torre y desierto |
 | `src/objetos` | Teléfono, botella, cámara de acción, pañuelo y pulsera |
 | `src/camara` | Planos, travelling, órbita, dolly zoom y sacudidas |
@@ -77,10 +81,11 @@ Las frases que no grabes conservan la voz anterior. Cada escena se estira o se c
 6. Registra el episodio en `src/episodios/indice.ts`.
 7. Genera su audio con `python tools/narracion.py --ep ep02` y `node scripts/mezcla.mjs ep02`, y copia las duraciones de `voz.json` a `REF_VOZ`.
 8. Abre la vista previa con `?ep=ep02` y exporta con `npm run render -- --ep ep02`.
+9. Ejecuta `npm run html -- ep02` y `npm run guion -- ep02` para generar los dos archivos de `episodios/ep02/`. Cada HTML incluye solo el audio de su episodio.
 
 ## Documentación
 
-- [Guion técnico del episodio 01](docs/GUION_TECNICO_ep01.md)
+- [Guion técnico del episodio 01](episodios/ep01/Guion_tecnico.md)
 - [Investigación y herramientas](docs/INVESTIGACION.md)
 - [Progreso](PROGRESO.md)
 

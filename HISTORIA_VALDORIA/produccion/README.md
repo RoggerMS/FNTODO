@@ -1,7 +1,7 @@
 # Valdoria · Cuaderno de producción
 
 **Animación disponible · Partes 1 a 5**  
-[Película y controles](../README.md) · [Motor y pruebas](../FN/README.md) · [Capturas de revisión](../referencias/pulido/)
+[Película y controles](../capitulos/01_El_enemigo/README.md) · [Motor y pruebas](../capitulos/01_El_enemigo/FN/README.md) · [Capturas de revisión](../capitulos/01_El_enemigo/capturas/actual/)
 
 El montaje llega hasta la escena 30 y dura **24 min 27,8 s**. La parte 5 empieza en **18:57,8** y ocupa **5 min 30 s**. Termina cuando Daro toma aire después de la respuesta del viajero. La respuesta de Daro y lo que sigue ya están escritos. Su animación está pendiente.
 
@@ -9,9 +9,9 @@ El montaje llega hasta la escena 30 y dura **24 min 27,8 s**. La parte 5 empieza
 
 | Capítulo | Orden de lectura | Estado |
 |---|---|---|
-| 1 · El enemigo | [01–30 · El despertar y el puente](../Flip_Nuclear_Valdoria_Partes_1-3.md) → [31–33 · El cuento de Neral](06_Guion.md#el-enemigo) | Montaje hasta la 30. El guion termina con «¡Déjeme salir!». Duración prevista cercana a 30 min. |
-| 2 · El farol de Neral | [N01–N22 · Los seis actos](Capitulo_02_Neral.md) | Historia independiente en 3D, sin narrador. De 19 a 25 min orientativos. |
-| 3 · El mejor mentiroso de Valdoria | [34–42 · Vuelta al teatro](06_Guion.md#regreso-a-valdoria) → [43–55 · El taller y la segunda función](07-09_Guion.md) | Guion desarrollado hasta la escena 55. La propuesta sobre el nombre del viajero se encuentra en la 42. |
+| 1 · El enemigo | [01–30 · El despertar y el puente](../capitulos/01_El_enemigo/guiones/Montaje.md) → [31–33 · El cuento de Neral](../capitulos/01_El_enemigo/guiones/31-33_Parte_06.md#el-enemigo) | Montaje hasta la 30. El guion termina con «¡Déjeme salir!». Duración prevista cercana a 30 min. |
+| 2 · El farol de Neral | [N01–N22 · Los seis actos](../capitulos/02_El_farol_de_Neral/guiones/N01-N22_Neral.md) | Historia independiente en 3D, sin narrador. De 19 a 25 min orientativos. |
+| 3 · El mejor mentiroso de Valdoria | [34–42 · Vuelta al teatro](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md#regreso-a-valdoria) → [43–55 · El taller y la segunda función](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/43-55_Partes_07-09.md) | Guion desarrollado hasta la escena 55. La propuesta sobre el nombre del viajero se encuentra en la 42. |
 
 La parte 6 de Valdoria se divide entre los capítulos 1 y 3. Neral tiene su propia numeración. Para continuar la serie, consultar los [pendientes de producción del teatro](06_Guion.md#pendientes-del-teatro) y las [decisiones abiertas](Continuidad.md#decisiones-abiertas-y-pistas-futuras). Los guiones de trabajo contienen revelaciones de la historia.
 
@@ -19,11 +19,11 @@ La parte 6 de Valdoria se divide entre los capítulos 1 y 3. Neral tiene su prop
 
 | Documento | Uso |
 |---|---|
-| [Parte 5 · Al otro lado del puente](05_Guion.md) | Diálogos, actuación y puesta en escena. Los tiempos de cada plano parten del comienzo de su escena. |
-| [Parte 6 · El mejor mentiroso de Valdoria](06_Guion.md) | Guion de trabajo de las escenas 31 a 42, corte para Neral y [pendientes del teatro](06_Guion.md#pendientes-del-teatro). Aún sin animar. |
+| [Parte 5 · Al otro lado del puente](../capitulos/01_El_enemigo/guiones/23-30_Parte_05.md) | Diálogos, actuación y puesta en escena. Los tiempos de cada plano parten del comienzo de su escena. |
+| [Parte 6 · El mejor mentiroso de Valdoria](06_Guion.md) | Índice de las escenas 31 a 42, corte para Neral y [pendientes del teatro](06_Guion.md#pendientes-del-teatro). Aún sin animar. |
 | [Personajes y continuidad](Continuidad.md) | Secretos, objetos y recuerdos que se mantienen al cortar. Las notas de autor incluyen posibles historias posteriores. |
-| [Encargo original](05_Codex.md) | Antecedentes de la quinta parte. Las duraciones de ensayo quedaron sustituidas por las del montaje. |
-| [Guion narrativo](../Flip_Nuclear_Valdoria_Partes_1-3.md) · [Guion técnico](../Flip_Nuclear_Valdoria_Guion_Tecnico_3D_01-03.md) | Los genera el proyecto desde las pistas de la película. Los nombres de archivo históricos se conservan para mantener los enlaces. |
+| [Encargo original](../archivo/Encargo_Parte_05.md) | Antecedentes de la quinta parte. Las duraciones de ensayo quedaron sustituidas por las del montaje. |
+| [Guion narrativo](../capitulos/01_El_enemigo/guiones/Montaje.md) · [Guion técnico](../capitulos/01_El_enemigo/guiones/Tecnico.md) | Los genera el proyecto desde las pistas de la película. Edita las pistas en `FN/assets/` y vuelve a generar ambos documentos. |
 
 ## Puntos de revisión
 
@@ -37,4 +37,4 @@ La parte 6 de Valdoria se divide entre los capítulos 1 y 3. Neral tiene su prop
 | 22:33,8–23:11,8 | Daro le ofrece la mano para subir y le enseña la marca de seguridad de la espada. |
 | 23:11,8–24:27,8 | El abrazo en las gradas desencadena el recuerdo de mamá. La cocina se ve de 23:49,8 a 24:07,8. El público solo oye la respuesta al volver. |
 
-Los tiempos corresponden a la línea de montaje. Las entradas de voz y los efectos de la parte 5 están en [bridgeCues.js](../FN/assets/bridgeCues.js). Al editar los diálogos, revisar también los silencios y la diferencia entre lo que piensa el viajero y lo que oyen los demás. Los documentos de esta carpeta se mantienen a mano.
+Los tiempos corresponden a la línea de montaje. Las entradas de voz y los efectos de la parte 5 están en [bridgeCues.js](../capitulos/01_El_enemigo/FN/assets/bridgeCues.js). Al editar los diálogos, revisar también los silencios y la diferencia entre lo que piensa el viajero y lo que oyen los demás. Los documentos de esta carpeta se mantienen a mano.

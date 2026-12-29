@@ -2,22 +2,25 @@
 import { build } from "esbuild";
 import fs from "node:fs";
 import path from "node:path";
-import { ROOT } from "./tiempo.mjs";
+import { carpetaEntrega, ROOT } from "./tiempo.mjs";
 import { asegurarMezcla } from "./comun.mjs";
 
+const ep = process.argv[2] || "ep01";
+const out = path.join(carpetaEntrega(ep), `Piensa_Rapido_${ep}.html`);
 const r = await build({
-  entryPoints: [path.join(ROOT, "src/ui/main.tsx")], bundle: true, minify: true, format: "iife", jsx: "automatic", write: false,
-  outdir: "x", define: { "process.env.NODE_ENV": '"production"', global: "window" }, target: "es2020", legalComments: "none", logLevel: "error",
+  entryPoints: [path.join(ROOT, "src/ui/main.tsx")], bundle: true, minify: true, format: "iife", jsx: "automatic", write: false, metafile: true,
+  outdir: "x", define: { "process.env.NODE_ENV": '"production"', global: "window", __EPISODIO__: JSON.stringify(ep) }, target: "es2020", legalComments: "none", logLevel: "error",
 });
+const entrada = path.join(ROOT, "src/episodios", ep, "episodio.ts");
+if (!Object.keys(r.metafile.inputs).some((file) => path.resolve(file) === entrada)) {
+  throw new Error(`Registra ${ep} en src/episodios/indice.ts antes de generar su HTML.`);
+}
 const js = r.outputFiles.find((f) => f.path.endsWith(".js")).text.replace(/<\/script/gi, "<\\/script");
 const css = r.outputFiles.find((f) => f.path.endsWith(".css"))?.text ?? "";
-const recursos = {};
-const eps = fs.readdirSync(path.join(ROOT, "src/episodios")).filter((d) => /^ep\d+$/.test(d));
-for (const ep of eps) {
-  asegurarMezcla(ep);
-  recursos[`${ep}/mezcla.mp3`] = "data:audio/mpeg;base64," + fs.readFileSync(path.join(ROOT, "public", ep, "mezcla.mp3")).toString("base64");
-}
+asegurarMezcla(ep);
+const audio = fs.readFileSync(path.join(ROOT, "public", ep, "mezcla.mp3"));
+const recursos = { [`${ep}/mezcla.mp3`]: "data:audio/mpeg;base64," + audio.toString("base64") };
 const html = `<!doctype html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>PIENSA RÁPIDO · Previsualización</title><style>${css}</style></head><body><div id="root"></div><script>window.__RECURSOS__=${JSON.stringify(recursos)};</script><script>${js}</script></body></html>`;
-const out = path.join(ROOT, "previsualizacion.html");
+fs.mkdirSync(path.dirname(out), { recursive: true });
 fs.writeFileSync(out, html);
 console.log(`Creado ${path.relative(ROOT, out)} (${(fs.statSync(out).size / 1e6).toFixed(1)} MB)`);

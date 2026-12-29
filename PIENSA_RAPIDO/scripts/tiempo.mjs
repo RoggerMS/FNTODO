@@ -5,6 +5,13 @@ import path from "node:path";
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
+export function carpetaEntrega(ep) {
+  if (!/^ep\d+$/.test(ep) || !fs.existsSync(path.join(ROOT, "src/episodios", ep, "episodio.ts"))) {
+    throw new Error(`Episodio desconocido: ${ep}`);
+  }
+  return path.join(ROOT, "episodios", ep);
+}
+
 /** Carga la línea de tiempo del episodio en Node. */
 export async function cargarTiempo(ep = "ep01") {
   const out = path.join(ROOT, "out", `.tiempo-${ep}.mjs`);
