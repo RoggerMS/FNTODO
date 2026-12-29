@@ -2036,4 +2036,4 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 **NIÑO · VOZ REAL**<br>¡DÉJEME SALIR!
 
-*Corte inmediato en negro. Fin del capítulo 1.*
+*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*
