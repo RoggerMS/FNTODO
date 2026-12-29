@@ -1,0 +1,102 @@
+{
+  "titulo": "PIENSA RÁPIDO · Episodio 01 — ¿Sobrevivirías a 600 metros de altura?",
+  "notas": [
+    "Detalle emocional: los dos amigos llevan la misma pulsera roja. Se presenta en el choque de puños de la escena 2 y acompaña a ambos durante toda la historia.",
+    "Pistas para quien repita el video: desde la escena 5 el amigo no proyecta sombra y su ropa no se mueve con el viento en la escena 6; justo antes del destello del accidente el amigo sigue sujeto a la escalera que se desprende; un pañuelo del mismo rojo queda atado en la baranda.",
+    "La física es determinista y balística con gravedad real. Los cables están precalculados."
+  ],
+  "escenas": [
+    {
+      "n": 1,
+      "descripcion": "Noche. En primera persona, tus zapatillas están al borde de la plataforma y debajo queda el desierto. La cubierta se inclina, saltan tornillos y cae una placa metálica.",
+      "planos": [
+        { "a": 0, "b": 1.15, "camara": "Primera persona en picado con vibración; la mirada cae hacia el vacío", "accion": "Tiemblan las piernas al borde de la cubierta inclinada" },
+        { "a": 1.15, "b": 2.3, "camara": "Barrido rápido hacia el mástil de la antena", "accion": "Tu mano se estira hacia la antena. Opción A en pantalla" },
+        { "a": 2.3, "b": 5, "camara": "Barrido hacia la plataforma inferior y ligera bajada de la mirada", "accion": "La mano señala la plataforma. Opción B y cuenta regresiva" }
+      ],
+      "transicion": "Entrada en corte directo sobre la acción. Salida con destello blanco hacia el pasado."
+    },
+    {
+      "n": 2,
+      "descripcion": "Recuerdo a plena luz del día. Los dos amigos suben la torre para grabar un video.",
+      "planos": [
+        { "a": 0, "b": 2.2, "camara": "Órbita ascendente desde el desierto hasta la cima", "accion": "La torre se revela completa; indicador de altitud. Ambos escalan" },
+        { "a": 2.2, "b": 3.9, "camara": "Contrapicado en travelling junto a la escalera", "accion": "Escalan coordinando manos y pies; el protagonista mira hacia abajo con preocupación" },
+        { "a": 3.9, "b": 4.65, "camara": "Plano medio frontal con avance suave", "accion": "Choque de puños en la cubierta" },
+        { "a": 4.65, "b": 5.3, "camara": "Primerísimo plano lateral de las manos con poca profundidad de campo", "accion": "Se ven las dos pulseras rojas iguales" },
+        { "a": 5.3, "b": 6.45, "camara": "Tres cuartos con cámara al hombro", "accion": "El amigo sonríe y graba con su teléfono" },
+        { "a": 6.45, "b": 7.5, "camara": "Elevación y picado sobre el hombro del protagonista", "accion": "El protagonista se asoma al borde y observa la caída" }
+      ],
+      "transicion": "Entra desde un destello con un tono envejecido que se disipa. Sale con corte seco."
+    },
+    {
+      "n": 3,
+      "descripcion": "La tormenta sacude la torre y arranca el tramo superior de la escalera.",
+      "planos": [
+        { "a": 0, "b": 1.5, "camara": "Sobre el hombro del protagonista hacia el hueco de la escalera", "accion": "El amigo, aún en la escalera, se asusta mientras el protagonista le tiende la mano" },
+        { "a": 1.5, "b": 2.9, "camara": "Plano general lateral con sacudida", "accion": "La escalera se desprende, el protagonista pierde el equilibrio y un relámpago blanco oculta lo que pasa con el amigo" },
+        { "a": 2.9, "b": 4.6, "camara": "Cenital descendente", "accion": "El protagonista queda arrodillado junto al hueco vacío. Rótulo SIN ESCAPATORIA" },
+        { "a": 4.6, "b": 7, "camara": "Primer plano con avance lento", "accion": "Respira agitado y su expresión pasa del pánico a la desesperación" }
+      ],
+      "transicion": "Entra desde negro. Interrupción blanca a mitad de escena. Sale con fundido a negro."
+    },
+    {
+      "n": 4,
+      "descripcion": "Tarde en el desierto vacío. Sin señal y casi sin agua.",
+      "planos": [
+        { "a": 0, "b": 1.6, "camara": "Primera persona sobre el teléfono con enfoque cerrado", "accion": "La pantalla muestra SIN SEÑAL y 4 % de batería" },
+        { "a": 1.6, "b": 3.1, "camara": "Primer plano con cambio de foco de la botella al rostro", "accion": "Levanta la botella con poca agua y se desespera" },
+        { "a": 3.1, "b": 4.6, "camara": "Contrapicado con avance", "accion": "Se pone de puntillas y alza el teléfono buscando cobertura" },
+        { "a": 4.6, "b": 6.5, "camara": "Órbita que se aleja sobre el desierto", "accion": "Baja los hombros y la torre queda sola en el paisaje" }
+      ],
+      "transicion": "Entra desde negro. Sale con corte a un atardecer cálido."
+    },
+    {
+      "n": 5,
+      "descripcion": "Atardecer que deriva hacia el crepúsculo. El amigo consigue tranquilizar al protagonista.",
+      "planos": [
+        { "a": 0, "b": 2.6, "camara": "Plano conjunto con avance lento", "accion": "Ambos sentados en la cubierta; el amigo habla con calma" },
+        { "a": 2.6, "b": 4.4, "camara": "Primer plano del amigo en tres cuartos", "accion": "El amigo habla y gesticula con la mano" },
+        { "a": 4.4, "b": 5.9, "camara": "Primer plano del protagonista", "accion": "Su rostro pasa de la preocupación al alivio y baja los hombros" },
+        { "a": 5.9, "b": 8.2, "camara": "Travelling de retroceso que se eleva", "accion": "Los dos se vuelven diminutos sobre la torre" }
+      ],
+      "transicion": "Cambio progresivo de iluminación durante toda la escena. Sale con corte."
+    },
+    {
+      "n": 6,
+      "descripcion": "Cae la noche y aparecen señales de que el amigo no está realmente allí.",
+      "planos": [
+        { "a": 0, "b": 1.6, "camara": "Primer plano del protagonista", "accion": "Mira a su amigo con sospecha" },
+        { "a": 1.6, "b": 3.3, "camara": "Plano conjunto", "accion": "Le ofrece la botella y el amigo no la toca" },
+        { "a": 3.3, "b": 4.45, "camara": "Plano conjunto frontal", "accion": "El protagonista se abraza y tiembla de frío; el amigo permanece inmóvil" },
+        { "a": 4.45, "b": 6.4, "camara": "Picado alto con luz rasante lateral", "accion": "Solo el protagonista proyecta sombra" },
+        { "a": 6.4, "b": 8.3, "camara": "Dolly zoom sobre los ojos del protagonista", "accion": "Su expresión cambia lentamente hacia el shock" }
+      ],
+      "transicion": "Breve caída del sonido antes de revelar la sombra. Sale con corte seco."
+    },
+    {
+      "n": 7,
+      "descripcion": "La grabación de la cámara de pecho revela que el amigo cayó durante la tormenta.",
+      "planos": [
+        { "a": 0, "b": 1.4, "camara": "Plano medio con avance", "accion": "Toma su cámara de pecho" },
+        { "a": 1.4, "b": 2.9, "camara": "Primera persona sobre la pantalla", "accion": "Reproduce la grabación" },
+        { "a": 2.9, "b": 4.9, "camara": "Grabación desde el borde de la cubierta, siguiendo la caída", "accion": "El amigo y la escalera caen a lo lejos, sin violencia gráfica" },
+        { "a": 4.9, "b": 6.3, "camara": "Paneo hacia el lugar del amigo", "accion": "El espacio está vacío" },
+        { "a": 6.3, "b": 7.1, "camara": "Repetición del plano conjunto de la escena 5 en sepia", "accion": "El protagonista estaba solo" },
+        { "a": 7.1, "b": 7.9, "camara": "Repetición del plano de la botella en sepia", "accion": "Ofrecía agua a nadie" },
+        { "a": 7.9, "b": 9.3, "camara": "Elevación que se aleja", "accion": "Se lleva las manos a la cabeza" }
+      ],
+      "transicion": "Corte a la grabación con marco REC. Regreso con un golpe a negro y silencio del ambiente."
+    },
+    {
+      "n": 8,
+      "descripcion": "La torre cede y la historia vuelve al primer fotograma.",
+      "planos": [
+        { "a": 0, "b": 1.4, "camara": "Contrapicado bajo la cubierta con vibración", "accion": "Falla un soporte, saltan tornillos y se desprende una baranda" },
+        { "a": 1.4, "b": 2.6, "camara": "Plano medio lateral", "accion": "El protagonista camina hacia el borde perdiendo el equilibrio" },
+        { "a": 2.6, "b": 5.6, "camara": "Primera persona: mira por encima del hombro y vuelve al encuadre inicial", "accion": "Suena la voz del amigo detrás y aparece ¿QUÉ HARÍAS TÚ?" }
+      ],
+      "transicion": "El último fotograma coincide con el primero para que el Short se repita en bucle."
+    }
+  ]
+}

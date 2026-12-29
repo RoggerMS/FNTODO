@@ -1,0 +1,45 @@
+{
+  "name": "piensa-rapido",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "preview": "node scripts/serve.mjs",
+    "build": "vite build",
+    "html": "node scripts/standalone.mjs",
+    "render": "node scripts/render.mjs",
+    "stills": "node scripts/stills.mjs",
+    "mezcla": "node scripts/mezcla.mjs",
+    "narracion": "python tools/narracion.py && node scripts/mezcla.mjs && node scripts/guion.mjs",
+    "importar-voz": "python tools/narracion.py --importar grabaciones && node scripts/mezcla.mjs && node scripts/guion.mjs",
+    "sonido": "python tools/sonido.py && node scripts/mezcla.mjs",
+    "typecheck": "tsc --noEmit",
+    "zip": "python tools/empaquetar.py",
+    "guion": "node scripts/guion.mjs"
+  },
+  "dependencies": {
+    "@react-three/fiber": "^9.3.0",
+    "@remotion/bundler": "^4.0.552",
+    "@remotion/cli": "^4.0.552",
+    "@remotion/player": "^4.0.552",
+    "@remotion/renderer": "^4.0.552",
+    "@remotion/three": "^4.0.552",
+    "gsap": "^3.13.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "remotion": "^4.0.552",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.9"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
