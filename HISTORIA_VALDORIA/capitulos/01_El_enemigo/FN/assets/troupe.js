@@ -43,6 +43,7 @@ export function troupe(parent,kit){
  const root=group(parent),daro=daroDesign(root)
  const stage=group(root,-31.5,.419,-30.98)
  const fixed=group(stage)
+ box(fixed,0xfff5ce,.275,.009,0,.055,.012,1.24)
  box(fixed,0xfff5ce,1.84,.009,0,.055,.012,1.24)
  for(let i=0;i<6;i++)box(fixed,0xfce4a4,-.66+i*.1,.009,.13,.067,.01,.038)
  const mattress=group(fixed,3.89,.046,.04)

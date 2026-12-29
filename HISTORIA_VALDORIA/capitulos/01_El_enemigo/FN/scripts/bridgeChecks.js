@@ -83,7 +83,7 @@
    check(!A.bare.visible&&!F.prop.root.visible,'Secreto del viajero')
    check(point(A.head).distanceTo(kit.sword.localToWorld(new T.Vector3(0,.79,0)))>1,'Distancia de la espada')
   }
-  F.cut(F.duration)
+  cut(30,F.score[29].duration-.01)
   check(!F.playing&&!F.frame.line&&F.frame.scene===30&&bridge.show.daro.a.root.visible,'Inhalación de Daro')
  }finally{F.renderer.render=render}
 }

@@ -11,6 +11,8 @@ const stamp=n=>timecode(n).replace('.',',')
 const span=(a,b)=>stamp(a)+'–'+stamp(b)
 const who=n=>n==='Viajero'?'Protagonista':n
 const sounds={
+ wheels:'Ruedas del carruaje',tap:'Toque en el escudo',door:'Golpe en la puerta',cover:'Nudillos sobre la tapa',gasp:'Respiración entrecortada',
+ ovation:'Aplausos',distant:'Aplausos lejanos',cheer:'Respuesta de la plaza',reverse:'Rebobinado',
  plate:'Plato sobre la mesa',kitchen:'Ambiente de cocina',
  drip:'Goteo',breath:'Respiración',latch:'Cerrojo',
  coins:'Tintineo de cobres',hinge:'Bisagra del baúl',breakMagic:'Interrupción del hechizo',
@@ -47,14 +49,17 @@ const motives=[
  'El color del atrezo lo obliga a vestirse exactamente como espera Lira. Las puntas violetas quedan ocultas.',
  'Teo nota el nudo suelto y los nervios de su amigo. Cree que es miedo al escenario.',
  'Daro le enseña la distancia de seguridad. Lira prepara las varillas y llama al público.',
- 'Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa, busca su teléfono y encuentra la piedra. Por primera vez responde con lo que de verdad quiere encontrar. Daro toma aire para improvisar.'
+ 'Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa, busca su teléfono y encuentra la piedra. Por primera vez responde con lo que de verdad quiere encontrar. Daro toma aire para improvisar.',
+ 'El niño, Lira y Teo entienden el error antes que el viajero. Daro lo tapa con el escudo.',
+ 'Cuatro cobres en el sombrero. Una señal evita que Lira cierre el telón. Daro prepara al viajero.',
+ 'Los tres golpes despiertan una lección aprendida en casa. La edición de la Corona y el manga cuentan la misma versión. Nadie en la plaza oye la última súplica.'
 ]
 const head='# Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?'
 const timing='**'+stamp(duration)+'** de montaje base · '+score.length+' escenas · '+marks.length+' planos · '+voices.length+' intervenciones'
-const book=[head,'## Valdoria · Guion de animación 01–05',timing,
+const book=[head,'## Valdoria · Guion de animación 01–06',timing,
  'El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.',
  'Hasta el espejo, el viajero cree ser humano. Solo él ve las franjas violetas. La voz recordada de Teo conserva las palabras de la escena 15.']
-const tech=[head,'## Valdoria · Guion técnico 3D 01–05',timing,
+const tech=[head,'## Valdoria · Guion técnico 3D 01–06',timing,
  'Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.',
  '### Continuidad de rodaje',
  '- Cámara entre fachadas y primer plano de gotas. La introducción termina la frase en «los…». No hay palabras ocultas en el audio ni en los subtítulos. El defecto de señal ocupa 00:07,20–00:08,00.\n- Escena 03, segundo local 25,29. La mano derecha toma el cristal tras medio segundo de duda. A los 81,62 s ya está dentro. Durante el rescate, el trabajo y la conversación sobre demonios, ambas manos quedan libres de la piedra.\n- Escena 05. Sacudida entre 2,50 y 3,25 s. El ambiente se retira entre 3,82 y 5,25 s. En la escena 09 el cambio a tinta se aplica al mundo 3D y deja legibles los subtítulos.\n- Escena 13. Tras la pregunta sobre mamá, dejar tres segundos sin voces. Mantener el mercado. Escena 16. Dos destellos detrás de la tela, una repetición conocida y una muestra parcial antes de volver a guardar el cristal.',
@@ -68,6 +73,7 @@ for(const [i,s] of score.entries()){
  if(partStart[p]===s.start)for(const doc of [book,tech])doc.push('## Parte '+(p+1)+' · '+parts[p], '**'+span(s.start,partStart[p+1]??duration)+'**')
  const h='### '+pad(i+1)+' · '+s.title+' · '+span(s.start,s.start+s.duration)
  for(const doc of [book,tech])doc.push(h,motives[i])
+ for(const [,kind] of s.fx)if(!sounds[kind])throw Error('Falta el nombre del efecto '+kind)
  const rows=['| Tiempo | Pista | Dirección o texto |','|---|---|---|']
  const items=s.shots.map(([t,desc],j)=>[t,s.shots[j+1]?.[0]??s.duration,'C'+String(++count).padStart(3,'0'),desc,true])
  for(const [a,b,text,role] of s.lines)items.push([a,b,who(role),text,false])
@@ -77,6 +83,6 @@ for(const [i,s] of score.entries()){
  }
  tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
 }
-book.push('*Solo quedan el roce de la tela y una inhalación.*')
-tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
+book.push('*Corte inmediato en negro. Fin del capítulo 1.*')
+tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los siete bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` `bridgeCamera.js`, `finale.js`, `finalCamera.js` y `storyRoom.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
 for(const [name,doc] of [['Montaje',book],['Tecnico',tech]])writeFileSync(join(dest,name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')

@@ -1,17 +1,17 @@
 # Valdoria · Capítulo 1 · Edición y pruebas
 
-El montaje de Flip Nuclear dura **24 min 27,8 s** a velocidad normal. Incluye 30 escenas, 336 planos y 325 intervenciones. La parte 5, **Al otro lado del puente**, comienza en 18:57,80 y dura cinco minutos y medio. El último plano se detiene en la inhalación de Daro.
+El montaje de Flip Nuclear dura **35 min 56,2 s** a velocidad normal. Incluye 33 escenas, 494 planos y 442 intervenciones. La parte 5, **Al otro lado del puente**, comienza en 18:57,80 y dura cinco minutos y medio. La parte 6 arranca en 24:27,80 y termina en negro con la última súplica de Neral.
 
 ## Ver la animación
 
-Descarga [Valdoria_Capitulo_01.html](../Valdoria_Capitulo_01.html?raw=true) desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. Para ir a la parte 5 selecciona **05 · Al otro lado** y pulsa **P**.
+Descarga [Valdoria_Capitulo_01.html](../Valdoria_Capitulo_01.html?raw=true) desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. Para ir al cierre selecciona **06 · El enemigo** y pulsa **P**.
 
 - **Desde el inicio** reproduce la historia con voces, subtítulos y ambiente activados. Pulsa **P** o la imagen para pausar y reanudar.
 - **Voces**, **CC** y el altavoz controlan por separado la narración, los subtítulos y el ambiente con efectos. La voz depende de las voces locales en español instaladas en el dispositivo. El reparto combina timbre, tono, ritmo y volumen. Si no hay una voz compatible, se muestra un aviso y se mantienen los subtítulos mientras se soliciten voces.
-- Las cinco partes y la tira de escenas permiten saltar en pausa. **R** vuelve al comienzo y las flechas avanzan o retroceden 1/30 s. **Tab** oculta la interfaz y **Esc** la recupera.
+- Las seis partes y la tira de escenas permiten saltar en pausa. **R** vuelve al comienzo y las flechas avanzan o retroceden 1/30 s. **Tab** oculta la interfaz y **Esc** la recupera.
 - **Estudio 3D** abre las herramientas del personaje, la cámara, la iluminación y la resolución. Si el equipo tiene dificultades para reproducir el mercado, prueba la calidad baja y desactiva las sombras. **Volver al montaje** recupera el instante anterior.
 
-En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten una voz local española, preferentemente femenina si el sistema la identifica. La silla habla más despacio y en un registro más grave. La plazuela tiene doce espectadores en calidad media y alta. En calidad baja se reduce el número de figurantes lejanos. Se conservan los que intervienen en cada plano.
+En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten una voz local española, preferentemente femenina si el sistema la identifica. La silla habla más despacio y en un registro más grave. La plazuela empieza con doce espectadores. El caballerito y su madre se incorporan para la función. El bebé va en brazos. Hay 56 sillas de público. En calidad baja se reduce el número de figurantes lejanos. Se conservan los que intervienen en cada plano.
 
 ### Inspeccionar el campanario
 
@@ -40,6 +40,9 @@ Ambos comandos admiten una carpeta de destino alternativa como primer argumento.
 | chest.js | Agarres, salida del baúl y apoyo de los accesorios sobre el estante |
 | theatre.js, requisites.js | Tarima, espectadores, magia sonora y utilería |
 | belfry.js, city.js, world.js | Campanario, oficio del pintor, viviendas y paso de inspección |
+| finalCues.js, finale.js, finalCamera.js | Voces, efectos, actuación y cámara de las escenas 31–33 |
+| auditorium.js | Sillas, familias, casco, espada infantil y cesta |
+| storyRoom.js, illustrations.js | Dormitorio, pliegos del cuento y manga en tinta |
 | bridgeCues.js, bridgeScene.js, bridgeCamera.js | Texto, trayectorias, vestuario, reparto y encuadres de las escenas 23–30 |
 | arms.js | Articulación de clavícula, codo y muñeca, extensiones, orientación y volúmenes de protección |
 | headwear.js | Patrón de la tela, trayectorias del guante y contactos con los cuernos y la cinta |
@@ -63,6 +66,12 @@ Para una nueva interacción utiliza `reachFor` con un anclaje de la mano, el obj
 
 En la escena 30 el tiempo del teatro se detiene mientras vemos la cocina. Los diálogos y las expresiones usan el segundo local de la escena. El pensamiento «Mamá…» precede al recuerdo. Daro empieza a hablar mientras aún se ve el desayuno y el viajero pronuncia «A mi mamá.» después de regresar.
 
+## Cierre y continuidad con N19
+
+En la escena 33 los tiempos de `sections`, `lines`, `shots` y `fx` son locales. `stageTime` permite reproducir el mismo movimiento original durante el rebobinado. Los cuatro recuerdos usan los planos de las escenas 5, 12, 21 y 28. La banda del presente continúa debajo de esos cortes.
+
+El cuento de la Corona se ve en las ilustraciones del libro. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
+
 ## Comprobación
 
 ```bash
@@ -76,6 +85,7 @@ Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se compl
 
 | Prueba a 30 Hz | Qué se mide |
 |---|---|
+| `finaleChecks.js` | Distancia de la espada, señales, manos, rebobinado, selector de apartados y corte en negro |
 | `chestChecks.js` | Contacto de las manos, despeje del baúl, continuidad y apoyo de las piezas al soltarlas |
 | `routeChecks.js` | Distancias entre personajes durante los 330 segundos, apoyos previstos y contraste con la posición de los modelos |
 | `armChecks.js` | Clavícula, cuello, segmentos, límites de extensión, cápsulas frente a la cabeza, contacto de dedos, suelas, vestuario y repetibilidad |

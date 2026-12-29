@@ -2,6 +2,9 @@ import {voices} from './cues.js'
 
 // Índice preferido, tono, cadencia y proyección. El eco conserva la toma vocal del viajero.
 const cast={
+ 'Niño del libreto':[2,1.47,1.06,.9], 'Lira · pensamiento':[5,1.19,1,.76],
+ Caballerito:[6,1.58,1.05,.99], 'Madre del caballerito':[7,1.04,.94,.92],
+ 'Niño del cuento':[4,1.35,.88,.84], 'Niño · voz real':[4,1.44,.9,1],
  'Milo · recuerdo':[3,.77,.91,.62],
  'Viajero · recuerdo':[0,1.04,1.02,.98], Mamá:[7,.995,.95,.96],
  Viajero:[0,1.04,1,.98], Pensamiento:[0,1.04,.92,.76], Cristal:[0,1.04,1,.91],
@@ -69,9 +72,9 @@ export class Narration {
   const [index,pitch,pace,level]=cast[person]
   const u=this.utterance=new SpeechSynthesisUtterance(text)
   // La silla es una interpretación de Lira, con su mismo timbre y otra cadencia.
-  const lira=person==='Lira'||person==='Silla'
+  const lira=person==='Lira'||person==='Silla'||person==='Lira · pensamiento'
   const feminine=v=>/Elvira|Helena|Sabina|M[oó]nica|Paulina|Dalia|Marisol|Luc[ií]a|Conchita|Paloma|female|mujer/i.test(v.name)
-  const preferred=person==='Mamá'?this.voices.filter(feminine).at(-1):lira&&this.voices.find(feminine)
+  const preferred=person==='Mamá'||person==='Madre del caballerito'?this.voices.filter(feminine).at(-1):lira&&this.voices.find(feminine)
   u.voice=preferred||this.voices[index%this.voices.length];u.lang=u.voice.lang
   u.pitch=direction.pitch??pitch
   u.rate=(direction.pace??pace)*Math.max(.72,Math.min(1.18,rate))

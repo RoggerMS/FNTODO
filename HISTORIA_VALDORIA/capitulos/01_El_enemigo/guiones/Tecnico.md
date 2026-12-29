@@ -1,8 +1,8 @@
 # Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?
 
-## Valdoria · Guion técnico 3D 01–05
+## Valdoria · Guion técnico 3D 01–06
 
-**24:27,80** de montaje base · 30 escenas · 336 planos · 325 intervenciones
+**35:56,20** de montaje base · 33 escenas · 494 planos · 442 intervenciones
 
 Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de montaje, no de pared. Si una voz local tarda más, la reproducción espera al final de la intervención. El recorrido de edición en pausa conserva los tiempos indicados.
 
@@ -972,6 +972,312 @@ Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa,
 
 **Efectos** · 23:12,80 Caja · 23:15,80 Tela · 23:22,80 Paso · 23:23,80 Caja · 23:33,10 Caja · 23:43,46 Tela · 23:46,95 Respiración · 23:50,56 Ambiente de cocina · 23:55,78 Plato sobre la mesa · 23:58,77 Tela · 24:02,43 Aire de la risa · 24:04,91 Ambiente de cocina · 24:14,68 Roce de la capa · 24:16,68 Paso · 24:19,13 Respiración · 24:25,31 Tela · 24:26,78 Respiración
 
+## Parte 6 · El enemigo
+
+**24:27,80–35:56,20**
+
+### 31 · Dos malditas palabras · 24:27,80–24:46,80
+
+El niño, Lira y Teo entienden el error antes que el viajero. Daro lo tapa con el escudo.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 24:27,80–24:30,45 | C337 | El niño del libreto busca a su vecina. |
+| 24:28,38–24:30,01 | Niño del libreto | Esa no era su parte. |
+| 24:30,45–24:33,45 | C338 | Lira deja de mover las familias de madera. |
+| 24:30,95–24:39,00 | Lira · pensamiento | ¿A su mamá? ¿Qué demonios está haciendo? Dos palabras. Solo tenía que decir dos malditas palabras. |
+| 24:33,45–24:36,05 | C339 | El pulgar recorre el renglón subrayado. |
+| 24:36,05–24:39,41 | C340 | Levanta los ojos del libreto. |
+| 24:39,41–24:41,70 | C341 | Teo articula Mi cena en silencio. |
+| 24:41,70–24:45,23 | C342 | El viajero lo entiende demasiado tarde. |
+| 24:42,15–24:45,10 | Pensamiento | Ay, no. ¿Eso lo dije en voz alta? |
+| 24:45,23–24:46,80 | C343 | Daro se acerca y oculta la corrección con el escudo. |
+
+**Efectos** · 24:30,70 Caja · 24:34,29 Papel · 24:41,64 Respiración · 24:46,20 Tela
+
+### 32 · ¿Cerramos el telón? · 24:46,80–25:24,80
+
+Cuatro cobres en el sombrero. Una señal evita que Lira cierre el telón. Daro prepara al viajero.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 24:46,80–24:49,69 | C344 | Dos miradas. La mujer toma su cesta y se incorpora. |
+| 24:49,69–24:52,48 | C345 | Cuatro cobres en el sombrero. |
+| 24:49,90–24:58,50 | Lira · pensamiento | Con eso ni pago el tablado. Cierro, saco la silla, los distraigo un momento y volvemos a empezar desde el puente. |
+| 24:52,48–24:55,95 | C346 | Lira aparta el libreto, suelta las varillas y mira la cuerda. |
+| 24:55,95–24:57,90 | C347 | Los dedos se cierran sobre el cabo. |
+| 24:57,90–25:00,92 | C348 | Detrás del escudo, Daro le pide un instante. |
+| 25:00,92–25:04,92 | C349 | Lira afloja la mano y espera. |
+| 25:01,60–25:04,50 | Lira · pensamiento | Más te vale que tengas algo bueno. |
+| 25:04,92–25:08,39 | C350 | Daro habla solo para el viajero. |
+| 25:05,40–25:08,15 | Daro | Oye. Mírame. ¿Puedes seguir? |
+| 25:08,39–25:11,08 | C351 | La mano busca el bolsillo, sin sacar el cristal. |
+| 25:08,65–25:14,25 | Pensamiento | Si me voy ahora, ¿qué hago con la piedra? Necesito llegar a ese taller. |
+| 25:11,08–25:15,41 | C352 | Asiente por primera vez. |
+| 25:15,41–25:20,30 | C353 | Daro explica el cruce a media voz. |
+| 25:15,70–25:22,95 | Daro | Cuando te dé la espalda, intenta cruzar el puente. No digas nada más hasta que te pregunte. ¿Ya? |
+| 25:20,30–25:24,80 | C354 | Un segundo gesto de acuerdo y un hueco junto al escudo. |
+
+**Efectos** · 24:48,32 Tela · 24:54,20 Caja · 24:56,58 Cuerda tirante · 25:04,95 Tela · 25:14,40 Roce de la capa · 25:23,80 Paso
+
+### 33 · La trampa del demonio · 25:24,80–35:56,20
+
+Los tres golpes despiertan una lección aprendida en casa. La edición de la Corona y el manga cuentan la misma versión. Nadie en la plaza oye la última súplica.
+
+| Tiempo | Pista | Dirección o texto |
+|---|---|---|
+| 25:24,80–25:28,56 | C355 | Aldren se vuelve hacia la plaza. |
+| 25:25,06–25:32,63 | Daro | ¿A tu madre? ¿Y yo qué clase de caballero sería si no dejara que un hijo volviera con su madre? |
+| 25:28,56–25:32,65 | C356 | Abre el paso junto al río de tela. |
+| 25:32,65–25:34,02 | C357 | Tres toques de la empuñadura en el escudo. |
+| 25:34,02–25:35,28 | C358 | El caballerito se levanta al ver el primer paso. |
+| 25:35,28–25:37,07 | C359 | El niño da la voz de alarma. |
+| 25:35,40–25:37,00 | Caballerito | ¡NO LO DEJES PASAR! |
+| 25:37,07–25:38,28 | C360 | Daro frena. El casco resbala. |
+| 25:38,28–25:42,85 | C361 | Le da tiempo a enderezarse antes de responder. |
+| 25:38,34–25:42,70 | Daro | ¿Por qué? ¿No lo has oído? Está buscando a su madre. |
+| 25:42,85–25:47,03 | C362 | El pequeño señala la tarima. |
+| 25:43,20–25:46,82 | Caballerito | ¡Te está engañando! ¡Se quiere comer a la gente! |
+| 25:47,03–25:51,20 | C363 | Aldren invita al niño a completar el libreto. |
+| 25:47,40–25:52,84 | Daro | Entonces, caballero… ¿qué busca este demonio al otro lado del puente? |
+| 25:51,20–25:53,11 | C364 | La familia del pequeño toma aire. |
+| 25:53,11–25:54,72 | C365 | La primera fila contesta a coro. |
+| 25:53,40–25:54,69 | Público | ¡SU CENA! |
+| 25:54,72–25:55,88 | C366 | La madera cae en la raya. El viajero se detiene. |
+| 25:55,88–25:57,50 | C367 | El pequeño busca la mirada de su madre. |
+| 25:56,90–26:06,46 | Daro | La más peligrosa de las armas de un demonio… es su capacidad para hacernos creer que tiene un corazón como el nuestro. |
+| 25:57,50–26:02,23 | C368 | Aldren muestra al público la más peligrosa de las armas. |
+| 26:02,23–26:06,38 | C369 | La acusación alcanza al viajero. |
+| 26:06,38–26:08,78 | C370 | La misma madre vuelve a acomodarle el pelo al hijo. |
+| 26:08,06–26:11,25 | Pensamiento | Pero yo sí quiero encontrar a mi mamá. |
+| 26:08,78–26:11,66 | C371 | La respuesta que el viajero se reserva. |
+| 26:11,66–26:13,44 | C372 | Una espada de juguete se alza entre los espectadores. |
+| 26:11,80–26:13,29 | Caballerito | ¡Derrótalo, Aldren! |
+| 26:13,44–26:15,20 | C373 | El vecino de orejas largas lo anima. |
+| 26:13,61–26:15,02 | Espectador | ¡No tengas piedad! |
+| 26:15,20–26:16,66 | C374 | La elfa exige el desenlace. |
+| 26:15,34–26:16,49 | Elfa | ¡Acaba con él! |
+| 26:16,66–26:18,34 | C375 | Teo aplaude. Lira todavía no suelta la cuerda. |
+| 26:17,80–26:22,71 | Narrador | Acabas de descubrir algo bastante incómodo sobre este mundo. |
+| 26:18,34–26:19,90 | C376 | El puño de Lira se relaja. |
+| 26:19,90–26:22,65 | C377 | Una pequeña imita al héroe y hace reír a su abuela. |
+| 26:22,65–26:29,80 | C378 | El ruido se aleja. La sonrisa del viajero no llega. |
+| 26:22,79–26:28,92 | Narrador | Acabas de decir la verdad… y te han aplaudido por lo bien que sabes mentir. |
+| 26:29,80–26:35,62 | C379 | Recuerdo del brazo de Teo al cruzar el carruaje. |
+| 26:29,80–26:37,15 | Narrador | Desde que despertaste en aquel callejón, te has encontrado con personas increíblemente amables. |
+| 26:35,62–26:40,47 | C380 | Milo le entrega el desayuno. |
+| 26:37,23–26:44,65 | Narrador | Personas que te han ofrecido comida, que te han ayudado sin pedirte absolutamente nada a cambio. |
+| 26:40,47–26:45,57 | C381 | Lira le ofrece trabajo. |
+| 26:44,73–26:52,15 | Narrador | Incluso conociste a alguien que estuvo dispuesto a arriesgar su propia vida para salvar la tuya. |
+| 26:45,57–26:52,27 | C382 | Teo endereza el lazo rojo. |
+| 26:52,27–26:56,80 | C383 | Regreso al puente por encima del hombro de Aldren. |
+| 26:52,80–27:01,77 | Narrador | Durante unas cuantas horas, llegaste a pensar que habías tenido muchísima suerte de terminar en un lugar como este. |
+| 26:56,80–27:06,50 | C384 | Órbita por el borde índigo de la capucha. |
+| 27:01,85–27:07,55 | Narrador | Pero hay una pequeña condición para seguir disfrutando de esa amabilidad. |
+| 27:06,50–27:10,56 | C385 | El nudo que sostiene los cuernos falsos. |
+| 27:07,63–27:10,12 | Narrador | Que jamás descubran lo que eres. |
+| 27:10,56–27:15,38 | C386 | El viajero abre las manos. |
+| 27:10,80–27:20,10 | Narrador | En el reino de Aurelion existe una lección que los humanos, los elfos y las demás especies aprenden desde muy pequeños. |
+| 27:15,38–27:20,00 | C387 | La función sigue detrás de los guantes. |
+| 27:20,00–27:26,13 | C388 | El niño repite la postura del héroe. |
+| 27:20,18–27:23,61 | Narrador | Jamás debes sentir compasión por un demonio. |
+| 27:23,69–27:25,80 | Narrador | Bajo ninguna circunstancia. |
+| 27:26,13–27:32,31 | C389 | El hombre que acaba de exigir su muerte. |
+| 27:26,50–27:32,34 | Narrador | Si encuentras a uno herido en mitad del camino, debes avisar a la guardia. |
+| 27:32,31–27:36,27 | C390 | Las dos manos vacías del viajero. |
+| 27:32,42–27:36,14 | Narrador | Si está desarmado, debes mantener la distancia. |
+| 27:36,22–27:44,90 | Narrador | Si se arrodilla y te pide que le perdones la vida… debes matarlo antes de que tenga oportunidad de levantarse. |
+| 27:36,27–27:39,94 | C391 | La sombra de la espada sobre el puente. |
+| 27:39,94–27:45,67 | C392 | El vecino no aparta los ojos. |
+| 27:45,67–27:50,01 | C393 | Los comerciantes se inclinan para ver. |
+| 27:45,80–27:49,80 | Narrador | Si lo escuchas llorar, estará intentando engañarte. |
+| 27:49,88–27:55,05 | Narrador | Si lo escuchas gritar de dolor, estará intentando que te acerques. |
+| 27:50,01–27:54,94 | C394 | La abuela y la pequeña siguen la escena. |
+| 27:54,94–28:01,79 | C395 | El niño todavía se siente a salvo en sus brazos. |
+| 27:55,13–28:01,55 | Narrador | Y si te dice que está buscando a su madre… bueno, ya sabes lo que pensarán de eso. |
+| 28:01,79–28:06,72 | C396 | El viajero busca una excepción. |
+| 28:02,30–28:06,75 | Narrador | Tal vez estés pensando que debe existir alguna excepción. |
+| 28:06,72–28:12,24 | C397 | Las manos de la abuela. |
+| 28:06,83–28:12,30 | Narrador | Después de todo, ¿qué daño podría hacer un anciano incapaz de caminar? |
+| 28:12,24–28:15,54 | C398 | Unos pies que todavía no llegan al suelo. |
+| 28:12,38–28:15,66 | Narrador | ¿Un niño que apenas ha aprendido a hablar? |
+| 28:15,54–28:20,06 | C399 | Un bebé dormido mueve la mano. |
+| 28:15,74–28:19,17 | Narrador | ¿O un bebé que acaba de llegar a este mundo? |
+| 28:19,80–28:24,86 | Narrador | Y aquí es donde las cosas se vuelven todavía más desagradables. |
+| 28:20,06–28:26,28 | C400 | Su madre le acaricia la mejilla. |
+| 28:24,94–28:35,30 | Narrador | Porque en Aurelion, un demonio puede ser condenado a muerte antes de que su propia madre haya tenido tiempo de ponerle un nombre. |
+| 28:26,28–28:32,27 | C401 | La mano se cierra sobre un dedo. |
+| 28:32,27–28:37,52 | C402 | Un beso en la frente y dos segundos de silencio. |
+| 28:37,52–28:41,76 | C403 | El viento levanta el borde de la tela. Lo atrapa. |
+| 28:38,60–28:41,40 | Narrador | Ahora… mira a tu alrededor. |
+| 28:41,76–28:48,12 | C404 | Primera persona. De Aldren a la plaza. |
+| 28:42,10–28:47,08 | Narrador | Estás en mitad de una de las ciudades más importantes del reino. |
+| 28:47,16–28:56,65 | Narrador | Rodeado de humanos, elfos, comerciantes, soldados y decenas de otras personas que comparten exactamente la misma creencia. |
+| 28:48,12–28:51,29 | C405 | Busca a Lira junto al telón. |
+| 28:51,29–28:56,58 | C406 | Una mirada a las filas y los pasillos. |
+| 28:56,58–28:58,84 | C407 | La mano libre. |
+| 28:56,73–28:58,83 | Narrador | No sabes utilizar la magia. |
+| 28:58,84–29:01,20 | C408 | La espada de la compañía. |
+| 28:58,91–29:01,09 | Narrador | No sabes manejar una espada. |
+| 29:01,17–29:04,90 | Narrador | Ni siquiera sabes dónde vas a dormir esta noche. |
+| 29:01,20–29:05,52 | C409 | El viajero escudriña las filas. |
+| 29:05,52–29:11,32 | C410 | Primera persona. Encuentra la capa roja. |
+| 29:05,80–29:15,50 | Narrador | Y, por si eso fuera poco, la única persona en la que realmente confías lleva tres años entrenando para cazar demonios. |
+| 29:11,32–29:16,14 | C411 | Teo, entre las sillas. |
+| 29:16,14–29:20,60 | C412 | La promesa de Teo regresa sin que él abra la boca. |
+| 29:16,40–29:20,23 | Teo · recuerdo | Si alguna vez ves uno, tú corre hacia mí. ¿Ya? |
+| 29:20,60–29:26,09 | C413 | Una sonrisa y un pulgar levantado. |
+| 29:21,05–29:30,83 | Narrador | Hace apenas unos minutos buscabas aquella capa roja entre el público porque sabías que, si algo salía mal, él te ayudaría. |
+| 29:26,09–29:30,82 | C414 | El gesto llega al otro lado del puente. |
+| 29:30,82–29:35,27 | C415 | El borde de la capucha entre los dedos. |
+| 29:30,91–29:38,68 | Narrador | Ahora empiezas a preguntarte qué haría si llegara a descubrir lo que escondes debajo de esa tela. |
+| 29:35,27–29:38,99 | C416 | Esta vez el viajero no responde. |
+| 29:38,99–29:40,77 | C417 | Un grito desde el lateral. |
+| 29:39,18–29:40,55 | Espectador | ¡MÁTALO, ALDREN! |
+| 29:40,77–29:44,79 | C418 | Se tensa la mano contra la tela. |
+| 29:41,40–29:54,04 | Narrador | Porque bastaría con que tu capucha cayera al suelo para que todas esas personas que ahora le están pidiendo a Aldren que te mate… se lo pidieran a Teo. |
+| 29:44,79–29:49,30 | C419 | El público espera el golpe. |
+| 29:49,30–29:54,68 | C420 | Solo Teo queda en el centro del encuadre. |
+| 29:54,68–30:00,45 | C421 | El niño trata de alzar su espada. |
+| 29:54,80–29:58,53 | Narrador | Aunque hay algo todavía más curioso en todo esto. |
+| 29:58,61–30:08,75 | Narrador | Ese pequeño caballero que acaba de salvar a Aldren de tu supuesto engaño probablemente nunca haya visto a un demonio en toda su vida. |
+| 30:00,45–30:05,23 | C422 | El peso del casco le tapa la vista. |
+| 30:05,23–30:11,45 | C423 | Su madre le acomoda el casco. |
+| 30:08,83–30:12,41 | Narrador | Seguramente tampoco ha presenciado una batalla. |
+| 30:11,45–30:16,57 | C424 | El juguete, sujeto entre dos manos. |
+| 30:12,49–30:15,39 | Narrador | Nunca ha tenido que defender su hogar. |
+| 30:15,47–30:23,30 | Narrador | Y posiblemente lo más peligroso que haya enfrentado hasta ahora sea alguna de las gallinas del mercado. |
+| 30:16,57–30:21,13 | C425 | El casco vuelve a caer. |
+| 30:21,13–30:23,93 | C426 | Lo levanta y sonríe. |
+| 30:23,86–30:29,32 | Narrador | Sin embargo, estaba completamente seguro de que estabas mintiendo. |
+| 30:23,93–30:29,60 | C427 | La certeza del niño y la duda del viajero. |
+| 30:29,60–30:31,47 | C428 | Los aplausos se recogen. El viajero vuelve a su puesto. |
+| 30:31,47–30:32,65 | C429 | El niño cae hacia atrás sobre el asiento. |
+| 30:32,65–30:34,02 | C430 | La mano de Daro repite los tres golpes a velocidad normal. |
+| 30:34,02–30:35,28 | C431 | La misma reacción, desde la primera fila. |
+| 30:35,28–30:40,17 | C432 | La advertencia. Se detiene la imagen. |
+| 30:35,40–30:37,00 | Caballerito | ¡NO LO DEJES PASAR! |
+| 30:37,90–30:40,18 | Narrador | ¿Cómo podía estar tan seguro? |
+| 30:40,17–30:48,52 | C433 | Lento acercamiento al gesto congelado. |
+| 30:40,26–30:48,60 | Narrador | Bueno… resulta que existe una historia que prácticamente todos los niños de este reino conocen de memoria. |
+| 30:48,52–30:52,06 | C434 | El mismo casco descansa sobre una silla. |
+| 30:48,68–30:54,58 | Narrador | Una historia que sus padres les cuentan mucho antes de que aprendan a leer. |
+| 30:52,06–30:55,98 | C435 | En la cama, el pequeño espera el cuento. |
+| 30:54,66–30:58,20 | Narrador | Y una que, curiosamente, tú también conocías. |
+| 30:55,98–31:00,50 | C436 | Una vela y el sello de la Corona. La madre abre el libro. |
+| 30:59,10–31:06,13 | Narrador | Hace muchos años, al norte del reino de Aurelion, existía un pequeño pueblo llamado Neral. |
+| 31:00,50–31:08,12 | C437 | Neral impreso entre las montañas. |
+| 31:06,21–31:15,97 | Narrador | Un lugar tranquilo, rodeado de montañas, donde apenas vivían unas cuantas familias de agricultores, leñadores y comerciantes. |
+| 31:08,12–31:16,36 | C438 | Cultivos, casas de madera y el molino. |
+| 31:16,36–31:24,98 | C439 | El camino pasa por la empalizada abierta. |
+| 31:16,80–31:25,09 | Narrador | Durante el día, sus puertas permanecían abiertas para cualquier viajero que necesitara comida o descanso. |
+| 31:24,98–31:31,03 | C440 | Cambio de página. Invierno sobre los tejados. |
+| 31:25,17–31:35,60 | Narrador | Pero cuando caía la noche, los habitantes cerraban la entrada y encomendaban su seguridad a los hombres que vigilaban la empalizada. |
+| 31:31,03–31:36,08 | C441 | La luz de una lámpara de aceite. |
+| 31:36,08–31:41,21 | C442 | La madre se inclina hacia su hijo. |
+| 31:36,30–31:46,69 | Narrador | Una noche de invierno, mientras todos dormían, uno de aquellos guardias escuchó tres pequeños golpes provenientes de la entrada. |
+| 31:41,21–31:46,71 | C443 | El guardia al otro lado de la puerta. |
+| 31:46,71–31:48,38 | C444 | La madre golpea tres veces la tapa. |
+| 31:48,38–31:50,14 | C445 | El niño sube la manta. |
+| 31:49,21–31:55,78 | Narrador | Al acercarse, encontró a un pequeño demonio que apenas tendría unos seis años. |
+| 31:50,14–31:56,08 | C446 | El ilustrador exagera los cuernos violetas. |
+| 31:56,08–32:01,62 | C447 | Pies desnudos bajo el pantalón gastado. |
+| 31:56,40–32:01,70 | Narrador | El pequeño estaba descalzo, cubierto de barro y temblando de frío. |
+| 32:01,62–32:07,27 | C448 | Dos manos pequeñas contra la madera. |
+| 32:01,78–32:11,65 | Narrador | Entre lágrimas, le explicó al guardia que se había separado de su madre y que ella todavía se encontraba dentro del pueblo. |
+| 32:07,27–32:12,23 | C449 | Una lágrima cae junto a la bufanda roja. |
+| 32:12,23–32:17,71 | C450 | El pequeño en la cama escucha la súplica. |
+| 32:12,42–32:17,16 | Niño del cuento | Señor… Tengo mucho frío… Mi mamá está adentro. |
+| 32:17,71–32:23,51 | C451 | La mano diminuta sobre la puerta. |
+| 32:17,83–32:22,72 | Niño del cuento | Quiero estar con mi mamá. Por favor… déjeme entrar. |
+| 32:23,51–32:30,09 | C452 | El guardia mira hacia las casas. |
+| 32:23,80–32:30,04 | Narrador | El guardia sabía que tenía prohibido permitir la entrada de cualquier demonio. |
+| 32:30,09–32:37,58 | C453 | Una sola ventana encendida. |
+| 32:30,12–32:33,00 | Narrador | Pero aquel hombre también era padre. |
+| 32:33,08–32:37,00 | Narrador | Y tenía un hijo de aproximadamente la misma edad. |
+| 32:37,58–32:43,97 | C454 | Madre e hijo a la luz de la vela. |
+| 32:37,78–32:46,93 | Narrador | Pensó en lo que sentiría si algún día su propio hijo se encontrara solo, perdido y asustado en mitad de la noche. |
+| 32:43,97–32:46,92 | C455 | La madre dirige la mirada hacia su propio hijo. |
+| 32:46,92–32:53,03 | C456 | El pulgar del guardia en el cerrojo. |
+| 32:47,01–32:52,83 | Narrador | Y en lo mucho que agradecería que alguien tuviera la bondad de ayudarlo. |
+| 32:52,91–32:55,02 | Narrador | Así que tomó una decisión. |
+| 32:53,03–32:56,11 | C457 | El pestillo empieza a moverse. |
+| 32:56,11–32:59,90 | C458 | Una rendija de luz. Silencio. |
+| 32:56,26–32:58,00 | Narrador | Abrió la puerta. |
+| 32:59,90–33:06,52 | C459 | Al pasar la hoja, figuras negras entre los árboles. |
+| 33:00,25–33:11,40 | Narrador | Apenas unos segundos después, decenas de demonios que permanecían ocultos entre los árboles aprovecharon la oportunidad para entrar en Neral. |
+| 33:06,52–33:11,33 | C460 | La sombra alcanza la empalizada. |
+| 33:11,33–33:14,28 | C461 | La lámpara abandonada en la nieve. |
+| 33:11,48–33:14,25 | Narrador | El guardia fue el primero en morir. |
+| 33:14,28–33:19,99 | C462 | El molino destruido. |
+| 33:14,33–33:22,40 | Narrador | Y cuando los habitantes de los pueblos vecinos acudieron a ayudar… ya no quedaba nadie a quien salvar. |
+| 33:19,99–33:22,98 | C463 | Ceniza en lugar de tejados. |
+| 33:22,98–33:29,06 | C464 | El niño estruja la manta. |
+| 33:23,03–33:30,24 | Narrador | Según aquella historia, toda una comunidad había desaparecido por culpa de un solo hombre. |
+| 33:29,06–33:34,21 | C465 | La moraleja bajo el sello de la Corona. |
+| 33:30,32–33:36,88 | Narrador | Un hombre que había cometido el terrible error de sentir compasión por un demonio. |
+| 33:34,21–33:38,12 | C466 | La madre deja de leer. |
+| 33:38,12–33:43,36 | C467 | Primera pregunta, dicha con ternura. |
+| 33:38,40–33:46,73 | Madre del caballerito | Entonces, mi amor… si algún día encuentras a un demonio y te dice que tiene hambre, ¿qué debes hacer? |
+| 33:43,36–33:48,69 | C468 | El niño ya conoce la respuesta. |
+| 33:47,22–33:48,44 | Caballerito | No acercarme. |
+| 33:48,69–33:50,83 | C469 | La madre pregunta por el herido. |
+| 33:48,93–33:50,58 | Madre del caballerito | ¿Y si está herido? |
+| 33:50,83–33:52,95 | C470 | El niño responde de memoria. |
+| 33:50,96–33:52,68 | Caballerito | Llamar a los guardias. |
+| 33:52,95–33:57,21 | C471 | La madre baja la voz. |
+| 33:53,12–33:55,03 | Madre del caballerito | ¿Y si está llorando? |
+| 33:55,52–33:56,66 | Caballerito | No creerle. |
+| 33:57,21–34:01,97 | C472 | Una caricia en el pelo antes de la última pregunta. |
+| 33:57,61–34:01,60 | Madre del caballerito | ¿Y si te dice que está buscando a su mamá? |
+| 34:01,97–34:03,95 | C473 | El niño levanta la cara. |
+| 34:02,28–34:03,94 | Caballerito | ¡No dejarlo pasar! |
+| 34:03,95–34:06,49 | C474 | Corte al mismo rostro bajo el casco en la plaza. |
+| 34:03,95–34:06,30 | Caballerito | ¡NO LO DEJES PASAR, ALDREN! |
+| 34:06,49–34:11,39 | C475 | Su madre sonríe, orgullosa. |
+| 34:06,80–34:13,82 | Narrador | Y ahora entiendes por qué aquel pequeño estaba tan seguro de haber descubierto tu mentira. |
+| 34:11,39–34:16,66 | C476 | El viajero lo mira desde la raya. |
+| 34:13,90–34:22,08 | Narrador | Después de todo, acababas de repetir prácticamente las mismas palabras del demonio de su cuento favorito. |
+| 34:16,66–34:24,43 | C477 | El eco de aquella súplica en los ojos del viajero. |
+| 34:22,16–34:24,42 | Narrador | Y tú tampoco podías culparlo. |
+| 34:24,43–34:29,99 | C478 | En el cuarto del lector, el manga abierto. |
+| 34:24,50–34:28,32 | Narrador | Porque recordabas perfectamente aquella historia. |
+| 34:28,40–34:34,32 | Narrador | Aparecía en uno de los primeros capítulos de Las crónicas del héroe sagrado. |
+| 34:29,99–34:34,73 | C479 | Las crónicas del héroe sagrado. |
+| 34:34,73–34:36,90 | C480 | En tinta negra, el guardia con la lámpara. |
+| 34:35,12–34:36,88 | Narrador | Recordabas al guardia. |
+| 34:36,90–34:40,36 | C481 | El molino en ruinas. |
+| 34:36,96–34:39,93 | Narrador | Recordabas la destrucción del pueblo. |
+| 34:40,01–34:46,51 | Narrador | Incluso recordabas haberte molestado con aquel hombre por haber sido tan ingenuo. |
+| 34:40,36–34:46,48 | C482 | El lector aprieta la esquina del tomo. |
+| 34:46,48–34:50,88 | C483 | El viajero levanta la mirada. |
+| 34:46,59–34:54,21 | Narrador | En aquel entonces, estabas completamente seguro de que tú jamás habrías abierto aquella puerta. |
+| 34:50,88–34:55,23 | C484 | La madre del niño de la armadura. |
+| 34:55,23–35:02,26 | C485 | Por fin duda de la versión que aprendió. |
+| 34:55,45–35:01,26 | Pensamiento | ¿Y si ese niño…? ¿Y si de verdad estaba buscando a su mamá? |
+| 35:02,26–35:09,33 | C486 | La plaza se oscurece. Desaparece su sonido. |
+| 35:02,40–35:03,26 | Narrador | Es curioso. |
+| 35:03,34–35:11,96 | Narrador | Durante todo el tiempo que llevabas leyendo aquella historia, jamás se te había ocurrido hacerte esa pregunta. |
+| 35:09,33–35:15,01 | C487 | Regresamos al libro, abierto por las ruinas. |
+| 35:12,04–35:16,12 | Narrador | Pero hay algo sobre Neral que tú todavía desconoces. |
+| 35:15,01–35:21,77 | C488 | Las hojas retroceden hasta la empalizada. |
+| 35:16,20–35:21,05 | Narrador | Algo que tampoco conocen Teo, Lira ni aquel pequeño caballero. |
+| 35:21,77–35:25,98 | C489 | Neral antes de arder. |
+| 35:21,80–35:25,85 | Narrador | Porque sí existió un pequeño pueblo llamado Neral. |
+| 35:25,93–35:29,41 | Narrador | Sí hubo un guardia custodiando sus puertas. |
+| 35:25,98–35:29,69 | C490 | El guardia, antes de decidir. |
+| 35:29,49–35:35,24 | Narrador | Y sí hubo un niño demonio que, entre lágrimas, suplicó que le abrieran. |
+| 35:29,69–35:36,07 | C491 | El niño sin nombre. |
+| 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
+| 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
+| 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
+| 35:48,64–35:56,20 | C494 | Solo para el espectador. La última súplica ante otra puerta. |
+| 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
+| 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
+| 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |
+
+**Efectos** · 25:32,99 Toque en el escudo · 25:33,41 Toque en el escudo · 25:33,83 Toque en el escudo · 25:34,74 Paso · 25:37,31 Rebote del cristal · 25:53,40 Respuesta de la plaza · 25:54,84 Caja · 26:06,56 Aplausos · 26:09,34 Aplausos · 26:12,12 Aplausos · 26:14,90 Aplausos · 26:17,68 Aplausos lejanos · 26:31,22 Ruedas del carruaje · 26:32,87 Cascos · 26:37,70 Pan · 26:46,80 Tela · 28:37,95 Soplido · 28:38,53 Tela · 29:31,07 Tela · 29:41,19 Tela · 30:02,13 Rebote del cristal · 30:17,80 Rebote del cristal · 30:29,76 Rebobinado · 30:32,99 Toque en el escudo · 30:33,41 Toque en el escudo · 30:33,83 Toque en el escudo · 30:59,51 Papel · 31:25,32 Papel · 31:47,28 Nudillos sobre la tapa · 31:47,70 Nudillos sobre la tapa · 31:48,12 Nudillos sobre la tapa · 31:48,45 Tela · 31:49,25 Papel · 32:01,80 Papel · 32:23,80 Papel · 32:47,06 Papel · 32:56,41 Cerrojo · 32:56,94 Bisagra del baúl · 33:00,07 Papel · 33:14,42 Papel · 33:23,80 Tela · 33:57,78 Tela · 34:24,87 Papel · 34:34,97 Papel · 35:15,16 Papel · 35:21,69 Papel · 35:25,86 Papel · 35:29,51 Papel · 35:36,21 Papel · 35:48,64 Golpe en la puerta · 35:49,07 Golpe en la puerta · 35:49,50 Golpe en la puerta · 35:49,87 Respiración · 35:51,50 Golpe en la puerta · 35:51,89 Respiración entrecortada · 35:54,06 Respiración entrecortada
+
 ### Fuentes de esta versión
 
-El índice temporal se calcula en `FN/assets/cues.js` desde los seis bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` y `bridgeCamera.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.
+El índice temporal se calcula en `FN/assets/cues.js` desde los siete bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` `bridgeCamera.js`, `finale.js`, `finalCamera.js` y `storyRoom.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.

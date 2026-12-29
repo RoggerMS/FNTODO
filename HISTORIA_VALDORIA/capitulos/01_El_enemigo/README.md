@@ -2,9 +2,9 @@
 
 [Valdoria](../../README.md) · [Capítulo 2 · El farol de Neral](../02_El_farol_de_Neral/guiones/N01-N22_Neral.md)
 
-**[Descargar el HTML 3D · Escenas 01–30](./Valdoria_Capitulo_01.html?raw=true)** · [Fuentes en ZIP](./Valdoria_Capitulo_01_Fuentes.zip) · [Estudio y compilación](FN/README.md)
+**[Descargar el HTML 3D · Escenas 01–33](./Valdoria_Capitulo_01.html?raw=true)** · [Fuentes en ZIP](./Valdoria_Capitulo_01_Fuentes.zip) · [Estudio y compilación](FN/README.md)
 
-Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver la parte 5, selecciona **05 · Al otro lado** y pulsa **P**. Las cinco partes duran **24 min 27,8 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención.
+Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver el cierre, selecciona **06 · El enemigo** y pulsa **P**. Las seis partes duran **35 min 56,2 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención.
 
 La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
 
@@ -17,9 +17,21 @@ La reproducción funciona sin conexión. Si el equipo no tiene voces locales en 
 | 11–16 | 3 · El primer amigo | 08:51,8 |
 | 17–22 | 4 · Se busca un demonio | 14:10,8 |
 | 23–30 | 5 · Al otro lado del puente | 18:57,8 |
-| 31–33 | 6 · [Cierre del capítulo](guiones/31-33_Parte_06.md#el-enemigo) | Pendiente de animación |
+| 31–33 | 6 · [Cierre del capítulo](guiones/31-33_Parte_06.md#el-enemigo) | 24:27,8 |
 
 El [guion del montaje](guiones/Montaje.md) y el [guion técnico](guiones/Tecnico.md) se generan desde `FN/`. Edita a mano los guiones de trabajo de las partes 5 y 6. Después de la escena 33 viene Neral.
+
+## Parte 6 · El enemigo
+
+| Escena | Inicio | Título |
+|---|---|---|
+| 31 | 24:27,80 | Dos malditas palabras |
+| 32 | 24:46,80 | ¿Cerramos el telón? |
+| 33 | 25:24,80 | La trampa del demonio |
+
+Dentro de la escena 33, el selector superior permite volver al puente o ir a cualquiera de sus nueve apartados. **33.6 · Los tres golpes de Neral** abre el dormitorio en 30:48,52. **33.9 · La última súplica** comienza en 35:02,26. El negro y el silencio a partir de 35:45,64 forman parte del relato. La última voz termina a las 35:56,19.
+
+[Guion de autor del cierre](guiones/31-33_Parte_06.md) · [Capturas de las escenas 31–33](capturas/cierre/README.md)
 
 ## Parte 5 · Al otro lado del puente
 

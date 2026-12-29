@@ -4,7 +4,7 @@ Cada historia tiene su propio reparto, su guion y sus recursos. Entra en el proy
 
 | Proyecto | Ver o leer | Dónde editar |
 |---|---|---|
-| [Valdoria](HISTORIA_VALDORIA/) · Fantasía 3D con personajes redondeados | [Descargar capítulo 1, escenas 01–30](HISTORIA_VALDORIA/capitulos/01_El_enemigo/Valdoria_Capitulo_01.html?raw=true) · [Guion de los tres capítulos](HISTORIA_VALDORIA/produccion/README.md) | [Fuentes del montaje](HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN/) · [Personajes](HISTORIA_VALDORIA/personajes/) |
+| [Valdoria](HISTORIA_VALDORIA/) · Fantasía 3D con personajes redondeados | [Descargar capítulo 1, escenas 01–33](HISTORIA_VALDORIA/capitulos/01_El_enemigo/Valdoria_Capitulo_01.html?raw=true) · [Guion de los tres capítulos](HISTORIA_VALDORIA/produccion/README.md) | [Fuentes del montaje](HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN/) · [Personajes](HISTORIA_VALDORIA/personajes/) |
 | [Campo de Gravedad](CAMPO_DE_GRAVEDAD/) · Thriller de la Torre Cénit | [Guion en revisión](CAMPO_DE_GRAVEDAD/GUION.md) | [Leo, Irene y el resto del reparto](CAMPO_DE_GRAVEDAD/GUION.md#personajes) · [Escenario](CAMPO_DE_GRAVEDAD/GUION.md#escenario) |
 | [Piensa Rápido](PIENSA_RAPIDO/) · Serie de cortos verticales | [Descargar episodio 01](PIENSA_RAPIDO/episodios/ep01/Piensa_Rapido_ep01.html?raw=true) · [Guion técnico](PIENSA_RAPIDO/episodios/ep01/Guion_tecnico.md) | [Fuentes del episodio](PIENSA_RAPIDO/src/episodios/ep01/) · [Personajes de la serie](PIENSA_RAPIDO/src/personajes/) |
 
