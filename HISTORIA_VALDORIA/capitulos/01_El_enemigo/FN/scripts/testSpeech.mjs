@@ -1,19 +1,38 @@
 // Simula la API de voz para ensayar el montaje aun en equipos sin voces instaladas.
+import { readFileSync,existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import {voices, score, cueAt, duration, parts, partStart} from '../assets/cues.js'
 import {Narration} from '../assets/speech.js'
 import {Sound} from '../assets/sound.js'
 
-assert.equal(parts.length,5)
-assert.equal(score.length,30)
+assert.equal(parts.length,6)
+assert.equal(score.length,33)
 assert.equal(partStart[3],score[16].start)
 assert.ok(score.slice(16,22).every(scene=>scene.part===3))
 
 assert.equal(partStart[4],score[22].start)
-assert.ok(score.slice(22).every(s=>s.part===4))
-assert.equal(voices.at(-1)[2],'A mi mamá.')
-assert.ok(duration-voices.at(-1)[1]>=3)
+assert.ok(score.slice(22,30).every(s=>s.part===4))
+assert.equal(score[29].lines.at(-1)[2],'A mi mamá.')
+assert.equal(partStart[5],1467.8)
+assert.ok(score.slice(30).every(s=>s.part===5))
+assert.equal(voices.at(-1)[2],'¡DÉJEME SALIR!')
+assert.ok(duration-voices.at(-1)[1]<1/30)
+const end=score[32]
+assert.equal(end.shots.at(-1)[0]-end.lines.at(-4)[1],3)
+assert.deepEqual(end.fx.filter(([t])=>t>=623.84).map(q=>q[1]),['door','door','door','breath','door','gasp','gasp'])
+for(const s of score){
+ assert.equal(s.shots[0][0],0)
+ assert.ok(s.shots.every(([a],i)=>a<s.duration&&(!i||a>s.shots[i-1][0])))
+}
 assert.equal(voices.find(q=>q[3]==='Teo · recuerdo')[2],score[14].lines.find(q=>q[2].includes('corre hacia mí'))[2])
+// En el ZIP aislado solo se incluyen los originales de FN. En el repositorio
+// se contrasta cada palabra con el guion de autor, sin las acotaciones.
+const script=new URL('../../guiones/31-33_Parte_06.md',import.meta.url)
+if(existsSync(script)){
+ const spoken=readFileSync(script,'utf8').split(/\r?\n/).map(s=>s.trim())
+  .filter(s=>s&&!/^(#|\*|\[|---|Toc\.)/.test(s)).map(s=>s.replace(/^—/,'')).join(' ')
+ assert.equal(score.slice(30).flatMap(s=>s.lines.map(q=>q[2])).join(' '),spoken)
+}
 const locals=Array.from({length:7},(_,n)=>({name:'voz '+n,lang:'es-ES',localService:true}))
 let available=[], current, paused=false, cancelled=0
 globalThis.window=globalThis

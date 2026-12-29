@@ -10,6 +10,7 @@ import {theatre as makeTheatre} from './theatre.js'
 import {requisites} from './requisites.js'
 import {greeting} from './greeting.js'
 import {bridgeScene,bridgeSet} from './bridgeScene.js'
+import {endSet,stageTime,finale} from './finale.js'
 import {offer} from './offer.js'
 import {friendship} from './friendship.js'
 
@@ -23,7 +24,7 @@ export function stage(world){
  D.shadow=ball(m.p,new T.MeshBasicMaterial({color:0x321831,transparent:true,opacity:.29,depthWrite:false}),0,.013,0,.44,.012,.30)
  m.p.add(D.root)
  const theatre=makeTheatre(m),kit=requisites(m)
- const bridge=bridgeSet(m,kit,theatre)
+ const bridge=bridgeSet(m,kit,theatre),end=endSet(m,theatre)
  const cast=[D,B,M,m.grumpy,m.bram,m.mom,m.kid,m.elf,m.man,m.lady,m.herald,...m.porters]
  const bits=[...m.pears,...m.drops,...m.washDrops]
  function prepare(time,n,prop){
@@ -31,7 +32,7 @@ export function stage(world){
   for(const a of cast)a.root.visible=a.shadow.visible=false
   for(const name of hidden)if(m[name])m[name].visible=false
   for(const bit of bits)bit.visible=false
-  kit.reset();bridge.reset(n)
+  kit.reset();bridge.reset(n);end.reset(n)
   m.light.intensity=0
   m.man.root.scale.setScalar(1)
   m.man.setClipPlane(null)
@@ -72,6 +73,17 @@ export function stage(world){
   f.shot=marks.findLastIndex(x=>x<=time)+1
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
   // Sólo el rescate y las escenas posteriores conservan la fase anterior.
+  if(n===33&&t>=65&&t<87.47){
+   // Volver a dirigir las tomas originales sin relanzar su diálogo ni su sonido.
+   const [id,start,speed,offset,key]=t<70.82?[5,65,.71,.89,'rescue']:t<75.67?[12,70.82,.82,.15,'bread']:
+    t<80.77?[21,75.67,1,23.21,'offer']:[28,80.77,.73,14.91,'tie']
+   const prior={...f,s:{...f.s},chapter:id-1}
+   direct(score[id-1].start+offset+(t-start)*speed,A,prior,camera,prop,false,quality)
+   Object.assign(f,prior,{shot:f.shot,chapter:n-1,scene:n,sceneTime:t,part:scene.part,line:cue,take:key,recall:id})
+   return
+  }
+  const actingTime=n>=31?stageTime(n,t):t
+  if(n>=31)time=score[32].start+actingTime
   const local=n===7&&t>=42.19?t-20:t
   if(n>=8)time-=13
   if(n>=7)time-=16
@@ -86,7 +98,7 @@ export function stage(world){
   function actor(a,name,x,z,yaw,params={},y=0){
    const {pace,phase,...state}=params
    const speed=({slow:.68,run:2.8,fear:.58,back:.74})[state.pose]||1.12
-   const elapsed=phase??(pace!=null?pace/speed/a.root.scale.y:local)
+   const elapsed=phase??(pace!=null?pace/speed/a.root.scale.y:n>=31?actingTime:local)
    const beat=time+(a===A?0:a===B?.76:a===M?1.82:x*.53)
    const active=speaking&&sp===name
    const rest=state.freeze==null&&!pace&&!state.seated&&!['wake','lie','pickup','sit','jump'].includes(state.pose)
@@ -108,7 +120,19 @@ export function stage(world){
   }
   function extra(a,on,...args){
    a.root.visible=a.shadow.visible=!!on
-   if(on)actor(a,...args)
+   if(on){
+    const pose=args[4]
+    if(n>=16&&(a===theatre.kid||a===theatre.spectators[3]||a===theatre.spectators[5])){
+     const seated=pose.seated??(pose.pose==='sit'?1:0)
+     if(seated){
+      const h=a===theatre.kid?.221:a===theatre.spectators[3]?.197:.203
+      pose.hipOffset=h*seated/a.root.scale.y
+      pose.crate=true
+      pose.footR??=[-.124,.091,.423*seated];pose.footL??=[.124,.091,.423*seated]
+     }
+    }
+    actor(a,...args)
+   }
   }
   function shot(eye,aim,fov=44){
    camera.position.copy(eye);camera.lookAt(aim);camera.fov=fov;camera.updateProjectionMatrix()
@@ -127,8 +151,8 @@ export function stage(world){
    lh:[.26,.88,.18,1,1.85,.65]
   })
   tower.paint(n===9?t-20.5:time)
-  const run=n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,speaking}
+  const run=n>=31?finale:n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
+  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -136,6 +160,7 @@ export function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  if(n===29||n===30)end.publicSet.place(ctx,-58)
   kit.rack?.(n,t,theatre.chest)
   if(D.root.visible)D.shadow.position.y=D.root.position.y+.014
   theatre.cull?.(camera)
@@ -153,5 +178,5 @@ export function stage(world){
   }
   f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
  }
- return {bridge,tower,m,direct,theatre,kit,lira:D}
+ return {end,bridge,tower,m,direct,theatre,kit,lira:D}
 }

@@ -21,8 +21,8 @@ with sync_playwright() as p:
     page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
     page.set_content(src.read_text(encoding="utf8"))
     page.wait_for_function("!!window.Flip")
-    assert page.locator("#chapters button").count() == 30
-    assert page.locator("#parts button").count() == 5
+    assert page.locator("#chapters button").count() == 33
+    assert page.locator("#parts button").count() == 6
     page.evaluate("Flip.state.quality='low'; Flip.state.shadows=false; Flip.edit('quality')")
     page.click("#demo")
     page.wait_for_function("Flip.time>0 && Flip.playing")
@@ -55,9 +55,9 @@ with sync_playwright() as p:
             check(state.talk===(line?.[3]==='Viajero'),'Boca')
             check([...F.camera.position.toArray(),...F.camera.quaternion.toArray()].every(Number.isFinite),'Cámara')
             check(el('frame').classList.contains('manga')===(scene===9 && t>=14.35 && t<30.15),'Tinta')
-            check(F.filmSet.kit.horns.visible===((scene===22 && !F.frame.dream)||(scene>=23&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
+            check(F.filmSet.kit.horns.visible===((scene===22 && !F.frame.dream)||(scene>=23&&(!F.frame.recall||F.frame.recall===28)&&!(scene===25&&t>=30.6&&t<32||scene===26&&t>=5&&t<10))),'Diadema')
             if(scene>=17){
-              check(F.frame.part===(scene<23?3:4) && F.filmSet.theatre.root.visible,'Plazuela')
+              check(F.frame.part===(scene<23?3:scene<31?4:5) && (F.filmSet.theatre.root.visible||F.frame.recall),'Plazuela')
               check(el('subtitle').dataset.voice===(line?.[3]||''),'Voz de los subtítulos')
               check(!!el('subtitle').textContent===!!line,'Texto de los subtítulos')
             }
@@ -87,7 +87,7 @@ with sync_playwright() as p:
         // El travelling de entrada y la posición del reparto continúan en la parte 4.
         if(theatre.spectators.length<10||theatre.spectators.length>15)throw Error('Aforo de la plazuela')
         const staging=()=>[hero,m.teo,lira].map(a=>a.root.position.clone())
-        for(let n=16;n<30;n++){
+        for(let n=16;n<33;n++){
           cut(n,F.score[n-1].duration-.0001)
           const last=staging(),eye=F.frame.eye,aim=F.frame.aim,gem=F.prop.root.position.clone()
           cut(n+1,0)
@@ -182,7 +182,7 @@ with sync_playwright() as p:
     page.evaluate(Path(__file__).with_name("bridgeChecks.js").read_text(encoding="utf8"))
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
-    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js"):
+    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js"):
         result = page.evaluate(Path(__file__).with_name(suite).read_text(encoding="utf8"))
         print(f"OK · {suite} · {result}", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
@@ -190,13 +190,16 @@ with sync_playwright() as p:
               562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
               972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
     frames += page.evaluate('''()=>[[7,68],[9,24],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
-        [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[25,6.3],[25,8.42],[25,23.22],[26,24],[27,25.8],[27,32.9],[30,41.8],[30,45.8],[30,57.42],[30,69.17],[1,0],[27,35.4],[25,14]]
+        [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[25,6.3],[25,8.42],[25,23.22],[26,24],[27,25.8],[27,32.9],[30,41.8],[30,45.8],[30,57.42],[30,69.17],
+        [31,7],[32,11],[33,8.19],[33,11.1],[33,30.2],[33,68],[33,172],[33,239],[33,282],
+        [33,308.19],[33,329],[33,347],[33,382.48],[33,388],[33,471],[33,515],[33,519.6],
+        [33,546],[33,596],[33,630],[33,11.1],[31,7],[1,0],[27,35.4],[25,14]]
         .map(([n,t])=>+(Flip.score[n-1].start+t).toFixed(4))''')
     history = {}
     for time in frames:
         result = page.evaluate("""t=>{
           const F=Flip; F.cut(t)
-          if(F.renderer.getContext().isContextLost()||F.renderer.info.render.triangles<10000)throw Error('WebGL')
+          if(F.renderer.getContext().isContextLost()||(F.frame.dark!==1&&F.renderer.info.render.triangles<(F.frame.room?100:10000)))throw Error('WebGL')
           F.world.scene.traverseVisible(o=>{
             if(!o.matrixWorld.elements.every(Number.isFinite))throw Error('Geometría en '+t)
           })

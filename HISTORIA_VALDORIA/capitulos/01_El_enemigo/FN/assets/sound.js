@@ -70,14 +70,19 @@ export class Sound {
   // En el flashback solo hay aire doméstico y ruidos de cocina.
   const fade=(a,b)=>Math.min(1,Math.max(0,(local-a)/(b-a)))
   const hush=n===30?fade(32.7,38.3)-fade(55.24,57.62):0
-  const busy=inside?.13:n===30&&local>33?(1-hush)*(1-.991*fade(68.18,70.34)):n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
-  const silent=n===5&&local>=3.82&&local<5.25
+  // El cuento ocupa el espacio sonoro de la plaza. En negro solo queda la puerta.
+  const finale=n===33
+  const town=finale?(1-fade(51,57))*.76+.24*(1-fade(317,324)+fade(519,520)-fade(539,540)+fade(561,562)-fade(577,584)):1
+  const busy=n===31?.009:n===32?.16:finale?town:inside?.13:n===30&&local>33?(1-hush)*(1-.991*fade(68.18,70.34)):n===28&&local<15?.35:n>4?1:n===4?.22+.78*Math.min(1,local/27):.19
+  const silent=n===5&&local>=3.82&&local<5.25||finale&&(
+   local>=190.5&&local<192.5||local>=453.2&&local<455.2||local>=620.84&&local<623.84)
+  const airLevel=finale?(1-fade(320,324)+fade(519,520)-fade(577,584))+.13*(fade(323,324)-fade(518,519)):1
   this.bus.gain.setTargetAtTime(silent?0:1,now,.016)
   this.bed.gain.setTargetAtTime(talking?.26:t>=7.2&&t<8?.04:1,now,.055)
   this.loops.forEach(({gain,filter,hz},i)=>{
    const drift=Math.sin(t*(i+1)*2.37)
    filter.frequency.setTargetAtTime(hz*(1+.14*drift)*(1-.72*hush),now,.14)
-   gain.gain.setTargetAtTime(i?busy*(.036+.018*drift)*(1+.4*Math.sin(t*9+i)):(.052+.012*drift)*(1-.71*hush),now,.11)
+   gain.gain.setTargetAtTime(i?busy*(.036+.018*drift)*(1+.4*Math.sin(t*9+i)):airLevel*(.052+.012*drift)*(1-.71*hush),now,.11)
   })
   if(this.prev<0||t<this.prev)this.prev=t-.05
   const play=(source,output,delay,d,a,rise=.008,bus=this.bus)=>{
@@ -105,6 +110,20 @@ export class Sound {
   for(const [at,kind] of this.fx){
    if(at<=this.prev||at>t)continue
    switch(kind){
+    case 'tap':tone(262,.132,.147,162);noise(1480,.086,.209);break
+    case 'cover':tone(311,.093,.106,217);noise(1132,.087,.117);break
+    case 'door':tone(127,.54,.26,67);tone(232,.28,.11,170);noise(487,.217,.39);break
+    case 'gasp':noise(1210,.39,.111,0,.72);noise(521,.51,.103,.083);break
+    case 'ovation':case 'distant':case 'cheer':
+     for(let j=0;j<(kind==='cheer'?13:53);j++){
+      const shift=j*.051+.018*Math.sin(j*13)
+      noise(861+719*(1+Math.sin(j*17)),.11,j%3?.079:.106,shift,kind==='distant'?.37:1.12)
+      noise(393,.137,kind==='distant'?.008:.044,shift+.017)
+     }
+     break
+    case 'reverse':
+     for(let j=0;j<22;j++)noise(2410-85*j,.14,.118-.004*j,.119*j)
+     tone(142,2.69,.127,754,0,'sine',1.7);break
     case 'plate':noise(479,.084,.09);tone(1264,.21,.044,1226);tone(2401,.14,.022,2345,.049);break
     case 'kitchen':noise(826,.84,.031);tone(1448,.21,.016,1433,.18);tone(2007,.18,.019,1992,.27);noise(338,.49,.039,.52);break
     case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break

@@ -21,6 +21,8 @@ aside,#stage,dialog{background:var(--panel);border:1px solid var(--line);border-
 .strip{padding:0 16px;min-height:46px;gap:12px;font-size:13px;font-weight:600}
 .scene{gap:9px}
 .scene i{display:block;width:7px;height:7px;border-radius:50%;background:#7ae4c4;box-shadow:0 0 10px #5be4d44f}
+#sections{min-width:0;max-width:37vw;font-size:12px;height:28px;background:#312841;color:#eaddff}
+#sections[hidden],#shot[hidden]{display:none}
 #shot{color:var(--sub);border-left:1px solid #44434c;padding-left:12px;font-size:12px;font-weight:400}
 #matte{background:#060609;flex:1;display:grid;place-items:center;min-height:0;container-type:size}
 #frame{width:min(100cqw,177.77778cqh);aspect-ratio:16/9;position:relative;overflow:hidden}
@@ -80,13 +82,13 @@ body.clean #view{cursor:none}
 #noise{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
 #subtitle{font:700 2.62cqw/1.23 "Segoe UI",sans-serif;bottom:6%;left:50%;transform:translateX(-50%);text-wrap:balance;border-radius:.52cqw;width:max-content;max-width:88%;background:#120e22c9;padding:.43cqw 1.04cqw;box-shadow:0 .2cqw .9cqw #0a08102e}
 #subtitle:empty{display:none}
-#subtitle[data-voice=Pensamiento]{color:#ffecbe;font-style:italic}
+#subtitle[data-voice=Pensamiento],#subtitle[data-voice='Lira · pensamiento']{color:#ffecbe;font-style:italic}
 #subtitle[data-voice=Teo]{color:#ffccbd}
 #subtitle[data-voice=Cristal]{color:#79fffa}
 #angle,.ep{font-size:12px;color:#b6acc9;font-variant-numeric:tabular-nums}
 #study{color:#dccbff;border:1px solid #493d63}
 #chapter,#parts{display:flex;gap:3px;white-space:nowrap}
-#parts{flex:none;margin-right:8px;padding-right:9px;border-right:1px solid #423950}
+#parts{overflow-x:auto;scrollbar-width:thin;max-width:100%;flex:none;margin-right:8px;padding-right:9px;border-right:1px solid #423950}
 #parts button,#read{font-size:12px}
 #parts button[aria-pressed=true],#read[aria-pressed=true]{background:#2b443f;color:#98f3cc}
 #chapbar{display:flex;align-items:center}
@@ -101,7 +103,7 @@ body.cinema .strip{min-height:37px}
 body.cinema #deck{padding:7px 17px 10px}
 body.cinema #track{margin:1px 0 4px}
 #matte{background:radial-gradient(ellipse at center,#1d192d,#090812)}
-@media(max-width:1020px){#chapbar{display:block}#parts{justify-content:center;border:0}.ep,.tag,#angle{display:none}}
+@media(max-width:1020px){#chapbar{display:block}#parts{justify-content:safe center;border:0}.ep,.tag,#angle{display:none}}
 @media(max-width:700px){#study,#clean,#demo{font-size:0;gap:0;padding:0 6px}#study:after{content:'3D';font-size:12px}.actions button{padding:0 4px}.brand svg{width:24px}.brand{font-size:15px}body.cinema:not(.clean) main{padding:3px}body.cinema #deck{padding:4px}#parts button{font-size:10px;padding:0 6px}#read{font-size:10px}}
 #voiceWarning{color:#ffdf94;font-size:12px;font-weight:500}
 #cc:disabled{cursor:default}

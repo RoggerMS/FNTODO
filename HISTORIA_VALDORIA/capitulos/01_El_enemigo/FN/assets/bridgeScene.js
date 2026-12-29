@@ -42,7 +42,7 @@ export function bridgeSet(m,kit,theatre){
  }
  return {root,bath,show,feet,reset,blocking,get home(){return home??=homeSet()}}
 }
-function stageProps(show,u){
+export function stageProps(show,u){
  const E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
  show.fabric.scale.x=1-.83*E(30.7,33.3)+.59*E(40,43)-.48*E(209,214)
  show.fabric.rotation.x=.032*sin(u*2.6)+.084*sin(u*5)*(E(33,34)-E(35,37))
@@ -65,7 +65,7 @@ function stageProps(show,u){
 // fijan en coordenadas de mundo hasta el despegue. Al rebobinar se obtiene
 // la misma zancada sin integrar velocidades ni recordar el último apoyo.
 const smooth=(x,a=0,b=1)=>T.MathUtils.smoothstep(x,a,b)
-function route(u,keys,scale=1){
+export function route(u,keys,scale=1){
  let prev=keys[0],pace=0
  for(let j=1;j<keys.length;j++){
   const next=keys[j]
@@ -148,7 +148,7 @@ const elf=[
  [231.86,-28.96,-32.24,PI,.415],[233,-29.61,-32.24,-1.55,.415],[244,-34.48,-32.24,.57,.415],
  [249,-34.48,-32.05,.57,.415],[252.8,-33.2,-32.09,0,.415],[260,-34.72,-32.09,0,.415]]
 function gesture(x,y,z,k=1,rx=1.29,curl=.45){return [x,y,z,k,rx,curl]}
-function wardrobe(c){
+export function wardrobe(c){
  const {u,A,D,B,m,kit,bridge:{show,bath},path,E,W}=c
  const {strap,knot,tail,braid}=show
  const off=E(66.16,70.77)-E(164.4,170.19)
@@ -260,7 +260,7 @@ function wardrobe(c){
  }
 }
 
-function audience({u,t,time,quality,extra,theatre,sp,E,W,plan}){
+export function audience({u,t,time,quality,extra,theatre,sp,E,W,plan}){
  const [kid,heckler,mother,son,friend,niece,gran,lady,herald,elf,...vendors]=theatre.spectators
  function play(a,role,x,z,yaw,opts={},y=0){
   const j=theatre.spectators.indexOf(a),beat=(1+.043*j)*time+j*2

@@ -2,7 +2,7 @@
 
 [Película y controles](../../README.md) · [Guion técnico](../../guiones/Tecnico.md) · [Pruebas y edición](../../FN/README.md)
 
-Fotogramas WebGL del HTML autónomo en Chromium sin conexión. Los tiempos corresponden al montaje de **24:27,80**. Para revisar un movimiento en pausa, elige la escena y avanza o retrocede con las flechas. Cada imagen se puede abrir a tamaño completo.
+Fotogramas WebGL del HTML autónomo en Chromium sin conexión. Estas capturas corresponden al montaje anterior al cierre. Conservan los mismos tiempos en la versión completa. [Ver la parte 6](../cierre/README.md). Para revisar un movimiento en pausa, elige la escena y avanza o retrocede con las flechas. Cada imagen se puede abrir a tamaño completo.
 
 ## Lira y la utilería
 

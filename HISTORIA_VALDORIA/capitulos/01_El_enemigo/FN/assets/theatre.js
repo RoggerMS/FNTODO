@@ -167,11 +167,6 @@ function stage(root){
   }
   mask(fixed,side,side*1.84,2.52,.084)
   weapons(fixed,side)
-  // Bancos laterales, dejando despejado el corredor de los protagonistas.
-  const bench=group(fixed,side*3.54,-.4,5.538)
-  bench.rotation.y=-side*.14
-  for(let i=0;i<3;i++)box(bench,i%2?oak:cedar,0,.312,(i-1)*.169,2.68,.067,.159)
-  for(const j of [-1,1])box(bench,walnut,j,.14,0,.133,.306,.433)
  }
  // Guirnaldas de paño, faldones y borlas.
  box(fixed,walnut,0,3.734,.025,9.55,.21,.263)
@@ -191,8 +186,8 @@ function stage(root){
  cyl(hat,brass,0,.063,0,.208,.037)
  cyl(hat,indigo,0,.115,0,.28,.038)
  cyl(hat,0x190f25,0,.142,0,.178,.027)
- for(let i=0;i<6;i++){
-  const coin=cyl(hat,0xf0a049,.116*sin(5*i),.162+.002*i,.12*cos(5*i),.039,.012)
+ for(let i=0;i<4;i++){
+  const coin=cyl(hat,0xf0a049,.103*sin(PI*i/2+.43),.162+.002*i,.1*cos(PI*i/2+.43),.039,.012)
   coin.rotation.z=.2*sin(i)
  }
  batch(fixed)

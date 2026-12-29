@@ -1,8 +1,8 @@
 # Flip Nuclear · ¿Qué pasaría si reencarnaras en un demonio?
 
-## Valdoria · Guion de animación 01–05
+## Valdoria · Guion de animación 01–06
 
-**24:27,80** de montaje base · 30 escenas · 336 planos · 325 intervenciones
+**35:56,20** de montaje base · 33 escenas · 494 planos · 442 intervenciones
 
 El narrador habla de tú. Los pensamientos se oyen en primera persona, con la voz del viajero y sin gesto de habla. En el diálogo habla quien aparece indicado. El cristal solo repite dos frases ya dichas en alto. Las acotaciones en cursiva no se leen.
 
@@ -1470,4 +1470,570 @@ Una madre le acomoda el pelo a su hijo. El viajero recuerda el desayuno en casa,
 
 *Daro baja la espada y toma aire para improvisar.*
 
-*Solo quedan el roce de la tela y una inhalación.*
+## Parte 6 · El enemigo
+
+**24:27,80–35:56,20**
+
+### 31 · Dos malditas palabras · 24:27,80–24:46,80
+
+El niño, Lira y Teo entienden el error antes que el viajero. Daro lo tapa con el escudo.
+
+*El niño del libreto busca a su vecina.*
+
+**NIÑO DEL LIBRETO**<br>Esa no era su parte.
+
+*Lira deja de mover las familias de madera.*
+
+**LIRA · PENSAMIENTO**<br>¿A su mamá? ¿Qué demonios está haciendo? Dos palabras. Solo tenía que decir dos malditas palabras.
+
+*El pulgar recorre el renglón subrayado.*
+
+*Levanta los ojos del libreto.*
+
+*Teo articula Mi cena en silencio.*
+
+*El viajero lo entiende demasiado tarde.*
+
+**PENSAMIENTO**<br>Ay, no. ¿Eso lo dije en voz alta?
+
+*Daro se acerca y oculta la corrección con el escudo.*
+
+### 32 · ¿Cerramos el telón? · 24:46,80–25:24,80
+
+Cuatro cobres en el sombrero. Una señal evita que Lira cierre el telón. Daro prepara al viajero.
+
+*Dos miradas. La mujer toma su cesta y se incorpora.*
+
+*Cuatro cobres en el sombrero.*
+
+**LIRA · PENSAMIENTO**<br>Con eso ni pago el tablado. Cierro, saco la silla, los distraigo un momento y volvemos a empezar desde el puente.
+
+*Lira aparta el libreto, suelta las varillas y mira la cuerda.*
+
+*Los dedos se cierran sobre el cabo.*
+
+*Detrás del escudo, Daro le pide un instante.*
+
+*Lira afloja la mano y espera.*
+
+**LIRA · PENSAMIENTO**<br>Más te vale que tengas algo bueno.
+
+*Daro habla solo para el viajero.*
+
+**DARO**<br>Oye. Mírame. ¿Puedes seguir?
+
+*La mano busca el bolsillo, sin sacar el cristal.*
+
+**PENSAMIENTO**<br>Si me voy ahora, ¿qué hago con la piedra? Necesito llegar a ese taller.
+
+*Asiente por primera vez.*
+
+*Daro explica el cruce a media voz.*
+
+**DARO**<br>Cuando te dé la espalda, intenta cruzar el puente. No digas nada más hasta que te pregunte. ¿Ya?
+
+*Un segundo gesto de acuerdo y un hueco junto al escudo.*
+
+### 33 · La trampa del demonio · 25:24,80–35:56,20
+
+Los tres golpes despiertan una lección aprendida en casa. La edición de la Corona y el manga cuentan la misma versión. Nadie en la plaza oye la última súplica.
+
+*Aldren se vuelve hacia la plaza.*
+
+**DARO**<br>¿A tu madre? ¿Y yo qué clase de caballero sería si no dejara que un hijo volviera con su madre?
+
+*Abre el paso junto al río de tela.*
+
+*Tres toques de la empuñadura en el escudo.*
+
+*El caballerito se levanta al ver el primer paso.*
+
+*El niño da la voz de alarma.*
+
+**CABALLERITO**<br>¡NO LO DEJES PASAR!
+
+*Daro frena. El casco resbala.*
+
+*Le da tiempo a enderezarse antes de responder.*
+
+**DARO**<br>¿Por qué? ¿No lo has oído? Está buscando a su madre.
+
+*El pequeño señala la tarima.*
+
+**CABALLERITO**<br>¡Te está engañando! ¡Se quiere comer a la gente!
+
+*Aldren invita al niño a completar el libreto.*
+
+**DARO**<br>Entonces, caballero… ¿qué busca este demonio al otro lado del puente?
+
+*La familia del pequeño toma aire.*
+
+*La primera fila contesta a coro.*
+
+**PÚBLICO**<br>¡SU CENA!
+
+*La madera cae en la raya. El viajero se detiene.*
+
+*El pequeño busca la mirada de su madre.*
+
+**DARO**<br>La más peligrosa de las armas de un demonio… es su capacidad para hacernos creer que tiene un corazón como el nuestro.
+
+*Aldren muestra al público la más peligrosa de las armas.*
+
+*La acusación alcanza al viajero.*
+
+*La misma madre vuelve a acomodarle el pelo al hijo.*
+
+**PENSAMIENTO**<br>Pero yo sí quiero encontrar a mi mamá.
+
+*La respuesta que el viajero se reserva.*
+
+*Una espada de juguete se alza entre los espectadores.*
+
+**CABALLERITO**<br>¡Derrótalo, Aldren!
+
+*El vecino de orejas largas lo anima.*
+
+**ESPECTADOR**<br>¡No tengas piedad!
+
+*La elfa exige el desenlace.*
+
+**ELFA**<br>¡Acaba con él!
+
+*Teo aplaude. Lira todavía no suelta la cuerda.*
+
+**NARRADOR**<br>Acabas de descubrir algo bastante incómodo sobre este mundo.
+
+*El puño de Lira se relaja.*
+
+*Una pequeña imita al héroe y hace reír a su abuela.*
+
+*El ruido se aleja. La sonrisa del viajero no llega.*
+
+**NARRADOR**<br>Acabas de decir la verdad… y te han aplaudido por lo bien que sabes mentir.
+
+*Recuerdo del brazo de Teo al cruzar el carruaje.*
+
+**NARRADOR**<br>Desde que despertaste en aquel callejón, te has encontrado con personas increíblemente amables.
+
+*Milo le entrega el desayuno.*
+
+**NARRADOR**<br>Personas que te han ofrecido comida, que te han ayudado sin pedirte absolutamente nada a cambio.
+
+*Lira le ofrece trabajo.*
+
+**NARRADOR**<br>Incluso conociste a alguien que estuvo dispuesto a arriesgar su propia vida para salvar la tuya.
+
+*Teo endereza el lazo rojo.*
+
+*Regreso al puente por encima del hombro de Aldren.*
+
+**NARRADOR**<br>Durante unas cuantas horas, llegaste a pensar que habías tenido muchísima suerte de terminar en un lugar como este.
+
+*Órbita por el borde índigo de la capucha.*
+
+**NARRADOR**<br>Pero hay una pequeña condición para seguir disfrutando de esa amabilidad.
+
+*El nudo que sostiene los cuernos falsos.*
+
+**NARRADOR**<br>Que jamás descubran lo que eres.
+
+*El viajero abre las manos.*
+
+**NARRADOR**<br>En el reino de Aurelion existe una lección que los humanos, los elfos y las demás especies aprenden desde muy pequeños.
+
+*La función sigue detrás de los guantes.*
+
+*El niño repite la postura del héroe.*
+
+**NARRADOR**<br>Jamás debes sentir compasión por un demonio.
+
+**NARRADOR**<br>Bajo ninguna circunstancia.
+
+*El hombre que acaba de exigir su muerte.*
+
+**NARRADOR**<br>Si encuentras a uno herido en mitad del camino, debes avisar a la guardia.
+
+*Las dos manos vacías del viajero.*
+
+**NARRADOR**<br>Si está desarmado, debes mantener la distancia.
+
+**NARRADOR**<br>Si se arrodilla y te pide que le perdones la vida… debes matarlo antes de que tenga oportunidad de levantarse.
+
+*La sombra de la espada sobre el puente.*
+
+*El vecino no aparta los ojos.*
+
+*Los comerciantes se inclinan para ver.*
+
+**NARRADOR**<br>Si lo escuchas llorar, estará intentando engañarte.
+
+**NARRADOR**<br>Si lo escuchas gritar de dolor, estará intentando que te acerques.
+
+*La abuela y la pequeña siguen la escena.*
+
+*El niño todavía se siente a salvo en sus brazos.*
+
+**NARRADOR**<br>Y si te dice que está buscando a su madre… bueno, ya sabes lo que pensarán de eso.
+
+*El viajero busca una excepción.*
+
+**NARRADOR**<br>Tal vez estés pensando que debe existir alguna excepción.
+
+*Las manos de la abuela.*
+
+**NARRADOR**<br>Después de todo, ¿qué daño podría hacer un anciano incapaz de caminar?
+
+*Unos pies que todavía no llegan al suelo.*
+
+**NARRADOR**<br>¿Un niño que apenas ha aprendido a hablar?
+
+*Un bebé dormido mueve la mano.*
+
+**NARRADOR**<br>¿O un bebé que acaba de llegar a este mundo?
+
+**NARRADOR**<br>Y aquí es donde las cosas se vuelven todavía más desagradables.
+
+*Su madre le acaricia la mejilla.*
+
+**NARRADOR**<br>Porque en Aurelion, un demonio puede ser condenado a muerte antes de que su propia madre haya tenido tiempo de ponerle un nombre.
+
+*La mano se cierra sobre un dedo.*
+
+*Un beso en la frente y dos segundos de silencio.*
+
+*El viento levanta el borde de la tela. Lo atrapa.*
+
+**NARRADOR**<br>Ahora… mira a tu alrededor.
+
+*Primera persona. De Aldren a la plaza.*
+
+**NARRADOR**<br>Estás en mitad de una de las ciudades más importantes del reino.
+
+**NARRADOR**<br>Rodeado de humanos, elfos, comerciantes, soldados y decenas de otras personas que comparten exactamente la misma creencia.
+
+*Busca a Lira junto al telón.*
+
+*Una mirada a las filas y los pasillos.*
+
+*La mano libre.*
+
+**NARRADOR**<br>No sabes utilizar la magia.
+
+*La espada de la compañía.*
+
+**NARRADOR**<br>No sabes manejar una espada.
+
+**NARRADOR**<br>Ni siquiera sabes dónde vas a dormir esta noche.
+
+*El viajero escudriña las filas.*
+
+*Primera persona. Encuentra la capa roja.*
+
+**NARRADOR**<br>Y, por si eso fuera poco, la única persona en la que realmente confías lleva tres años entrenando para cazar demonios.
+
+*Teo, entre las sillas.*
+
+*La promesa de Teo regresa sin que él abra la boca.*
+
+**TEO · RECUERDO**<br>Si alguna vez ves uno, tú corre hacia mí. ¿Ya?
+
+*Una sonrisa y un pulgar levantado.*
+
+**NARRADOR**<br>Hace apenas unos minutos buscabas aquella capa roja entre el público porque sabías que, si algo salía mal, él te ayudaría.
+
+*El gesto llega al otro lado del puente.*
+
+*El borde de la capucha entre los dedos.*
+
+**NARRADOR**<br>Ahora empiezas a preguntarte qué haría si llegara a descubrir lo que escondes debajo de esa tela.
+
+*Esta vez el viajero no responde.*
+
+*Un grito desde el lateral.*
+
+**ESPECTADOR**<br>¡MÁTALO, ALDREN!
+
+*Se tensa la mano contra la tela.*
+
+**NARRADOR**<br>Porque bastaría con que tu capucha cayera al suelo para que todas esas personas que ahora le están pidiendo a Aldren que te mate… se lo pidieran a Teo.
+
+*El público espera el golpe.*
+
+*Solo Teo queda en el centro del encuadre.*
+
+*El niño trata de alzar su espada.*
+
+**NARRADOR**<br>Aunque hay algo todavía más curioso en todo esto.
+
+**NARRADOR**<br>Ese pequeño caballero que acaba de salvar a Aldren de tu supuesto engaño probablemente nunca haya visto a un demonio en toda su vida.
+
+*El peso del casco le tapa la vista.*
+
+*Su madre le acomoda el casco.*
+
+**NARRADOR**<br>Seguramente tampoco ha presenciado una batalla.
+
+*El juguete, sujeto entre dos manos.*
+
+**NARRADOR**<br>Nunca ha tenido que defender su hogar.
+
+**NARRADOR**<br>Y posiblemente lo más peligroso que haya enfrentado hasta ahora sea alguna de las gallinas del mercado.
+
+*El casco vuelve a caer.*
+
+*Lo levanta y sonríe.*
+
+**NARRADOR**<br>Sin embargo, estaba completamente seguro de que estabas mintiendo.
+
+*La certeza del niño y la duda del viajero.*
+
+*Los aplausos se recogen. El viajero vuelve a su puesto.*
+
+*El niño cae hacia atrás sobre el asiento.*
+
+*La mano de Daro repite los tres golpes a velocidad normal.*
+
+*La misma reacción, desde la primera fila.*
+
+*La advertencia. Se detiene la imagen.*
+
+**CABALLERITO**<br>¡NO LO DEJES PASAR!
+
+**NARRADOR**<br>¿Cómo podía estar tan seguro?
+
+*Lento acercamiento al gesto congelado.*
+
+**NARRADOR**<br>Bueno… resulta que existe una historia que prácticamente todos los niños de este reino conocen de memoria.
+
+*El mismo casco descansa sobre una silla.*
+
+**NARRADOR**<br>Una historia que sus padres les cuentan mucho antes de que aprendan a leer.
+
+*En la cama, el pequeño espera el cuento.*
+
+**NARRADOR**<br>Y una que, curiosamente, tú también conocías.
+
+*Una vela y el sello de la Corona. La madre abre el libro.*
+
+**NARRADOR**<br>Hace muchos años, al norte del reino de Aurelion, existía un pequeño pueblo llamado Neral.
+
+*Neral impreso entre las montañas.*
+
+**NARRADOR**<br>Un lugar tranquilo, rodeado de montañas, donde apenas vivían unas cuantas familias de agricultores, leñadores y comerciantes.
+
+*Cultivos, casas de madera y el molino.*
+
+*El camino pasa por la empalizada abierta.*
+
+**NARRADOR**<br>Durante el día, sus puertas permanecían abiertas para cualquier viajero que necesitara comida o descanso.
+
+*Cambio de página. Invierno sobre los tejados.*
+
+**NARRADOR**<br>Pero cuando caía la noche, los habitantes cerraban la entrada y encomendaban su seguridad a los hombres que vigilaban la empalizada.
+
+*La luz de una lámpara de aceite.*
+
+*La madre se inclina hacia su hijo.*
+
+**NARRADOR**<br>Una noche de invierno, mientras todos dormían, uno de aquellos guardias escuchó tres pequeños golpes provenientes de la entrada.
+
+*El guardia al otro lado de la puerta.*
+
+*La madre golpea tres veces la tapa.*
+
+*El niño sube la manta.*
+
+**NARRADOR**<br>Al acercarse, encontró a un pequeño demonio que apenas tendría unos seis años.
+
+*El ilustrador exagera los cuernos violetas.*
+
+*Pies desnudos bajo el pantalón gastado.*
+
+**NARRADOR**<br>El pequeño estaba descalzo, cubierto de barro y temblando de frío.
+
+*Dos manos pequeñas contra la madera.*
+
+**NARRADOR**<br>Entre lágrimas, le explicó al guardia que se había separado de su madre y que ella todavía se encontraba dentro del pueblo.
+
+*Una lágrima cae junto a la bufanda roja.*
+
+*El pequeño en la cama escucha la súplica.*
+
+**NIÑO DEL CUENTO**<br>Señor… Tengo mucho frío… Mi mamá está adentro.
+
+*La mano diminuta sobre la puerta.*
+
+**NIÑO DEL CUENTO**<br>Quiero estar con mi mamá. Por favor… déjeme entrar.
+
+*El guardia mira hacia las casas.*
+
+**NARRADOR**<br>El guardia sabía que tenía prohibido permitir la entrada de cualquier demonio.
+
+*Una sola ventana encendida.*
+
+**NARRADOR**<br>Pero aquel hombre también era padre.
+
+**NARRADOR**<br>Y tenía un hijo de aproximadamente la misma edad.
+
+*Madre e hijo a la luz de la vela.*
+
+**NARRADOR**<br>Pensó en lo que sentiría si algún día su propio hijo se encontrara solo, perdido y asustado en mitad de la noche.
+
+*La madre dirige la mirada hacia su propio hijo.*
+
+*El pulgar del guardia en el cerrojo.*
+
+**NARRADOR**<br>Y en lo mucho que agradecería que alguien tuviera la bondad de ayudarlo.
+
+**NARRADOR**<br>Así que tomó una decisión.
+
+*El pestillo empieza a moverse.*
+
+*Una rendija de luz. Silencio.*
+
+**NARRADOR**<br>Abrió la puerta.
+
+*Al pasar la hoja, figuras negras entre los árboles.*
+
+**NARRADOR**<br>Apenas unos segundos después, decenas de demonios que permanecían ocultos entre los árboles aprovecharon la oportunidad para entrar en Neral.
+
+*La sombra alcanza la empalizada.*
+
+*La lámpara abandonada en la nieve.*
+
+**NARRADOR**<br>El guardia fue el primero en morir.
+
+*El molino destruido.*
+
+**NARRADOR**<br>Y cuando los habitantes de los pueblos vecinos acudieron a ayudar… ya no quedaba nadie a quien salvar.
+
+*Ceniza en lugar de tejados.*
+
+*El niño estruja la manta.*
+
+**NARRADOR**<br>Según aquella historia, toda una comunidad había desaparecido por culpa de un solo hombre.
+
+*La moraleja bajo el sello de la Corona.*
+
+**NARRADOR**<br>Un hombre que había cometido el terrible error de sentir compasión por un demonio.
+
+*La madre deja de leer.*
+
+*Primera pregunta, dicha con ternura.*
+
+**MADRE DEL CABALLERITO**<br>Entonces, mi amor… si algún día encuentras a un demonio y te dice que tiene hambre, ¿qué debes hacer?
+
+*El niño ya conoce la respuesta.*
+
+**CABALLERITO**<br>No acercarme.
+
+*La madre pregunta por el herido.*
+
+**MADRE DEL CABALLERITO**<br>¿Y si está herido?
+
+*El niño responde de memoria.*
+
+**CABALLERITO**<br>Llamar a los guardias.
+
+*La madre baja la voz.*
+
+**MADRE DEL CABALLERITO**<br>¿Y si está llorando?
+
+**CABALLERITO**<br>No creerle.
+
+*Una caricia en el pelo antes de la última pregunta.*
+
+**MADRE DEL CABALLERITO**<br>¿Y si te dice que está buscando a su mamá?
+
+*El niño levanta la cara.*
+
+**CABALLERITO**<br>¡No dejarlo pasar!
+
+*Corte al mismo rostro bajo el casco en la plaza.*
+
+**CABALLERITO**<br>¡NO LO DEJES PASAR, ALDREN!
+
+*Su madre sonríe, orgullosa.*
+
+**NARRADOR**<br>Y ahora entiendes por qué aquel pequeño estaba tan seguro de haber descubierto tu mentira.
+
+*El viajero lo mira desde la raya.*
+
+**NARRADOR**<br>Después de todo, acababas de repetir prácticamente las mismas palabras del demonio de su cuento favorito.
+
+*El eco de aquella súplica en los ojos del viajero.*
+
+**NARRADOR**<br>Y tú tampoco podías culparlo.
+
+*En el cuarto del lector, el manga abierto.*
+
+**NARRADOR**<br>Porque recordabas perfectamente aquella historia.
+
+**NARRADOR**<br>Aparecía en uno de los primeros capítulos de Las crónicas del héroe sagrado.
+
+*Las crónicas del héroe sagrado.*
+
+*En tinta negra, el guardia con la lámpara.*
+
+**NARRADOR**<br>Recordabas al guardia.
+
+*El molino en ruinas.*
+
+**NARRADOR**<br>Recordabas la destrucción del pueblo.
+
+**NARRADOR**<br>Incluso recordabas haberte molestado con aquel hombre por haber sido tan ingenuo.
+
+*El lector aprieta la esquina del tomo.*
+
+*El viajero levanta la mirada.*
+
+**NARRADOR**<br>En aquel entonces, estabas completamente seguro de que tú jamás habrías abierto aquella puerta.
+
+*La madre del niño de la armadura.*
+
+*Por fin duda de la versión que aprendió.*
+
+**PENSAMIENTO**<br>¿Y si ese niño…? ¿Y si de verdad estaba buscando a su mamá?
+
+*La plaza se oscurece. Desaparece su sonido.*
+
+**NARRADOR**<br>Es curioso.
+
+**NARRADOR**<br>Durante todo el tiempo que llevabas leyendo aquella historia, jamás se te había ocurrido hacerte esa pregunta.
+
+*Regresamos al libro, abierto por las ruinas.*
+
+**NARRADOR**<br>Pero hay algo sobre Neral que tú todavía desconoces.
+
+*Las hojas retroceden hasta la empalizada.*
+
+**NARRADOR**<br>Algo que tampoco conocen Teo, Lira ni aquel pequeño caballero.
+
+*Neral antes de arder.*
+
+**NARRADOR**<br>Porque sí existió un pequeño pueblo llamado Neral.
+
+**NARRADOR**<br>Sí hubo un guardia custodiando sus puertas.
+
+*El guardia, antes de decidir.*
+
+**NARRADOR**<br>Y sí hubo un niño demonio que, entre lágrimas, suplicó que le abrieran.
+
+*El niño sin nombre.*
+
+**NARRADOR**<br>Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta.
+
+*Otra vez las manos. La imagen se apaga antes de oír los golpes.*
+
+*Negro y tres segundos sin sonido.*
+
+*Solo para el espectador. La última súplica ante otra puerta.*
+
+**NIÑO · VOZ REAL**<br>¡Señor…!
+
+**NIÑO · VOZ REAL**<br>¡Por favor!
+
+**NIÑO · VOZ REAL**<br>¡DÉJEME SALIR!
+
+*Corte inmediato en negro. Fin del capítulo 1.*

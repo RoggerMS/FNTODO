@@ -2,17 +2,17 @@
 
 [Cuaderno de producción](README.md) · [Parte 5](../capitulos/01_El_enemigo/guiones/23-30_Parte_05.md) · [Continuidad](Continuidad.md) · [Pendientes del teatro](#pendientes-del-teatro)
 
-**Guion de trabajo · Parte 6.** El montaje llega hasta la escena 30, a los 24:27,8. Entre la 33 y la 34 se proyecta un capítulo independiente. Las acotaciones en cursiva no se leen. Títulos y duraciones de trabajo.
+**Guion de trabajo · Parte 6.** El capítulo 1 animado incluye las escenas 31–33 entre 24:27,8 y 35:56,2. Entre la 33 y la 34 se proyecta un capítulo independiente. Las acotaciones en cursiva no se leen. Títulos y duraciones de trabajo.
 
 | Orden de proyección | Tramo |
 |---|---|
-| 1 · El enemigo | [01–30, ya animadas](../capitulos/01_El_enemigo/guiones/Montaje.md) y [31–33, cierre](../capitulos/01_El_enemigo/guiones/31-33_Parte_06.md) |
+| 1 · El enemigo | [01–33, montaje animado](../capitulos/01_El_enemigo/guiones/Montaje.md) y [31–33, guion del cierre](../capitulos/01_El_enemigo/guiones/31-33_Parte_06.md) |
 | 2 · El farol de Neral | [N01–N22, cuarenta años antes](../capitulos/02_El_farol_de_Neral/guiones/N01-N22_Neral.md) |
 | 3 · El mejor mentiroso de Valdoria | [34–42, el mismo aplauso](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md) y [43–55, hasta la segunda función](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/43-55_Partes_07-09.md) |
 
 ## Pendientes del teatro
 
-Estas notas se guardan para la siguiente revisión. Aún no hay encargo de implementación. Conviene distinguir lo que el espectador ya ha visto, lo acordado para el relato y lo que queda por animar.
+El capítulo 1 ya incluye las sillas, el niño del peto y su madre. Conservar estas indicaciones para la revisión y las siguientes funciones. Conviene distinguir lo que el espectador ya ha visto, lo acordado para el relato y lo que queda por animar.
 
 ### Plazuela desde la primera aparición del teatro
 
