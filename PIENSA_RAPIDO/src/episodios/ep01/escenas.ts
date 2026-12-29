@@ -433,6 +433,13 @@ export function extrano(ctx: Ctx) {
     a.P.mira = cab(b).add(V(0, 0, 0.6)); a.P.giro = 0.5;
     const dir = cab(b).add(V(0, 0, 0.6)).sub(h).setY(0).normalize().add(V(0, 0.05, 0));
     c.toma = dollyZoom(h.clone().add(V(0, -0.04, 0)), dir, 0.85, 0.55, suave(t, 6.4, 8.3), 32, { dof: 1.2, mano: 0.3, near: 0.02 });
+    // Con la pose resuelta, sustituye la referencia estimada por el punto medio de los ojos.
+    c.despues.push(() => {
+      const [izq, der] = S.m.actores.yo.rostro.ojos;
+      const ajuste = izq.getWorldPosition(V()).lerp(der.getWorldPosition(V()), 0.5).sub(h);
+      c.toma.pos.add(ajuste);
+      c.toma.mira.add(ajuste);
+    });
     a.P.ojosXY = [0, 0]; a.P.sinParpadeo = true;
     S.m.luz.rellenoK = 1.2;
     c.poses.amigo = undefined;
