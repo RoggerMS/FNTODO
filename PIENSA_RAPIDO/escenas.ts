@@ -657,8 +657,16 @@ export function final(ctx: Ctx) {
     const d1 = dest.mira.clone().sub(dest.pos).normalize();
     const d0 = v3(D(0.3, 0.9, -0.2)).sub(dest.pos).normalize();
     const gira = 0.75 + 0.23 * suave(t, 2.6, 3.4);
-    const dir = lv(lv(d1, d0, gira).normalize(), d1, k).normalize();
-    c.toma = { ...dest, mira: dest.pos.clone().addScaledVector(dir, lerp(3, dest.pos.distanceTo(dest.mira), k)), fov: lerp(70, dest.fov, k), giro: lerp(0.08, dest.giro, k) };
+    // Al mirar atrás, los ojos acompañan el giro en vez de quedar delante del torso.
+    const pos = dest.pos.clone().addScaledVector(d0, 0.4 * (1 - k));
+    // Completa el giro horizontal antes de mirar hacia los pies.
+    const atras = new THREE.Spherical().setFromVector3(lv(d1, d0, gira));
+    const frente = new THREE.Spherical().setFromVector3(d1);
+    const arco = THREE.MathUtils.euclideanModulo(frente.theta - atras.theta + Math.PI, 2 * Math.PI) - Math.PI;
+    const rumbo = atras.theta + arco * suave(t, 4.1, 4.94);
+    const inclinacion = lerp(atras.phi, frente.phi, suave(t, 4.58, 5.2));
+    const dir = V().setFromSphericalCoords(1, inclinacion, rumbo);
+    c.toma = { ...dest, pos, mira: pos.clone().addScaledVector(dir, lerp(3, dest.pos.distanceTo(dest.mira), k)), fov: lerp(70, dest.fov, k), giro: lerp(0.08, dest.giro, k) };
   }
 }
 export const ESCENA_FN = [gancho, origen, accidente, atrapado, esperanza, extrano, revelacion, final];
