@@ -1,6 +1,8 @@
 # Encargo para Codex · Valdoria 01–05
 
-Trabaja en la versión actual de `RoggerMS/FNTODO`, dentro de `HISTORIA_VALDORIA`. Lee primero las instrucciones del repositorio, [el guion de la parte 5](05_Guion.md), [las reglas de continuidad](Continuidad.md) y [la guía del motor](../FN/README.md). Ejecuta las correcciones y programa la parte 5 completa. Conserva el montaje anterior salvo los ajustes especificados aquí. Si el repositorio ya avanzó, contrasta estos puntos con el código actual y conserva las mejoras ajenas.
+> Encargo histórico de la parte 5. El [cuaderno de producción](../produccion/README.md) recoge el estado actual.
+
+Trabaja en la versión actual de `RoggerMS/FNTODO`, dentro de `HISTORIA_VALDORIA`. Lee primero las instrucciones del repositorio, [el guion de la parte 5](../capitulos/01_El_enemigo/guiones/23-30_Parte_05.md), [las reglas de continuidad](../produccion/Continuidad.md) y [la guía del motor](../capitulos/01_El_enemigo/FN/README.md). Ejecuta las correcciones y programa la parte 5 completa. Conserva el montaje anterior salvo los ajustes especificados aquí. Si el repositorio ya avanzó, contrasta estos puntos con el código actual y conserva las mejoras ajenas.
 
 El producto es una película animada en HTML 3D. El Estudio 3D sirve para ensayar y recorrer los escenarios. El espectador ve la secuencia completa sin conducir al protagonista. Mantén el aspecto cartoon, los modelos aprobados, el funcionamiento sin conexión, el editor, el modo limpio y la licencia de Three.js. No generar MP4 ni convertirlo en un juego.
 
@@ -68,7 +70,7 @@ En la escena 15, dentro del aviso ya existente, incorpora un pequeño dibujo lat
 
 ## E. Animar las escenas 23–30
 
-Sigue [05_Guion.md](05_Guion.md) para los diálogos, tiempos de ensayo, actuación y cámaras. Su contenido termina cuando Daro va a improvisar. Las líneas sobre el futuro de la serie que figuran en [Continuidad.md](Continuidad.md) no son diálogos ni adelantos.
+Sigue [23-30_Parte_05.md](../capitulos/01_El_enemigo/guiones/23-30_Parte_05.md) para los diálogos, tiempos de ensayo, actuación y cámaras. Su contenido termina cuando Daro va a improvisar. Las líneas sobre el futuro de la serie que figuran en [Continuidad.md](../produccion/Continuidad.md) no son diálogos ni adelantos.
 
 - Añade una quinta parte seleccionable, por ejemplo **05 · Al otro lado**, y escenas relativas a sus propios relojes. Revisa el índice de `cues.js`, las condiciones de `sequence.js` que ahora envían todo desde la 20 a `offer`, los elementos de `studio.html`, los controles en `main.js`, los personajes en `speech.js`, los efectos, el montaje y las pruebas. Añade los módulos al empaquetador en el orden correcto.
 - Arranca exactamente en la pose final de `offer.js`. Reutiliza una sola diadema de `requisites.js`, con su arco y clavijas. Agrega los dos ojales y una cinta manipulable. Conserva las tres franjas violetas del viajero que ya genera `actor.js`. La cabeza con cuernos, la capucha y la diadema son tres elementos diferentes. La tela se levanta desde los bordes y libera el pelo antes de caer sobre los hombros. Ninguna punta atraviesa el tejido.
@@ -84,7 +86,7 @@ Sigue [05_Guion.md](05_Guion.md) para los diálogos, tiempos de ensayo, actuaci�
 ## F. Comprobación y entrega
 
 1. Usa la fuente editable de `FN`. Trabaja con salida de prueba primero. Regenera los dos guiones automáticos desde los datos de escenas y el HTML y ZIP con los scripts del proyecto. Conserva los nombres enlazados por los README salvo migración coordinada. Respeta esta carpeta de producción, que contiene los documentos de autor.
-2. Desde `HISTORIA_VALDORIA/FN`, contrasta las opciones de la versión actual de los scripts. El flujo de referencia para el resultado final es el siguiente.
+2. Desde `HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN`, contrasta las opciones de la versión actual de los scripts. El flujo de referencia para el resultado final es el siguiente.
 
 ```bash
 node scripts/guiones.mjs

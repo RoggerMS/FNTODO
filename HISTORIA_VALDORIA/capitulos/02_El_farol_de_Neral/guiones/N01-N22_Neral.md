@@ -1,6 +1,6 @@
 # Capítulo 2 · El farol de Neral
 
-[Capítulo 1 · Final de la 33](06_Guion.md#el-enemigo) · [Continuidad](Continuidad.md) · [Capítulo 3 · Escena 34](06_Guion.md#regreso-a-valdoria)
+[Capítulo 1 · Final de la 33](../../01_El_enemigo/guiones/31-33_Parte_06.md#el-enemigo) · [Continuidad](../../../produccion/Continuidad.md) · [Capítulo 3 · Escena 34](../../03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md#regreso-a-valdoria)
 
 **Neral, cuarenta años antes.** Guion de trabajo para un capítulo independiente en 3D, de 19 a 25 minutos orientativos. Sin narrador, sin viajero y sin cortes al presente. Se oyen los personajes y el mundo que habitan. Las cursivas son indicaciones de actuación y cámara. Solo el recuerdo de N22 cambia brevemente a siluetas.
 
@@ -1518,7 +1518,7 @@ Toc. Toc. Toc.
 
 *Fundido a negro. Sin aplausos.*
 
-**Fin del capítulo 2.** [El capítulo 3 comienza con tres palmadas en la escena 34.](06_Guion.md#regreso-a-valdoria)
+**Fin del capítulo 2.** [El capítulo 3 comienza con tres palmadas en la escena 34.](../../03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md#regreso-a-valdoria)
 
 ---
 

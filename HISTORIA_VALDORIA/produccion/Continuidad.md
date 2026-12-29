@@ -1,6 +1,6 @@
 # Valdoria · Personajes y continuidad de la serie
 
-[Producción](README.md) · [Guion de la parte 5](05_Guion.md) · [Encargo para Codex](05_Codex.md)
+[Producción](README.md) · [Guion de la parte 5](../capitulos/01_El_enemigo/guiones/23-30_Parte_05.md) · [Encargo para Codex](../archivo/Encargo_Parte_05.md)
 
 **Uso editorial.** Las reglas y el rumbo de la serie ayudan a escribir. Los personajes solo conocen lo que han vivido. El montaje y los guiones de trabajo tienen alcances distintos. Las alternativas para después de la escena 55 siguen abiertas.
 
@@ -37,7 +37,7 @@ La primera vez que el viajero haga magia de verdad debe tener una escena propia.
 | **Lira** | Elfa pelirroja, artista y especialista en sonido. Necesita terminar la función y cree haber contratado a un novato humano. | Confía en Teo y comparte la aversión de la ciudad. La diadema roja le pertenece. Debe dos cobres y la visita al taller. Tiene curiosidad por el cristal, no por la especie del muchacho. |
 | **Daro** | Interpreta a Aldren. Quiere que la función salga bien y que el reemplazo salga entero. Su siguiente decisión será improvisar ante la frase inesperada. | Actor humano adulto, voz cálida en privado y proyectada en escena. Peluca blanca ligeramente grande, pelo castaño visible, peto pintado, escudo ligero, espada roma. Ajusta la peluca con el dorso de la muñeca antes de actuar. Él también odia a los demonios. |
 | **El niño y su madre** | Conocen la obra de memoria. La madre le ha enseñado qué debe hacer ante un demonio. El niño espera decir la frase a coro. | En la galería se apartan para dejar pasar al viajero y luego vuelven a las gradas. La misma mujer que pide llamar a la guardia levanta a su hijo y le alisa el pelo. El gesto despierta el recuerdo del desayuno. |
-| **Mamá del viajero** | En una mañana corriente de su vida anterior, quiere que deje el teléfono y desayune. Conoce bien su excusa de «un capítulo más». | Mujer de unos cuarenta años, piel morena cálida, moño oscuro y delantal de casa. Modelo reutilizable `motherDesign` en [home.js](../FN/assets/home.js). Solo aparece en el recuerdo. |
+| **Mamá del viajero** | En una mañana corriente de su vida anterior, quiere que deje el teléfono y desayune. Conoce bien su excusa de «un capítulo más». | Mujer de unos cuarenta años, piel morena cálida, moño oscuro y delantal de casa. Modelo reutilizable `motherDesign` en [home.js](../capitulos/01_El_enemigo/FN/assets/home.js). Solo aparece en el recuerdo. |
 | **Milo** | Conoce el cultivo y manejo de las frutas solares. Le divirtió que el recién llegado creyera haber movido la manzana. | Comerciante hábil, humor seco. Reservar un posible regreso para enseñar magia. |
 | **Obrero del séptimo campanario** | Terminar el remate de la torre. Su posición da al lector una prueba de que reconoce una viñeta. | Mismo trabajador en montaje y exploración, sin traje formal. No elevarlo por ahora a personaje mágico ni convertirlo en pista falsa. |
 | **Aldren** | El héroe real de las familias del puente. Es una persona viva durante este bloque. Inspira a Teo y al viajero. | Reservar su modelo, su voz y su entrada. Daro, su disfraz y la versión para niños de la obra no son evidencia de lo que Aldren pensó en el puente. |
@@ -61,7 +61,7 @@ La primera vez que el viajero haga magia de verdad debe tener una escena propia.
 
 ## Continuidad entre capítulos
 
-**Orden de proyección.** [01–30](../Flip_Nuclear_Valdoria_Partes_1-3.md) → [31–33](06_Guion.md#el-enemigo) → [N01–N22](Capitulo_02_Neral.md) → [34–42](06_Guion.md#regreso-a-valdoria) → [43–55](07-09_Guion.md). Los bloques de escritura y los capítulos publicados pueden tener cortes diferentes. Neral tiene numeración propia. La escena 34 conserva su número.
+**Orden de proyección.** [01–30](../capitulos/01_El_enemigo/guiones/Montaje.md) → [31–33](../capitulos/01_El_enemigo/guiones/31-33_Parte_06.md#el-enemigo) → [N01–N22](../capitulos/02_El_farol_de_Neral/guiones/N01-N22_Neral.md) → [34–42](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/34-42_Parte_06.md#regreso-a-valdoria) → [43–55](../capitulos/03_El_mejor_mentiroso_de_Valdoria/guiones/43-55_Partes_07-09.md). Los bloques de escritura y los capítulos publicados pueden tener cortes diferentes. Neral tiene numeración propia. La escena 34 conserva su número.
 
 ### Dos puertas y un nombre
 

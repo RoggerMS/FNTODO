@@ -3,7 +3,7 @@
 Estado: Episodio 01 completo y previsualizable.
 
 - [x] Fase 1. Investigación y selección de skills — `docs/INVESTIGACION.md`
-- [x] Fase 2. Diseño, guion y storyboard — `src/episodios/ep01/guion.json`, `docs/GUION_TECNICO_ep01.md`
+- [x] Fase 2. Diseño, guion y storyboard — `src/episodios/ep01/guion.json`, `episodios/ep01/Guion_tecnico.md`
 - [x] Fase 3. Personajes 3D — `src/personajes/personaje.ts`, `rostro.ts`, `elenco.ts`
 - [x] Fase 4. Articulaciones y movimientos — `src/personajes/esqueleto.ts`, `movimientos.ts`, `expresiones.ts`
 - [x] Fase 5. Escenario — `src/escenarios/torre.ts`, `desierto.ts`
@@ -13,7 +13,7 @@ Estado: Episodio 01 completo y previsualizable.
 - [x] Fase 9. Narración, sonido y subtítulos — `tools/narracion.py`, `tools/sonido.py`, `scripts/mezcla.mjs`, `src/subtitulos`
 - [x] Fase 10. Integración — `src/episodios/ep01/episodio.ts`, `src/export/Composicion.tsx`
 - [x] Fase 11. Pruebas y correcciones
-- [x] Fase 12. Entrega — `README.md`, `previsualizacion.html`, archivos `.bat`
+- [x] Fase 12. Entrega — `README.md`, `episodios/ep01/Piensa_Rapido_ep01.html`, archivos `.bat`
 
 ## Verificado
 

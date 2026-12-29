@@ -1,0 +1,7 @@
+# Los guiones usan dos espacios al final de una línea para separar al hablante del diálogo.
+HISTORIA_VALDORIA/capitulos/*/guiones/*.md whitespace=-blank-at-eol
+*.bat whitespace=cr-at-eol
+
+# Entregas generadas. El código que se revisa está en FN y src.
+HISTORIA_VALDORIA/capitulos/*/Valdoria_*.html linguist-generated=true
+PIENSA_RAPIDO/episodios/*/Piensa_Rapido_*.html linguist-generated=true
