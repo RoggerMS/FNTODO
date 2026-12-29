@@ -15,8 +15,13 @@ function arch(p,x,y,z,r,c){
 function greatTower(base,side,shape,metal){
  const g=group(base,side*5.98,0,-3.08)
  const blue=new T.MeshStandardMaterial({color:slate})
- box(g,stone,0,4.14,0,8.28,8.28,8.28)
- for(const y of [.31,4.36,8.23,16.43]){
+ // Soportales transitables bajo las dos cámaras de campanas.
+ box(g,stone,0,6.28,0,8.28,4,8.28)
+ for(const x of [-1,1])for(const z of [-1,1]){
+  box(g,stone,3.74*x,2.16,3.74*z,.96,4.32,.96)
+  for(const y of [.21,3.98])box(g,block,3.74*x,y,3.74*z,1.22,.41,1.22)
+ }
+ for(const y of [4.36,8.23,16.43]){
   box(g,block,0,y,0,8.68,.34,8.68)
   box(g,cream,0,y+.23,0,8.79,.14,8.79)
  }
@@ -25,7 +30,7 @@ function greatTower(base,side,shape,metal){
   face.rotation.y=PI*j/2
   box(face,cream,3.99,8.24,3.99,.57,16.48,.57)
   for(const y of [4.45,8.4,15.96])box(face,wood,0,y,4.16,8.46,.31,.29)
-  for(const x of [-2.51,0,2.51])for(const y of [1.86,5.91]){
+  for(const x of [-2.51,0,2.51])for(const y of [5.91]){
    box(face,iron,x,y,4.15,1.21,2.09,.081)
    ball(face,iron,x,y+1.04,4.15,.606,.606,.04)
    arch(face,x,y+1.04,4.22,.641,cream)

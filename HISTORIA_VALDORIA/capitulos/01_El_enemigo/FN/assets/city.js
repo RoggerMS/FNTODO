@@ -444,8 +444,9 @@ export function city(group,blocks){
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
   floor(-8.67,-28,22.5,17.6)
-  for(const side of [-1,1])obstacle(-8.67+5.98*side,-33.08,8.59,8.59)
-  obstacle(-8.67,-30,8.36,2.79)
+  for(const side of [-1,1])for(const x of [-1,1])for(const z of [-1,1])
+    obstacle(-8.67+5.98*side+3.74*x,-33.08+3.74*z,1.22,1.22)
+  obstacle(-8.67,-30,2.57,2.79)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);

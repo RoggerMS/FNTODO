@@ -129,7 +129,7 @@ export function audienceProps(m,theatre){
    headYaw:.71*(turn+help)+.09*sin(time),headPitch:-.179+.34*(turn+help)+.05*cos(2*time),
    lean:.25*help,emotion:u<27?'curious':'happy',stretchL:.138*help,
    lh:[.42,.914,.31,help,.86,.3]})
-  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.23)
+  contact(mom,mom.left,at(helm,-.29,.314,.065),help,1.06)
   const lady=theatre.spectators[7],friend=theatre.spectators[4]
   const lift=W(-37.45,-3,.9)
   basket.position.copy(V(-35.314,.378,-28.321).lerp(at(lady.right.grasp),lift))

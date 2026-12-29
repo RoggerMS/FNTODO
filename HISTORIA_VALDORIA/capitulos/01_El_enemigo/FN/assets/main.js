@@ -369,6 +369,19 @@ window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,g
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
 el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
+// Hendidura de luz entre dos hojas. La diagonal nace abajo a la izquierda,
+// alcanza el extremo opuesto y abre dos cuñas antes del corte.
+function lastLight(u){
+ const beam=el('beam')
+ beam.hidden=u<=625.4||u>=631.4
+ if(beam.hidden)return
+ const phase=(a,b)=>T.MathUtils.smoothstep(u,a,b)
+ const tip=100*phase(625.4,628.06)
+ const aperture=.18+.91*phase(627.98,629.35)+17*phase(629.71,631.39)
+ const x=100-aperture,y=100-tip
+ beam.style.clipPath='polygon(0 100%, 0 '+x+'%, '+tip+'% '+(y-.09)+'%, '+tip+'% '+(y+aperture)+'%, '+aperture+'% 100%)'
+ beam.style.opacity=phase(625.4,625.91)
+}
 function present(film,f){
  const q=film?f.line:null
  const fallback=film&&narrator.fallback&&narrator.started
@@ -393,6 +406,20 @@ function present(film,f){
  if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
  if(film&&f.dark)canvas.style.filter+=' brightness('+(1-f.dark)+')'
  if(film&&f.recall)canvas.style.filter='sepia(.25) saturate(.82) brightness(1.09)'
+ lastLight(film&&f.scene===33?f.sceneTime:0)
+ // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
+ // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
+ if(film&&f.scene>=31&&!f.room&&!manga){
+  let thought=0,narration=0
+  for(const [a,b,,role] of score[f.scene-1].lines){
+   const u=f.sceneTime
+   if(u<a-.34||u>b+.34)continue
+   const k=T.MathUtils.smoothstep(u,a-.34,a)*(1-T.MathUtils.smoothstep(u,b,b+.34))
+   if(role==='Narrador')narration=Math.max(narration,k)
+   else if(/pensamiento/i.test(role))thought=Math.max(thought,k)
+  }
+  if(narration||thought)canvas.style.filter+=' sepia('+(.58*narration+.37*thought)+') saturate('+(1-.34*narration-.31*thought)+') hue-rotate('+(-168*thought)+'deg) brightness('+(1+.065*narration)+')'
+ }
  noise.hidden=!glitch
  if(glitch){
   noise.width=canvas.width;noise.height=canvas.height
