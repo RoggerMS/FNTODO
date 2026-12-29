@@ -13,7 +13,10 @@ export type Diseno = {
   escala?: number;
 };
 
-export type Mano = { p: THREE.Vector3; q?: THREE.Quaternion; agarre: number; polo?: THREE.Vector3 };
+export type Mano = {
+  p: THREE.Vector3; q?: THREE.Quaternion; agarre: number; polo?: THREE.Vector3;
+  contacto?: { punto: THREE.Vector3; local: THREE.Vector3 };
+};
 export type Pie = { p: THREE.Vector3; yaw?: number; pitch?: number; polo?: THREE.Vector3 };
 
 /** Pose completa en coordenadas de mundo (las manos y pies pueden indicarse en el espacio del cuerpo con `local`). */
@@ -327,6 +330,14 @@ export class Personaje {
       apuntar(this.brazo[i], hombro, _b, frenteB);
       apuntar(this.ante[i], _b, _c, frenteB);
       if (m.q) orientarMundo(this.mano[i], m.q); else { this.mano[i].rotation.set(0, 0, 0); }
+      // Compensa el temblor y la escala de la respiración en un agarre ya cerrado.
+      const mano = this.mano[i];
+      if (m.contacto) {
+        const destino = this.ante[i].worldToLocal(m.contacto.punto.clone());
+        mano.position.copy(destino).sub(m.contacto.local.clone().applyQuaternion(mano.quaternion));
+      } else {
+        mano.position.set(0, -M.antebrazo, 0);
+      }
       const g = clamp(m.agarre);
       this.dedos[i].forEach((seg, f) => seg.forEach((d, j) => {
         d.rotation.z = -sg * (0.12 + g * (j === 0 ? 1.15 : 1.35)) * (1 + f * 0.03);

@@ -17,6 +17,10 @@ Controles: reproducir, pausar, reiniciar, avanzar y retroceder, barra de tiempo,
 4. Ejecuta `iniciar.bat` para abrir la vista previa editable.
 5. Ejecuta `renderizar.bat` para exportar el MP4 en `out\ep01.mp4`.
 
+Para comprobar solo el rescate, abre una consola en esta carpeta y ejecuta `renderizar.bat --desde 12.5 --hasta 19.5 --salida out/accidente.mp4`. Así conservas el MP4 completo.
+
+La vista editable y la exportación leen las escenas de `src/episodios/ep01/escenas.ts`. Después de editar, ejecuta `npm run html` para actualizar también la copia autónoma `previsualizacion.html`.
+
 Python y FFmpeg solo son necesarios si quieres regenerar la voz, importar grabaciones propias o rehacer los sonidos.
 
 ## Comandos
