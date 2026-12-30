@@ -6,6 +6,10 @@
 
 El capítulo 1 dura **35 min 56,2 s**. La parte 5 empieza en **18:57,8** y ocupa **5 min 30 s**. La parte 6 retoma la inhalación de Daro en **24:27,8**. El corte en negro de la escena 33 da paso a Neral.
 
+## Revisión pendiente del capítulo 1
+
+**Antes de continuar con Valdoria, leer la [lista de revisión en GitHub (#28)](https://github.com/RoggerMS/FNTODO/issues/28).** Allí se reúnen las observaciones sobre el mercado, el campanario, las casas, los aplausos del teatro y los golpes en la puerta del último plano. Añadir los nuevos detalles a esa misma lista. Esperar a que el autor diga «haz el último» para aplicar las correcciones.
+
 ## Guion de los tres capítulos
 
 | Capítulo | Orden de lectura | Estado |

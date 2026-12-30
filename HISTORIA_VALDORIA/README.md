@@ -16,6 +16,7 @@ La numeración de las partes corresponde al trabajo de producción. La [parte 6]
 
 ## Edición
 
+- Antes de continuar, consulta la [revisión pendiente del capítulo 1](produccion/README.md#revisión-pendiente-del-capítulo-1).
 - [FN del capítulo 1](capitulos/01_El_enemigo/FN/) contiene el código del montaje y del Estudio 3D actual. Localiza cada plano en el [guion técnico](capitulos/01_El_enemigo/guiones/Tecnico.md). Hay capturas de las [partes 4 y 5](capitulos/01_El_enemigo/capturas/actual/) y del [cierre](capitulos/01_El_enemigo/capturas/cierre/).
 - Los guiones de trabajo se editan en la carpeta `guiones/` del capítulo correspondiente. Consulta los [pendientes del teatro](produccion/06_Guion.md#pendientes-del-teatro) antes de continuar.
 - El [archivo de Valdoria](archivo/) conserva los estudios anteriores y el encargo de la parte 5.
