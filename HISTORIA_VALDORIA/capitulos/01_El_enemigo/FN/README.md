@@ -25,7 +25,7 @@ En el Estudio se pueden ensayar la recogida y la suelta del cristal, la manzana 
 
 ### Plano final C494
 
-El niño de Neral usa la camisa ya remendada. La cámara toma solo las mangas y las manos. La derecha llega a la puerta en los cuatro golpes del bloque `lastPlea` y la izquierda permanece apoyada. La rendija de `lastLight.js` se compone detrás de la geometría. La escena se crea al entrar por primera vez en el último plano.
+El niño de Neral usa la camisa ya remendada. La cámara toma solo las mangas y las manos. La izquierda permanece apoyada. Tras los cuatro golpes del bloque `lastPlea`, dos acentos propios del plano C494 coinciden con el último grito en 35:54,96 y 35:55,52. El retroceso y el regreso de la palma se calculan en `lastLight.js` y comparten los instantes de `finalBeats` con el sonido. La rendija de `lastLight.js` se compone detrás de la geometría. La escena se crea al entrar por primera vez en el último plano.
 
 En el repositorio, `ivo.js` y `door.js` se editan juntos en `capitulos/02_El_farol_de_Neral/personajes/Ivo/`. El compilador incluye esos módulos en el HTML y los guarda en `FN/assets/` dentro del ZIP para que pueda reconstruirse por separado.
 

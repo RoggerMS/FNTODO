@@ -1,5 +1,5 @@
 import {doorShot} from '../../../02_El_farol_de_Neral/personajes/Ivo/door.js'
-import {lastLight} from './lastLight.js'
+import {lastLight,finishPlea} from './lastLight.js'
 import {Narration} from './speech.js'
 import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
 import {stage} from './sequence.js'
@@ -272,6 +272,7 @@ function paint(now=performance.now()){
   if(f.atDoor){
    doorView??=doorShot(beam)
    doorView.update(timeInRoom-623.84)
+   finishPlea(doorView.actor,timeInRoom)
    renderer.render(doorView.scene,doorView.camera)
   }else if(film&&f.room)renderer.render(f.room.scene,camera)
   else if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)

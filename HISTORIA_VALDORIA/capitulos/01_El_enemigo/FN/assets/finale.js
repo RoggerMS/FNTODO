@@ -3,6 +3,7 @@ import * as T from 'three'
 import {PI,V,at,group,box,cyl,ball,sin,cos} from './market.js'
 import {route,wardrobe,audience,stageProps} from './bridgeScene.js'
 import {contact} from './actor.js'
+import {applause} from './applause.js'
 import {finaleCues} from './finalCues.js'
 import {audienceProps,seating} from './auditorium.js'
 import {finalCamera} from './finalCamera.js'
@@ -90,13 +91,12 @@ function stageCast(c,u,E,W){
  A.hood.rotation.x=-.081*gust
  A.hood.position.y=.026*gust
  contact(A,A.left,at(A.head,.311-.023*tighten,-.158+.039*gust,.236),cloth,.44)
- const cheers=W(41.79,63,1.5),clap=.164+.111*sin(time*18.7),good=W(235.53,244.24,1.41)
+ const good=W(235.53,244.24,1.41)
  extra(B,true,'Teo',-31.27,-28.64,2.48,{
   emotion:u<-38?'confused':u<29?'worried':'happy',headPitch:-.225+.058*sin(time*2)+.107*good,
   headYaw:.19+.38*cross+.075*sin(time*1.56),
   mouth:W(-45.39,-43.19,.29)*(.14+.52*Math.max(0,sin(u*11))),
-  rh:[-clap-.158*good,1+.17*good,.374,cheers+good,.11+.88*cheers,.97*good],thumbR:good,
-  lh:[clap,1,.365,cheers,1.01,.14]
+  rh:[-.322,1.17,.374,good,.11,.97],thumbR:good,clap:applause(c.n,c.t)
  })
  const grasp=E(-29.33,-27.97)-E(53.57,55.29),lay=E(-33.1,-30.67)
  const scan=W(-51.4,-48.5,1.2)
@@ -164,7 +164,7 @@ function crowd(c,u,E,W){
  const toLift=W(-37.45,-3,.9)
  function perform(a,yes,role,x,z,yaw,s,y){
   const j=theatre.spectators.indexOf(a)
-  const cheer=W(41.8+.082*j,66+.22*j,1.3)
+  s.clap=applause(c.n,c.t,j)
   const reply=W(28.46,30.13,.23)
   s.headYaw=(s.headYaw||0)+.114*sin(time*.73+j)+.35*W(-37.8,-34.72,.91)*(j%2?1:-1)
   s.emotion=u<-35?'confused':u<28?'curious':'happy'
@@ -178,10 +178,6 @@ function crowd(c,u,E,W){
   if(a===niece){s.armR=2.33*W(53,59);s.headRoll=.21*sin(time*2.9)}
   if(a===gran)s.mouth=W(54,58)*(.27+.12*sin(time*18))
   if(a===heckler)s.armR=2.16*(W(48,51)+W(254,256))
-  if(cheer&&a!==mother&&a!==son&&a!==friend&&a!==niece){
-   const x=.172+.113*sin(time*(15+j*.46)+j)
-   s.rh=[-x,.98,.374,cheer,1.16,.18];s.lh=[x,.98,.374,cheer,1.14,.17]
-  }
   if(sp==='Público'&&a!==son){role='Público';s.mouth=.62*reply}
   c.extra(a,yes,role,x,z,yaw,s,y)
  }

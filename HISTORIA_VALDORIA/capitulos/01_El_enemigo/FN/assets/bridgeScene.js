@@ -4,6 +4,7 @@ import {headAction,costumeHands,dress,bandHands} from './headwear.js'
 import * as T from 'three'
 import {V,group,at,line,PI,sin,cos,ball} from './market.js'
 import {contact} from './actor.js'
+import {applause,palmHits} from './applause.js'
 import {washroom} from './washroom.js'
 import {troupe} from './troupe.js'
 import {bridgeCamera} from './bridgeCamera.js'
@@ -40,7 +41,7 @@ export function bridgeSet(m,kit,theatre){
   audience(c)
   return marks
  }
- return {root,bath,show,feet,reset,blocking,get home(){return home??=homeSet()}}
+ return {root,bath,show,feet,reset,blocking,palmHits,get home(){return home??=homeSet()}}
 }
 export function stageProps(show,u){
  const E=(a,b)=>T.MathUtils.smoothstep(u,a,b)
@@ -270,13 +271,13 @@ export function audience({u,t,time,quality,extra,theatre,sp,E,W,plan}){
   const wave=W(265+j*.24,274+j*.69,.75)
   const hush=E(294.4+.071*j,295.14+.071*j)
   const cheer=roar+.71*wave
-  const clap=(.5+.5*sin(beat*16))*cheer
+  const clap=u<254?applause(29,u-216,j):applause(30,u-254,j)
   const move={
-   headYaw:.107*sin(beat)+.36*wave,headPitch:-.21+.061*cos(beat*1.13)+.042*clap,
+   headYaw:.107*sin(beat)+.36*wave,headPitch:-.21+.061*cos(beat*1.13)+.042*(clap?.weight||0),
    lean:.05*cheer+.017*sin(beat*2.7)-.08*hush,
    emotion:hush>.4?(j%2?'confused':'surprised'):cheer>.3?'happy':'curious',
    mouth:.33*roar+.24*wave,armL:.83*cheer,armR:1.32*cheer,phase:beat,...opts}
-  if(cheer&&j%3===0)for(const s of [-1,1])move[s<0?'rh':'lh']=gesture(s*(.242-.176*clap),.964,.29,cheer,1.33,.08)
+  if(clap)move.clap=clap
   if(opts.pace!=null)delete move.phase
   extra(a,true,role,x,z,yaw,move,y)
  }
@@ -458,7 +459,7 @@ function players(c){
  }
  run(A,'Viajero',traveler,a)
  const knock=W(120.08,121.39,.15)*(.5+.5*cos((u-120.24)*14)),bend=W(133.22,139.04,1.12)
- const help=W(280.18,285.51,.56),applause=W(246,252.2)
+ const help=W(280.18,285.51,.56)
  const b={
   emotion:u<47?'happy':u<129?'worried':u<182?'happy':u<192?'confused':u<201?'happy':u<215?'curious':u<280?'happy':u<295?'determined':'confused',
   headPitch:-.26*(1-E(1,3))+.34*W(129,134)+.18*bend-.27*W(190,201)-.21*E(237,240),
@@ -472,7 +473,7 @@ function players(c){
   b.rh=gesture(-.367,1.136,.337,W(190,200,.71),.94,.14)
   b.pointR=W(190,194.6)+help
   if(u>208)b.rh=gesture(-.28,1,.41+.044*cos(u*14),W(210.74,214.76),1.22,.27)
-  if(u>243)for(const s of [-1,1])b[s<0?'rh':'lh']=gesture(s*(.159+.097*sin(17*u)),.964,.348,applause)
+  if(u>243)b.clap=applause(29,u-216)
   if(u>279){
    b.rh=gesture(-.153,1.191,.348,help,.58,.14)
    b.mouth=help*(.07+.58*(W(280.87,281.95)+W(282.34,283.13)+W(283.22,284.77)))

@@ -261,7 +261,7 @@ export function market(world){
  const blue=[]
  const bright=glow(0x83fffc)
  const counter=box(p,0x864226,-4.05+DX,.93,-13.33,1.22,.10,.72)
- for(let i of [-1,1])box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43)
+ const supports=[-1,1].map(i=>box(p,cedar,-4.05+DX+i*.52,.47,-13.29,.09,.94,.43))
  const bag=barrel(p,-3.72+DX,1.13,-13.43,.207)
  // Cubeta de madera con agua limpia al costado libre de Milo para mojar y escurrir el trapo.
  const washTub=group(p,-2.56+DX,0,-13.48)
@@ -306,8 +306,27 @@ export function market(world){
  cloth.userData.shape(0,0)
  const mudHand=group(teo.right.hand)
  for(let j=0;j<12;j++)ball(mudHand,0x733f2b,sin(j*7)*.045,.04+.055*cos(j),.038*sin(j*2),.035,.029,.024)
- const delivery=group(p)
- const load=crate(delivery,0,0,.40);load.scale.set(.75,1,.65);load.position.y=-.20
+ const delivery=group(p),handles={}
+ // La carga descansa sobre dos patines a 22,5 cm del origen. Las asas
+ // sobresalen del listón para que los nudillos rodeen el mango.
+ for(const side of [-1,1]){
+  box(delivery,cedar,.21*side,-.21,0,.068,.03,.398)
+  for(const j of [-1,0,1]){
+   box(delivery,j?0xab5d30:0xc3793d,.251*side,.123*j,0,.031,.116,.371)
+   box(delivery,j?0xb96936:0xcf8243,0,.123*j,.183*side,.511,.116,.03)
+  }
+  for(const end of [-1,1]){
+   box(delivery,0x77422e,.237*end,0,.194*side,.042,.399,.026)
+   for(const y of [-.153,.153])ball(delivery,brass,.237*end,y,.21*side,.011)
+  }
+  for(const y of [-.154,.064])box(delivery,brass,.13,y,.248*side,.043,.033,.128)
+  handles[side]=cyl(delivery,0x5b3329,.13,-.045,.294*side,.025,.218)
+ }
+ box(delivery,cedar,0,.091,0,.49,.025,.345)
+ for(let j=-1;j<=1;j++)for(let i of [-1,1]){
+  const orange=fruit(delivery,j===0?0xf2b12b:0xe7781e,.077)
+  orange.position.set(.154*j,.159+.007*i*j,.076*i)
+ }
  const beam=cyl(p,bright,0,0,0,.011,1),spark=group(p)
  for(let i=0;i<14;i++)ball(spark,bright,.15*sin(i*2.4),.16*cos(i*3.37),.10*sin(i*4.8),.007+.006*(i%2))
 
@@ -410,10 +429,6 @@ export function market(world){
  bail.position.y=.27;bucket.add(bail)
  const safetyL=cyl(p,dark,0,0,0,.022,1),safetyR=cyl(p,dark,0,0,0,.022,1),safety=cyl(p,0x7e4d2c,0,0,0,.018,1)
  const paint=ball(p,0xffffff,0,0,0,.042,.082,.042)
- const bust=group(p,-9.33,4,-27.96)
- cyl(bust,0xada5a8,0,-2,0,.44,4);box(bust,0xd4cab3,0,0,0,1.33,.34,1.33)
- ball(bust,0xd4cab3,0,.54,0,.61,.4,.4);ball(bust,0xffdaaa,0,1.13,0,.42)
- ball(bust,0xf8d69d,0,1.12,.42,.113)
  const drip0=ball(p,0x86daff,0,0,0,.025,.065,.026)
  const sheet=box(p,0xc2af87,1.8,3.1,6,.98,1.5,.018)
  const wash=cyl(p,cedar,0,0,0,.015,1);line(wash,V(-3,4,6),V(3,4,6))
@@ -442,5 +457,5 @@ export function market(world){
  }
  const light=new T.PointLight(0x60ebff,0,2)
  p.add(light)
- return {brush,bust,pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
+ return {handles,supports,brush,pennants,cloth,washTub,washRipple,washDrops,delivery,mudHand,beam,spark,p,teo,milo,grumpy,curios,mom,kid,elf,man,bram,lady,herald,porters,plank,cart,legs,wheels,horse,mud,drip,towel,drops,puddle,blue,apple,pears,bag,appleMagic,counter,seat1,seat2,bread,half,flask,notice,portal,vortex,stars,portalPlane,cap,glove,roofer,scaffold,bucket,safety,safetyL,safetyR,paint,drip0,sheet,leaves,light}
 }

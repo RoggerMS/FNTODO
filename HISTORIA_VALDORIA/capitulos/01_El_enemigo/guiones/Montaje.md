@@ -2028,7 +2028,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 *Negro y tres segundos sin sonido.*
 
-*Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro.*
+*Desde dentro, entra un hilo de sol entre los dedos. La izquierda sostiene al niño mientras la derecha golpea dos veces más al gritar «¡Déjeme salir!». Corte a negro.*
 
 **NIÑO · VOZ REAL**<br>¡Señor…!
 
@@ -2036,4 +2036,4 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 **NIÑO · VOZ REAL**<br>¡DÉJEME SALIR!
 
-*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*
+*La luz entra por la rendija. El niño mantiene una mano en la madera y con la otra golpea dos veces durante el último grito. Retira la mano. Corte a negro. Fin del capítulo 1.*

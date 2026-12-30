@@ -484,7 +484,8 @@ function merchantJob(ctx,target){
  const pick=E(78.38,83.68),restore=E(86.44,89.21),side=pick-restore
  const approach=W(77.4,90.45,1.22)
  const x=1.66-.591*near-1.78*side-.555*restore+.555*E(91.71,95.14)
- const z=.27-.404*near-1.245*approach-.438*W(2,73.1,1.42)-.424*W(89.58,95.99,1.23)
+ // Al empezar la demostración, Milo ya se ha apartado del borde del tablero.
+ const z=.27-.49*(1-E(2,3.42))-.404*near-1.245*approach-.438*W(2,73.1,1.42)-.424*W(89.58,95.99,1.23)
  const yaw=-1.82+.55*near+.249*approach+.16*W(74.38,77.9,.76)-.4*E(93,96)
  const pass=W(83.14,92,.82)
  const c={

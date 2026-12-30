@@ -314,7 +314,7 @@ function makeHand(a,i,elbow,hand){
   const pinch=group(hand),grasp=group(hand,0,.046,-.067)
   return {fingers,thumb,thumbTip,surface,pinch,grasp,indexTip:fingers[0].pad}
 }
-export function animateFingers(d,curl,point,pinch,gem,test,weapon){
+export function animateFingers(d,curl,point,pinch,gem,test,weapon,clap=0){
   d.point=point
   const {i}=d
   const close=clamp(curl),squeeze=clamp(.14+close*.91)
@@ -323,7 +323,7 @@ export function animateFingers(d,curl,point,pinch,gem,test,weapon){
     // En reposo, el meñique se cierra más que el índice. Al señalar se recoge
     // el resto de los dedos, sin alterar el dedo de la otra mano.
     const natural=clamp(close*(.89+j*.083)+j*.016)
-    const folded=mix(mix(natural,index?0:.95,point),index?0:.62,pinch)
+    const folded=mix(mix(mix(natural,index?0:.95,point),index?0:.62,pinch),.091,clap)
     const open=1-folded
     let base=folded*1.19,mid=folded*1.54,end=folded*.91
     let spread=-i*x*2.4*open*(1-point)*(1-pinch)
@@ -360,6 +360,11 @@ export function animateFingers(d,curl,point,pinch,gem,test,weapon){
   if(pinch){
     first.lerp(v(i*.24,.49,-.84),pinch)
     last.lerp(v(-i*.36,.83,-.39),pinch)
+  }
+  if(clap){
+    // El pulgar descansa sobre el canto y deja libre la superficie de golpe.
+    first.lerp(v(i*.86,.5,.14),clap)
+    last.lerp(v(i*.35,.93,.05),clap)
   }
   if(weapon){first.set(.21,.48,.85);last.set(-.26,.21,.94)}
   d.thumb.quaternion.setFromUnitVectors(UP,first.normalize())
@@ -664,8 +669,19 @@ function animateArm(a,d,b,s,t){
   }
   const custom=R?s.poleR:s.poleL
   if(custom)pole.lerp(v(...custom),clamp(custom[3]??1))
+  const clap=s.clap
+  if(clap){
+    // Resolver en el torso para conservar el contacto también sentado o
+    // inclinado. Ambas palmas miden 41 mm desde su centro hasta la piel.
+    const {weight,gap,height,angle}=clap,axis=a.spine.quaternion
+    const target=v(i*(.041+gap),height,.387-.23*gap)
+    goal.lerp(target.applyQuaternion(axis).add(a.spine.position),weight)
+    pole.lerp(v(i*.91,-.79,.16).applyQuaternion(axis),weight)
+    const q=axis.clone().multiply(new T.Quaternion().setFromEuler(new T.Euler(angle+i*.116,i*PI/2,0)))
+    rot.setFromQuaternion(new T.Quaternion().setFromEuler(rot).slerp(q,weight))
+  }
   ik(d,true,goal,pole,rot)
-  animateFingers(d,bend,point,pinch,gem,s.thumbR??0,R&&weapon)
+  animateFingers(d,bend,point,pinch,gem,s.thumbR??0,R&&weapon,clap?.weight)
   protectHead(a,d)
 }
 function animateCloth(a,b,t,s){

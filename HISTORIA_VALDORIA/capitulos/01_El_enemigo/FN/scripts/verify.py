@@ -182,7 +182,8 @@ with sync_playwright() as p:
     page.evaluate(Path(__file__).with_name("bridgeChecks.js").read_text(encoding="utf8"))
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
-    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js", "polishChecks.js", "contactChecks.js"):
+    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js", "polishChecks.js", "contactChecks.js",
+                  "cityChecks.js", "crateChecks.js", "clapChecks.js"):
         result = page.evaluate(Path(__file__).with_name(suite).read_text(encoding="utf8"))
         print(f"OK · {suite} · {result}", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.

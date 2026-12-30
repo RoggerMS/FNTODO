@@ -19,7 +19,7 @@ assert.equal(voices.at(-1)[2],'¡DÉJEME SALIR!')
 assert.ok(duration-voices.at(-1)[1]<1/30)
 const end=score[32]
 assert.equal(end.shots.at(-1)[0]-end.lines.at(-4)[1],3)
-assert.deepEqual(end.fx.filter(([t])=>t>=623.84).map(q=>q[1]),['door','door','door','breath','door','gasp','gasp'])
+assert.deepEqual(end.fx.filter(([t])=>t>=623.84).map(q=>q[1]),['door','door','door','breath','door','gasp','gasp','door','door'])
 for(const s of score){
  assert.equal(s.shots[0][0],0)
  assert.ok(s.shots.every(([a],i)=>a<s.duration&&(!i||a>s.shots[i-1][0])))

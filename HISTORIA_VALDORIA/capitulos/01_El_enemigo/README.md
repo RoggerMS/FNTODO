@@ -31,7 +31,7 @@ El [guion del montaje](guiones/Montaje.md) y el [guion técnico](guiones/Tecnico
 | 32 | 24:46,80 | ¿Cerramos el telón? |
 | 33 | 25:24,80 | La trampa del demonio |
 
-Dentro de la escena 33, el selector superior permite volver al puente o ir a cualquiera de sus nueve apartados. **33.6 · Los tres golpes de Neral** abre el dormitorio en 30:48,52. **33.9 · La última súplica** comienza en 35:02,26. El negro y el silencio a partir de 35:45,64 forman parte del relato. En el último plano, una mano del niño se apoya en la puerta y la otra golpea la madera. Durante la súplica entra un hilo de sol entre las tablas. La última voz termina a las 35:56,19.
+Dentro de la escena 33, el selector superior permite volver al puente o ir a cualquiera de sus nueve apartados. **33.6 · Los tres golpes de Neral** abre el dormitorio en 30:48,52. **33.9 · La última súplica** comienza en 35:02,26. El negro y el silencio a partir de 35:45,64 forman parte del relato. En el último plano, una mano del niño se apoya en la puerta y la otra golpea la madera. Durante la súplica entra un hilo de sol entre las tablas. Con el último grito se oyen y se ven otros dos golpes. La última voz termina a las 35:56,19.
 
 [Guion de autor del cierre](guiones/31-33_Parte_06.md) · [Capturas de las escenas 31–33](capturas/cierre/README.md)
 

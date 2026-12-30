@@ -85,6 +85,6 @@ for(const [i,s] of score.entries()){
  }
  tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
 }
-book.push('*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*')
+book.push('*La luz entra por la rendija. El niño mantiene una mano en la madera y con la otra golpea dos veces durante el último grito. Retira la mano. Corte a negro. Fin del capítulo 1.*')
 tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los siete bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` `bridgeCamera.js`, `finale.js`, `finalCamera.js` y `storyRoom.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
 for(const [name,doc] of [['Montaje',book],['Tecnico',tech]])writeFileSync(join(dest,name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')
