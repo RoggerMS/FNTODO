@@ -6,11 +6,12 @@ Capturas del HTML autónomo en Chromium sin conexión, a 1280 × 720. Pulsa cada
 
 ## Los primeros segundos
 
-La primera imagen anticipa el peligro junto a la rueda. Antes de saber quién lo apartará del camino, volvemos al callejón. Los cascos dan paso al goteo de los tejados.
+El capítulo empieza en el callejón. Desde el farol seguimos a la mariposa hasta el viajero. El narrador anuncia que estás a punto de conocer a alguien. Justo cuando va a decir a quién lleva tres años entrenando para matar ese chico, se corta la señal.
 
-| Antes | Después |
+| Inicio del movimiento | Continuación |
 |---|---|
-| [![La rueda se acerca al guante azul](rueda.jpg)](rueda.jpg) **00:01,99 · C001** · La rueda se acerca al guante. | [![El viajero al fondo del callejón](callejon.jpg)](callejon.jpg) **00:06,85 · C002** · Encontramos al viajero justo antes del fallo de imagen y sonido. |
+| [![Una mariposa en el borde del farol](farol.jpg)](farol.jpg) **00:00,00 · C001** · El fotograma inicial también es la portada del reproductor. | [![La mariposa levanta el vuelo](vuelo.jpg)](vuelo.jpg) **00:01,12 · C001** · La cámara avanza entre las fachadas. |
+| [![La mariposa se desvía hacia la derecha](callejon.jpg)](callejon.jpg) **00:04,53 · C002** · Se despeja la vista del viajero. | [![El viajero duerme sobre los adoquines](viajero.jpg)](viajero.jpg) **00:06,85 · C002** · Nos acercamos a su rostro antes de la interferencia de 0,8 s. |
 | [![La gota se rompe sobre la mejilla](rostro.jpg)](rostro.jpg) **00:13,51 · C004** · La segunda gota lo sobresalta. | [![El viajero abre los ojos](ojos.jpg)](ojos.jpg) **00:15,65 · C004** · Levanta la mirada. |
 | [![La mano apoyada](guante.jpg)](guante.jpg) **00:16,32 · C005** · La mano queda fuera de la capa. | [![Anillos y salpicaduras en el barro](barro.jpg)](barro.jpg) **00:17,16 · C005** · Al intentar incorporarse, el guante resbala. |
 

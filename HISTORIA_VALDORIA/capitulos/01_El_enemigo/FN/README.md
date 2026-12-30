@@ -68,6 +68,7 @@ Ambos comandos admiten una carpeta de destino alternativa como primer argumento.
 | troupe.js | Daro, disfraz, cinta, barandas plegables, río y figuras pintadas |
 | costume.js, actor.js | Peinados, vestuario, fisonomía, gestos y movimiento secundario |
 | cues.js, director.js | Reloj acumulado, partes, índice de escenas y recorrido por el callejón |
+| butterfly.js | Alas articuladas, dibujo de las celdas y vuelo sobre el callejón |
 | intro.js, plaza.js, friendship.js | Actuación, objetos y cámaras de los tres grupos de escenas |
 | solar.js | Puesto, lona, cinemática y cámaras de las frutas solares en las escenas 07 y 11 |
 | sequence.js, actor.js, market.js | Restablecimiento al saltar en el tiempo, gestos y utilería |
@@ -126,13 +127,13 @@ La verificación de Chromium incluye `scripts/solarChecks.js`. Mide el alcance d
 
 ## Pruebas de la revisión del capítulo 1
 
-La primera toma usa 0,49 s del rescate de la escena 05 en 2,68 s de película. La narración y los cascos tienen su propio reloj. El corte precede al tirón. En el callejón la cámara recorre la curva original hasta la interferencia de 7,20 a 8,00 s. Al levantarse, el viajero recoge el costado derecho de la capa para apoyar la mano sobre el barro.
+El primer fotograma del reproductor muestra el farol del callejón. C001 y C002 comparten un recorrido continuo, desde el despegue de la mariposa hasta el rostro del viajero. La locución se mantiene entera y los subtítulos cambian de oración en 3,94 s. La interferencia ocupa de 7,20 a 8,00 s. El rescate se ve por primera vez en la escena 05. Al levantarse, el viajero recoge el costado derecho de la capa para apoyar la mano sobre el barro.
 
 El comando `python3 scripts/verify.py` ejecuta también estas comprobaciones sobre el HTML ya compilado.
 
 | Prueba | Qué comprueba |
 |---|---|
-| `openingChecks.js` | Guante frente a la llanta y el cubo de la rueda, proyección de la mano, separación de la capa, gotas y saltos desde el final |
+| `openingChecks.js` | Continuidad del vuelo y del encuadre, distancia del guante a la rueda en el rescate, proyección de la mano, separación de la capa, gotas y saltos desde el final |
 | `cityChecks.js` | Envolventes de casas, balcones, toldos, torre y tarima. Visibilidad desde cuatro puntos del recorrido |
 | `crateChecks.js` | Posición de los dedos, los brazos y la carga de Milo respecto a la madera, incluido el cambio de escena |
 | `clapChecks.js` | Apertura, contacto y orientación de las manos de cada intérprete en los instantes que disparan el sonido |

@@ -1,20 +1,19 @@
 // Reloj en segundos relativo a cada escena. El silencio del fallo tampoco lleva texto.
-export const returnToAlley=2.68
 export const introCues=[
  {
   title:'Introducción',duration:15.8,
   lines:[
-   [.1,7.2,'El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…','Narrador'],
+   [.1,7.2,'Estás a punto de conocer a un chico que te va a salvar. Lleva tres años entrenando para matar a los…','Narrador',{pace:1.02}],
    [9.55,12.3,'Mmm… cinco minutos más…','Viajero'],
    [13.61,15.2,'¡Ah! ¿Qué…?','Viajero']
   ],
   shots:[
-   [0,'Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón.'],
-   [returnToAlley,'El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s.'],
+   [0,'Una mariposa abre las alas sobre el farol del callejón. La cámara se despega del farol con ella.'],
+   [3.5,'Sin cortar, bajamos entre las fachadas. La mariposa se aparta y descubrimos al viajero tendido. La frase se rompe con una interferencia de 0,8 s.'],
    [8,'Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.'],
    [12.54,'Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista.']
   ],
-  fx:[[.21,'hoof'],[.89,'hoof'],[1.66,'hoof'],[2.34,'hoof'],[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
+  fx:[[.37,'flutter'],[4.94,'flutter'],[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
  },
  {
   title:'El despertar',duration:49,

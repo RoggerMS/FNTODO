@@ -24,6 +24,16 @@ with sync_playwright() as p:
     assert page.locator("#chapters button").count() == 33
     assert page.locator("#parts button").count() == 6
     page.evaluate("Flip.state.quality='low'; Flip.state.shadows=false; Flip.edit('quality')")
+    # La portada es el mismo cuadro que inicia la película.
+    page.evaluate("""()=>{
+      const F=Flip,b=F.filmSet.m.butterfly.root
+      const snapshot=()=>[...F.camera.position.toArray(),...F.camera.quaternion.toArray(),
+        ...b.position.toArray(),b.visible,F.frame.scene,F.frame.s.pose]
+      const still=snapshot()
+      F.cut(0)
+      if(!b.visible||F.frame.scene!==1||JSON.stringify(still)!==JSON.stringify(snapshot()))
+        throw Error('Salto al pasar de la portada al callejón')
+    }""")
     page.click("#demo")
     page.wait_for_function("Flip.time>0 && Flip.playing")
     page.keyboard.press("p")
@@ -162,6 +172,11 @@ with sync_playwright() as p:
         if(!F.filmSet.m.cloth.visible||!F.filmSet.m.washTub.visible)throw Error('Falta el trapo húmedo o la cubeta')
         cut(6,46.5)
         if(!F.filmSet.m.towel.visible)throw Error('Falta el trapo húmedo en la mano de Teo')
+        for(const t of [.1,3.93,3.94,7.19]){
+          F.cut(t)
+          const text=t<3.94?'Estás a punto de conocer a un chico que te va a salvar.':'Lleva tres años entrenando para matar a los…'
+          if(el('subtitle').textContent!==text)throw Error('Frase de apertura en '+t)
+        }
         for(const t of [7.19,7.2,7.99,8]){
           F.cut(t)
           const glitch=t>=7.2 && t<8

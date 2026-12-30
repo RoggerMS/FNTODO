@@ -1,10 +1,12 @@
 import * as T from 'three'
+import {butterfly} from './butterfly.js'
 import {alleyTravel} from './director.js'
 import {DX,V,put,at,group,ball,box,PI,sin,cos} from './market.js'
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
  const all=m.arrival=group(m.p),g=m.stream=group(all,-.31,0,.63)
+ m.butterfly=butterfly(all)
  box(g,0x302135,0,.016,0,.57,.018,.17)
  box(g,0x3486a6,0,.026,0,.53,.006,.13)
  for(let i=-2;i<=2;i++)box(g,0x66575e,.105*i,.033,0,.024,.021,.18)
@@ -59,6 +61,7 @@ export function intro(ctx){
  const {n,t,m,prop}=ctx
  if(!m.arrival)props(m)
  m.arrival.visible=true
+ m.butterfly.root.visible=false
  for(const g of m.spray)g.visible=false
  for(const g of m.rings)g.visible=false
  for(const g of m.silt)g.visible=false
@@ -100,7 +103,8 @@ function establish({t,A,m,f,actor,L,I,E,W,cam}){
   g.scale.setScalar((.008+.002*(j%3))*(1-q*q))
  })
  if(t<8){
-  alleyTravel(t,cam)
+  m.butterfly.animate(t)
+  alleyTravel(t,cam,face)
  }else{
   const u=E(8,12.54),j=E(13.4,13.67)-E(13.67,14.3),k=E(14.79,15.8)
   cam(-.48+.67*u+.073*j-.43*k,1.92-.25*u+.126*j-.26*k,.18-.21*u-.235*k,face,48+4*j+4*k)

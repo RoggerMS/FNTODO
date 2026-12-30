@@ -31,19 +31,19 @@ C indica el plano. Las intervenciones llevan tiempo de entrada y de salida. Los 
 
 ### 01 · Introducción · 00:00,00–00:15,80
 
-La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.
+En el callejón, una mariposa nos guía hasta el viajero dormido. El narrador anuncia un encuentro y la interferencia oculta a quién lleva tres años entrenando para matar ese chico.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 00:00,00–00:02,68 | C001 | Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón. |
-| 00:00,10–00:07,20 | Narrador | El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los… |
-| 00:02,68–00:08,00 | C002 | El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s. |
+| 00:00,00–00:03,50 | C001 | Una mariposa abre las alas sobre el farol del callejón. La cámara se despega del farol con ella. |
+| 00:00,10–00:07,20 | Narrador | Estás a punto de conocer a un chico que te va a salvar. Lleva tres años entrenando para matar a los… |
+| 00:03,50–00:08,00 | C002 | Sin cortar, bajamos entre las fachadas. La mariposa se aparta y descubrimos al viajero tendido. La frase se rompe con una interferencia de 0,8 s. |
 | 00:08,00–00:12,54 | C003 | Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos. |
 | 00:09,55–00:12,30 | Protagonista | Mmm… cinco minutos más… |
 | 00:12,54–00:15,80 | C004 | Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista. |
 | 00:13,61–00:15,20 | Protagonista | ¡Ah! ¿Qué…? |
 
-**Efectos** · 00:00,21 Cascos · 00:00,89 Cascos · 00:01,66 Cascos · 00:02,34 Cascos · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
+**Efectos** · 00:00,37 Aleteo · 00:04,94 Aleteo · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
 
 ### 02 · El despertar · 00:15,80–01:04,80
 
