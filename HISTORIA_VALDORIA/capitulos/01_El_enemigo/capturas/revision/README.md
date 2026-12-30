@@ -4,6 +4,16 @@
 
 Capturas del HTML autónomo en Chromium sin conexión, a 1280 × 720. Pulsa cada imagen para ampliarla. Los tiempos corresponden al contador de la película. Las **vistas de control** muestran el mismo instante desde una cámara auxiliar.
 
+## Los primeros segundos
+
+La primera imagen anticipa el peligro junto a la rueda. Antes de saber quién lo apartará del camino, volvemos al callejón. Los cascos dan paso al goteo de los tejados.
+
+| Antes | Después |
+|---|---|
+| [![La rueda se acerca al guante azul](rueda.jpg)](rueda.jpg) **00:01,99 · C001** · La rueda se acerca al guante. | [![El viajero al fondo del callejón](callejon.jpg)](callejon.jpg) **00:06,85 · C002** · Encontramos al viajero justo antes del fallo de imagen y sonido. |
+| [![La gota se rompe sobre la mejilla](rostro.jpg)](rostro.jpg) **00:13,51 · C004** · La segunda gota lo sobresalta. | [![El viajero abre los ojos](ojos.jpg)](ojos.jpg) **00:15,65 · C004** · Levanta la mirada. |
+| [![La mano apoyada](guante.jpg)](guante.jpg) **00:16,32 · C005** · La mano queda fuera de la capa. | [![Anillos y salpicaduras en el barro](barro.jpg)](barro.jpg) **00:17,16 · C005** · Al intentar incorporarse, el guante resbala. |
+
 ## Del portal al campanario
 
 | El viajero mira hacia la torre | La cámara sigue su mirada |
