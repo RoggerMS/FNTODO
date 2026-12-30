@@ -8,7 +8,7 @@ Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver el cierre, selecc
 
 La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
 
-[Ver el campanario, las manos y el cierre con sus tiempos](capturas/cierre/README.md)
+[**Revisión del capítulo con fotogramas y tiempos**](capturas/revision/README.md) · [Capturas del montaje anterior](capturas/cierre/README.md)
 
 ## Orden de lectura
 

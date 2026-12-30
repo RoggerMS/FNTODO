@@ -42,7 +42,7 @@ function timber(){
  const g=layer.getContext('2d'),image=g.createImageData(W,H)
  const data=image.data
  for(let y=0;y<H;y++){
-  const edge=seam(y)
+  const edge=seam(y),shade=1-.65*T.MathUtils.smoothstep(y,470,560)
   for(let x=0;x<W;x++){
    const dx=x-edge,dy=y-Y
    const board=Math.floor(dx/178),u=dx-178*board
@@ -53,7 +53,7 @@ function timber(){
    const grooves=.38*hash(Math.floor(grain))+.27*Math.sin(.38*grain)+.35*hash(i)
    const ridge=Math.min(u,178-u)
    const dark=ridge<3?.13:ridge<6?1.54:1
-   const wood=fade*dark*(.65+hash(board)*.5+grooves)*(y>512?.35:1)
+   const wood=fade*dark*(.65+hash(board)*.5+grooves)*shade
    const rim=37*Math.exp(-Math.abs(dx)/14-Math.abs(dy)/74)
    data[i]=13*wood+rim
    data[i+1]=10*wood+.72*rim
