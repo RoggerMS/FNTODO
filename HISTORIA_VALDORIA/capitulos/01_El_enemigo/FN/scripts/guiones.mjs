@@ -20,7 +20,7 @@ const sounds={
  glitch:'Interferencia digital · 0,80 s',drop:'Gota en el rostro',slip:'Barro y deslizamiento',steps:'Pisada',step:'Paso',pocket:'Roce de la capa',tin:'Rebote del cristal',sparkle:'Destello',heat:'Calor repentino',blow:'Soplido',echo:'Resonancia del cristal',hoof:'Cascos',cloth:'Tela',splash:'Agua',magic:'Magia',portal:'Portal',paper:'Papel',stomach:'Estómago',wood:'Caja',rope:'Cuerda tirante',knock:'Golpe de madera',jump:'Salto',catch:'Captura',bread:'Pan',laugh:'Aire de la risa',bell:'Brillo del emblema',pulse:'Vibración bajo la tela'
 }
 const motives=[
- 'Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.',
+ 'La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.',
  'El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una explicación y descubre la ropa ajena.',
  'Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una prueba antes de confiarle la posibilidad de volver a casa.',
  'Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae justo cuando debería mirar la calzada.',
@@ -85,6 +85,6 @@ for(const [i,s] of score.entries()){
  }
  tech.push(rows.join('\n'),'**Efectos** · '+s.fx.map(([t,kind])=>stamp(s.start+t)+' '+sounds[kind]).join(' · '))
 }
-book.push('*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*')
+book.push('*La luz entra por la rendija. El niño mantiene una mano en la madera y con la otra golpea dos veces durante el último grito. Retira la mano. Corte a negro. Fin del capítulo 1.*')
 tech.push('### Fuentes de esta versión','El índice temporal se calcula en `FN/assets/cues.js` desde los siete bloques de diálogos. Los contactos y la tela usan `arms.js`, `chest.js` y `headwear.js`. El hogar y la madre se construyen en `home.js`. La dirección está en `intro.js`, `plaza.js`, `solar.js`, `friendship.js`, `greeting.js`, `offer.js`, `bridgeScene.js` `bridgeCamera.js`, `finale.js`, `finalCamera.js` y `storyRoom.js`. El montaje reutiliza el reparto y los escenarios de HISTORIA_VALDORIA. Para actualizar ambos guiones ejecuta `node scripts/guiones.mjs` dentro de FN. Consulta el README para compilar y validar el HTML autónomo.')
 for(const [name,doc] of [['Montaje',book],['Tecnico',tech]])writeFileSync(join(dest,name+'.md'),doc.join('\n\n').replaceAll('  \n','<br>')+'\n')

@@ -1,6 +1,7 @@
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
 import * as T from 'three'
+import {fitGrip} from './actor.js'
 import {pin,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 
 export function plaza(ctx){
@@ -41,7 +42,8 @@ export function plaza(ctx){
   a.gazeY=-.86*check-.83*W(29.3,34.5)
   a.lean=-.23*W(2.44,4.14)+.17*check+.18*W(29.6,34.29)+.053*sin(13*t)*W(23.71,25.53)
   a.lh=[.41,.86,-.044,touch]
-  a.rh=[-.23,.83,.25,W(2.56,5.62)]
+  // Retira la muñeca antes de levantar el puño, fuera del cubo de la rueda.
+  a.rh=[-.23,.83,.25-.17*W(2.28,3.1,.32),W(2.56,5.62)]
   if(t>12){
    const empty=W(33.59,36.82,.48)
    a.rh=t<29?palm(-1,check+W(17.75,20.05)+W(23.39,26),.93+.29*W(23.39,26)):pocket(W(29.8,32),false)
@@ -272,17 +274,54 @@ export function plaza(ctx){
   extra(m.lady,I(13.3,20.6),'-',-10.31+DX+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
   m.bread.visible=I(13.3,20.6);m.bread.scale.setScalar(1.32)
   m.bread.position.copy(path(grip(m.lady),grip(m.lady,true),.5))
-  const burden=W(40.43,52.7,1.16)
-  mx-=.35*E(40.3,45.51);mz-=.59*E(40.3,45.51)
-  c.headPitch=.34*burden+.45*W(52.74,54.29)
-  c.headYaw=.57*sin(t)*W(40.43,46.98)
-  c.emotion=mood(40,'determined',51,'confused')
-  c.lean=.19*burden
+  // C096. Milo llega por el lateral abierto. Levanta primero la caja,
+  // rebasa el tablero y deposita los dos patines antes de soltar las asas.
+  const ready=E(37.7,40.1),lift=E(41.21,41.94),land=E(44.13,44.52)
+  const release=E(44.84,45.44),clear=E(45.23,46.06)
+  const approach=E(47.91,49.22),burden=ready*(1-clear)
+  const y=.875+.407*lift-.077*land+.011*sin(9*t)*W(41.27,44.27,.39)
+  // Seis apoyos alternos por tramo. La pelvis avanza entre los dos pies.
+  const carry=L(41.97,44.39),depart=L(46.15,48.04)
+  const zLoad=-14.22+.84*carry
+  myaw+=(2.22-PI/2)*ready-(1.82-PI/2)*approach
+  mx+=.02*ready-.37*approach
+  mz+=(-1.08+.84*carry)*ready-.84*depart
+  c.headPitch=.32*burden-.21*W(42.02,43.66,.49)+.39*W(52.74,54.29)
+  c.headYaw=.31*W(41.16,41.83,.25)-1.16*W(41.94,43.74,.41)-.38*W(44.25,45.46,.35)-.18*depart
+  c.emotion=mood(40,'determined',43.86,'tired',46.3,'curious',51,'confused')
+  c.lean=.075*burden*(1-lift)-.025*(lift-land)
+  c.weight=.027*sin(9*t)*W(42,44.23,.35)
   for(let i=0;i<2;i++){
-   extra(m.porters[i],I(40.2,53.62),'-',-2.71+DX+.82*i+.73*E(48,53),-14.83+.23*i,-.64,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
+   extra(m.porters[i],I(40.2,53.62),'-',-2.14+DX+.93*i+.73*E(48,53),-15+.23*i,-1.01,{headPitch:.22,armL:1.44*W(41.1+i,45+i)})
   }
-  c.rh=[-.279,.73+.077*sin(t*5),.344,burden]
-  c.lh=[.279,.73+.077*sin(t*5),.344,burden]
+  // Pasos laterales con apoyos alternos. Los pies cambian de sitio en
+  // lugar de reproducir una marcha frontal mientras la caja va de lado.
+  const distance=.84*(carry-depart)
+  for(const [key,i] of [['R',-1],['L',1]]){
+   let stepZ=0,height=0
+   for(const [progress,span] of [[carry,.84],[depart,-.84]]){
+    for(let k=0;k<3;k++){
+     const phase=6*progress-2*k-(i*span>0?0:1)
+     const u=T.MathUtils.smoothstep(phase,0,1)
+     stepZ+=span*u/3
+     height+=.07*sin(PI*u)
+    }
+   }
+   c['foot'+key]=[i*.119+(stepZ-distance)/M.root.scale.x,.091+height,.02,W(41.19,48.52,.47)]
+   c['stretch'+key]=.15*burden
+   c['pole'+key]=[i,.33,-.28,burden]
+   // Una rotación de un cuarto de vuelta deja el eje de la empuñadura
+   // paralelo al eje X de la muñeca. Restar el anclaje local de la palma.
+   const handle=m.handles[i].position
+   const offset=M[key==='R'?'right':'left'].grasp.position
+   const side=Math.abs(handle.z)/M.root.scale.x-offset.z+.097*release
+   const high=(y+handle.y)/M.root.scale.y+.015*release
+   const front=(.66-handle.x)/M.root.scale.z-offset.y-.389*release
+   c[key==='R'?'rh':'lh']=[i*side,high,front,burden,PI/2,.92-.77*release,i*PI/2]
+  }
+  m.delivery.position.set(-10.63,y,zLoad)
+  step(c,.37*approach,W(47.91,49.22,.43))
+  m.delivery.visible=t>=40.2
  }
  actor(A,'Viajero',x,z,yaw,a)
  // Teo apunta a la manga real, incluso en el segundo frenazo junto a la calzada.
@@ -315,10 +354,8 @@ export function plaza(ctx){
   }
   m.towel.visible=t>=45.26
  }
- if(n===10){
-  const drop=E(51.42,52.62)
-  show(m.delivery,path(path(grip(M),grip(M,true),.5),V(-3.83+DX,1.205,-13.38),drop))
-  m.delivery.visible=t>=40.2
+ if(n===10&&m.delivery.visible)for(const d of [M.right,M.left]){
+  fitGrip(d,at(m.handles[d.i]),m.handles[d.i].scale.x,1-E(44.84,45.44),true)
  }
  function palm(s,weight,h=.83){return [.24*s,h,.38,weight,1.25,.12]}
  const eye=at(A.head),te=at(B.head),mi=at(M.head),mid=path(eye,te,.5)

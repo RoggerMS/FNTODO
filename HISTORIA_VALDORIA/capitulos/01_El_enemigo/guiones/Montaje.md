@@ -14,13 +14,13 @@ Hasta el espejo, el viajero cree ser humano. Solo él ve las franjas violetas. L
 
 ### 01 · Introducción · 00:00,00–00:15,80
 
-Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.
+La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.
 
-*Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda.*
+*Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón.*
 
 **NARRADOR**<br>El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…
 
-*Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s.*
+*El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s.*
 
 *Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.*
 
@@ -2028,7 +2028,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 *Negro y tres segundos sin sonido.*
 
-*Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro.*
+*Desde dentro, entra un hilo de sol entre los dedos. La izquierda sostiene al niño mientras la derecha golpea dos veces más al gritar «¡Déjeme salir!». Corte a negro.*
 
 **NIÑO · VOZ REAL**<br>¡Señor…!
 
@@ -2036,4 +2036,4 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 **NIÑO · VOZ REAL**<br>¡DÉJEME SALIR!
 
-*Un hilo de luz sube desde la esquina inferior izquierda. Se abre hacia los dos lados y corta a negro al terminar el grito. Fin del capítulo 1.*
+*La luz entra por la rendija. El niño mantiene una mano en la madera y con la otra golpea dos veces durante el último grito. Retira la mano. Corte a negro. Fin del capítulo 1.*

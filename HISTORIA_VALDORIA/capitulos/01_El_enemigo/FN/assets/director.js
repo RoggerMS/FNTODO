@@ -1,4 +1,5 @@
 import {voices,scenes,duration as filmDuration} from './cues.js'
+import {returnToAlley} from './introCues.js'
 import * as T from 'three'
 const {PI,sin,cos}=Math
 const V=(...p)=>new T.Vector3(...p),rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
@@ -15,10 +16,10 @@ export function shot(t){
  const chapter=chapters.findLastIndex(c=>c[0]<=t)
  return {s:{pose:'idle',hood:true},chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null,held:false}
 }
-// La misma curva entre fachadas del plano original, dilatada de 4,6 a 8 s.
+// Se recorre la curva completa desde el corte de la rueda hasta la primera gota.
 // El avance sigue durante la interferencia anterior al corte cenital.
 export function alleyTravel(t,cam){
- const u=t*4.6/8,k=u/4.6,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
+ const k=(t-returnToAlley)/(8-returnToAlley),u=4.6*k,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
  cam(.24-1.25*pass+1.09*ease(2.6,4.6,u),1.53+.23*pass-.71*ease(2.85,4.6,u),z,
    V(-.95*(1-ease(1.35,3.4,u)),1.61-1.23*ease(1.45,4.5,u),Math.max(-.15,z-5.4)),
    55-10*ease(2.4,4.6,u))

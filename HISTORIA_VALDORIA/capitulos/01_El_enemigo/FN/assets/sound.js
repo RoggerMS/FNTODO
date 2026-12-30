@@ -1,4 +1,5 @@
 import {effects,score} from './cues.js'
+import {palmHits} from './applause.js'
 // Partitura original para el montaje. Cada entrada se sincroniza con el cabezal.
 export class Sound {
  constructor(){
@@ -19,11 +20,14 @@ export class Sound {
    else if(t>=7)note[0]=score[1].start+(t-7)*2
   }
   for(let i=0;i<7;i++)for(const d of [0,12,19,28])add(street+22+i*.96,55+d,2.3,.025/(1+d*.06),'sine',.018)
-  this.fx=effects.slice()
+  // Las marcas de la hoja de montaje describen cada tanda. La mezcla
+  // dispara una sola percusión por cada contacto real, incluso tras buscar.
+  this.fx=effects.filter(([at,kind])=>!(kind==='clap'&&at>=score[28].start||kind==='ovation'||kind==='distant'))
+  for(const hit of palmHits)this.fx.push([score[hit.scene-1].start+hit.at,'palm',hit])
   const steps=(scene,a,b,dt)=>{for(let t=a;t<b;t+=dt)this.fx.push([score[scene-1].start+t,'step'])}
   steps(4,14.89,26.45,.48);steps(12,31.31,34.83,.51);steps(16,60.73,78,.49)
   for(let t=.3;t<7.1;t+=.46)this.fx.push([t,'wheels'])
-  for(const t of [1.23,2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
+  for(const t of [2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
   this.fx.sort((a,b)=>a[0]-b[0])
   this.loops=[]
  }
@@ -107,18 +111,24 @@ export class Sound {
    const hz=440*2**((pitch-69)/12)
    tone(hz,d,a,hz,0,type,rise,this.bed)
   }
-  for(const [at,kind] of this.fx){
+  for(const [at,kind,hit] of this.fx){
    if(at<=this.prev||at>t)continue
    switch(kind){
     case 'tap':tone(262,.132,.147,162);noise(1480,.086,.209);break
     case 'cover':tone(311,.093,.106,217);noise(1132,.087,.117);break
     case 'door':tone(127,.54,.26,67);tone(232,.28,.11,170);noise(487,.217,.39);break
     case 'gasp':noise(1210,.39,.111,0,.72);noise(521,.51,.103,.083);break
-    case 'ovation':case 'distant':case 'cheer':
-     for(let j=0;j<(kind==='cheer'?13:53);j++){
+    case 'palm':{
+     const gain=hit.volume*(talking?.52:1)
+     noise(hit.hz,.084,gain,0,1.06)
+     noise(hit.hz*.37,.109,gain*.7,.006,.91)
+     break
+    }
+    case 'cheer':
+     for(let j=0;j<13;j++){
       const shift=j*.051+.018*Math.sin(j*13)
-      noise(861+719*(1+Math.sin(j*17)),.11,j%3?.079:.106,shift,kind==='distant'?.37:1.12)
-      noise(393,.137,kind==='distant'?.008:.044,shift+.017)
+      noise(861+719*(1+Math.sin(j*17)),.11,j%3?.079:.106,shift,1.12)
+      noise(393,.137,.044,shift+.017)
      }
      break
     case 'reverse':

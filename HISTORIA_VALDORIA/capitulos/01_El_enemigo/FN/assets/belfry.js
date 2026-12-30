@@ -232,7 +232,7 @@ function tower(parent){
 export function belfry(world,m){
  const base=tower(world.layers.city)
  const {roofer:a,scaffold:deck,bucket,brush,safety,safetyL,safetyR}=m
- world.layers.city.add(deck,bucket,brush,safety,safetyL,safetyR,a.root,m.bust)
+ world.layers.city.add(deck,bucket,brush,safety,safetyL,safetyR,a.root)
  const linen=0xffebbf,leather=0x60372a
  ball(a.head,0x99513b,0,.266,-.037,.457,.268,.46)
  cyl(a.head,0xbc6441,0,.2,-.024,.432,.109)

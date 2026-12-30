@@ -31,19 +31,19 @@ C indica el plano. Las intervenciones llevan tiempo de entrada y de salida. Los 
 
 ### 01 · Introducción · 00:00,00–00:15,80
 
-Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.
+La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 00:00,00–00:05,10 | C001 | Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda. |
+| 00:00,00–00:02,68 | C001 | Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón. |
 | 00:00,10–00:07,20 | Narrador | El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los… |
-| 00:05,10–00:08,00 | C002 | Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s. |
+| 00:02,68–00:08,00 | C002 | El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s. |
 | 00:08,00–00:12,54 | C003 | Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos. |
 | 00:09,55–00:12,30 | Protagonista | Mmm… cinco minutos más… |
 | 00:12,54–00:15,80 | C004 | Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista. |
 | 00:13,61–00:15,20 | Protagonista | ¡Ah! ¿Qué…? |
 
-**Efectos** · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
+**Efectos** · 00:00,21 Cascos · 00:00,89 Cascos · 00:01,66 Cascos · 00:02,34 Cascos · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
 
 ### 02 · El despertar · 00:15,80–01:04,80
 
@@ -1275,12 +1275,12 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
 | 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
 | 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
-| 35:48,64–35:56,20 | C494 | Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro. |
+| 35:48,64–35:56,20 | C494 | Desde dentro, entra un hilo de sol entre los dedos. La izquierda sostiene al niño mientras la derecha golpea dos veces más al gritar «¡Déjeme salir!». Corte a negro. |
 | 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
 | 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
 | 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |
 
-**Efectos** · 25:32,99 Toque en el escudo · 25:33,41 Toque en el escudo · 25:33,83 Toque en el escudo · 25:34,74 Paso · 25:37,31 Rebote del cristal · 25:53,40 Respuesta de la plaza · 25:54,84 Caja · 26:06,56 Aplausos · 26:09,34 Aplausos · 26:12,12 Aplausos · 26:14,90 Aplausos · 26:17,68 Aplausos lejanos · 26:31,22 Ruedas del carruaje · 26:32,87 Cascos · 26:37,70 Pan · 26:46,80 Tela · 28:37,95 Soplido · 28:38,53 Tela · 29:31,07 Tela · 29:41,19 Tela · 30:02,13 Rebote del cristal · 30:17,80 Rebote del cristal · 30:29,76 Rebobinado · 30:32,99 Toque en el escudo · 30:33,41 Toque en el escudo · 30:33,83 Toque en el escudo · 30:59,51 Papel · 31:25,32 Papel · 31:47,28 Nudillos sobre la tapa · 31:47,70 Nudillos sobre la tapa · 31:48,12 Nudillos sobre la tapa · 31:48,45 Tela · 31:49,25 Papel · 32:01,80 Papel · 32:23,80 Papel · 32:47,06 Papel · 32:56,41 Cerrojo · 32:56,94 Bisagra del baúl · 33:00,07 Papel · 33:14,42 Papel · 33:23,80 Tela · 33:57,78 Tela · 34:24,87 Papel · 34:34,97 Papel · 35:15,16 Papel · 35:21,69 Papel · 35:25,86 Papel · 35:29,51 Papel · 35:36,21 Papel · 35:48,64 Golpe en la puerta · 35:49,07 Golpe en la puerta · 35:49,50 Golpe en la puerta · 35:49,87 Respiración · 35:51,50 Golpe en la puerta · 35:51,89 Respiración entrecortada · 35:54,06 Respiración entrecortada
+**Efectos** · 25:32,99 Toque en el escudo · 25:33,41 Toque en el escudo · 25:33,83 Toque en el escudo · 25:34,74 Paso · 25:37,31 Rebote del cristal · 25:53,40 Respuesta de la plaza · 25:54,84 Caja · 26:06,56 Aplausos · 26:09,34 Aplausos · 26:12,12 Aplausos · 26:14,90 Aplausos · 26:17,68 Aplausos lejanos · 26:31,22 Ruedas del carruaje · 26:32,87 Cascos · 26:37,70 Pan · 26:46,80 Tela · 28:37,95 Soplido · 28:38,53 Tela · 29:31,07 Tela · 29:41,19 Tela · 30:02,13 Rebote del cristal · 30:17,80 Rebote del cristal · 30:29,76 Rebobinado · 30:32,99 Toque en el escudo · 30:33,41 Toque en el escudo · 30:33,83 Toque en el escudo · 30:59,51 Papel · 31:25,32 Papel · 31:47,28 Nudillos sobre la tapa · 31:47,70 Nudillos sobre la tapa · 31:48,12 Nudillos sobre la tapa · 31:48,45 Tela · 31:49,25 Papel · 32:01,80 Papel · 32:23,80 Papel · 32:47,06 Papel · 32:56,41 Cerrojo · 32:56,94 Bisagra del baúl · 33:00,07 Papel · 33:14,42 Papel · 33:23,80 Tela · 33:57,78 Tela · 34:24,87 Papel · 34:34,97 Papel · 35:15,16 Papel · 35:21,69 Papel · 35:25,86 Papel · 35:29,51 Papel · 35:36,21 Papel · 35:48,64 Golpe en la puerta · 35:49,07 Golpe en la puerta · 35:49,50 Golpe en la puerta · 35:49,87 Respiración · 35:51,50 Golpe en la puerta · 35:51,89 Respiración entrecortada · 35:54,06 Respiración entrecortada · 35:54,96 Golpe en la puerta · 35:55,52 Golpe en la puerta
 
 ### Fuentes de esta versión
 

@@ -1,5 +1,36 @@
 // La cámara permanece dentro. Sólo la madera inmediata al hueco recibe luz.
 // El fondo se calcula una vez. El polvo y el reflejo siguen el tiempo del plano.
+import * as T from 'three'
+import {armIK} from './arms.js'
+import {finalBeats} from './finalCues.js'
+
+// Tras la toma común de N19, Ivo reúne fuerzas para dos golpes más.
+// Cada arco parte del apoyo real sobre las tablas en el fotograma solicitado.
+// Se conserva la izquierda, la postura del cuerpo y el deslizamiento por fatiga.
+export function finishPlea(actor,t){
+ if(t<finalBeats[0]-.44)return
+ const d=actor.right,step=T.MathUtils.smoothstep
+ const [a,b]=finalBeats
+ const wind=step(t,a-.44,a-.16)-step(t,a-.16,a)
+ const recoil=step(t,a+.045,a+.278)-step(t,b-.192,b)
+ const drop=step(t,b+.045,b+.58)
+ const pull=wind+.92*recoil+.71*drop
+ if(pull<=0)return
+ const local=o=>actor.root.worldToLocal(o.getWorldPosition(new T.Vector3()))
+ const wrist=local(d.hand)
+ const rotation=actor.root.getWorldQuaternion(new T.Quaternion()).invert()
+   .multiply(d.hand.getWorldQuaternion(new T.Quaternion()))
+ wrist.x-=.016*pull
+ wrist.y-=.053*pull+.108*drop
+ wrist.z-=.157*pull
+ rotation.premultiply(new T.Quaternion().setFromEuler(new T.Euler(.11*pull,.31*pull,.085*pull)))
+ armIK(d,wrist,new T.Vector3(-.62,-1,-.35),rotation)
+ for(const [i,finger] of d.fingers.entries()){
+  finger.knuckle.rotation.x-=pull*(.123+.041*i)
+  finger.middle.rotation.x-=pull*(.246+.033*i)
+  finger.tip.rotation.x-=.14*pull
+ }
+}
 let door
 const W=1280,H=720,X=735,Y=263
 const hash=i=>{const n=Math.sin(i*87.14+24.17)*3758.77;return n-Math.floor(n)}
@@ -11,7 +42,7 @@ function timber(){
  const g=layer.getContext('2d'),image=g.createImageData(W,H)
  const data=image.data
  for(let y=0;y<H;y++){
-  const edge=seam(y)
+  const edge=seam(y),shade=1-.65*T.MathUtils.smoothstep(y,470,560)
   for(let x=0;x<W;x++){
    const dx=x-edge,dy=y-Y
    const board=Math.floor(dx/178),u=dx-178*board
@@ -22,7 +53,7 @@ function timber(){
    const grooves=.38*hash(Math.floor(grain))+.27*Math.sin(.38*grain)+.35*hash(i)
    const ridge=Math.min(u,178-u)
    const dark=ridge<3?.13:ridge<6?1.54:1
-   const wood=fade*dark*(.65+hash(board)*.5+grooves)*(y>512?.35:1)
+   const wood=fade*dark*(.65+hash(board)*.5+grooves)*shade
    const rim=37*Math.exp(-Math.abs(dx)/14-Math.abs(dy)/74)
    data[i]=13*wood+rim
    data[i+1]=10*wood+.72*rim
@@ -60,6 +91,17 @@ export function lastLight(canvas,t){
   light.addColorStop(1,color+'0)')
   g.fillStyle=light;g.fillRect(-1,-1,2,2)
   g.restore()
+ }
+ // Pequeñas motas de aserrín escapan de la junta al vibrar la tabla.
+ for(const hit of finalBeats){
+  const dt=t-hit
+  if(dt<=0||dt>.52)continue
+  for(let j=0;j<10;j++){
+   const age=dt*(.7+.44*hash(537+j))
+   const x=X-11-(90+232*hash(j+147))*age
+   const y=Y+17*hash(j+93)+242*age*age-49*age*hash(j+65)
+   glow(x,y,2.4,1.8,255,212,143,(1-dt/.52)*.51)
+  }
  }
  // Conos suaves superpuestos. El haz se ensancha y pierde intensidad en el polvo.
  for(let j=0;j<33;j++){

@@ -28,7 +28,7 @@ def header():return '/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('
 def build(out):
     out.mkdir(parents=True,exist_ok=True)
     src=header()
-    for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','bridgeCues','finalCues','cues','director','speech','sound','market','belfry','solar','intro','plaza','friendship','theatre','requisites','chest','greeting','offer','washroom','troupe','home','headwear','bridgeCamera','bridgeScene','auditorium','finalCamera','illustrations','storyRoom','finale','sequence','studio','lastLight','ivo','door','main'):src+=bundle(f)
+    for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','applause','bridgeCues','finalCues','cues','director','speech','sound','market','belfry','solar','intro','plaza','friendship','theatre','requisites','chest','greeting','offer','washroom','troupe','home','headwear','bridgeCamera','bridgeScene','auditorium','finalCamera','illustrations','storyRoom','finale','sequence','studio','lastLight','ivo','door','main'):src+=bundle(f)
     src+='})();'
     html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
     p=out/'Valdoria_Capitulo_01.html'

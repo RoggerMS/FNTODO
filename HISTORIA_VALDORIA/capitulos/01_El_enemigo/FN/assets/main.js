@@ -1,5 +1,5 @@
 import {doorShot} from '../../../02_El_farol_de_Neral/personajes/Ivo/door.js'
-import {lastLight} from './lastLight.js'
+import {lastLight,finishPlea} from './lastLight.js'
 import {Narration} from './speech.js'
 import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
 import {stage} from './sequence.js'
@@ -230,7 +230,7 @@ function paint(now=performance.now()){
   const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
   world.night=s.day==='night'
   filmSet.direct(time,actor,f,camera,prop,speaking,s.quality)
-  const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
+  const sunrise=f.take==='wheel'?1:f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
   world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   if((f.scene===7||f.scene===11)&&!world.night)world.sun.position.copy(world.sun.target.position).add(V(0,23,-5.98))
   world.blob.position.y=.029
@@ -272,6 +272,7 @@ function paint(now=performance.now()){
   if(f.atDoor){
    doorView??=doorShot(beam)
    doorView.update(timeInRoom-623.84)
+   finishPlea(doorView.actor,timeInRoom)
    renderer.render(doorView.scene,doorView.camera)
   }else if(film&&f.room)renderer.render(f.room.scene,camera)
   else if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)
@@ -437,7 +438,11 @@ function present(film,f){
  el('cc').disabled=fallback
  const sub=el('subtitle'),text=q?.[2]||''
  let words=text
- if(text.length>72){
+ if(film&&f.scene===1&&q?.[3]==='Narrador'&&text.includes(' lleva ')){
+  // Dos unidades de sentido. La frase se sintetiza una sola vez.
+  const split=text.indexOf(' lleva ')
+  words=t<3.48?text.slice(0,split):text.slice(split+1)
+ }else if(text.length>72){
   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
   const progress=(t-q[0])/(q[1]-q[0])
   let boundary=0

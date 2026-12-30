@@ -8,6 +8,8 @@ export const lastPlea={
  ],
  fx:[[0,'door'],[.43,'door'],[.86,'door'],[1.23,'breath'],[2.86,'door'],[3.25,'gasp'],[5.42,'gasp']]
 }
+// Acentos de la mano derecha en C494. El bloque común con N19 se mantiene intacto.
+export const finalBeats=[630.16,630.72]
 export const finaleCues=[
  {title:'Dos malditas palabras',duration:19,lines:[
   [0.58,2.21,"Esa no era su parte.",'Niño del libreto'],
@@ -169,7 +171,8 @@ export const finaleCues=[
   [397,'paper'],[419,'paper'],[442.26,'paper'],[451.61,'latch'],[452.14,'hinge'],
   [455.27,'paper'],[469.62,'paper'],[479,'cloth'],[512.98,'cloth'],[540.07,'paper'],
   [550.17,'paper'],[590.36,'paper'],[596.89,'paper'],[601.06,'paper'],[604.71,'paper'],[611.41,'paper'],
-  ...lastPlea.fx.map(([at,key])=>[623.84+at,key])
+  ...lastPlea.fx.map(([at,key])=>[623.84+at,key]),
+  ...finalBeats.map(at=>[at,'door'])
  ],
  shots:[
   [0,'Aldren se vuelve hacia la plaza.','daro'],
@@ -311,6 +314,6 @@ export const finaleCues=[
   [604.89,'El niño sin nombre.','stranger'],
   [611.27,'Otra vez las manos. La imagen se apaga antes de oír los golpes.','hands'],
   [620.84,'Negro y tres segundos sin sonido.','black'],
-  [623.84,'Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro.','black']
+  [623.84,'Desde dentro, entra un hilo de sol entre los dedos. La izquierda sostiene al niño mientras la derecha golpea dos veces más al gritar «¡Déjeme salir!». Corte a negro.','black']
  ]}
 ]
