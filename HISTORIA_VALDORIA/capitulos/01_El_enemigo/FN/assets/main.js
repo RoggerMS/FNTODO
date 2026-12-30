@@ -1,3 +1,4 @@
+import {doorShot} from '../../../02_El_farol_de_Neral/personajes/Ivo/door.js'
 import {lastLight} from './lastLight.js'
 import {Narration} from './speech.js'
 import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
@@ -49,6 +50,7 @@ const filmSet=stage(world)
 let cursor=0,opening=false
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
 let ground=null,carryingSince=null
+let doorView=null
 let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
 const narrator=new Narration(el('read'),el('voiceWarning'),()=>{dirty=true})
 const stateName=()=>s.cam==='movie'
@@ -263,7 +265,15 @@ function paint(now=performance.now()){
  try{
   for(const o of exterior)o.visible=false
   if(film&&(indoor||filmSet.bridge.bath.door.rotation.y>0))filmSet.bridge.bath.reflect(renderer,world,camera,s.quality)
-  if(film&&f.room)renderer.render(f.room.scene,camera)
+  const timeInRoom=film&&f.scene===33?f.sceneTime:0
+  const beam=el('beam')
+  lastLight(beam,timeInRoom)
+  f.atDoor=timeInRoom>=623.84&&timeInRoom<631.4
+  if(f.atDoor){
+   doorView??=doorShot(beam)
+   doorView.update(timeInRoom-623.84)
+   renderer.render(doorView.scene,doorView.camera)
+  }else if(film&&f.room)renderer.render(f.room.scene,camera)
   else if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)
   else renderer.render(world.scene,camera)
  }finally{exterior.forEach((o,i)=>o.visible=visible[i])}
@@ -414,7 +424,7 @@ window.addEventListener('keydown',e=>{
 window.onkeyup=e=>keys.delete(e.code)
 window.onblur=()=>{keys.clear();drag=null}
 window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,get actor(){return actor},world,camera,renderer,prop,state:s,chapters,extras,restore,edit,
- get frame(){return frame},get time(){return t},get playing(){return play},
+ get doorView(){return doorView},get frame(){return frame},get time(){return t},get playing(){return play},
  cut(at){movie(at,false);paint()},seek(at){playNow(false);seek(at);paint()},
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
 el('read').onclick=()=>{narrator.toggle();dirty=true}
@@ -441,9 +451,8 @@ function present(film,f){
  el('frame').classList.toggle('manga',manga)
  canvas.style.filter=manga?'grayscale(1) contrast(1.87) brightness(1.16)':film&&f.dream?'sepia(.3) brightness(1.13) saturate(1.19)':''
  if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
- if(film&&f.dark)canvas.style.filter+=' brightness('+(1-f.dark)+')'
+ if(film&&f.dark&&!f.atDoor)canvas.style.filter+=' brightness('+(1-f.dark)+')'
  if(film&&f.recall)canvas.style.filter='sepia(.25) saturate(.82) brightness(1.09)'
- lastLight(el('beam'),film&&f.scene===33?f.sceneTime:0)
  // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
  // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
  el('frame').style.setProperty('--thought','0')

@@ -36,7 +36,10 @@ function timber(){
 
 export function lastLight(canvas,t){
  canvas.hidden=t<=625.4||t>=631.4
- if(canvas.hidden)return
+ if(canvas.hidden){
+  if(t>=623.84)canvas.getContext('2d').clearRect(0,0,W,H)
+  return
+ }
  const step=(a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
  const first=step(625.4,626.68),open=step(626.67,630.73)
  const power=first*(.42+.58*open)*(.99+.01*Math.cos(t*4))
@@ -82,4 +85,8 @@ export function lastLight(canvas,t){
   g.fillRect(seam(Y+j)-w*.5,Y+j,w,1)
  }
  g.restore()
+ // La textura de fondo de Three necesita el color ya compuesto sobre negro.
+ g.globalCompositeOperation='destination-over'
+ g.fillStyle='#000';g.fillRect(0,0,W,H)
+ g.globalCompositeOperation='source-over'
 }

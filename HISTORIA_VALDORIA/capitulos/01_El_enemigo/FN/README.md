@@ -23,6 +23,12 @@ En reposo, cada palma sigue el muslo correspondiente. Al sentarse, el viajero de
 
 En el Estudio se pueden ensayar la recogida y la suelta del cristal, la manzana y el orbe con **F**. También se puede arrastrar el objeto hasta la mano derecha del viajero. Cuando llega al guante, los dedos se cierran y el brazo lo levanta. Los objetos fijos del decorado y las entregas del guion conservan sus propias reglas de contacto.
 
+### Plano final C494
+
+El niño de Neral usa la camisa ya remendada. La cámara toma solo las mangas y las manos. La derecha llega a la puerta en los cuatro golpes del bloque `lastPlea` y la izquierda permanece apoyada. La rendija de `lastLight.js` se compone detrás de la geometría. La escena se crea al entrar por primera vez en el último plano.
+
+En el repositorio, `ivo.js` y `door.js` se editan juntos en `capitulos/02_El_farol_de_Neral/personajes/Ivo/`. El compilador incluye esos módulos en el HTML y los guarda en `FN/assets/` dentro del ZIP para que pueda reconstruirse por separado.
+
 ### Inspeccionar el campanario
 
 En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. En **07:18,70** la cámara sube hasta el tejado a medio cubrir del séptimo campanario. Hay una sola campana de 11,76 m de alto sin contar el badajo. Desde Z ≈ −26,4 se puede cruzar el soportal entre los cuatro pilares. Con la cámara libre se ven las tejas, las vigas y el andamio a 29,36 m del suelo. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.

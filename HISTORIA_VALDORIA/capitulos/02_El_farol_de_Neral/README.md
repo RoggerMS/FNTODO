@@ -4,7 +4,17 @@
 
 **[Leer el guion completo](guiones/N01-N22_Neral.md)** · [Reparto y puesta en escena](guiones/N01-N22_Neral.md#reparto-y-puesta-en-escena)
 
-La historia transcurre cuarenta años antes. Se proyecta entre las escenas 33 y 34, sin narrador ni cortes al presente. Duración prevista de 19 a 25 minutos. El HTML queda pendiente de animación.
+La historia transcurre cuarenta años antes. Se proyecta entre las escenas 33 y 34, sin narrador ni cortes al presente. Duración prevista de 19 a 25 minutos. El montaje del capítulo está pendiente de animación.
+
+## Protagonista · Ivo
+
+**[Descargar el visor 3D de Ivo](personajes/Ivo/Ivo_3D.html?raw=true)** · [Ficha, vistas y código para N01–N19](personajes/Ivo/README.md)
+
+[![Ivo con la bufanda roja en el camino de Neral](personajes/Ivo/vistas/visor.jpg)](personajes/Ivo/README.md)
+
+El modelo incluye los pies descalzos de la primera noche, las vendas de la enfermería y las botas que le presta Tom. El movimiento **Llamar a la puerta** permite ensayar el acercamiento de N19 y los golpes ya visibles al final del capítulo 1.
+
+## Actos
 
 | Acto | Escenas |
 |---|---|

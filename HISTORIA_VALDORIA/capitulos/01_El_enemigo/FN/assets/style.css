@@ -115,5 +115,5 @@ body.cinema #track{margin:1px 0 4px}
 #subtitle[data-voice=Milo]{color:#d8ffd7}
 @media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
 
-#beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#beam{display:none} /* Textura de la puerta en la escena 3D. */
 #frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:#495abf;opacity:var(--thought,0);z-index:1}

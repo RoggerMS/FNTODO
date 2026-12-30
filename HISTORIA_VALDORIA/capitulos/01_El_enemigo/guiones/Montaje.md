@@ -2028,7 +2028,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 *Negro y tres segundos sin sonido.*
 
-*Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro.*
+*Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro.*
 
 **NIÑO · VOZ REAL**<br>¡Señor…!
 

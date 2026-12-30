@@ -102,8 +102,24 @@
   check(!beam.hidden&&last.bright>first.bright,'El reflejo no crece')
   check(last.bright<beam.width*beam.height*.01&&last.average<12,'La luz descubre el exterior')
   check(F.frame.dark===1&&F.frame.line[2]==='¡DÉJEME SALIR!'&&!F.frame.s.talk,'Última súplica')
+  // El apoyo se mantiene entre los cuatro golpes originales. La cámara
+  // solo puede ver las manos y los puños de la camisa, incluso al rebobinar.
+  const {actor:kid,camera:eye}=F.doorView
+  const echo=()=>[kid.left.hand,kid.right.hand,kid.right.indexTip].flatMap(o=>at(o).toArray())
+  const endPose=echo()
+  for(const t of [623.84,624.27,624.70,626.70]){
+   cut(t)
+   check(F.frame.atDoor&&kid.stage==='boots'&&!kid.gloved,'Continuidad del almacén')
+   check(!eye.layers.test(kid.head.layers)&&eye.layers.test(kid.left.hand.layers),'Identidad del niño')
+   const z=at(kid.right.hand).z
+   check(Math.abs(z-at(kid.left.hand).z)<.001,'Contacto al golpear')
+   cut(t+.20)
+   check(z-at(kid.right.hand).z>.05&&Math.abs(z-at(kid.left.hand).z)<.001,'Retirada de la mano')
+  }
+  cut(630)
+  check(echo().every((x,i)=>Math.abs(x-endPose[i])<1e-7),'Rebobinado del último plano')
   F.cut(F.duration)
-  check(!F.playing&&!F.frame.line&&F.frame.dark===1&&beam.hidden,'Fin del capítulo')
+  check(!F.playing&&!F.frame.line&&F.frame.dark===1&&!F.frame.atDoor&&beam.hidden,'Fin del capítulo')
   cut(69,30)
   check(select.hidden&&!F.frame.room&&!F.frame.dark&&F.frame.line[2]==='A mi mamá.','Volver a la plaza')
   cut(0,1)
