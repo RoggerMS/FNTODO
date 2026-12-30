@@ -354,13 +354,13 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 ### 08 · Una ciudad conocida · 06:22,80–07:06,80
 
-El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
+El portal descarta la feria. El campanario a medio terminar le resulta familiar y necesita contrastar el nombre con alguien de allí.
 
 *El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar.*
 
 *Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.*
 
-*Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres.*
+*Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario.*
 
 **PENSAMIENTO**<br>Definitivamente esto ya no parece un evento medieval.
 
@@ -368,7 +368,7 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 
 **PENSAMIENTO**<br>Un momento…
 
-*Contraplano con las dos torres mayores y la menor entre ellas.*
+*Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.*
 
 **PENSAMIENTO**<br>Esas dos torres… y esa más pequeña en medio…
 
@@ -388,11 +388,11 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 
 **PROTAGONISTA**<br>¿La de los siete campanarios?
 
-*Milo objeta desde el mostrador y alza una mano hacia la torre menor.*
+*Milo objeta desde el mostrador y alza una mano hacia la torre en obras.*
 
 **MILO**<br>Seis y medio. El alcalde todavía nos debe medio.
 
-*La mirada del viajero vuelve al conjunto de campanarios.*
+*La mirada del viajero vuelve al tejado sin terminar.*
 
 **PENSAMIENTO**<br>No puede ser…
 
@@ -410,7 +410,7 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 
 **PROTAGONISTA**<br>En la primera página… había un tipo colgando de ahí.
 
-*Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro.*
+*La cámara sube desde la campana hasta el andamio del tejador. La imagen pasa a blanco y negro.*
 
 **NARRADOR**<br>Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo.
 
@@ -422,7 +422,7 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 
 **PROTAGONISTA**<br>Sigue ahí…
 
-*Barrido por los campanarios, el mercado y las frutas que reconoce.*
+*Barrido desde el campanario hacia el mercado y las frutas que reconoce.*
 
 **PENSAMIENTO**<br>Valdoria… los campanarios… las frutas flotantes…
 
@@ -2028,7 +2028,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 *Negro y tres segundos sin sonido.*
 
-*Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro.*
+*Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro.*
 
 **NIÑO · VOZ REAL**<br>¡Señor…!
 

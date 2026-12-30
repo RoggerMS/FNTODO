@@ -125,13 +125,13 @@ export const plazaCues=[
   shots:[
    [0,'El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar.'],
    [5.64,'Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.'],
-   [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres.'],
+   [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario.'],
    [15.28,'Entrecierra los ojos y da un paso lateral para reconocer la silueta.'],
-   [18,'Contraplano con las dos torres mayores y la menor entre ellas.'],
+   [18,'Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.'],
    [22.26,'Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.'],
    [32.68,'La sonrisa se borra. El viajero intenta confirmar el número de campanarios.'],
-   [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre menor.'],
-   [42.54,'La mirada del viajero vuelve al conjunto de campanarios.']
+   [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre en obras.'],
+   [42.54,'La mirada del viajero vuelve al tejado sin terminar.']
   ],
   fx:[[1.51,'portal'],[4.93,'portal'],[5.37,'cloth'],[6.24,'portal'],[10.01,'portal'],[16.84,'step'],[17.43,'step'],[22.63,'step']]
  },
@@ -150,11 +150,11 @@ export const plazaCues=[
   shots:[
    [0,'Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada.'],
    [5.72,'Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto.'],
-   [11.9,'Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro.'],
+   [11.9,'La cámara sube desde la campana hasta el andamio del tejador. La imagen pasa a blanco y negro.'],
    [15.08,'Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero.'],
    [21.12,'Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa.'],
    [30.15,'Regreso al color y al gesto atónito del viajero.'],
-   [32.55,'Barrido por los campanarios, el mercado y las frutas que reconoce.'],
+   [32.55,'Barrido desde el campanario hacia el mercado y las frutas que reconoce.'],
    [37.38,'Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena.'],
    [42.05,'El viajero abre los brazos y gira emocionado, Teo comparte su alegría.']
   ],

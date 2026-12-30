@@ -314,6 +314,7 @@ function makeHand(a,i,elbow,hand){
   return {fingers,thumb,thumbTip,surface,pinch,grasp,indexTip:fingers[0].pad}
 }
 export function animateFingers(d,curl,point,pinch,gem,test,weapon){
+  d.point=point
   const {i}=d
   const close=clamp(curl),squeeze=clamp(.14+close*.91)
   for(const [j,{knuckle,middle,tip,x,y}] of d.fingers.entries()){
@@ -367,6 +368,69 @@ export function animateFingers(d,curl,point,pinch,gem,test,weapon){
   d.pinch.position.lerp(pad.position.clone().applyQuaternion(tip.quaternion).add(tip.position)
     .applyQuaternion(middle.quaternion).add(middle.position).applyQuaternion(knuckle.quaternion).add(knuckle.position),.5)
 }
+// Sigue un punto del objeto durante la toma. Los dos giros se expresan en
+// el espacio del actor. Así el guante no se invierte al sentarse o girar.
+export function holdAt(a,d,anchor,world,rotation,weight){
+  if(weight<=0)return
+  const local=o=>a.root.worldToLocal(o.getWorldPosition(v()))
+  const relative=a.root.getWorldQuaternion(new T.Quaternion()).invert()
+  const rest=relative.multiply(d.hand.getWorldQuaternion(new T.Quaternion()))
+  const wrist=a.root.worldToLocal(world.clone()).sub(anchor.position.clone().applyQuaternion(rotation))
+  const goal=local(d.hand).lerp(wrist,weight)
+  goal.x+=d.i*.045*4*weight*(1-weight)
+  armIK(d,goal,d.restPole.clone().lerp(v(d.i*.87,-.65,-.36),weight),rest.slerp(rotation,weight))
+  protectHead(a,d)
+}
+
+// El volumen de contacto se mide en la mano, independientemente de la escala
+// del intérprete. Cada falange se detiene al tocar la pieza o su mango.
+export function fitGrip(d,object,radius,weight=1,handle=false){
+  if(weight<=0)return
+  const p=d.hand.worldToLocal(object.clone())
+  const r=radius/d.hand.getWorldScale(v()).x
+  const blend=weight*(1-T.MathUtils.smoothstep(p.distanceTo(d.grasp.position),.052,.135))
+  if(!blend)return
+  for(const [j,f] of d.fingers.entries()){
+    // El índice puede dar una señal aun cuando los demás sujeten el mango.
+    const amount=j?blend:blend*(1-d.point)
+    let y=f.y,z=0,angle=0
+    const dx=handle?0:f.knuckle.position.x-p.x
+    const pad=[.017,.018,.017,.015][j]
+    let reach=f.middle.position.y+f.tip.position.y+f.pad.position.y
+    for(const [joint,len,limit,size] of [[f.knuckle,f.middle.position.y,1.17,pad],
+        [f.middle,f.tip.position.y,1.45,pad*.94],[f.tip,f.pad.position.y,.98,pad*.89]]){
+      // La parte aún extendida del dedo debe pasar tangente al objeto.
+      // Probar sólo el extremo final dejaría atravesarlo al cerrar la mano.
+      const dy=p.y-y,dz=p.z-z
+      const hit=(a)=>{
+        const c=cos(a),s=-sin(a)
+        const t=T.MathUtils.clamp(dy*c+dz*s,0,reach)
+        return dx*dx+(dy-c*t)**2+(dz-s*t)**2<(r+size)**2
+      }
+      let lo=0,hi=min(limit,(Math.atan2(-dz,dy)-angle+tau)%tau)
+      if(hit(angle+hi)){
+        for(let n=0;n<9;n++){
+          const m=.5*(lo+hi)
+          if(hit(angle+m))hi=m
+          else lo=m
+        }
+      }else lo=limit
+      reach-=len
+      joint.rotation.x=mix(joint.rotation.x,-lo,amount)
+      joint.rotation.z*=1-amount
+      angle+=lo
+      y+=len*cos(angle);z-=len*sin(angle)
+    }
+  }
+  // Oposición del pulgar. La segunda falange mira al borde del objeto.
+  const u=p.clone().add(v(d.i*(handle?.036:.79*(r+.016)),-.53*(r+.016),.24*(r+.016)))
+  const first=v(d.i*.645,.195,-.739).normalize()
+  const last=u.sub(d.thumb.position).addScaledVector(first,-.051).normalize()
+  const q=new T.Quaternion().setFromUnitVectors(UP,first)
+  d.thumb.quaternion.slerp(q,blend)
+  d.thumbTip.quaternion.slerp(q.invert().multiply(new T.Quaternion().setFromUnitVectors(UP,last)),blend)
+}
+
 function makeSide(a,i){
   const c=a.c,hip=group(a.pelvis,i*.097,0,0),knee=group(hip),foot=group(knee)
   const clavicle=group(a.spine,0,.359,0),shoulder=group(clavicle,i*.225,0,0)
@@ -500,8 +564,8 @@ function animateArm(a,d,b,s,t){
   const joint=pivot(d).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
   const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
-  const rot=new T.Euler(PI-.15-move*(.24*u+g.elbow*.32),i*1.26,i*(.072+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
-  let curl=.23+.16*move+.29*run
+  const rot=new T.Euler(PI-.096-move*(.24*u+g.elbow*.32),i*1.39,i*(.068+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
+  let curl=.178+.026*sin(2.2*t+i)+.16*move+.29*run
   const aim=(to,rx,ry,rz,k,close=0)=>{
     goal.lerp(to,k)
     rot.set(mix(rot.x,rx,k),mix(rot.y,ry,k),mix(rot.z,rz,k))
@@ -509,7 +573,19 @@ function animateArm(a,d,b,s,t){
   }
   aim(v(i*.394,.084,-.261),1.75,i*2.86,-i*.5,lying,.48)
   aim(v(i*.395,.087,-.173),1.68,i*2.93,-i*.64,getup,.28)
-  aim(v(i*.193,.212,.285),1.37,0,-i*.12,sit*(1-lying)*(1-getup),.32)
+  // El reposo sigue el fémur ya resuelto, también en cajones de distinta altura.
+  // El pulgar queda hacia dentro y el dorso hacia arriba, con el codo libre por fuera.
+  const rest=sit*(1-lying)*(1-getup)
+  if(rest>0){
+    // El bolsillo sobresale por encima del muslo derecho. Adelantar la
+    // muñeca hasta la rodilla deja libre su boca y aparta también la manga.
+    const knee=R&&s.storyPocket
+    const thigh=d.knee.position.clone().multiplyScalar(knee?1.035:.64).applyQuaternion(d.hip.quaternion)
+    thigh.add(d.hip.position).applyQuaternion(a.pelvis.quaternion).add(a.pelvis.position)
+    thigh.add(v(.048*i,.149+.002*sin(t*1.94+i),knee?.017:.012*i))
+    aim(thigh,knee?1.93:1.71,i*2.94,-i*.18,rest,knee?.16:.115)
+    pole.lerp(knee?v(i*1.22,-.39,.18):v(i*.89,-.47,-.58),rest)
+  }
   aim(joint.clone().add(v(i*.201,-.272,.148*i)),1.49,0,-i*.16,jump,.68)
   if(pose==='crouch'||pose==='kneel')aim(joint.clone().add(v(i*.084,-.328,.221)),2.44,0,-i*.32,low,.36)
   if(inspect)aim(joint.clone().add(v(i*(-.058+.022*sin(3*t)),.098+.025*sin(3.6*t+i),.425)),
@@ -518,7 +594,7 @@ function animateArm(a,d,b,s,t){
     if(wave)aim(joint.clone().add(v(-.258+.067*sin(t*6),.23,.218)),.03,-PI,.27+.42*sin(t*6),wave,.07)
     if(pose==='point')aim(joint.clone().add(v(-.054,.044,.47)),PI/2,-PI/2,0,1,.82)
     if(holding&&!take){
-      aim(joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369)),1.52,0,0,1,.45)
+      aim(joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369)),1.52,0,0,s.carry??1,.45)
     }else if(weapon){
       const thrust=pose==='thrust',slash=pose==='slash'
       aim(joint.clone().add(v(-.131-.092*pull+(.24-(thrust?.15:0))*strike,
@@ -535,7 +611,15 @@ function animateArm(a,d,b,s,t){
   }
   // Posición en el espacio del actor, peso, inclinación, cierre, giro y ladeo.
   const dest=R?s.rh:s.lh
-  if(dest)aim(v(...dest.slice(0,3)),dest[4]??1.28,dest[6]??0,dest[7]??0,clamp(dest[3]??1),dest[5]??.52)
+  if(dest){
+    const k=clamp(dest[3]??1)
+    const idle=rest&&k<1&&k>0?new T.Quaternion().setFromEuler(rot):null
+    aim(v(...dest.slice(0,3)),dest[4]??1.28,dest[6]??0,dest[7]??0,k,dest[5]??.52)
+    if(idle){
+      const q=new T.Quaternion().setFromEuler(new T.Euler(dest[4]??1.28,dest[6]??0,dest[7]??0))
+      rot.setFromQuaternion(idle.slerp(q,k))
+    }
+  }
   const arm=(R?s.armR:s.armL)||0
   if(arm){
     const vec=goal.sub(joint).applyAxisAngle(v(1,0,0),-arm)
@@ -555,7 +639,7 @@ function animateArm(a,d,b,s,t){
       const grasp=ease((t-.96)/.22),release=ease((t-1.56)/.81)
       bend=mix(.12,.95,grasp)*(1-release)+release*(s.curl??.18)
     }
-    a.grip.position.set(0,.035,-.108+.012*clamp(bend))
+    a.grip.position.set(0,.035,s.gripRadius?-.039-s.gripRadius:-.108+.012*clamp(bend))
     if(pickup){
       const align=reach
       const turn=ease((t-1.39)/.93)

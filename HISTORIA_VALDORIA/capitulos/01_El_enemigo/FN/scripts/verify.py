@@ -182,14 +182,14 @@ with sync_playwright() as p:
     page.evaluate(Path(__file__).with_name("bridgeChecks.js").read_text(encoding="utf8"))
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
-    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js", "polishChecks.js"):
+    for suite in ("chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js", "polishChecks.js", "contactChecks.js"):
         result = page.evaluate(Path(__file__).with_name(suite).read_text(encoding="utf8"))
         print(f"OK · {suite} · {result}", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
     frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3,
               562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
               972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
-    frames += page.evaluate('''()=>[[7,68],[9,24],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
+    frames += page.evaluate('''()=>[[7,68],[8,43],[9,12.2],[9,24],[9,25.15],[15,22.2],[16,10.2],[16,26.2],[16,30.2],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
         [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[25,6.3],[25,8.42],[25,23.22],[26,24],[27,25.8],[27,32.9],[30,41.8],[30,45.8],[30,57.42],[30,69.17],
         [31,7],[32,11],[33,8.19],[33,11.1],[33,30.2],[33,68],[33,172],[33,239],[33,282],
         [33,308.19],[33,329],[33,347],[33,382.48],[33,388],[33,471],[33,515],[33,519.6],
@@ -235,6 +235,33 @@ with sync_playwright() as p:
     assert abs(page.evaluate("Flip.time")-round(cursor*30+1)/30)<.0001
     page.keyboard.press("ArrowLeft")
     assert abs(page.evaluate("Flip.time")-round(cursor*30)/30)<.0001
+    # Los tres objetos del Estudio deben quedar en el guante al recogerlos
+    # y volver al mismo punto al soltarlos, también si cambia la escala.
+    page.evaluate('''()=>{
+      const F=Flip, saved=F.renderer.render
+      F.renderer.render=()=>{}
+      try{
+       F.state.cam='manual'
+       F.location('alley')
+       for(const [item,scale] of [['gem',1],['fruit',.88],['orb',1.22]]){
+        Object.assign(F.state,{item,scale,yaw:-17})
+        F.setPose('pickup',false)
+        F.seek(0)
+        const origin=F.prop.root.position.clone()
+        for(const t of [1.18,1.43,1.88,2.82]){
+         F.seek(t)
+         const pos=F.prop.root.position, at=o=>o.getWorldPosition(new F.T.Vector3())
+         if(!F.frame.held||pos.distanceTo(at(F.actor.grip))>.001)throw Error('Agarre de '+item)
+         if(t===1.18&&origin.distanceTo(pos)>.002)throw Error('Salto de '+item)
+         const pads=F.actor.right.fingers.map(f=>at(f.pad).distanceTo(pos)/scale)
+         if(pads.some(r=>r<.054||r>.106))throw Error('Contacto con '+item+' '+pads)
+        }
+        F.setPose('putdown',false)
+        F.seek(2.6)
+        if(F.frame.held||F.prop.root.position.distanceTo(origin)>.001)throw Error('Suelta de '+item)
+       }
+      }finally{F.renderer.render=saved}
+    }''')
     assert not errors, errors
     browser.close()
     print(f"OK · {samples} muestras de actuación y {len(frames)} renders WebGL sin red")
