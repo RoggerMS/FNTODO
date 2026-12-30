@@ -1,4 +1,4 @@
-import {doorShot} from '../../../02_El_farol_de_Neral/personajes/Ivo/door.js'
+import {doorShot} from './door.js'
 import {lastLight,finishPlea} from './lastLight.js'
 import {Narration} from './speech.js'
 import {partStart,parts,marks,score,voices,cueAt} from './cues.js'

@@ -27,7 +27,7 @@ En el Estudio se pueden ensayar la recogida y la suelta del cristal, la manzana 
 
 El niño de Neral usa la camisa ya remendada. La cámara toma solo las mangas y las manos. La izquierda permanece apoyada. Tras los cuatro golpes del bloque `lastPlea`, dos acentos propios del plano C494 coinciden con el último grito en 35:54,96 y 35:55,52. El retroceso y el regreso de la palma se calculan en `lastLight.js` y comparten los instantes de `finalBeats` con el sonido. La rendija de `lastLight.js` se compone detrás de la geometría. La escena se crea al entrar por primera vez en el último plano.
 
-En el repositorio, `ivo.js` y `door.js` se editan juntos en `capitulos/02_El_farol_de_Neral/personajes/Ivo/`. El compilador incluye esos módulos en el HTML y los guarda en `FN/assets/` dentro del ZIP para que pueda reconstruirse por separado.
+`ivo.js` y `door.js` son instantáneas versionadas en `FN/assets/` del modelo compartido con Neral. El capítulo compila y se reconstruye usando esas copias locales, sin leer ni modificar el capítulo 2. Para actualizar la continuidad de Ivo, sincroniza las dos instantáneas de forma explícita antes de compilar.
 
 ### Inspeccionar el campanario
 
@@ -137,4 +137,5 @@ El comando `python3 scripts/verify.py` ejecuta también estas comprobaciones sob
 | `cityChecks.js` | Envolventes de casas, balcones, toldos, torre y tarima. Visibilidad desde cuatro puntos del recorrido |
 | `crateChecks.js` | Posición de los dedos, los brazos y la carga de Milo respecto a la madera, incluido el cambio de escena |
 | `clapChecks.js` | Apertura, contacto y orientación de las manos de cada intérprete en los instantes que disparan el sonido |
+| `performanceChecks.js` | Límites de draw calls y triángulos en tres encuadres de carga alta para detectar regresiones |
 | `finaleChecks.js` | Entre otras pruebas, comprueba los cuatro golpes previos y los dos acentos de C494 al gritar. Verifica también la separación de las manos de la tabla, la luz y el negro final |

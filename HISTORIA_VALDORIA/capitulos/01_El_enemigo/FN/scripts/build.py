@@ -5,14 +5,7 @@ import re,sys
 root=Path(__file__).resolve().parents[1]
 a=root/'assets'
 base=root.parent
-# El original del niño vive en Neral. El ZIP conserva una copia local para
-# que también se pueda reconstruir la película fuera del repositorio.
-neral=base.parent/'02_El_farol_de_Neral'/'personajes'/'Ivo'
-child=('ivo.js','door.js')
-def source(name):
-    if name in child and (neral/name).is_file():return neral/name
-    return a/name
-def read(name):return source(name).read_text(encoding='utf8')
+def read(name):return (a/name).read_text(encoding='utf8')
 def bundle(name):
     js=read(name+'.js')
     exports=re.findall(r'\bexport\s+(?:const|let|class|function)\s+(\w+)',js)
@@ -38,8 +31,6 @@ def build(out):
         # Incluir solo el código del capítulo y su documentación, sin recapturar salidas locales.
         files={f.relative_to(root):f for f in [root/'README.md', *a.rglob('*'), *(root/'scripts').rglob('*')]
                if f.is_file() and f.suffix in {'.js','.mjs','.md','.css','.py','.txt','.html','.json'} and f!=p}
-        for name in child:
-            files[Path('assets')/name]=source(name)
         for path,original in sorted(files.items()):
             # Fecha estable para que dos compilaciones idénticas no cambien el ZIP.
             z.writestr(ZipInfo(root.name+'/'+path.as_posix()), original.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=9)

@@ -53,3 +53,15 @@ Durante «¡Déjeme salir!», la izquierda permanece apoyada mientras la derecha
 |---|---|
 | [![Primer golpe de la súplica](golpe-1.jpg)](golpe-1.jpg) **35:54,96** · La palma llega a la madera. | [![La mano se separa para volver a golpear](retirada.jpg)](retirada.jpg) **35:55,24** · Los dedos se flexionan al retirar la mano. |
 | [![Segundo golpe junto a la rendija](golpe-2.jpg)](golpe-2.jpg) **35:55,52** · La derecha vuelve a tocar la puerta. | [![El brazo cae sin fuerza antes del corte](salida.jpg)](salida.jpg) **35:56,03** · El brazo cede. La izquierda sigue en la puerta. |
+
+## Referencias de carga WebGL
+
+Fotogramas del HTML autónomo compilado, renderizados en Chromium/WebGL 2 a 1280 × 720. Son referencias de rendimiento; no representan una corrección visual ni un antes/después.
+
+| Escena y tiempo | Draw calls | Triángulos | Fotograma |
+|---|---:|---:|---|
+| 05 · 03:21,80 | 1.403 | 991.353 | [![Escena 05](rendimiento-escena-05.jpg)](rendimiento-escena-05.jpg) |
+| 26 · 20:50,80 | 1.878 | 1.130.681 | [![Escena 26](rendimiento-escena-26.jpg)](rendimiento-escena-26.jpg) |
+| 29 · 22:51,80 | 972 | 690.493 | [![Escena 29](rendimiento-escena-29.jpg)](rendimiento-escena-29.jpg) |
+
+Estos valores son referencias de una máquina de revisión y pueden variar con GPU, navegador y calidad. El presupuesto automatizado deja un margen del 10–15 % para evitar regresiones; bajar el coste actual sigue pendiente.
