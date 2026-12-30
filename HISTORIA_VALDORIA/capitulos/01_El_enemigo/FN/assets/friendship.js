@@ -1,7 +1,8 @@
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-import {contact} from './actor.js'
-import {pin,DX,V,put,at,grip,PI,sin,cos} from './market.js'
+import * as T from 'three'
+import {contact,holdAt,fitGrip} from './actor.js'
+import {pin,DX,V,put,at,PI,sin,cos} from './market.js'
 
 export function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -69,19 +70,19 @@ export function friendship(ctx){
   // Los objetos permanecen en la misma mano mientras cambian las miradas.
   const phone=n===13?W(4.92,9.84,.65):0
   const inspect=n===13?W(-.5,5.78,.8):0
-  const sip=n===14?W(-.5,6.82,1.15):0
   const down=n===13?E(5.51,13.42):0
   baked=n<=14;leftover=1
   water=n>=14&&!finish||n===13&&t>=19.8
   borrow=n===13?E(22.16,23.82):n===15?1-E(30.9,32.78):1
-  const cup=n===13?E(20.14,22.27):n===15?1-E(32,34):1
+  const cup=water?1:0
   const food=n===13?W(-1,9.7)+W(10.3,26.4):n===14?1-E(32,36):0
   const biteA=n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   const biteB=n===13?W(1,3.7,1):n===14?W(11.29,14.27,1.16)+W(31,33):0
   a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.17,.47]
   b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.2,.45]
-  a.lh=[.28-.08*sip,.502+.201*sip-.24*phone,.28+.092*sip-.141*phone,Math.max(phone,cup*borrow),1.29,.47]
-  b.rh=[-.43,.565,.19,cup*(1-borrow),1.28,.43]
+  if(phone)a.lh=[.28,.502-.24*phone,.28-.141*phone,phone,1.29,.47]
+  a.stretchL=.14*cup
+  b.stretchR=.14*cup
   if(n===13){
    a.emotion=mood(0,'happy',5.58,'confused',8.74,'neutral',13,'sad',23.62,'shy')
    a.headYaw=-.51+.11*sway+.32*phone+1.04*E(20.58,22.49)
@@ -116,7 +117,7 @@ export function friendship(ctx){
    b.headYaw=.58*W(4,19.63)-.56*E(19.87,20.62)
    bx+=.18*support
    b.lean=.12*support
-   if(t>=33)b.rh=[-.616,.51,.234,support,1.56,.32]
+   if(t>=33)b.rh=[-.608,.472,.115,support,1.72,.122,-2.63,.23]
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
    extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
@@ -134,8 +135,9 @@ export function friendship(ctx){
    a.headYaw=.5+.065*sway-.84*(listen+look)-.66*W(46,49.37)
    a.headPitch=.48*(listen+look)+.055*sway
    a.gazeY=-.83*(listen+look)
-   a.rh=[-.19,.35+.076*showStone,.194,retrieve,1.69,.57]
-   a.lh=[.055,.374,.251,retrieve,1.6,.36]
+   a.gripRadius=.044
+   a.gemGrip=retrieve
+   a.stretchR=.106*retrieve
    a.pulse=pulse
    b.emotion=mood(0,'happy',10.14,'confused',15.71,'surprised',21.42,'neutral',37.1,'happy',42.31,'shy',46.04,'happy')
    b.headYaw=-.57+.09*sway+.91*W(45,49.45)
@@ -185,7 +187,6 @@ export function friendship(ctx){
   extra(m.elf,true,'-',-33.2,-28.8,3.02,{pose:'idle'})
   for(const [i,p] of m.porters.entries())extra(p,true,'-',-28+i*.84,-26.3+i*.71,-2.25,{pose:'idle'})
  }
- const right=grip(A),left=grip(A,true),teoR=grip(B),teoL=grip(B,true)
  const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5)
  const pocket=at(A.spine,-.18,.16,.148)
  const move=(g,v)=>g.position.copy(v)
@@ -213,9 +214,22 @@ export function friendship(ctx){
  }
  if(water){
   m.flask.visible=true
-  move(m.flask,path(teoR,left,borrow))
-  m.flask.rotation.y=.108*sway
-  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21+DX,.48,-13.36),E(32,33.34))
+  // Cada personaje toma su propia asa. La entrega tiene un intervalo de doble apoyo.
+  const sip=n===14?W(-.5,6.82,1.15):0,setDown=n===15?E(32,33.34):0
+  const from=at(B.root,-.31,.739,.352)
+  const low=n===15?1:n===14?E(9.4,12.35):0
+  const to=at(A.root,.305-.128*sip+.118*low,.744+.227*sip-.18*low,.36+.112*sip-.042*low)
+  move(m.flask,path(from,to,borrow))
+  m.flask.position.lerp(V(-9.21+DX,.48,-13.36),setDown)
+  m.flask.rotation.set(.53*sip,.045*sway,0)
+  for(const [person,arm,w] of [[A,A.left,T.MathUtils.smoothstep(borrow,.14,.48)],[B,B.right,1-T.MathUtils.smoothstep(borrow,.52,.86)]]){
+   const k=w*(1-setDown)
+   if(!k)continue
+   const target=at(m.flask,.193*arm.i,0,0)
+   const q=new T.Quaternion().setFromEuler(new T.Euler(.53*sip,arm.i*1.95,arm.i*PI/2))
+   holdAt(person,arm,arm.grasp,target,q,k)
+   fitGrip(arm,target,.022,k,true)
+  }
  }
  if(n>=15){
   m.notice.position.y=1.84
@@ -224,12 +238,19 @@ export function friendship(ctx){
  }
  if(finish){
   prop.root.visible=showStone>0
-  const point=at(A.spine,-.18,.16+.091*showStone,.158+.059*showStone)
-  move(prop.root,point)
-  prop.root.scale.setScalar(.77*showStone)
-  prop.halo.scale.setScalar(.22)
-  m.light.position.copy(at(A.spine,-.18,.169,.234))
-  m.light.intensity=.19*showStone+.43*a.pulse
+  // La mano derecha recoge la piedra por el borde del bolsillo. El objeto
+  // permanece en el hueco de los dedos durante el diálogo y al guardarlo.
+  const lift=showStone,offer=W(26,52,1.8)
+  const target=at(A.pocket,-.029-.018*lift,.055+.094*lift+.009*breath*offer,.103+.101*lift+.035*offer)
+  const rotation=new T.Quaternion().setFromEuler(new T.Euler(1.87+.18*lift,-.36,-.13))
+  holdAt(A,A.right,A.grip,target,rotation,a.gemGrip)
+  move(prop.root,at(A.grip))
+  prop.root.scale.setScalar(.77*lift)
+  prop.root.rotation.set(.19,.42+.21*offer,.1)
+  prop.halo.scale.setScalar(.19)
+  prop.halo.material.opacity=.28
+  m.light.position.copy(at(A.pocket,0,0,.081)).lerp(prop.root.position,lift)
+  m.light.intensity=.024*lift+.36*a.pulse
  }
  function pair(dist=2.7,h=.11,aside=0,fov=43){
   shot(mid.clone().add(V(aside,h,-dist)),mid.clone().add(V(0,-.185,0)),fov)
@@ -276,10 +297,10 @@ export function friendship(ctx){
   else pair(2.43-.17*E(33.62,37.3),.051,-.07,43)
  }else{
   if(t<6.63)pair(2.46,.08,.18-.27*E(0,6.63))
-  else if(t<12.14)detail(pocket,.29,.025,-.89,41)
+  else if(t<12.14)detail(pocket,-.13,.368,-.833,41)
   else if(t<17.89)pair(2.33,.08,.01)
   else if(t<23.32)close(eye,-.36,1.49,42)
-  else if(t<29.86)detail(prop.root.position,.34,.132,-.86,42)
+  else if(t<29.86)detail(path(pocket,prop.root.position,.64),.23,.36,-.84,41)
   else if(t<40.53)pair(2.33,.09,.21-.37*E(29.86,40.53),47)
   else if(t<49.49)pair(2.62,.19,.38-.73*E(43,49.49),49)
   else if(t<55.72){

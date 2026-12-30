@@ -92,6 +92,8 @@ function atelier(group,blocks){
   return {at,box,ball,cyl,rod,face,shade,glow,arch,obstacle,finish,rand,pick,instance};
 }
 
+// Centro y pilas del séptimo campanario. Las colisiones siguen los cuatro apoyos del soportal.
+export const bellSite={x:-8.67,z:-33.75,px:5.97,pz:4.96,foot:1.76}
 export function city(group,blocks){
   const {at,box,ball,cyl,rod,face,shade,glow,arch,obstacle,finish,rand,pick,instance}=atelier(group,blocks);
   function pavers(){
@@ -317,7 +319,7 @@ export function city(group,blocks){
   for(let i=0;i<28;i++){
     const a=tau*i/28,d=480+40*rand(),h=110+100*rand(),r=70+30*rand(),x=d*Math.sin(a),z=d*Math.cos(a);
     for(const [mat,k,y] of [[rock,1,h/2-3],[snow,.3,h*.85-2.7]]){
-      const m=new T.Mesh(new T.ConeGeometry(r*k,h*k,7),mat);m.position.set(x,y,z);group.add(m);
+      const m=new T.Mesh(new T.ConeGeometry(r*k+(mat===snow?.7:0),h*k,7),mat);m.position.set(x,y,z);group.add(m);
     }
   }
   box(0,-.35,0,1100,.3,1100,0x6f8a5a);
@@ -443,10 +445,10 @@ export function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
-  floor(-8.67,-28,22.5,17.6)
-  for(const side of [-1,1])for(const x of [-1,1])for(const z of [-1,1])
-    obstacle(-8.67+5.98*side+3.74*x,-33.08+3.74*z,1.22,1.22)
-  obstacle(-8.67,-30,2.57,2.79)
+  floor(bellSite.x,-30,22.5,21.7)
+  const site=bellSite
+  for(const x of sides)for(const z of sides)
+    obstacle(site.x+site.px*x,site.z+site.pz*z,site.foot,site.foot)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);

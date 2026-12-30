@@ -121,7 +121,7 @@ body.cinema #track{margin:1px 0 4px}
 #subtitle[data-voice=Milo]{color:#d8ffd7}
 @media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
 
-#beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top left,#e06622 39%,#ffb64c 46%,#fff3bb 49%,#fffdf5 50%,#fff1a6 51%,#faaa44 54%,#c5481d 61%)}
+#beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:#495abf;opacity:var(--thought,0);z-index:1}
 </style>
 </head>
@@ -137,7 +137,7 @@ body.cinema #track{margin:1px 0 4px}
 <main>
  <section id="stage">
   <div class="strip"><div class="scene"><i></i><span id="title">Callejón de Valdoria</span></div><span id="shot">Vista de estudio</span><select id="sections" hidden aria-label="Tramos de la escena 33"></select><div class="spacer"></div><span id="voiceWarning" role="status" hidden></span><span id="angle"></span><small>16:9</small><button id="full" title="Pantalla completa" aria-label="Pantalla completa" data-icon="full"></button></div>
-  <div id="matte"><div id="frame"><canvas id="view" aria-label="Escena tridimensional de Flip Nuclear"></canvas><canvas id="noise"></canvas><div id="beam" aria-hidden="true" hidden></div><div id="subtitle"></div><div id="loading">Preparando Valdoria…</div></div></div>
+  <div id="matte"><div id="frame"><canvas id="view" aria-label="Escena tridimensional de Flip Nuclear"></canvas><canvas id="noise"></canvas><canvas id="beam" width="1280" height="720" aria-hidden="true" hidden></canvas><div id="subtitle"></div><div id="loading">Preparando Valdoria…</div></div></div>
   <section id="deck">
    <div class="transport">
     <span class="clock"><b id="tc">00:00.00</b> / <span id="end">00:30.00</span></span>
@@ -4959,6 +4959,7 @@ function makeHand(a,i,elbow,hand){
   return {fingers,thumb,thumbTip,surface,pinch,grasp,indexTip:fingers[0].pad}
 }
 function animateFingers(d,curl,point,pinch,gem,test,weapon){
+  d.point=point
   const {i}=d
   const close=clamp(curl),squeeze=clamp(.14+close*.91)
   for(const [j,{knuckle,middle,tip,x,y}] of d.fingers.entries()){
@@ -5012,6 +5013,69 @@ function animateFingers(d,curl,point,pinch,gem,test,weapon){
   d.pinch.position.lerp(pad.position.clone().applyQuaternion(tip.quaternion).add(tip.position)
     .applyQuaternion(middle.quaternion).add(middle.position).applyQuaternion(knuckle.quaternion).add(knuckle.position),.5)
 }
+// Sigue un punto del objeto durante la toma. Los dos giros se expresan en
+// el espacio del actor. Así el guante no se invierte al sentarse o girar.
+function holdAt(a,d,anchor,world,rotation,weight){
+  if(weight<=0)return
+  const local=o=>a.root.worldToLocal(o.getWorldPosition(v()))
+  const relative=a.root.getWorldQuaternion(new T.Quaternion()).invert()
+  const rest=relative.multiply(d.hand.getWorldQuaternion(new T.Quaternion()))
+  const wrist=a.root.worldToLocal(world.clone()).sub(anchor.position.clone().applyQuaternion(rotation))
+  const goal=local(d.hand).lerp(wrist,weight)
+  goal.x+=d.i*.045*4*weight*(1-weight)
+  armIK(d,goal,d.restPole.clone().lerp(v(d.i*.87,-.65,-.36),weight),rest.slerp(rotation,weight))
+  protectHead(a,d)
+}
+
+// El volumen de contacto se mide en la mano, independientemente de la escala
+// del intérprete. Cada falange se detiene al tocar la pieza o su mango.
+function fitGrip(d,object,radius,weight=1,handle=false){
+  if(weight<=0)return
+  const p=d.hand.worldToLocal(object.clone())
+  const r=radius/d.hand.getWorldScale(v()).x
+  const blend=weight*(1-T.MathUtils.smoothstep(p.distanceTo(d.grasp.position),.052,.135))
+  if(!blend)return
+  for(const [j,f] of d.fingers.entries()){
+    // El índice puede dar una señal aun cuando los demás sujeten el mango.
+    const amount=j?blend:blend*(1-d.point)
+    let y=f.y,z=0,angle=0
+    const dx=handle?0:f.knuckle.position.x-p.x
+    const pad=[.017,.018,.017,.015][j]
+    let reach=f.middle.position.y+f.tip.position.y+f.pad.position.y
+    for(const [joint,len,limit,size] of [[f.knuckle,f.middle.position.y,1.17,pad],
+        [f.middle,f.tip.position.y,1.45,pad*.94],[f.tip,f.pad.position.y,.98,pad*.89]]){
+      // La parte aún extendida del dedo debe pasar tangente al objeto.
+      // Probar sólo el extremo final dejaría atravesarlo al cerrar la mano.
+      const dy=p.y-y,dz=p.z-z
+      const hit=(a)=>{
+        const c=cos(a),s=-sin(a)
+        const t=T.MathUtils.clamp(dy*c+dz*s,0,reach)
+        return dx*dx+(dy-c*t)**2+(dz-s*t)**2<(r+size)**2
+      }
+      let lo=0,hi=min(limit,(Math.atan2(-dz,dy)-angle+tau)%tau)
+      if(hit(angle+hi)){
+        for(let n=0;n<9;n++){
+          const m=.5*(lo+hi)
+          if(hit(angle+m))hi=m
+          else lo=m
+        }
+      }else lo=limit
+      reach-=len
+      joint.rotation.x=mix(joint.rotation.x,-lo,amount)
+      joint.rotation.z*=1-amount
+      angle+=lo
+      y+=len*cos(angle);z-=len*sin(angle)
+    }
+  }
+  // Oposición del pulgar. La segunda falange mira al borde del objeto.
+  const u=p.clone().add(v(d.i*(handle?.036:.79*(r+.016)),-.53*(r+.016),.24*(r+.016)))
+  const first=v(d.i*.645,.195,-.739).normalize()
+  const last=u.sub(d.thumb.position).addScaledVector(first,-.051).normalize()
+  const q=new T.Quaternion().setFromUnitVectors(UP,first)
+  d.thumb.quaternion.slerp(q,blend)
+  d.thumbTip.quaternion.slerp(q.invert().multiply(new T.Quaternion().setFromUnitVectors(UP,last)),blend)
+}
+
 function makeSide(a,i){
   const c=a.c,hip=group(a.pelvis,i*.097,0,0),knee=group(hip),foot=group(knee)
   const clavicle=group(a.spine,0,.359,0),shoulder=group(clavicle,i*.225,0,0)
@@ -5145,8 +5209,8 @@ function animateArm(a,d,b,s,t){
   const joint=pivot(d).applyQuaternion(a.spine.quaternion).add(a.spine.position)
   const armZ=run?.31:g.armZ,armY=run?.135:g.armY,armLift=move*(run?.132:.048+g.elbow*.18)
   const goal=joint.clone().add(v(g.armOut*i,-.428+armLift+armY*u,.071+move*g.elbow*.16+armZ*u))
-  const rot=new T.Euler(PI-.15-move*(.24*u+g.elbow*.32),i*1.26,i*(.072+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
-  let curl=.23+.16*move+.29*run
+  const rot=new T.Euler(PI-.096-move*(.24*u+g.elbow*.32),i*1.39,i*(.068+.08*move*g.armOut/.065)),pole=v(i*.68,-.35,-1)
+  let curl=.178+.026*sin(2.2*t+i)+.16*move+.29*run
   const aim=(to,rx,ry,rz,k,close=0)=>{
     goal.lerp(to,k)
     rot.set(mix(rot.x,rx,k),mix(rot.y,ry,k),mix(rot.z,rz,k))
@@ -5154,7 +5218,19 @@ function animateArm(a,d,b,s,t){
   }
   aim(v(i*.394,.084,-.261),1.75,i*2.86,-i*.5,lying,.48)
   aim(v(i*.395,.087,-.173),1.68,i*2.93,-i*.64,getup,.28)
-  aim(v(i*.193,.212,.285),1.37,0,-i*.12,sit*(1-lying)*(1-getup),.32)
+  // El reposo sigue el fémur ya resuelto, también en cajones de distinta altura.
+  // El pulgar queda hacia dentro y el dorso hacia arriba, con el codo libre por fuera.
+  const rest=sit*(1-lying)*(1-getup)
+  if(rest>0){
+    // El bolsillo sobresale por encima del muslo derecho. Adelantar la
+    // muñeca hasta la rodilla deja libre su boca y aparta también la manga.
+    const knee=R&&s.storyPocket
+    const thigh=d.knee.position.clone().multiplyScalar(knee?1.035:.64).applyQuaternion(d.hip.quaternion)
+    thigh.add(d.hip.position).applyQuaternion(a.pelvis.quaternion).add(a.pelvis.position)
+    thigh.add(v(.048*i,.149+.002*sin(t*1.94+i),knee?.017:.012*i))
+    aim(thigh,knee?1.93:1.71,i*2.94,-i*.18,rest,knee?.16:.115)
+    pole.lerp(knee?v(i*1.22,-.39,.18):v(i*.89,-.47,-.58),rest)
+  }
   aim(joint.clone().add(v(i*.201,-.272,.148*i)),1.49,0,-i*.16,jump,.68)
   if(pose==='crouch'||pose==='kneel')aim(joint.clone().add(v(i*.084,-.328,.221)),2.44,0,-i*.32,low,.36)
   if(inspect)aim(joint.clone().add(v(i*(-.058+.022*sin(3*t)),.098+.025*sin(3.6*t+i),.425)),
@@ -5163,7 +5239,7 @@ function animateArm(a,d,b,s,t){
     if(wave)aim(joint.clone().add(v(-.258+.067*sin(t*6),.23,.218)),.03,-PI,.27+.42*sin(t*6),wave,.07)
     if(pose==='point')aim(joint.clone().add(v(-.054,.044,.47)),PI/2,-PI/2,0,1,.82)
     if(holding&&!take){
-      aim(joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369)),1.52,0,0,1,.45)
+      aim(joint.clone().add(v(.021,.018+.026*sin(2.5*t),.369)),1.52,0,0,s.carry??1,.45)
     }else if(weapon){
       const thrust=pose==='thrust',slash=pose==='slash'
       aim(joint.clone().add(v(-.131-.092*pull+(.24-(thrust?.15:0))*strike,
@@ -5180,7 +5256,15 @@ function animateArm(a,d,b,s,t){
   }
   // Posición en el espacio del actor, peso, inclinación, cierre, giro y ladeo.
   const dest=R?s.rh:s.lh
-  if(dest)aim(v(...dest.slice(0,3)),dest[4]??1.28,dest[6]??0,dest[7]??0,clamp(dest[3]??1),dest[5]??.52)
+  if(dest){
+    const k=clamp(dest[3]??1)
+    const idle=rest&&k<1&&k>0?new T.Quaternion().setFromEuler(rot):null
+    aim(v(...dest.slice(0,3)),dest[4]??1.28,dest[6]??0,dest[7]??0,k,dest[5]??.52)
+    if(idle){
+      const q=new T.Quaternion().setFromEuler(new T.Euler(dest[4]??1.28,dest[6]??0,dest[7]??0))
+      rot.setFromQuaternion(idle.slerp(q,k))
+    }
+  }
   const arm=(R?s.armR:s.armL)||0
   if(arm){
     const vec=goal.sub(joint).applyAxisAngle(v(1,0,0),-arm)
@@ -5200,7 +5284,7 @@ function animateArm(a,d,b,s,t){
       const grasp=ease((t-.96)/.22),release=ease((t-1.56)/.81)
       bend=mix(.12,.95,grasp)*(1-release)+release*(s.curl??.18)
     }
-    a.grip.position.set(0,.035,-.108+.012*clamp(bend))
+    a.grip.position.set(0,.035,s.gripRadius?-.039-s.gripRadius:-.108+.012*clamp(bend))
     if(pickup){
       const align=reach
       const turn=ease((t-1.39)/.93)
@@ -5407,7 +5491,7 @@ class Actor{
   }
 }
 
-return {liraDesign,animateFingers,contact,Actor};})();
+return {liraDesign,animateFingers,holdAt,fitGrip,contact,Actor};})();
 modules["choreography"]=(()=>{
 // Una pista por intérprete. La escritura avanza el cursor, sample(t) evalúa sin avanzar.
 const {Actor} = modules["actor"];
@@ -6309,6 +6393,8 @@ function atelier(group,blocks){
   return {at,box,ball,cyl,rod,face,shade,glow,arch,obstacle,finish,rand,pick,instance};
 }
 
+// Centro y pilas del séptimo campanario. Las colisiones siguen los cuatro apoyos del soportal.
+const bellSite={x:-8.67,z:-33.75,px:5.97,pz:4.96,foot:1.76}
 function city(group,blocks){
   const {at,box,ball,cyl,rod,face,shade,glow,arch,obstacle,finish,rand,pick,instance}=atelier(group,blocks);
   function pavers(){
@@ -6534,7 +6620,7 @@ function city(group,blocks){
   for(let i=0;i<28;i++){
     const a=tau*i/28,d=480+40*rand(),h=110+100*rand(),r=70+30*rand(),x=d*Math.sin(a),z=d*Math.cos(a);
     for(const [mat,k,y] of [[rock,1,h/2-3],[snow,.3,h*.85-2.7]]){
-      const m=new T.Mesh(new T.ConeGeometry(r*k,h*k,7),mat);m.position.set(x,y,z);group.add(m);
+      const m=new T.Mesh(new T.ConeGeometry(r*k+(mat===snow?.7:0),h*k,7),mat);m.position.set(x,y,z);group.add(m);
     }
   }
   box(0,-.35,0,1100,.3,1100,0x6f8a5a);
@@ -6660,10 +6746,10 @@ function city(group,blocks){
     box(s*97,5.6,-15.8,1.4,.8,10.4,timber);
     for(let x=100;x<172;x+=4.5)for(const z of [-8,-24]){tree(s*x,z+(rand()-.5)*2,.9+.5*rand())}
   }
-  floor(-8.67,-28,22.5,17.6)
-  for(const side of [-1,1])for(const x of [-1,1])for(const z of [-1,1])
-    obstacle(-8.67+5.98*side+3.74*x,-33.08+3.74*z,1.22,1.22)
-  obstacle(-8.67,-30,2.57,2.79)
+  floor(bellSite.x,-30,22.5,21.7)
+  const site=bellSite
+  for(const x of sides)for(const z of sides)
+    obstacle(site.x+site.px*x,site.z+site.pz*z,site.foot,site.foot)
   obstacle(-9.33,-27.96,1.28,1.3)
   // Pasaje hacia el bosque, entre casas.
   floor(-8.7,-72,4.6,104,0x9a7b5c);
@@ -6953,7 +7039,7 @@ function palace(group,blocks){
   finish();
 }
 
-return {city,palace};})();
+return {bellSite,city,palace};})();
 modules["world"]=(()=>{
 const T = FNLib;
 const {alley} = modules["alley"];
@@ -7343,13 +7429,13 @@ const plazaCues=[
   shots:[
    [0,'El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar.'],
    [5.64,'Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.'],
-   [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres.'],
+   [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario.'],
    [15.28,'Entrecierra los ojos y da un paso lateral para reconocer la silueta.'],
-   [18,'Contraplano con las dos torres mayores y la menor entre ellas.'],
+   [18,'Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.'],
    [22.26,'Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.'],
    [32.68,'La sonrisa se borra. El viajero intenta confirmar el número de campanarios.'],
-   [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre menor.'],
-   [42.54,'La mirada del viajero vuelve al conjunto de campanarios.']
+   [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre en obras.'],
+   [42.54,'La mirada del viajero vuelve al tejado sin terminar.']
   ],
   fx:[[1.51,'portal'],[4.93,'portal'],[5.37,'cloth'],[6.24,'portal'],[10.01,'portal'],[16.84,'step'],[17.43,'step'],[22.63,'step']]
  },
@@ -7368,11 +7454,11 @@ const plazaCues=[
   shots:[
    [0,'Con las dos manos reconstruye el encuadre de la primera viñeta y retrocede hacia la calzada.'],
    [5.72,'Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto.'],
-   [11.9,'Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro.'],
+   [11.9,'La cámara sube desde la campana hasta el andamio del tejador. La imagen pasa a blanco y negro.'],
    [15.08,'Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero.'],
    [21.12,'Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa.'],
    [30.15,'Regreso al color y al gesto atónito del viajero.'],
-   [32.55,'Barrido por los campanarios, el mercado y las frutas que reconoce.'],
+   [32.55,'Barrido desde el campanario hacia el mercado y las frutas que reconoce.'],
    [37.38,'Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena.'],
    [42.05,'El viajero abre los brazos y gira emocionado, Teo comparte su alegría.']
   ],
@@ -8457,7 +8543,7 @@ const finaleCues=[
   [604.89,'El niño sin nombre.','stranger'],
   [611.27,'Otra vez las manos. La imagen se apaga antes de oír los golpes.','hands'],
   [620.84,'Negro y tres segundos sin sonido.','black'],
-  [623.84,'Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro.','black']
+  [623.84,'Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro.','black']
  ]}
 ]
 
@@ -9274,6 +9360,10 @@ function market(world){
  // La mitad que ofrece a Teo lleva una segunda loncha de queso.
  box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
  const flask=group(p)
+ for(const s of [-1,1]){
+  cyl(flask,cedar,s*.193,0,0,.022,.172)
+  for(const h of [-.086,.086])box(flask,brass,s*.155,h,0,.102,.027,.028)
+ }
  ball(flask,0x406887,0,0,0,.145,.17,.102);cyl(flask,cedar,0,.172,0,.05,.08)
  box(flask,0x8c5027,0,.098,0,.058,.41,.05)
  for(let s of [-1,1]){
@@ -9339,7 +9429,7 @@ function market(world){
  glove.userData.thumb=ball(glove,handMat,.18,-.094,.035,.044,.018,.017)
  glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
  const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
- // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
+ // Obrero adulto en un andamio colgante de madera a la altura del alero, con brocha y balde de pintura.
  const roofer=figure(p,'#da965b','#6d3422','#74422e','#f1d59f',.84,false,'brisk',.25,{styleHair:'crop',outfit:'work'})
  const brush=group(p)
  cyl(brush,0xa86432,0,.09,0,.018,.24)
@@ -9401,140 +9491,229 @@ function market(world){
 
 return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,pin,grip,glow,DX,figure,bunny,market};})();
 modules["belfry"]=(()=>{
-// Una sola obra para el rodaje y el estudio. Coordenadas locales respecto a la torre menor.
+// El séptimo campanario se comparte entre el montaje y el Estudio 3D.
 const T = FNLib;
-const {contact} = modules["actor"];
+const {bellSite} = modules["city"];
+const {contact,fitGrip} = modules["actor"];
 const {V,group,box,ball,ring,cyl,line,at,PI,sin,cos} = modules["market"];
 
-const stone=0xdfac79,block=0xac7560,cream=0xffdaa0,wood=0x783e2d,slate=0x265278,iron=0x472f39
-const profile=[[.43,0],[.53,0],[.54,.07],[.46,.14],[.38,.26],[.31,.68],[.26,.78],[.12,.84],[0,.84],[0,.74],[.21,.68],[.27,.52],[.32,.24],[.43,0]]
-function arch(p,x,y,z,r,c){
- const a=new T.Mesh(new T.TorusGeometry(r,.093,6,16,PI),new T.MeshStandardMaterial({color:c}))
- a.position.set(x,y,z);p.add(a)
- box(p,cream,x,y+r,z,.17,.26,.24)
+const stone=0xe0a877,block=0xb66e50,cream=0xffdea5,wood=0x70352a,cedar=0xb76232,iron=0x412d3b
+const slate=0x234e79,brass=0xb46725,gold=0xffc052,red=0xb52c44
+const sides=[-1,1],{px,pz,foot}=bellSite
+// El andamio queda por fuera del pilar derecho y debajo de las tres ménsulas.
+const deckY=29.36,wallZ=pz+.85,deckZ=wallZ+.5,boltY=34.88,lipY=19.7
+const anchors=[[-.86,0],[.86,0],[.73,.43]]
+
+function beam(p,c,x,y,z,X,Y,Z,w,d=w){
+ const v=V(X-x,Y-y,Z-z)
+ const b=box(p,c,(x+X)/2,(y+Y)/2,(z+Z)/2,w,v.length(),d)
+ b.quaternion.setFromUnitVectors(V(0,1,0),v.normalize())
+ return b
 }
-// Las dos campanas mayores miden 5,88 m sin contar el badajo.
-// La fábrica retrocede para alinear las tres fachadas con el andamio.
-function greatTower(base,side,shape,metal){
- const g=group(base,side*5.98,0,-3.08)
- const blue=new T.MeshStandardMaterial({color:slate})
- // Soportales transitables bajo las dos cámaras de campanas.
- box(g,stone,0,6.28,0,8.28,4,8.28)
- for(const x of [-1,1])for(const z of [-1,1]){
-  box(g,stone,3.74*x,2.16,3.74*z,.96,4.32,.96)
-  for(const y of [.21,3.98])box(g,block,3.74*x,y,3.74*z,1.22,.41,1.22)
+function arc(p,r,y,z,width,depth,c,count=19){
+ for(let i=0;i<count;i++){
+  const a=(i+.5)*PI/count
+  box(p,i===(count-1)/2?cream:c,r*cos(a),y+r*sin(a),z,width,r*PI/count*1.04,depth).rotation.z=a
  }
- for(const y of [4.36,8.23,16.43]){
-  box(g,block,0,y,0,8.68,.34,8.68)
-  box(g,cream,0,y+.23,0,8.79,.14,8.79)
- }
- for(let j=0;j<4;j++){
-  const face=group(g)
-  face.rotation.y=PI*j/2
-  box(face,cream,3.99,8.24,3.99,.57,16.48,.57)
-  for(const y of [4.45,8.4,15.96])box(face,wood,0,y,4.16,8.46,.31,.29)
-  for(const x of [-2.51,0,2.51])for(const y of [5.91]){
-   box(face,iron,x,y,4.15,1.21,2.09,.081)
-   ball(face,iron,x,y+1.04,4.15,.606,.606,.04)
-   arch(face,x,y+1.04,4.22,.641,cream)
-   for(const s of [-1,1])box(face,cream,x+.64*s,y,4.22,.154,2.11,.14)
-   box(face,slate,x,y,4.209,.88,1.97,.072)
-   box(face,cream,x,y-.061,4.27,.1,2.01,.106)
-   box(face,cream,x,y-1.12,4.22,1.66,.17,.31)
-  }
-  for(const s of [-1,1]){
-   box(face,wood,s*3.05,15.12,4.05,.23,2.64,.31).rotation.z=-s*.83
-   box(face,cream,s*3.95,12.19,4.04,.58,7.67,.57)
-  }
- }
- const bell=group(g,0,9.64,0)
- bell.scale.setScalar(7)
- bell.add(new T.Mesh(shape,metal))
- for(const [r,y] of [[.49,.104],[.38,.25],[.31,.644],[.304,.677]])ring(bell,metal,0,y,0,r).rotation.x=PI/2
- cyl(bell,iron,0,.312,0,.026,.82)
- ball(bell,metal,0,-.073,0,.075)
- box(g,wood,0,15.73,0,8.26,.51,1.26)
- for(const i of [-1,1])box(g,iron,i*.88,15.62,0,.26,1.13,1.37)
- for(let j=0;j<3;j++){
-  const roof=new T.Mesh(new T.ConeGeometry(6.88-1.67*j,5.85-1.48*j,4),blue)
-  roof.rotation.y=PI/4;roof.position.y=19.44+.82*j;g.add(roof)
- }
- cyl(g,metal,0,22.61,0,.104,1.87);ball(g,metal,0,23.46,0,.28)
 }
-function towers(parent){
- const base=group(parent,-8.67,0,-30)
- const metal=new T.MeshStandardMaterial({color:0xec9e39,metalness:.42,roughness:.32})
- const shape=new T.LatheGeometry(profile.map(q=>new T.Vector2(...q)),32)
- box(base,block,0,.14,0,8.3,.3,2.64)
- for(const i of [-1,0,1]){
-  if(i){greatTower(base,i,shape,metal);continue}
-  const g=group(base),h=9.6,f=h-2.48
-  box(g,stone,0,f/2,0,2.28,f,2.28)
-  for(const y of [.45,2.83,f-.21,f,h]){
-   box(g,y===h?wood:block,0,y,0,2.57,.17,2.57)
-   box(g,cream,0,y+.12,0,2.47,.075,2.47)
-  }
-  for(let k=0;k<4;k++){
-   const w=group(g);w.rotation.y=k*PI/2
-   box(w,cream,1.04,h/2,1.04,.34,h,.34)
-   box(w,block,.95,1.29,1.2,.39,2.56,.32)
-   box(w,cream,.95,2.6,1.2,.42,.18,.41)
-   for(let j=0;j<6;j++)box(w,block,j%2?.87:-.87,.71+j*.33,1.145,.34,.135,.062)
-   arch(w,0,h-.91,1.035,.84,cream)
-   box(w,wood,0,h-.12,1.04,2.39,.25,.25)
-   for(const y of [1.45,4.25,6.09]){
-    const door=k===0&&y===1.45
-    const r=door?.59:.35
-    box(w,iron,0,y-.18,1.148,2*r,door?2.46:1.34,.057)
-    ball(w,iron,0,y+.48,1.15,r,r,.03)
-    arch(w,0,y+.48,1.19,r,cream)
-    for(const s of [-1,1])box(w,cream,s*r,y-.23,1.2,.137,door?2.13:1.45,.18)
-    if(door){
-     for(let j=-3;j<=3;j++)box(w,wood,.145*j,1.085,1.19,.138,1.72,.08)
-     for(const j of [.6,1.63])box(w,iron,0,j,1.25,1.05,.088,.065)
-     ring(w,metal,-.12,1.1,1.29,.093)
-     box(w,block,0,.077,1.48,1.54,.175,.42)
-    }else{
-     box(w,slate,0,y-.11,1.18,.48,1.08,.054)
-     box(w,cream,0,y,1.22,.061,1.35,.06)
-     box(w,cream,0,y-.82,1.23,.96,.13,.26)
-    }
-   }
-  }
-  for(const s of [-1,1]){
-   box(g,wood,s*.84,h-1.04,0,.16,2.09,.21)
-   box(g,wood,s*.84,h-.88,0,.19,.21,2.16)
-   cyl(g,iron,s*.8,h-.92,0,.143,.23).rotation.z=PI/2
-  }
-  cyl(g,iron,0,h-.92,0,.082,1.99).rotation.z=PI/2
-  box(g,wood,0,h-.92,0,1.29,.24,.25)
-  const bell=group(g,0,h-1.9,0)
-  bell.add(new T.Mesh(shape,metal))
-  cyl(bell,iron,0,.4,0,.047,1.14)
-  ball(bell,metal,0,-.13,0,.11)
-  for(const y of [.105,.65])ring(bell,metal,0,y,0,y<.2?.49:.328).rotation.x=PI/2
-  cyl(g,wood,.56,f+.76,.085,.018,1.52)
-  {
-   for(const s of [-1,1])for(const z of [-1,0,1])
-    box(g,wood,.64*s,h+.8,z,.14,2.18,.15).rotation.z=s*.71
-   box(g,wood,0,h+1.62,0,.18,.17,2.59)
-   for(let j=0;j<5;j++)box(g,slate,-1.26+.19*j,h+.15+.22*j,0,.344,.095,2.62).rotation.z=.86
-   for(const x of [-.86,.86,0]){
-    box(g,wood,x,9.44,1.28,.14,.14,1.67)
-    ring(g,iron,x,9.35,1.77,.097)
-   }
+function stonework(base){
+ box(base,stone,0,9.59,0,2*px+1.18,9.24,2*pz+1.18)
+ for(const x of sides)for(const z of sides){
+  box(base,stone,x*px,8,z*pz,1.48,16,1.48)
+  for(const y of [.26,4.68,8.14,14.74])
+   box(base,block,x*px,y,z*pz,foot,.53,foot)
+  box(base,cream,x*px,24.43,z*pz,1.46,19.62,1.46)
+  box(base,stone,x*px,24.33,z*pz,1.7,18.68,1.7)
+  for(const y of [15,16.13,26.91,32.87,33.9]){
+   box(base,block,x*px,y,z*pz,2,.46,2)
+   box(base,cream,x*px,y+.29,z*pz,2.08,.15,2.08)
   }
  }
+ for(const y of [5.17,13.74,14.41]){
+  box(base,block,0,y,0,2*px+2.01,.48,2*pz+2.01)
+  box(base,cream,0,y+.25,0,2*px+2.23,.18,2*pz+2.23)
+ }
+ for(let i=0;i<4;i++){
+  const side=group(base),w=i%2?pz:px,d=i%2?px:pz
+  side.rotation.y=i*PI/2
+  // Pasaje abierto al nivel de la calle y vanos de la planta ya terminada.
+  for(const s of sides){
+   beam(side,wood,s*(w-.64),2.8,d,s*(w-3.02),5,d,.49,.75)
+   box(side,cream,s*(w-.68),9.49,d+.59,.36,7.94,.33)
+  }
+  for(const j of [-1,0,1]){
+   const win=group(side,j*w*.51,9.11,d+.62)
+   box(win,iron,0,0,0,1.65,4.26,.12)
+   ball(win,iron,0,2.12,0,.83,.83,.06)
+   box(win,slate,0,0,.08,1.19,4.11,.052)
+   box(win,cream,0,.29,.156,.13,4.72,.22)
+   for(const s of sides)box(win,cream,s*.88,0,.12,.29,4.39,.36)
+   arc(win,.88,2.11,.12,.32,.35,cream,11)
+   box(win,block,0,-2.29,.17,2.37,.4,.58)
+   box(win,cream,0,-2.1,.25,2.5,.14,.57)
+  }
+  // La cámara de bronce está abierta por los cuatro costados.
+  arc(side,w,26.98,d,1.25,1.43,stone,25)
+  arc(side,w-.55,26.98,d+.71,.25,.24,cream,25)
+  box(side,cream,0,26.98+w,d+.79,.7,1.32,.37)
+  for(const s of sides){
+   box(side,cream,s*(w-.55),21.46,d+.859,.27,10.4,.13)
+   beam(side,wood,s*(w-.43),30.36,d,s*(w-3.55),34.15,d,.43,.55)
+   // Pendones con la divisa del sol, a resguardo del andamio.
+   const flag=group(side,s*(w-.17),14.6,d+1.26)
+   cyl(flag,brass,0,0,0,.099,2.06).rotation.z=PI/2
+   box(flag,red,0,-2.47,0,1.48,4.91,.07)
+   box(flag,red,0,-4.87,0,1.048,1.048,.067).rotation.z=PI/4
+   for(const k of sides)box(flag,gold,.633*k,-2.43,.051,.053,4.79,.034)
+   ring(flag,gold,0,-1.13,.063,.33)
+   box(flag,gold,0,-1.13,.075,.36,.36,.07).rotation.z=PI/4
+  }
+ }
+}
+
+// Sección de fundición en metros. El labio vuelve hacia dentro para dejar la boca hueca.
+function bronzeBell(base){
+ const bell=group(base,0,lipY,0)
+ const profile=[
+  [4.91,0,0x5b2b22],[5.77,0,0xa35524],[5.93,.16,0xffc251],[5.93,.35,0xffcd63],
+  [5.74,.48,0xb06624],[5.45,.82,0xf5a840],[5.02,1.49,0xcd7122],[4.72,2.17,0xf5a83a],
+  [4.38,3.37,0xffc252],[4.02,5.41,0xe69230],[3.75,7.89,0xc86f22],[3.6,9.32,0xf6a841],
+  [3.39,10.03,0xffc965],[3.03,10.67,0xd98b30],[2.43,11.14,0xe29432],[1.39,11.61,0xaa5a22],
+  [0,11.76,0x7c3b24],[0,10.98,0x472232],[1.23,10.93,0x522432],[2.47,10.31,0x51292a],
+  [2.98,9.26,0x5e2d24],[3.28,6.38,0x713426],[3.71,3.39,0x834026],[4.32,1.18,0x954624],[4.91,0,0xb2672d]
+ ]
+ const lathe=new T.LatheGeometry(profile.map(([r,y])=>new T.Vector2(r,y)),80)
+ const colors=[]
+ for(let i=0;i<lathe.attributes.position.count;i++){
+  const [,y,c]=profile[i%profile.length],a=Math.floor(i/profile.length)*PI/40
+  // Reflejos suaves y pátina en el bronce, también con sombras desactivadas.
+  const glint=1+.31*cos(2*a+.12*y)+.18*cos(5*a+.1*y)+.047*sin(13*a)
+  colors.push(...new T.Color(c).multiplyScalar(glint).toArray())
+ }
+ lathe.setAttribute('color',new T.Float32BufferAttribute(colors,3))
+ const shell=new T.Mesh(lathe,new T.MeshStandardMaterial({vertexColors:true,roughness:.37,metalness:.22}))
+ shell.name='Campana de Valdoria'
+ bell.add(shell)
+ // Filetes de fundición y medallones de ocho puntas.
+ for(const [r,y,t,c] of [[5.36,.91,.11,gold],[5.09,1.36,.085,brass],[4.77,2.08,.12,gold],
+  [4.43,3.22,.085,brass],[3.74,7.98,.123,gold],[3.69,8.32,.067,brass],[3.55,9.63,.135,gold]]){
+  const moulding=ring(bell,c,0,y,0,r)
+  moulding.scale.z=t/.075
+  moulding.rotation.x=PI/2
+ }
+ for(let i=0;i<32;i++){
+  const face=group(bell)
+  face.rotation.y=i*PI/16
+  box(face,gold,0,2.66,4.593,.381,.381,.135).rotation.z=PI/4
+  ball(face,gold,0,8.97,3.64,.118,.118,.118)
+  if(i%8)continue
+  const sun=group(face,0,5.54,4.04)
+  sun.rotation.x=.164
+  ball(sun,brass,0,0,0,1.29,1.29,.167)
+  ring(sun,gold,0,0,.091,1.08)
+  ball(sun,gold,0,0,.158,.812,.812,.117)
+  for(let j=0;j<8;j++){
+   const ray=group(sun)
+   ray.rotation.z=PI*j/4
+   box(ray,gold,0,1.44,-.069,.428,.428,.32).rotation.z=PI/4
+  }
+ }
+ cyl(bell,iron,0,4.84,0,.236,12.12)
+ ball(bell,brass,0,-1.19,0,.835,.954,.835)
+ ball(bell,iron,0,-1.98,0,.38)
+ for(const x of [-1,0,1]){
+  ring(bell,brass,1.12*x,11.79,0,.61)
+  box(bell,iron,1.12*x,12.73,0,.34,1.83,1.69)
+  ball(bell,gold,1.12*x,12.91,.86,.133)
+ }
+ box(bell,wood,0,12.94,0,9.2,1.03,1.55)
+ cyl(bell,iron,0,12.94,0,.34,12.91).rotation.z=PI/2
+ for(const s of sides){
+  box(bell,wood,s*px,12.61,0,.78,.92,10.34)
+  cyl(bell,brass,s*px,12.94,0,.636,1.04).rotation.z=PI/2
+ }
+ return shell
+}
+// Media cubierta de pizarra. Por el otro faldón se ven el cielo y la armadura.
+function roof(base){
+ const eave=35.55,rise=9.79,span=7.47
+ for(const s of sides){
+  box(base,wood,0,34.38,s*pz,13.99,.64,.71)
+  box(base,cedar,s*px,34.93,0,.71,.55,12.52)
+  box(base,wood,s*span,35.41,0,.51,.46,13.72)
+  for(const z of [-6.32,-4.96,-2.48,0,2.48,4.96,6.32])
+   beam(base,cedar,s*span,eave,z,0,eave+rise,z,.43)
+  for(const t of [.15,.38,.65,.85])
+   box(base,wood,s*span*(1-t),eave+rise*t-.51,0,.33,.35,13.1)
+  for(let j=0;j<14;j++){
+   const t=(j+.39)/14
+   const row=group(base,s*(span*(1-t)+.21),eave+rise*t+.17,0)
+   row.rotation.z=-s*Math.atan2(rise,span)
+   for(let i=0;i<12;i++){
+    if(s>0&&i>2&&j>1+(i%3===0?1:0))continue
+    box(row,[slate,0x326697,0x417baa][(i+2*j)%3],0,0,(i-5.5)*1.115,1.04,.17,1.127)
+   }
+   if(s<0)box(row,brass,0,0,6.743,1.013,.207,.18)
+  }
+ }
+ box(base,wood,0,eave+rise,0,.55,.52,13.89)
+ for(const z of [-6.32,6.32]){
+  box(base,wood,0,eave,z,15.14,.43,.48)
+  box(base,cedar,0,eave+4.88,z,.43,9.78,.43)
+  for(const s of sides)beam(base,cedar,0,eave+.3,z,s*3.65,eave+4.92,z,.27)
+  for(const x of [-6,-3,0,3,6])ball(base,brass,x,eave,z+Math.sign(z)*.25,.105)
+ }
+ // Pasarela lateral, escalera y cabrestante que eleva un palé de tejas.
+ for(const z of [-5,0,5]){
+  beam(base,wood,px,30.06,z,8.41,32.6,z,.24)
+  box(base,wood,7.32,32.6,z,2.86,.26,.29)
+  box(base,cedar,8.36,33.61,z,.19,2.28,.21)
+ }
+ for(let j=0;j<4;j++)box(base,j%2?wood:cedar,6.94+j*.43,32.82,0,.406,.18,11.26)
+ for(const y of [33.44,34.61])box(base,cedar,8.36,y,0,.16,.17,10.3)
+ const ladder=group(base,8.54,30.75,-3)
+ ladder.rotation.z=.21
+ for(const s of sides)box(ladder,cedar,s*.057,0,s*.452,.125,6.74,.12)
+ for(let i=-6;i<=6;i++)box(ladder,wood,0,.48*i,0,.142,.12,1.03)
+ const derrick=group(base,6.51,32.78,1.26)
+ box(derrick,wood,0,3.74,0,.48,7.66,.48)
+ beam(derrick,cedar,0,4.07,0,3.73,7.05,0,.35)
+ box(derrick,cedar,1.94,7.14,0,6.27,.46,.43)
+ for(const x of [0,4.46]){
+  box(derrick,iron,x,7.14,0,.33,.59,.52)
+  cyl(derrick,brass,x,6.78,0,.398,.26).rotation.x=PI/2
+  ball(derrick,iron,x,6.78,.122,.14)
+ }
+ cyl(derrick,wood,4.46,1.23,0,.068,11.06)
+ for(const s of sides)beam(derrick,wood,4.46,-4.29,0,4.46+s*1.02,-6.16,0,.085)
+ box(derrick,wood,4.46,-6.22,0,2.34,.27,1.37)
+ for(let j=0;j<4;j++)box(derrick,j%2?slate:0x4079a0,4.46,-5.96+j*.18,0,1.47,.145,1.11)
+ for(const [offset,depth] of anchors){
+  const x=px+offset
+  box(base,wood,x,35.14,5.87,.226,.319,3.14)
+  box(base,iron,x,35.14,deckZ+depth,.256,.36,.233)
+  ring(base,iron,x,boltY,deckZ+depth,.141)
+ }
+}
+function tower(parent){
+ const base=group(parent,bellSite.x,0,bellSite.z)
+ stonework(base)
+ const shell=bronzeBell(base)
+ roof(base)
  // Agrupar el decorado inmóvil por geometría y material.
  base.updateWorldMatrix(true,true)
  const inverse=base.matrixWorld.clone().invert(),batches=new Map()
  base.traverse(o=>{
-  if(!o.isMesh)return
+  if(!o.isMesh||o===shell)return
   const key=o.geometry.uuid+o.material.uuid
   if(!batches.has(key))batches.set(key,[])
   batches.get(key).push(o)
  })
+ const bellMatrix=new T.Matrix4().multiplyMatrices(inverse,shell.matrixWorld)
  base.clear()
+ shell.applyMatrix4(bellMatrix)
+ shell.castShadow=shell.receiveShadow=true
+ base.add(shell)
  for(const list of batches.values()){
   const mesh=new T.InstancedMesh(list[0].geometry,list[0].material,list.length)
   list.forEach((o,i)=>mesh.setMatrixAt(i,new T.Matrix4().multiplyMatrices(inverse,o.matrixWorld)))
@@ -9544,7 +9723,7 @@ function towers(parent){
 }
 
 function belfry(world,m){
- const base=towers(world.layers.city)
+ const base=tower(world.layers.city)
  const {roofer:a,scaffold:deck,bucket,brush,safety,safetyL,safetyR}=m
  world.layers.city.add(deck,bucket,brush,safety,safetyL,safetyR,a.root,m.bust)
  const linen=0xffebbf,leather=0x60372a
@@ -9570,34 +9749,52 @@ function belfry(world,m){
  }
  box(deck,wood,.59,.08,.13,.31,.054,.06)
  box(deck,iron,.71,.087,.13,.08,.085,.187)
- const mark=box(base,linen,0,6.69,1.304,.09,.13,.017)
+ const hanger=(x,y,z)=>at(base,px+x,deckY+y,deckZ+z)
+ const mark=box(base,linen,px,deckY+1.12,wallZ+.009,1,.114,.019)
+ // La línea de vida pasa por un bloqueador lateral, lejos de la cabeza.
+ const eye=ring(deck,brass,.72,1.04,.382,.049)
+ const lifeline=cyl(world.layers.city,leather,0,0,0,.018,1)
+ const lash=cyl(deck,leather,0,0,0,.018,1)
+ line(lash,eye.position,V(.86,.11,.19))
+ const hooks=anchors.map(([x,z])=>at(base,px+x,boltY,deckZ+z))
  function paint(t){
   const u=((t%8)+8)%8,S=(l,h)=>T.MathUtils.smoothstep(u,l,h)
   const dip=S(0,1)-S(1.21,2.23),turn=S(2,3.57)-S(6.3,7.94)
   const stroke=S(3.3,4)-S(5.5,6.13),slip=S(5.6,5.94)-S(6.1,7.42)
   const tilt=.023*sin(1.95*t)-.071*slip
-  deck.position.copy(at(base,.046*sin(t*1.95),5.58,1.79))
+  deck.position.copy(hanger(.046*sin(t*1.95),0,0))
   deck.rotation.z=tilt
-  for(const [c,s] of [[safetyL,-1],[safetyR,1]])line(c,at(base,.86*s,9.35,1.77),at(deck,.86*s,.11,0))
+  line(safetyL,hooks[0],at(deck,-.86,.11,0))
+  line(safetyR,hooks[1],at(deck,.86,.11,0))
+  line(lifeline,hooks[2],at(eye))
   bucket.position.copy(at(deck,-.55,.042,.095));bucket.rotation.z=tilt
-  a.root.position.copy(at(deck,.035,.043,0))
-  a.root.rotation.set(0,-1.03-1.34*turn,tilt,'ZXY')
+  a.root.position.copy(at(deck,.035+.07*turn,.043,0))
+  a.root.rotation.set(0,-1.34-.91*turn,tilt,'ZXY')
   a.update(u,{clock:t,emotion:slip>.4?'scared':'tired',hood:false,pose:'idle',
    lean:.12+.66*dip-.13*turn,headPitch:.29+.31*dip-.6*turn+.64*slip,headYaw:-.22+.47*turn,
    hipOffset:-.07*slip-.279*dip,
-   rh:[-.24,.79-.41*dip+.46*stroke,.29,1,1.19,.82],lh:[.31+.34*slip,.77+.29*slip,.18,1,1.74,.53]})
-  const start=at(a.right.grasp),end=at(bucket,0,.244+.21*(1-dip),0)
-  end.lerp(at(base,.028+.163*sin(4*u),6.713,1.304),turn)
-  // La muñeca acompaña el trazo sin alargar el mango al alcanzar la pared.
-  const grip=start.clone().sub(end).setLength(.326).add(end)
-  contact(a,a.right,grip,Math.max(stroke,dip),1.19)
-  brush.position.copy(at(a.right.grasp))
-  brush.quaternion.setFromUnitVectors(V(0,1,0),end.sub(brush.position).normalize())
-  mark.scale.x=.08+.42*S(3.3,5.39)
-  line(safety,at(base,0,9.35,1.77),at(a.spine,0,.21,-.197))
+   stretchL:.15,liftL:.053*stroke,
+   lh:[.21,.79-.41*dip+.46*stroke,.29,1,1.19,.84],rh:[-.31-.24*slip,.77+.19*slip,.18,1,1.74,.53]})
+  // La palma guía la brocha entre el cubo y el remate de piedra.
+  // El trazo queda en la cara de la pilastra, sin prolongar el mango.
+  const sweep=S(4,4.76)-S(4.76,5.46)
+  const dx=-.296-.152*sweep
+  const target=at(bucket,0,.251+.31*(1-dip),0).lerp(hanger(dx,1.12,-.48),turn)
+  const palm=at(deck,-.314,.47+.299*(1-dip),.136)
+  palm.lerp(hanger(-.271-.061*sweep,.986,-.188),turn)
+  palm.sub(target).setLength(.3275).add(target)
+  contact(a,a.left,palm,1,1.19)
+  brush.position.copy(at(a.left.grasp))
+  fitGrip(a.left,brush.position,.018,1,true)
+  brush.quaternion.setFromUnitVectors(V(0,1,0),target.sub(brush.position).normalize())
+  const width=.064+.152*S(4,4.76)
+  mark.scale.x=width
+  mark.position.x=px-.264-width/2
+  mark.visible=u>=3.9
+  line(safety,at(eye),at(a.spine,0,.21,-.197))
  }
  paint(4)
- return {base,paint}
+ return {base,paint,hanger,boltY}
 }
 
 return {belfry};})();
@@ -10529,7 +10726,7 @@ const T = FNLib;
 const {pin,DX,V,put,line,at,grip,PI,sin,cos} = modules["market"];
 
 function plaza(ctx){
- const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
+ const {t,n,A,B,M,m,tower,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
@@ -10750,10 +10947,14 @@ function plaza(ctx){
    b.emotion=mood(0,'confused',5.56,'worried',10.81,'neutral',40.83,'happy')
    a.rh=[-.23,1.209,.351,frame,1.31,.02]
    a.lh=[.236,1.161,.352,frame+W(5.94,7.96),1.38,.04]
-   if(t>8.24){a.pose='point';a.rh=undefined;a.armR=.44*W(8.29,12)}
-   if(t>12.13){a.pose='idle';a.armR=0}
+   if(t>8.24&&t<12.14){
+    const point=W(8.24,12.14,.53)
+    const roof=tower.hanger(0,1,0).sub(V(x,0,z)).applyAxisAngle(V(0,1,0),-yaw)
+    a.aimR=[...roof.toArray(),point]
+    a.rh=[-.43,1.303,.338,point,.64,.87]}
+   if(t>12.13)a.pose='idle'
    a.headPitch=nod-.58*W(-1,31.8,1)+.19*W(35,37.5)
-   a.headYaw=look-.28*W(3.84,6.01)+.22*W(8.15,10.81)+.62*sin(2.1*t)*W(33,37.33)
+   a.headYaw=look-.28*W(3.84,6.01)+-.65*W(8.15,12.39,.61)+.62*sin(2.1*t)*W(33,37.33)
    a.lean=.055*sin(3.4*t)*W(37.45,39.78)-.084*joy
    a.armL=1.81*W(42,48.25,.87);if(t>30)a.armR=1.97*W(42.19,48.64,.87)
    yaw+=1.71*W(42.25,48.57,1.73)
@@ -10916,24 +11117,34 @@ function plaza(ctx){
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
-  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,11.35,-31.5),E(12.24,15.14)),64-16*E(12,15))
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),at(tower.base,0,24,0),E(12.24,15.14)),64-6*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,10.2,-31.54),75)
+  else if(t<22.26)cam(-10.49+1.24*E(18,22),2.21,-15.44,at(tower.base,0,21.5,0),64)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.57,1.85,-16.98,V(-8.67,12.15,-32.4),65)
+  else cam(-7.94,4.88,-14.48,at(tower.base,0,23.6,0),62)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
-  else if(t<15.08)cam(-8.57,2.08+2.65*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.67,5.5+1.35*E(11.9,14.34),-28.2),40-10*E(12,14.35))
-  else if(t<21.12)cam(-8.25,4.45+1.55*L(15.08,21.12),-20.5-.9*L(15.08,21.12),V(-8.67,6.75,-28.2),40)
-  else if(t<30.15)cam(-6.81-1.14*E(25.5,27),6.47,-26.62+1.38*E(25.55,27.35),V(-8.78,6.32-.48*W(26.34,29.7,1.22),-28.21),48)
+  else if(t<15.08){
+   // Un solo ascenso desde la boca de bronce hasta la obra, antes de pasar a tinta.
+   const h=E(11.9,15.08)
+   shot(at(tower.base,2.83+6.68*h,13.9+10.7*h,29.5-7.5*h),at(tower.base,.66+1.95*h,28.5+.58*h,1.6*h),62-14*h)
+  }else if(t<21.12){
+   const h=E(15.08,21.7)
+   shot(tower.hanger(5.1-1.25*h,-3.05+3.38*h,13.52-7.3*h),
+    tower.hanger(-3.11+2.21*h,-1.76+2.45*h,-1.7+1.54*h),48-5*h)
+  }else if(t<30.15){
+   const sway=E(25.5,27.35),slip=W(26.34,29.7,1.22)
+   shot(tower.hanger(-1.87+.99*sway,1.4+.74*sway,1.4+.94*sway),
+    tower.hanger(-.1,.79-.47*slip,0),48)
+  }
   else if(t<32.55)close(eye,-.18,1.49)
   else if(t<37.38){
    // Iniciar el barrido en la boca del pasaje y retroceder hacia el puesto.
    const pan=E(33.77,36.73)
-   cam(-8.58+(-5.78+DX+8.58)*pan,2.01,-17.72,path(V(-8.64,8.34,-29),V(-5.15+DX,1.54,-13.47),pan),55)
+   cam(-8.58+(-5.78+DX+8.58)*pan,2.01,-17.72,path(at(tower.base,0,22.45,0),V(-5.15+DX,1.54,-13.47),pan),55)
   }
   else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
   else pair(3.01,.14,.29)
@@ -10955,8 +11166,9 @@ return {plaza};})();
 modules["friendship"]=(()=>{
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
-const {contact} = modules["actor"];
-const {pin,DX,V,put,at,grip,PI,sin,cos} = modules["market"];
+const T = FNLib;
+const {contact,holdAt,fitGrip} = modules["actor"];
+const {pin,DX,V,put,at,PI,sin,cos} = modules["market"];
 
 function friendship(ctx){
  const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
@@ -11024,19 +11236,19 @@ function friendship(ctx){
   // Los objetos permanecen en la misma mano mientras cambian las miradas.
   const phone=n===13?W(4.92,9.84,.65):0
   const inspect=n===13?W(-.5,5.78,.8):0
-  const sip=n===14?W(-.5,6.82,1.15):0
   const down=n===13?E(5.51,13.42):0
   baked=n<=14;leftover=1
   water=n>=14&&!finish||n===13&&t>=19.8
   borrow=n===13?E(22.16,23.82):n===15?1-E(30.9,32.78):1
-  const cup=n===13?E(20.14,22.27):n===15?1-E(32,34):1
+  const cup=water?1:0
   const food=n===13?W(-1,9.7)+W(10.3,26.4):n===14?1-E(32,36):0
   const biteA=n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   const biteB=n===13?W(1,3.7,1):n===14?W(11.29,14.27,1.16)+W(31,33):0
   a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.17,.47]
   b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.2,.45]
-  a.lh=[.28-.08*sip,.502+.201*sip-.24*phone,.28+.092*sip-.141*phone,Math.max(phone,cup*borrow),1.29,.47]
-  b.rh=[-.43,.565,.19,cup*(1-borrow),1.28,.43]
+  if(phone)a.lh=[.28,.502-.24*phone,.28-.141*phone,phone,1.29,.47]
+  a.stretchL=.14*cup
+  b.stretchR=.14*cup
   if(n===13){
    a.emotion=mood(0,'happy',5.58,'confused',8.74,'neutral',13,'sad',23.62,'shy')
    a.headYaw=-.51+.11*sway+.32*phone+1.04*E(20.58,22.49)
@@ -11071,7 +11283,7 @@ function friendship(ctx){
    b.headYaw=.58*W(4,19.63)-.56*E(19.87,20.62)
    bx+=.18*support
    b.lean=.12*support
-   if(t>=33)b.rh=[-.616,.51,.234,support,1.56,.32]
+   if(t>=33)b.rh=[-.608,.472,.115,support,1.72,.122,-2.63,.23]
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
    extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
@@ -11089,8 +11301,9 @@ function friendship(ctx){
    a.headYaw=.5+.065*sway-.84*(listen+look)-.66*W(46,49.37)
    a.headPitch=.48*(listen+look)+.055*sway
    a.gazeY=-.83*(listen+look)
-   a.rh=[-.19,.35+.076*showStone,.194,retrieve,1.69,.57]
-   a.lh=[.055,.374,.251,retrieve,1.6,.36]
+   a.gripRadius=.044
+   a.gemGrip=retrieve
+   a.stretchR=.106*retrieve
    a.pulse=pulse
    b.emotion=mood(0,'happy',10.14,'confused',15.71,'surprised',21.42,'neutral',37.1,'happy',42.31,'shy',46.04,'happy')
    b.headYaw=-.57+.09*sway+.91*W(45,49.45)
@@ -11140,7 +11353,6 @@ function friendship(ctx){
   extra(m.elf,true,'-',-33.2,-28.8,3.02,{pose:'idle'})
   for(const [i,p] of m.porters.entries())extra(p,true,'-',-28+i*.84,-26.3+i*.71,-2.25,{pose:'idle'})
  }
- const right=grip(A),left=grip(A,true),teoR=grip(B),teoL=grip(B,true)
  const eye=at(A.head),te=at(B.head),mid=path(eye,te,.5)
  const pocket=at(A.spine,-.18,.16,.148)
  const move=(g,v)=>g.position.copy(v)
@@ -11168,9 +11380,22 @@ function friendship(ctx){
  }
  if(water){
   m.flask.visible=true
-  move(m.flask,path(teoR,left,borrow))
-  m.flask.rotation.y=.108*sway
-  if(n===15&&t>=32)m.flask.position.lerp(V(-9.21+DX,.48,-13.36),E(32,33.34))
+  // Cada personaje toma su propia asa. La entrega tiene un intervalo de doble apoyo.
+  const sip=n===14?W(-.5,6.82,1.15):0,setDown=n===15?E(32,33.34):0
+  const from=at(B.root,-.31,.739,.352)
+  const low=n===15?1:n===14?E(9.4,12.35):0
+  const to=at(A.root,.305-.128*sip+.118*low,.744+.227*sip-.18*low,.36+.112*sip-.042*low)
+  move(m.flask,path(from,to,borrow))
+  m.flask.position.lerp(V(-9.21+DX,.48,-13.36),setDown)
+  m.flask.rotation.set(.53*sip,.045*sway,0)
+  for(const [person,arm,w] of [[A,A.left,T.MathUtils.smoothstep(borrow,.14,.48)],[B,B.right,1-T.MathUtils.smoothstep(borrow,.52,.86)]]){
+   const k=w*(1-setDown)
+   if(!k)continue
+   const target=at(m.flask,.193*arm.i,0,0)
+   const q=new T.Quaternion().setFromEuler(new T.Euler(.53*sip,arm.i*1.95,arm.i*PI/2))
+   holdAt(person,arm,arm.grasp,target,q,k)
+   fitGrip(arm,target,.022,k,true)
+  }
  }
  if(n>=15){
   m.notice.position.y=1.84
@@ -11179,12 +11404,19 @@ function friendship(ctx){
  }
  if(finish){
   prop.root.visible=showStone>0
-  const point=at(A.spine,-.18,.16+.091*showStone,.158+.059*showStone)
-  move(prop.root,point)
-  prop.root.scale.setScalar(.77*showStone)
-  prop.halo.scale.setScalar(.22)
-  m.light.position.copy(at(A.spine,-.18,.169,.234))
-  m.light.intensity=.19*showStone+.43*a.pulse
+  // La mano derecha recoge la piedra por el borde del bolsillo. El objeto
+  // permanece en el hueco de los dedos durante el diálogo y al guardarlo.
+  const lift=showStone,offer=W(26,52,1.8)
+  const target=at(A.pocket,-.029-.018*lift,.055+.094*lift+.009*breath*offer,.103+.101*lift+.035*offer)
+  const rotation=new T.Quaternion().setFromEuler(new T.Euler(1.87+.18*lift,-.36,-.13))
+  holdAt(A,A.right,A.grip,target,rotation,a.gemGrip)
+  move(prop.root,at(A.grip))
+  prop.root.scale.setScalar(.77*lift)
+  prop.root.rotation.set(.19,.42+.21*offer,.1)
+  prop.halo.scale.setScalar(.19)
+  prop.halo.material.opacity=.28
+  m.light.position.copy(at(A.pocket,0,0,.081)).lerp(prop.root.position,lift)
+  m.light.intensity=.024*lift+.36*a.pulse
  }
  function pair(dist=2.7,h=.11,aside=0,fov=43){
   shot(mid.clone().add(V(aside,h,-dist)),mid.clone().add(V(0,-.185,0)),fov)
@@ -11231,10 +11463,10 @@ function friendship(ctx){
   else pair(2.43-.17*E(33.62,37.3),.051,-.07,43)
  }else{
   if(t<6.63)pair(2.46,.08,.18-.27*E(0,6.63))
-  else if(t<12.14)detail(pocket,.29,.025,-.89,41)
+  else if(t<12.14)detail(pocket,-.13,.368,-.833,41)
   else if(t<17.89)pair(2.33,.08,.01)
   else if(t<23.32)close(eye,-.36,1.49,42)
-  else if(t<29.86)detail(prop.root.position,.34,.132,-.86,42)
+  else if(t<29.86)detail(path(pocket,prop.root.position,.64),.23,.36,-.84,41)
   else if(t<40.53)pair(2.33,.09,.21-.37*E(29.86,40.53),47)
   else if(t<49.49)pair(2.62,.19,.38-.73*E(43,49.49),49)
   else if(t<55.72){
@@ -15070,7 +15302,7 @@ const {cueAt,score,marks} = modules["cues"];
 const {solarSet,solarScene} = modules["solar"];
 const {intro} = modules["intro"];
 const {plaza} = modules["plaza"];
-const {Actor,liraDesign} = modules["actor"];
+const {Actor,liraDesign,fitGrip} = modules["actor"];
 const {theatre:makeTheatre} = modules["theatre"];
 const {requisites} = modules["requisites"];
 const {greeting} = modules["greeting"];
@@ -15230,7 +15462,7 @@ function stage(world){
   })
   tower.paint(n===9?t-20.5:time)
   const run=n>=31?finale:n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
+  const ctx={t:local,time,quality,solar,tower,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -15238,6 +15470,15 @@ function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  if(kit.sword.visible){
+   const hand=n>=23?bridge.show.daro.a.right:n===18?D.right:A.right
+   fitGrip(hand,kit.sword.position,.023,1,true)
+  }
+  if(prop.root.visible){
+   const r=.056*prop.root.scale.x
+   fitGrip(A.right,prop.root.position,r)
+   if((n===20||n===21)&&D.root.visible)fitGrip(D.left,prop.root.position,r)
+  }
   if(n===29||n===30)end.publicSet.place(ctx,-58)
   kit.rack?.(n,t,theatre.chest)
   if(D.root.visible)D.shadow.position.y=D.root.position.y+.014
@@ -15363,7 +15604,96 @@ function studio(s,edit,goto){
 }
 
 return {el,icon,defaults,bar,studio};})();
+modules["lastLight"]=(()=>{
+// La cámara permanece dentro. Sólo la madera inmediata al hueco recibe luz.
+// El fondo se calcula una vez. El polvo y el reflejo siguen el tiempo del plano.
+let door
+const W=1280,H=720,X=735,Y=263
+const hash=i=>{const n=Math.sin(i*87.14+24.17)*3758.77;return n-Math.floor(n)}
+const seam=y=>X-(y-Y)*.038+1.2*Math.sin(y*.035)+.73*Math.sin(y*.173)+.44*Math.cos(y*.31)
+
+function timber(){
+ const layer=document.createElement('canvas')
+ layer.width=W;layer.height=H
+ const g=layer.getContext('2d'),image=g.createImageData(W,H)
+ const data=image.data
+ for(let y=0;y<H;y++){
+  const edge=seam(y)
+  for(let x=0;x<W;x++){
+   const dx=x-edge,dy=y-Y
+   const board=Math.floor(dx/178),u=dx-178*board
+   const fade=Math.max(0,1-(dx/523)**2-(dy/492)**2)**2
+   if(!fade)continue
+   const i=4*(x+y*W)
+   const grain=x+.035*y+2.7*Math.sin(y*.023+x*.033)+1.5*Math.cos(x*.088+y*.017)
+   const grooves=.38*hash(Math.floor(grain))+.27*Math.sin(.38*grain)+.35*hash(i)
+   const ridge=Math.min(u,178-u)
+   const dark=ridge<3?.13:ridge<6?1.54:1
+   const wood=fade*dark*(.65+hash(board)*.5+grooves)*(y>512?.35:1)
+   const rim=37*Math.exp(-Math.abs(dx)/14-Math.abs(dy)/74)
+   data[i]=13*wood+rim
+   data[i+1]=10*wood+.72*rim
+   data[i+2]=11*wood+.42*rim
+   data[i+3]=255
+  }
+ }
+ g.putImageData(image,0,0)
+ return layer
+}
+
+function lastLight(canvas,t){
+ canvas.hidden=t<=625.4||t>=631.4
+ if(canvas.hidden)return
+ const step=(a,b)=>{const x=Math.max(0,Math.min(1,(t-a)/(b-a)));return x*x*(3-2*x)}
+ const first=step(625.4,626.68),open=step(626.67,630.73)
+ const power=first*(.42+.58*open)*(.99+.01*Math.cos(t*4))
+ const g=canvas.getContext('2d')
+ if(!door)door=timber()
+ g.clearRect(0,0,W,H)
+ g.save()
+ g.globalAlpha=power
+ g.drawImage(door,0,0)
+ g.globalCompositeOperation='lighter'
+ function glow(x,y,w,h,r,gold,b,opacity,angle=0){
+  g.save()
+  g.translate(x,y);g.rotate(angle);g.scale(w,h)
+  const light=g.createRadialGradient(0,0,0,0,0,1)
+  const color='rgba('+r+','+gold+','+b+','
+  light.addColorStop(0,color+opacity+')')
+  light.addColorStop(.35,color+opacity*.49+')')
+  light.addColorStop(1,color+'0)')
+  g.fillStyle=light;g.fillRect(-1,-1,2,2)
+  g.restore()
+ }
+ // Conos suaves superpuestos. El haz se ensancha y pierde intensidad en el polvo.
+ for(let j=0;j<33;j++){
+  const u=j/32,a=2.53+.12*(hash(j)-.5),dist=114+285*u
+  glow(X+dist*Math.cos(a),Y+dist*Math.sin(a),dist*1.25,13+112*u,
+    255,211,146,.016*(1-.51*u),a)
+ }
+ for(let j=0;j<139;j++){
+  const q=hash(j+45),x=X-528*q+7*Math.sin(t*.87+j)
+  const y=Y+(X-x)*.69+(hash(j+251)-.5)*(63+119*q)+13*Math.sin(t*.53+j)
+  const r=.51+hash(j+413)**3*2.25
+  glow(x,y,r,r,255,231,181,.11+.39*hash(j+343)*(.5+.5*Math.sin(t*1.91+j)))
+ }
+ glow(X-23,Y+14,183,104,255,179,94,.19,2.49)
+ glow(X,Y,56,93,255,197,123,.37)
+ glow(X,Y,14,57,255,221,165,.72)
+ glow(X,Y,3.6,43,255,249,218,.98)
+ // Bordes astillados. Al gritar sólo se filtran unos milímetros más de sol.
+ const height=12+24*open
+ g.fillStyle='#fff9eb'
+ for(let j=-Math.floor(height);j<=height;j++){
+  const w=(.85+2.43*open)*(1-(j/height)**2)*(.7+.53*hash(j))
+  g.fillRect(seam(Y+j)-w*.5,Y+j,w,1)
+ }
+ g.restore()
+}
+
+return {lastLight};})();
 modules["main"]=(()=>{
+const {lastLight} = modules["lastLight"];
 const {Narration} = modules["speech"];
 const {partStart,parts,marks,score,voices,cueAt} = modules["cues"];
 const {stage} = modules["sequence"];
@@ -15371,7 +15701,7 @@ const T = FNLib;
 const {Performer} = modules["choreography"];
 const {CameraTrack,duration,timecode,bridge} = modules["director"];
 const {Powers} = modules["powers"];
-const {Actor,liraDesign} = modules["actor"];
+const {Actor,liraDesign,fitGrip} = modules["actor"];
 const {Prop,World} = modules["world"];
 const {studio,el,icon,defaults,bar} = modules["studio"];
 const {shot,cameraControl,chapters} = modules["director"];
@@ -15413,7 +15743,7 @@ const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
 let cursor=0,opening=false
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
-let ground=null
+let ground=null,carryingSince=null
 let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
 const narrator=new Narration(el('read'),el('voiceWarning'),()=>{dirty=true})
 const stateName=()=>s.cam==='movie'
@@ -15549,6 +15879,13 @@ function rehearsal(now){
  if(state.pose==='putdown'){state.pose=local<3?'pickup':'idle';elapsed=local<3?3-local:local-3}
  const got=moving?manualHeld:held||s.pose==='pickup'&&local>=1.18||s.pose==='putdown'&&local<=1.82
  state.holding=got
+ if(!got)carryingSince=null
+ if(carryingSince!==null){
+  state.carry=T.MathUtils.smoothstep(now-carryingSince,0,490)
+  if(state.carry<1)dirty=true
+  else carryingSince=null
+ }
+ state.gripRadius=s.item==='fruit'?.075:s.item==='orb'?.074:.056
  if(['bow','listen','expect','conjure'].includes(state.pose)){
   const u=local%4,beat=(lo,hi)=>T.MathUtils.smoothstep(u,lo,hi)
   const k=beat(0,.85)-beat(2.6,3.83)
@@ -15593,7 +15930,19 @@ function paint(now=performance.now()){
  }else{
   actor.update(f.local,state);powers.root.visible=true;powers.update(actor,f.local,state)
   const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),rad(s.yaw)).add(V(s.x,s.y,s.z))
-  prop.show(actor,s.item,f.held,t,ground||rest)
+  prop.show(actor,s.item,f.held,t,drag?.item||ground||rest)
+  if(prop.root.visible){
+   // En el Estudio se puede acercar un objeto libre a la mano del viajero.
+   // Respetar el instante de recogida y la suelta cuando se ensayan esas poses.
+   const free=s.role==='traveler'&&!f.held&&!state.sword&&!state.magic&&!['pickup','putdown'].includes(s.pose)
+   if(free&&actor.grip.getWorldPosition(V()).distanceTo(prop.root.position)<.056*scale){
+    held=manualHeld=f.held=true
+    carryingSince=now
+    drag=null;dirty=true
+    prop.show(actor,s.item,true,t,ground||rest)
+   }
+   fitGrip(actor.right,prop.root.position,state.gripRadius*scale)
+  }
   world.light(s,f.p,t)
   cameraControl(camera,actor,world,s,t,state)
  }
@@ -15681,19 +16030,49 @@ function step(n){playNow(false);seek((Math.round(t*30)+n)/30)}
 el('prev').onclick=()=>step(-1)
 el('next').onclick=()=>step(1)
 const residual=new T.Vector2()
+// Arrastrar la utilería en el Estudio. Desproyectar a la profundidad del
+// guante evita que el zoom cambie la distancia de captura en el mundo.
+function pointer(e){
+ const rect=canvas.getBoundingClientRect()
+ return V(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height,0)
+}
+function moveItem(e){
+ const grip=actor.grip.getWorldPosition(V()).project(camera),p=pointer(e)
+ p.z=grip.z
+ const world=p.unproject(camera)
+ drag.item=world
+ dirty=true
+}
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointerdown=e=>{
  if(stateName()&&document.body.classList.contains('cinema')){toggle();return}
  leaveMovie();drag=[e.clientX,e.clientY,e.button];canvas.setPointerCapture(e.pointerId)
+ if(!e.button&&s.role==='traveler'&&prop.root.visible&&!frame?.held&&!s.magic&&!s.sword&&
+    !['pickup','putdown'].includes(s.pose)){
+  const ray=new T.Raycaster()
+  ray.setFromCamera(pointer(e),camera)
+  if(ray.intersectObject(prop.models[s.item],true).length){
+   drag.item=prop.root.position.clone()
+   residual.set(0,0)
+  }
+ }
 }
 canvas.onpointermove=e=>{
  if(!drag)return
+ if(drag.item)return moveItem(e)
  const x=e.clientX-drag[0],y=e.clientY-drag[1]
  drag[0]=e.clientX;drag[1]=e.clientY
  if(drag[2]===2){s.focusX-=x*.005;s.focusY=clamp(s.focusY+y*.005,0,14);sync();dirty=true}
  else residual.add(new T.Vector2(-x,y).multiplyScalar(.27*s.cameraSpeed))
 }
-canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null
+canvas.onpointerup=e=>{
+ if(drag?.item){
+  moveItem(e);paint()
+  dirty=true
+ }
+ drag=null
+}
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{if(drag?.item)dirty=true;drag=null}
 canvas.onwheel=e=>{
  e.preventDefault();if(document.body.classList.contains('cinema'))return;leaveMovie()
  if(['first','free','fixed'].includes(s.cam))s.fov=clamp(s.fov+e.deltaY*.024,22,85)
@@ -15735,19 +16114,6 @@ window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,g
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
 el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
-// Hendidura de luz entre dos hojas. La diagonal nace abajo a la izquierda,
-// alcanza el extremo opuesto y abre dos cuñas antes del corte.
-function lastLight(u){
- const beam=el('beam')
- beam.hidden=u<=625.4||u>=631.4
- if(beam.hidden)return
- const phase=(a,b)=>T.MathUtils.smoothstep(u,a,b)
- const tip=100*phase(625.4,628.06)
- const aperture=.18+.91*phase(627.98,629.35)+17*phase(629.71,631.39)
- const x=100-aperture,y=100-tip
- beam.style.clipPath='polygon(0 100%, 0 '+x+'%, '+tip+'% '+(y-.09)+'%, '+tip+'% '+(y+aperture)+'%, '+aperture+'% 100%)'
- beam.style.opacity=phase(625.4,625.91)
-}
 function present(film,f){
  const q=film?f.line:null
  const fallback=film&&narrator.fallback&&narrator.started
@@ -15772,7 +16138,7 @@ function present(film,f){
  if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
  if(film&&f.dark)canvas.style.filter+=' brightness('+(1-f.dark)+')'
  if(film&&f.recall)canvas.style.filter='sepia(.25) saturate(.82) brightness(1.09)'
- lastLight(film&&f.scene===33?f.sceneTime:0)
+ lastLight(el('beam'),film&&f.scene===33?f.sceneTime:0)
  // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
  // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
  el('frame').style.setProperty('--thought','0')

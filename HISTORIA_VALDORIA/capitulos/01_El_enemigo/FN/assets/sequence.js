@@ -5,7 +5,7 @@ import {cueAt,score,marks} from './cues.js'
 import {solarSet,solarScene} from './solar.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
-import {Actor,liraDesign} from './actor.js'
+import {Actor,liraDesign,fitGrip} from './actor.js'
 import {theatre as makeTheatre} from './theatre.js'
 import {requisites} from './requisites.js'
 import {greeting} from './greeting.js'
@@ -165,7 +165,7 @@ export function stage(world){
   })
   tower.paint(n===9?t-20.5:time)
   const run=n>=31?finale:n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
+  const ctx={t:local,time,quality,solar,tower,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72
@@ -173,6 +173,15 @@ export function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  if(kit.sword.visible){
+   const hand=n>=23?bridge.show.daro.a.right:n===18?D.right:A.right
+   fitGrip(hand,kit.sword.position,.023,1,true)
+  }
+  if(prop.root.visible){
+   const r=.056*prop.root.scale.x
+   fitGrip(A.right,prop.root.position,r)
+   if((n===20||n===21)&&D.root.visible)fitGrip(D.left,prop.root.position,r)
+  }
   if(n===29||n===30)end.publicSet.place(ctx,-58)
   kit.rack?.(n,t,theatre.chest)
   if(D.root.visible)D.shadow.position.y=D.root.position.y+.014

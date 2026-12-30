@@ -4,7 +4,7 @@ import * as T from 'three'
 import {pin,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 
 export function plaza(ctx){
- const {t,n,A,B,M,m,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
+ const {t,n,A,B,M,m,tower,prop,actor,extra,I,L,E,W,mood,cam,shot,own,path}=ctx
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
@@ -225,10 +225,14 @@ export function plaza(ctx){
    b.emotion=mood(0,'confused',5.56,'worried',10.81,'neutral',40.83,'happy')
    a.rh=[-.23,1.209,.351,frame,1.31,.02]
    a.lh=[.236,1.161,.352,frame+W(5.94,7.96),1.38,.04]
-   if(t>8.24){a.pose='point';a.rh=undefined;a.armR=.44*W(8.29,12)}
-   if(t>12.13){a.pose='idle';a.armR=0}
+   if(t>8.24&&t<12.14){
+    const point=W(8.24,12.14,.53)
+    const roof=tower.hanger(0,1,0).sub(V(x,0,z)).applyAxisAngle(V(0,1,0),-yaw)
+    a.aimR=[...roof.toArray(),point]
+    a.rh=[-.43,1.303,.338,point,.64,.87]}
+   if(t>12.13)a.pose='idle'
    a.headPitch=nod-.58*W(-1,31.8,1)+.19*W(35,37.5)
-   a.headYaw=look-.28*W(3.84,6.01)+.22*W(8.15,10.81)+.62*sin(2.1*t)*W(33,37.33)
+   a.headYaw=look-.28*W(3.84,6.01)+-.65*W(8.15,12.39,.61)+.62*sin(2.1*t)*W(33,37.33)
    a.lean=.055*sin(3.4*t)*W(37.45,39.78)-.084*joy
    a.armL=1.81*W(42,48.25,.87);if(t>30)a.armR=1.97*W(42.19,48.64,.87)
    yaw+=1.71*W(42.25,48.57,1.73)
@@ -391,24 +395,34 @@ export function plaza(ctx){
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
-  else if(t<15.28)own(path(V(-10.35,.55,-17.35),V(-8.67,11.35,-31.5),E(12.24,15.14)),64-16*E(12,15))
+  else if(t<15.28)own(path(V(-10.35,.55,-17.35),at(tower.base,0,24,0),E(12.24,15.14)),64-6*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-9.13+.56*E(18,22),2.21,-17.34,V(-8.66,10.2,-31.54),75)
+  else if(t<22.26)cam(-10.49+1.24*E(18,22),2.21,-15.44,at(tower.base,0,21.5,0),64)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-8.57,1.85,-16.98,V(-8.67,12.15,-32.4),65)
+  else cam(-7.94,4.88,-14.48,at(tower.base,0,23.6,0),62)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
-  else if(t<15.08)cam(-8.57,2.08+2.65*E(11.9,15),-18.12-3.6*E(11.9,15),V(-8.67,5.5+1.35*E(11.9,14.34),-28.2),40-10*E(12,14.35))
-  else if(t<21.12)cam(-8.25,4.45+1.55*L(15.08,21.12),-20.5-.9*L(15.08,21.12),V(-8.67,6.75,-28.2),40)
-  else if(t<30.15)cam(-6.81-1.14*E(25.5,27),6.47,-26.62+1.38*E(25.55,27.35),V(-8.78,6.32-.48*W(26.34,29.7,1.22),-28.21),48)
+  else if(t<15.08){
+   // Un solo ascenso desde la boca de bronce hasta la obra, antes de pasar a tinta.
+   const h=E(11.9,15.08)
+   shot(at(tower.base,2.83+6.68*h,13.9+10.7*h,29.5-7.5*h),at(tower.base,.66+1.95*h,28.5+.58*h,1.6*h),62-14*h)
+  }else if(t<21.12){
+   const h=E(15.08,21.7)
+   shot(tower.hanger(5.1-1.25*h,-3.05+3.38*h,13.52-7.3*h),
+    tower.hanger(-3.11+2.21*h,-1.76+2.45*h,-1.7+1.54*h),48-5*h)
+  }else if(t<30.15){
+   const sway=E(25.5,27.35),slip=W(26.34,29.7,1.22)
+   shot(tower.hanger(-1.87+.99*sway,1.4+.74*sway,1.4+.94*sway),
+    tower.hanger(-.1,.79-.47*slip,0),48)
+  }
   else if(t<32.55)close(eye,-.18,1.49)
   else if(t<37.38){
    // Iniciar el barrido en la boca del pasaje y retroceder hacia el puesto.
    const pan=E(33.77,36.73)
-   cam(-8.58+(-5.78+DX+8.58)*pan,2.01,-17.72,path(V(-8.64,8.34,-29),V(-5.15+DX,1.54,-13.47),pan),55)
+   cam(-8.58+(-5.78+DX+8.58)*pan,2.01,-17.72,path(at(tower.base,0,22.45,0),V(-5.15+DX,1.54,-13.47),pan),55)
   }
   else if(t<42.05)close(eye,-.23,1.72-.37*E(37.5,40))
   else pair(3.01,.14,.29)

@@ -15,11 +15,11 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. Los dos campanarios mayores flanquean el andamio. En la entrega del pan, las palmas de Milo y el viajero coinciden bajo la corteza antes de separarse. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El séptimo campanario tiene una sola campana de bronce de 11,76 m. El andamio del tejador cuelga a 29,36 m del suelo, junto al pilar derecho. En la entrega del pan, las palmas de Milo y el viajero coinciden bajo la corteza antes de separarse. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
 
 ### Color y movimiento del cierre
 
-En la plaza, los gestos secundarios se ralentizan. El pensamiento toma un tono frío y la voz del narrador un tono sepia. El libro conserva su propia paleta. En Neral giran las aspas y los vecinos cruzan el umbral de la empalizada. El guardia vigila con la lámpara en la mano. El niño tiembla ante la puerta. El mismo par de manos aparece al volver a la página. Con la última súplica se abre una luz diagonal y el plano corta a negro.
+En la plaza, los gestos secundarios se ralentizan. El pensamiento toma un tono frío y la voz del narrador un tono sepia. El libro conserva su propia paleta. En Neral giran las aspas y los vecinos cruzan el umbral de la empalizada. El guardia vigila con la lámpara en la mano. El niño tiembla ante la puerta. El mismo par de manos aparece al volver a la página. En la última súplica se filtra un rayo tenue entre las tablas. El exterior queda oculto hasta el corte a negro.
 
 ### Lectura de la tabla
 
@@ -252,17 +252,17 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 ### 08 · Una ciudad conocida · 06:22,80–07:06,80
 
-El portal descarta la feria. Las torres le resultan familiares y necesita contrastar el nombre con alguien de allí.
+El portal descarta la feria. El campanario a medio terminar le resulta familiar y necesita contrastar el nombre con alguien de allí.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
 | 06:22,80–06:28,44 | C071 | El viajero se vuelve. Un hombre avanza hacia el portal y pierde el sombrero al cruzar. |
 | 06:28,44–06:33,36 | C072 | Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero. |
-| 06:33,36–06:38,08 | C073 | Desde los ojos del viajero, el hueco del portal conduce la mirada a las torres. |
+| 06:33,36–06:38,08 | C073 | Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario. |
 | 06:33,47–06:37,03 | Pensamiento | Definitivamente esto ya no parece un evento medieval. |
 | 06:38,08–06:40,80 | C074 | Entrecierra los ojos y da un paso lateral para reconocer la silueta. |
 | 06:38,45–06:39,63 | Pensamiento | Un momento… |
-| 06:40,80–06:45,06 | C075 | Contraplano con las dos torres mayores y la menor entre ellas. |
+| 06:40,80–06:45,06 | C075 | Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir. |
 | 06:40,86–06:44,65 | Pensamiento | Esas dos torres… y esa más pequeña en medio… |
 | 06:45,06–06:55,48 | C076 | Plano corto de ambos. El viajero pregunta por el nombre de la ciudad. |
 | 06:45,85–06:48,90 | Pensamiento | ¿Por qué siento que ya he visto esto antes? |
@@ -272,9 +272,9 @@ El portal descarta la feria. Las torres le resultan familiares y necesita contra
 | 06:56,00–06:56,97 | Protagonista | ¿Valdoria…? |
 | 06:57,66–06:59,68 | Pensamiento | No. Debe ser una coincidencia. |
 | 07:00,22–07:01,90 | Protagonista | ¿La de los siete campanarios? |
-| 07:02,12–07:05,34 | C078 | Milo objeta desde el mostrador y alza una mano hacia la torre menor. |
+| 07:02,12–07:05,34 | C078 | Milo objeta desde el mostrador y alza una mano hacia la torre en obras. |
 | 07:02,22–07:05,19 | Milo | Seis y medio. El alcalde todavía nos debe medio. |
-| 07:05,34–07:06,80 | C079 | La mirada del viajero vuelve al conjunto de campanarios. |
+| 07:05,34–07:06,80 | C079 | La mirada del viajero vuelve al tejado sin terminar. |
 | 07:05,71–07:06,68 | Pensamiento | No puede ser… |
 
 **Efectos** · 06:24,31 Portal · 06:27,73 Portal · 06:28,17 Tela · 06:29,04 Portal · 06:32,81 Portal · 06:39,64 Paso · 06:40,23 Paso · 06:45,43 Paso
@@ -290,13 +290,13 @@ El nombre podría ser casualidad. Busca un detalle absurdo de la primera viñeta
 | 07:12,52–07:18,70 | C081 | Teo vuelve a sujetarle la manga. El viajero señala el techo, absorto. |
 | 07:13,48–07:14,50 | Teo | Otra vez no. |
 | 07:15,26–07:18,95 | Protagonista | En la primera página… había un tipo colgando de ahí. |
-| 07:18,70–07:21,88 | C082 | Ascenso hasta descubrir al tejador suspendido. La imagen pasa a blanco y negro. |
+| 07:18,70–07:21,88 | C082 | La cámara sube desde la campana hasta el andamio del tejador. La imagen pasa a blanco y negro. |
 | 07:21,78–07:36,73 | Narrador | Te pasaste meses leyendo Las crónicas del héroe sagrado. Una historia de caballeros, magia y criaturas fantásticas. Y cada vez que volvías al primer capítulo, te preguntabas si ese pobre hombre habría conseguido terminar el techo. |
 | 07:21,88–07:27,92 | C083 | Viñeta de arquitectura y andamio. El trabajador intenta llegar al alero. |
 | 07:27,92–07:36,95 | C084 | Viñeta cerrada del obrero, la cuerda y el balde. Una gota se escapa. |
 | 07:36,95–07:39,35 | C085 | Regreso al color y al gesto atónito del viajero. |
 | 07:37,57–07:38,94 | Protagonista | Sigue ahí… |
-| 07:39,35–07:44,18 | C086 | Barrido por los campanarios, el mercado y las frutas que reconoce. |
+| 07:39,35–07:44,18 | C086 | Barrido desde el campanario hacia el mercado y las frutas que reconoce. |
 | 07:40,28–07:43,96 | Pensamiento | Valdoria… los campanarios… las frutas flotantes… |
 | 07:44,18–07:48,85 | C087 | Respira hondo. Acercamiento a la mirada; la incredulidad da paso a una sonrisa plena. |
 | 07:45,78–07:48,03 | Pensamiento | ¡Estoy dentro de mi manga! |
@@ -1275,7 +1275,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
 | 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
 | 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
-| 35:48,64–35:56,20 | C494 | Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro. |
+| 35:48,64–35:56,20 | C494 | Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro. |
 | 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
 | 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
 | 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |

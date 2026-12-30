@@ -19,9 +19,13 @@ Usa `contact(actor, lado, objetivo, peso, ángulo)` para acercar el centro del a
 
 Para alinear una pieza móvil con una mano, `pin(objeto, puntoLocal, destinoMundo)` en `market.js` toma en cuenta el padre, el giro y la escala. En el portal el anclaje es el borde del ala. En el desayuno cada palma tiene un apoyo diferente. El traspaso del peso ocurre entre 1,28 y 1,83 segundos de la escena 12, mientras los dos apoyos coinciden con la base del pan.
 
+En reposo, cada palma sigue el muslo correspondiente. Al sentarse, el viajero deja libre la boca del bolsillo derecho. Para un objeto con asa, `holdAt` orienta la muñeca hacia el punto de contacto y `fitGrip` calcula el cierre de cada falange según la posición y el radio del objeto. La cantimplora tiene dos asas para que se solapen los apoyos durante el intercambio. El cristal se mueve con el guante una vez recogido.
+
+En el Estudio se pueden ensayar la recogida y la suelta del cristal, la manzana y el orbe con **F**. También se puede arrastrar el objeto hasta la mano derecha del viajero. Cuando llega al guante, los dedos se cierran y el brazo lo levanta. Los objetos fijos del decorado y las entregas del guion conservan sus propias reglas de contacto.
+
 ### Inspeccionar el campanario
 
-En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. Las campanas mayores miden 5,88 m de alto sin contar el badajo. Sus soportales dejan pasar la cámara. A la altura de Z ≈ −26,4 se puede rodear la base por cualquiera de los dos lados. La cámara libre permite subir a la altura de las campanas. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
+En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. En **07:18,70** la cámara sube hasta el tejado a medio cubrir del séptimo campanario. Hay una sola campana de 11,76 m de alto sin contar el badajo. Desde Z ≈ −26,4 se puede cruzar el soportal entre los cuatro pilares. Con la cámara libre se ven las tejas, las vigas y el andamio a 29,36 m del suelo. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
 
 [Revisión de los gestos y del recuerdo en las partes 4 y 5](../capturas/actual/README.md) · [Capturas anteriores y Estudio](../capturas/anterior/README.md)
 
@@ -78,7 +82,7 @@ En la escena 33 los tiempos de `sections`, `lines`, `shots` y `fx` son locales. 
 
 Sobre la tarima, los pensamientos usan una veladura fría y la narración tiene un tono sepia. El reloj de los gestos secundarios avanza al 42 % y al 29 % respectivamente. La pista de voz, los contactos y la duración de los planos conservan sus tiempos.
 
-El cuento de la Corona usa dibujos 2D sobre las hojas del libro 3D. El reloj de la página actualiza a 10 fotogramas por segundo solo las texturas animadas. El papel conserva su grano y cada vecino cambia de capa al cruzar el umbral. Las manos del niño salen del mismo dibujo en las dos lecturas. Una abertura de luz en diagonal acompaña el grito final. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
+El cuento de la Corona usa dibujos 2D sobre las hojas del libro 3D. El reloj de la página actualiza a 10 fotogramas por segundo solo las texturas animadas. El papel conserva su grano y cada vecino cambia de capa al cruzar el umbral. Las manos del niño salen del mismo dibujo en las dos lecturas. Al final, `lastLight.js` dibuja el sol que se filtra entre las tablas y el polvo en el interior. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
 
 ## Comprobación
 
@@ -87,12 +91,13 @@ node scripts/testSpeech.mjs
 python3 scripts/verify.py
 ```
 
-La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pausas, interrupciones y recuperación de errores. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. El archivo `scripts/bridgeChecks.js` verifica los extremos del haz de Milo, las piernas y los apoyos en las cajas, la entrega de la diadema, el espejo, la puerta, la cinta y la distancia de la punta de madera. Se comprueban también el paso alrededor de las torres, el retorno al instante de edición y los controles de fotograma. La síntesis local varía entre dispositivos. Los gestos y los contactos entre manos y objetos se animan de forma procedural.
+La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pausas, interrupciones y recuperación de errores. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. El archivo `scripts/bridgeChecks.js` verifica los extremos del haz de Milo, las piernas y los apoyos en las cajas, la entrega de la diadema, el espejo, la puerta, la cinta y la distancia de la punta de madera. Se comprueban también el paso bajo el campanario, el retorno al instante de edición y los controles de fotograma. La síntesis local varía entre dispositivos. Los gestos y los contactos entre manos y objetos se animan de forma procedural.
 
 Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se complementan con fotogramas WebGL de la película.
 
 | Prueba a 30 Hz | Qué se mide |
 |---|---|
+| `contactChecks.js` | Torre, andamio, señal del viajero, brocha, manos en reposo, cantimplora y cristal |
 | `finaleChecks.js` | Distancia de la espada, señales, manos, rebobinado, selector de apartados y corte en negro |
 | `polishChecks.js` | Ala del sombrero, base del pan, pasillo, barrido de la puerta y distancias de los brazos de Lira, Teo y el caballerito |
 | `chestChecks.js` | Contacto de las manos, despeje del baúl, continuidad y apoyo de las piezas al soltarlas |

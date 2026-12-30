@@ -115,5 +115,5 @@ body.cinema #track{margin:1px 0 4px}
 #subtitle[data-voice=Milo]{color:#d8ffd7}
 @media(max-width:870px){body.cinema .strip:has(#voiceWarning:not([hidden])) #shot,body.cinema .strip:has(#voiceWarning:not([hidden])) .scene{display:none}#voiceWarning{font-size:11px}.strip{overflow:hidden}}
 
-#beam{position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top left,#e06622 39%,#ffb64c 46%,#fff3bb 49%,#fffdf5 50%,#fff1a6 51%,#faaa44 54%,#c5481d 61%)}
+#beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #frame::before{content:"";position:absolute;inset:0;pointer-events:none;background:#495abf;opacity:var(--thought,0);z-index:1}

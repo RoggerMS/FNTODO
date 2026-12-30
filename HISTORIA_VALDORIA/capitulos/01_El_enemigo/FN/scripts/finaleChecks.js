@@ -85,10 +85,22 @@
   const beam=document.querySelector('#beam')
   check(beam.hidden,'Luz antes de la súplica')
   cut(627)
-  const line=beam.style.clipPath
-  check(!beam.hidden&&line.startsWith('polygon'),'Falta la diagonal')
+  const light=()=>{
+   const pixels=beam.getContext('2d').getImageData(0,0,beam.width,beam.height).data
+   let bright=0,total=0
+   for(let i=0;i<pixels.length;i+=4){
+    const value=pixels[i]*pixels[i+3]/255
+    if(value>100)bright++
+    total+=value
+   }
+   return {bright,average:4*total/pixels.length}
+  }
+  const first=light()
+  check(!beam.hidden&&first.bright>0,'No entra luz entre las tablas')
   cut(630)
-  check(!beam.hidden&&line!==beam.style.clipPath,'La abertura no avanza')
+  const last=light()
+  check(!beam.hidden&&last.bright>first.bright,'El reflejo no crece')
+  check(last.bright<beam.width*beam.height*.01&&last.average<12,'La luz descubre el exterior')
   check(F.frame.dark===1&&F.frame.line[2]==='¡DÉJEME SALIR!'&&!F.frame.s.talk,'Última súplica')
   F.cut(F.duration)
   check(!F.playing&&!F.frame.line&&F.frame.dark===1&&beam.hidden,'Fin del capítulo')

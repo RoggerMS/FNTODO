@@ -316,6 +316,10 @@ export function market(world){
  // La mitad que ofrece a Teo lleva una segunda loncha de queso.
  box(half,0xffcf48,-.019,.023,.003,.333,.034,.24).rotation.y=-.19
  const flask=group(p)
+ for(const s of [-1,1]){
+  cyl(flask,cedar,s*.193,0,0,.022,.172)
+  for(const h of [-.086,.086])box(flask,brass,s*.155,h,0,.102,.027,.028)
+ }
  ball(flask,0x406887,0,0,0,.145,.17,.102);cyl(flask,cedar,0,.172,0,.05,.08)
  box(flask,0x8c5027,0,.098,0,.058,.41,.05)
  for(let s of [-1,1]){
@@ -381,7 +385,7 @@ export function market(world){
  glove.userData.thumb=ball(glove,handMat,.18,-.094,.035,.044,.018,.017)
  glove.userData.mats=[sleeveMat,trimMat,cuffMat,handMat]
  const portalPlane=new T.Plane(new T.Vector3(-1,0,0),0)
- // Obrero adulto en un andamio colgante de madera debajo de la campana, con brocha y balde de pintura.
+ // Obrero adulto en un andamio colgante de madera a la altura del alero, con brocha y balde de pintura.
  const roofer=figure(p,'#da965b','#6d3422','#74422e','#f1d59f',.84,false,'brisk',.25,{styleHair:'crop',outfit:'work'})
  const brush=group(p)
  cyl(brush,0xa86432,0,.09,0,.018,.24)

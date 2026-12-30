@@ -1,3 +1,4 @@
+import {lastLight} from './lastLight.js'
 import {Narration} from './speech.js'
 import {partStart,parts,marks,score,voices,cueAt} from './cues.js'
 import {stage} from './sequence.js'
@@ -5,7 +6,7 @@ import * as T from 'three'
 import {Performer} from './choreography.js'
 import {CameraTrack,duration,timecode,bridge} from './director.js'
 import {Powers} from './powers.js'
-import {Actor,liraDesign} from './actor.js'
+import {Actor,liraDesign,fitGrip} from './actor.js'
 import {Prop,World} from './world.js'
 import {studio,el,icon,defaults,bar} from './studio.js'
 import {shot,cameraControl,chapters} from './director.js'
@@ -47,7 +48,7 @@ const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
 let cursor=0,opening=false
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
-let ground=null
+let ground=null,carryingSince=null
 let frame=null,moving=0,relative=0,jump=-1,manualHeld=false
 const narrator=new Narration(el('read'),el('voiceWarning'),()=>{dirty=true})
 const stateName=()=>s.cam==='movie'
@@ -183,6 +184,13 @@ function rehearsal(now){
  if(state.pose==='putdown'){state.pose=local<3?'pickup':'idle';elapsed=local<3?3-local:local-3}
  const got=moving?manualHeld:held||s.pose==='pickup'&&local>=1.18||s.pose==='putdown'&&local<=1.82
  state.holding=got
+ if(!got)carryingSince=null
+ if(carryingSince!==null){
+  state.carry=T.MathUtils.smoothstep(now-carryingSince,0,490)
+  if(state.carry<1)dirty=true
+  else carryingSince=null
+ }
+ state.gripRadius=s.item==='fruit'?.075:s.item==='orb'?.074:.056
  if(['bow','listen','expect','conjure'].includes(state.pose)){
   const u=local%4,beat=(lo,hi)=>T.MathUtils.smoothstep(u,lo,hi)
   const k=beat(0,.85)-beat(2.6,3.83)
@@ -227,7 +235,19 @@ function paint(now=performance.now()){
  }else{
   actor.update(f.local,state);powers.root.visible=true;powers.update(actor,f.local,state)
   const rest=V(-.31,.075,.38).multiplyScalar(scale).applyAxisAngle(V(0,1,0),rad(s.yaw)).add(V(s.x,s.y,s.z))
-  prop.show(actor,s.item,f.held,t,ground||rest)
+  prop.show(actor,s.item,f.held,t,drag?.item||ground||rest)
+  if(prop.root.visible){
+   // En el Estudio se puede acercar un objeto libre a la mano del viajero.
+   // Respetar el instante de recogida y la suelta cuando se ensayan esas poses.
+   const free=s.role==='traveler'&&!f.held&&!state.sword&&!state.magic&&!['pickup','putdown'].includes(s.pose)
+   if(free&&actor.grip.getWorldPosition(V()).distanceTo(prop.root.position)<.056*scale){
+    held=manualHeld=f.held=true
+    carryingSince=now
+    drag=null;dirty=true
+    prop.show(actor,s.item,true,t,ground||rest)
+   }
+   fitGrip(actor.right,prop.root.position,state.gripRadius*scale)
+  }
   world.light(s,f.p,t)
   cameraControl(camera,actor,world,s,t,state)
  }
@@ -315,19 +335,49 @@ function step(n){playNow(false);seek((Math.round(t*30)+n)/30)}
 el('prev').onclick=()=>step(-1)
 el('next').onclick=()=>step(1)
 const residual=new T.Vector2()
+// Arrastrar la utilería en el Estudio. Desproyectar a la profundidad del
+// guante evita que el zoom cambie la distancia de captura en el mundo.
+function pointer(e){
+ const rect=canvas.getBoundingClientRect()
+ return V(2*(e.clientX-rect.left)/rect.width-1,1-2*(e.clientY-rect.top)/rect.height,0)
+}
+function moveItem(e){
+ const grip=actor.grip.getWorldPosition(V()).project(camera),p=pointer(e)
+ p.z=grip.z
+ const world=p.unproject(camera)
+ drag.item=world
+ dirty=true
+}
 canvas.oncontextmenu=e=>e.preventDefault()
 canvas.onpointerdown=e=>{
  if(stateName()&&document.body.classList.contains('cinema')){toggle();return}
  leaveMovie();drag=[e.clientX,e.clientY,e.button];canvas.setPointerCapture(e.pointerId)
+ if(!e.button&&s.role==='traveler'&&prop.root.visible&&!frame?.held&&!s.magic&&!s.sword&&
+    !['pickup','putdown'].includes(s.pose)){
+  const ray=new T.Raycaster()
+  ray.setFromCamera(pointer(e),camera)
+  if(ray.intersectObject(prop.models[s.item],true).length){
+   drag.item=prop.root.position.clone()
+   residual.set(0,0)
+  }
+ }
 }
 canvas.onpointermove=e=>{
  if(!drag)return
+ if(drag.item)return moveItem(e)
  const x=e.clientX-drag[0],y=e.clientY-drag[1]
  drag[0]=e.clientX;drag[1]=e.clientY
  if(drag[2]===2){s.focusX-=x*.005;s.focusY=clamp(s.focusY+y*.005,0,14);sync();dirty=true}
  else residual.add(new T.Vector2(-x,y).multiplyScalar(.27*s.cameraSpeed))
 }
-canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=()=>drag=null
+canvas.onpointerup=e=>{
+ if(drag?.item){
+  moveItem(e);paint()
+  dirty=true
+ }
+ drag=null
+}
+canvas.onlostpointercapture=canvas.onpointercancel=()=>{if(drag?.item)dirty=true;drag=null}
 canvas.onwheel=e=>{
  e.preventDefault();if(document.body.classList.contains('cinema'))return;leaveMovie()
  if(['first','free','fixed'].includes(s.cam))s.fov=clamp(s.fov+e.deltaY*.024,22,85)
@@ -369,19 +419,6 @@ window.Flip={score,voices,marks,filmSet,T,duration,Actor,Performer,CameraTrack,g
  render:paint,play:playNow,location,movie,setPose,override(fn){override=fn;dirty=true}}
 el('read').onclick=()=>{narrator.toggle();dirty=true}
 const noise=el('noise'),nc=noise.getContext('2d')
-// Hendidura de luz entre dos hojas. La diagonal nace abajo a la izquierda,
-// alcanza el extremo opuesto y abre dos cuñas antes del corte.
-function lastLight(u){
- const beam=el('beam')
- beam.hidden=u<=625.4||u>=631.4
- if(beam.hidden)return
- const phase=(a,b)=>T.MathUtils.smoothstep(u,a,b)
- const tip=100*phase(625.4,628.06)
- const aperture=.18+.91*phase(627.98,629.35)+17*phase(629.71,631.39)
- const x=100-aperture,y=100-tip
- beam.style.clipPath='polygon(0 100%, 0 '+x+'%, '+tip+'% '+(y-.09)+'%, '+tip+'% '+(y+aperture)+'%, '+aperture+'% 100%)'
- beam.style.opacity=phase(625.4,625.91)
-}
 function present(film,f){
  const q=film?f.line:null
  const fallback=film&&narrator.fallback&&narrator.started
@@ -406,7 +443,7 @@ function present(film,f){
  if(film&&f.memoryVeil)canvas.style.filter+=' blur('+(5*f.memoryVeil)+'px) brightness('+(1+.25*f.memoryVeil)+')'
  if(film&&f.dark)canvas.style.filter+=' brightness('+(1-f.dark)+')'
  if(film&&f.recall)canvas.style.filter='sepia(.25) saturate(.82) brightness(1.09)'
- lastLight(film&&f.scene===33?f.sceneTime:0)
+ lastLight(el('beam'),film&&f.scene===33?f.sceneTime:0)
  // El libro ya tiene su propia paleta de tinta. Las voces sobre la plaza
  // se distinguen por color, sin afectar al texto ni a la velocidad del audio.
  el('frame').style.setProperty('--thought','0')

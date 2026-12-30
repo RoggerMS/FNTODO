@@ -311,6 +311,6 @@ export const finaleCues=[
   [604.89,'El niño sin nombre.','stranger'],
   [611.27,'Otra vez las manos. La imagen se apaga antes de oír los golpes.','hands'],
   [620.84,'Negro y tres segundos sin sonido.','black'],
-  [623.84,'Solo para el espectador. La súplica abre una línea de luz en diagonal. Corte a negro.','black']
+  [623.84,'Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro.','black']
  ]}
 ]
