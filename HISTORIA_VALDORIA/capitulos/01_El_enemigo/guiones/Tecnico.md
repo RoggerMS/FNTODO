@@ -1275,7 +1275,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 35:36,04–35:45,64 | Narrador | Pero en aquel libro nadie se tomó la molestia de contar qué pidió el pequeño la última vez que llamó a una puerta. |
 | 35:36,07–35:45,64 | C492 | Otra vez las manos. La imagen se apaga antes de oír los golpes. |
 | 35:45,64–35:48,64 | C493 | Negro y tres segundos sin sonido. |
-| 35:48,64–35:56,20 | C494 | Solo para el espectador. Con la súplica se filtra un poco de sol por una grieta en la madera. Corte a negro. |
+| 35:48,64–35:56,20 | C494 | Desde dentro, una mano se apoya en la puerta y la otra golpea la madera. Entra un hilo de sol entre los dedos. Corte a negro. |
 | 35:50,20–35:51,29 | Niño · voz real | ¡Señor…! |
 | 35:52,92–35:53,97 | Niño · voz real | ¡Por favor! |
 | 35:54,51–35:56,19 | Niño · voz real | ¡DÉJEME SALIR! |

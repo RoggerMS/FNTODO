@@ -23,7 +23,8 @@ Capturas de 1280 × 720 del HTML en Chromium sin conexión. Los tiempos correspo
 | [![Los cuatro cobres que preocupan a Lira](./monedas.jpg)](./monedas.jpg) **24:51,00** · Los cuatro cobres que preocupan a Lira | [![La narración amortigua el color y el ritmo de los aplausos](./eco.jpg)](./eco.jpg) **26:21,50** · La narración amortigua el color y el ritmo de los aplausos |
 | [![Los vecinos entran y salen de Neral](./paso.jpg)](./paso.jpg) **31:19,00** · Los vecinos entran y salen de Neral | [![El guardia de la empalizada](./guardia.jpg)](./guardia.jpg) **31:31,10** · El guardia de la empalizada |
 | [![Las dos manos sobre los tablones](./manos.jpg)](./manos.jpg) **32:03,00** · Las dos manos sobre los tablones | [![La misma ilustración al volver al cuento](./regreso.jpg)](./regreso.jpg) **35:39,00** · La misma ilustración al volver al cuento |
-| [![El primer reflejo entre las tablas](./rendija.jpg)](./rendija.jpg) **35:52,40** · El primer reflejo entre las tablas | [![El sol ilumina el polvo sin revelar el exterior](./corte.jpg)](./corte.jpg) **35:55,89** · El sol ilumina el polvo sin revelar el exterior |
+| [![El niño golpea la puerta](./golpe.jpg)](./golpe.jpg) **35:51,50** · La mano derecha golpea la madera | [![La derecha se retira](./rendija.jpg)](./rendija.jpg) **35:52,40** · La izquierda sostiene el peso |
+| [![Las dos manos contra la madera](./suplica.jpg)](./suplica.jpg) **35:54,95** · El niño vuelve a apoyar las dos manos | [![Los dedos resbalan](./corte.jpg)](./corte.jpg) **35:55,89** · Los dedos resbalan antes del corte a negro |
 
 ## La función y el cuento
 

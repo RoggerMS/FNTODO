@@ -188,7 +188,8 @@ function makeHead(a){
   a.locks=[]
   const p=a.head,c=a.c,g=a.hood=group(p),f=a.bare=group(p)
   const opt=a.options,featured=opt.feminine||opt.styleHair||opt.outfit
-  const geo=new T.SphereGeometry(.348,featured&&!opt.lira?32:64,featured&&!opt.lira?20:40)
+  const extra=featured&&!opt.lira&&!opt.tailor
+  const geo=new T.SphereGeometry(.348,extra?32:64,extra?20:40)
   const {position,uv}=geo.attributes
   for(let k=0;k<position.count;k++)uv.setXY(k,.5+position.getX(k)/.696,.5+position.getY(k)/.696)
   if(featured){
@@ -201,7 +202,7 @@ function makeHead(a){
     }
     geo.computeVertexNormals()
   }
-  const face=part(p,geo,a.face=faceMaterial(featured&&!opt.lira?256:512))
+  const face=part(p,geo,a.face=faceMaterial(opt.faceSize??(extra?256:512)))
   if(featured){
     a.face.userData.features=opt
     part(face,geo,ink).scale.setScalar(1.014)
@@ -437,6 +438,7 @@ function makeSide(a,i){
   const elbow=group(shoulder),hand=group(elbow)
   const upperSleeve=group(shoulder),lowerSleeve=group(elbow)
   const side=()=>({i,hip,knee,foot,clavicle,shoulder,elbow,hand,upperSleeve,lowerSleeve,...makeHand(a,i,lowerSleeve,hand)})
+  if(a.options.tailor)return side()
   oval(hip,c.pants,0,-.145,0,.091,.217,.093,.005)
   oval(knee,c.pants,0,-.092,0,.082,.168,.081)
   tube(knee,c.boot,-.21,.088,.069,.19)
@@ -735,7 +737,7 @@ export class Actor{
     this.gloved=options.horns!==false
     this.right=makeSide(this,-1)
     this.left=makeSide(this,1)
-    if(this.dressed)this.style=features(this,{mat,part,oval,group,tube,halo,arc,ink,edge})
+    if(this.dressed)this.style=(options.tailor||features)(this,{mat,part,oval,group,tube,halo,arc,ink,edge})
     this.grip=group(this.right.hand)
     this.sword=makeSword(group(this.right.hand,0,.019,.054),this.c)
     makeMagic(this)

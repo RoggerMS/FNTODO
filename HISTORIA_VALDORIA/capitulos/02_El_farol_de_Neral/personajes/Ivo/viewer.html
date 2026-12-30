@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ivo · El farol de Neral | Valdoria</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#faf0d9;--muted:#adc3c0;--gold:#f7cd86;--border:#c3dac329;font:15px/1.43 system-ui,sans-serif;color:var(--ink);background:#102429}
+body{margin:0;display:grid;grid-template-columns:1fr clamp(315px,27vw,418px);height:100dvh}
+main{position:relative;isolation:isolate;overflow:hidden}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+#world{z-index:-1}#view{touch-action:none;cursor:grab}#view:active{cursor:grabbing}
+.brand{position:absolute;left:4%;top:4%;display:flex;align-items:center;gap:12px;text-shadow:0 2px 12px #031615;pointer-events:none}
+.brand svg{width:32px;color:var(--gold);filter:drop-shadow(0 0 8px #eab36791)}
+.brand b{font:normal 18px Georgia,serif;letter-spacing:4px;display:block}
+small,label,.label{display:block;font-size:11px;font-weight:650;letter-spacing:1.7px;text-transform:uppercase;color:var(--muted)}
+.brand small{font-size:10px;letter-spacing:1.6px}
+aside{border-left:1px solid var(--border);background:linear-gradient(155deg,#1c3438,#11242a 77%);display:flex;flex-direction:column;justify-content:safe center;gap:clamp(16px,3.3vh,32px);padding:clamp(20px,3vw,48px);overflow-y:auto}
+.title{border-bottom:1px solid var(--border);padding-bottom:1.15rem}
+.title small{color:var(--gold)}
+h1{margin:4px 0 1px;font:normal clamp(52px,9vh,79px)/1.06 Georgia,serif;letter-spacing:-.04em}
+.title p{color:var(--muted);margin:0}
+button,select{font:inherit;color:inherit;border-radius:9px;border:1px solid var(--border);background:#12272c;cursor:pointer}
+button{padding:.68em 1em;font-weight:550}
+button:hover,select:hover{border-color:#88a99f;background:#234248}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button[aria-pressed=true],.primary{background:var(--gold);border-color:var(--gold);color:#233131}
+.primary:hover{background:#ffe1a6}
+.label,label{margin-bottom:9px}
+#costume{display:grid;gap:6px}
+#costume button{border-radius:9px;display:flex;align-items:center;gap:14px;padding:10px 12px;text-align:left;font-size:14px}
+#costume button[aria-pressed=true]{border-color:#f2c57fb3;color:#ffdfa6;background:#604b354f}
+#costume small{display:inline-block;letter-spacing:.5px;min-width:28px;color:inherit;opacity:.77}
+#costume svg{margin-left:auto;opacity:0}
+#costume button[aria-pressed=true] svg{opacity:1}
+select{display:block;width:100%;padding:11px 8px}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px}
+.controls,.tools,.timeline{display:flex;align-items:center;gap:8px}
+.controls button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;font-size:14px}
+.tools{position:absolute;z-index:2;right:4%;top:4%}
+.tools button,.timeline button{padding:10px;background:#10232bbf;backdrop-filter:blur(8px)}
+.tools button:hover,.timeline button:hover{background:#213f41}
+.tools button[aria-pressed=true]{background:var(--gold)}
+.timeline{position:absolute;left:4%;bottom:3%;right:4%;gap:15px;justify-content:center;font-variant-numeric:tabular-nums;font-size:12px;color:#e0e6dc}
+input{min-width:30px;width:min(58%,550px);accent-color:var(--gold);cursor:pointer;height:18px}
+#elapsed{white-space:nowrap}
+#notice{position:absolute;inset:35% 14%;text-align:center;color:var(--ink)}
+#note{font:italic 16px/1.45 Georgia,serif;margin:.65em 0 0;color:#d3d7c7;min-height:2.9em}
+body.clean{grid-template-columns:1fr;grid-template-rows:1fr}
+.clean aside,.clean .brand,.clean .timeline,.clean .tools{display:none}
+@media(max-height:700px) and (min-width:761px){aside{gap:12px;padding:20px 28px}h1{font-size:45px}.title{padding-bottom:10px}#note{font-size:14px}#costume button,select{padding:7px 9px}}
+@media(max-width:760px){body{display:block}main{height:60dvh;min-height:340px}aside{display:grid;grid-template-columns:1fr 1fr;padding:22px;gap:16px;overflow:visible;border-top:1px solid var(--border)}
+.title{grid-column:1/-1;display:flex;gap:12px;align-items:baseline;padding-bottom:10px}.title small{display:none}h1{font-size:38px}.title p{font-size:14px}
+.wardrobe{grid-column:1/-1}#costume{grid-template-columns:repeat(3,1fr)}#costume button{display:block;font-size:12px;text-align:center;padding:8px 2px}#costume small{display:block}#costume svg{display:none}#note{font-size:14px;min-height:0}.controls{grid-column:1/-1}select{font-size:14px}
+.brand b{font-size:13px}.brand small{font-size:8px}.brand{gap:6px}.brand svg{width:22px}.tools{gap:4px}.tools button,.timeline button{padding:7px}.timeline{gap:9px}.clean main{height:100dvh}}
+</style>
+</head>
+<body>
+<main>
+ <canvas id="world" aria-hidden="true"></canvas>
+ <canvas id="view" aria-label="Ivo en tres dimensiones. Arrastra para girar y usa la rueda para acercarte." tabindex="0"></canvas>
+ <div class="brand">
+ <svg viewBox="0 0 32 48" aria-hidden="true"><path d="M13 9Q9 0 16 2T19 9M3 16L16 8L29 16Z M5 20H27L24 38H8Z M7 41H25M16 41V46"/><path fill="currentColor" d="M16 24L19 31L16 35L13 31Z"/></svg>
+ <div><b>VALDORIA</b><small>El farol de Neral</small></div>
+ </div>
+ <div class="tools">
+ <button id="portrait" title="Acercar al rostro" aria-label="Acercar al rostro" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M10 7V13M7 10H13M15 15L21 21"/></svg></button>
+ <button id="reset" title="Restablecer cámara" aria-label="Restablecer cámara"><svg viewBox="0 0 24 24"><path d="M3 5V11H9M4 10A9 9 0 1 1 5 18"/></svg></button>
+ <button id="clean" title="Vista limpia · Esc o doble clic para volver" aria-label="Vista limpia"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+ </div>
+ <div class="timeline">
+ <button id="play" aria-label="Pausar" title="Pausar · Espacio"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+ <input type="range" id="time" value="0" min="0" max="8" step=".001" aria-label="Tiempo de actuación">
+ <span id="elapsed"></span>
+ </div>
+ <div id="notice">Preparando el modelo…</div>
+</main>
+<aside>
+ <div class="title"><small>Capítulo 02 &nbsp; / &nbsp; Protagonista</small><h1>Ivo</h1><p>Niño demonio &nbsp;·&nbsp; 6 años</p></div>
+ <div class="wardrobe">
+ <span class="label">Vestuario</span>
+ <div id="costume">
+ <button data-stage="road" aria-pressed="true"><small>N01</small> El camino</button>
+ <button data-stage="care" aria-pressed="false"><small>N06</small> Enfermería</button>
+ <button data-stage="boots" aria-pressed="false"><small>N19</small> El almacén</button>
+ </div>
+ <p id="note"></p>
+ </div>
+ <div><label for="pose">Movimiento</label>
+ <select id="pose"><option value="idle">En reposo</option><option value="walk">Caminar</option><option value="run">Correr</option><option value="wave">Saludar</option><option value="door">Llamar a la puerta</option></select></div>
+ <div><label for="face">Expresión</label>
+ <select id="face"><option value="worried">Preocupado</option><option value="curious">Curioso</option><option value="shy">Tímido</option><option value="happy">Alegre</option><option value="sad">Triste</option><option value="scared">Asustado</option><option value="tired">Cansado</option><option value="determined">Decidido</option><option value="neutral">Sereno</option></select></div>
+ <div class="controls">
+ <button id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 8C-3 10 1 16 12 16S27 10 16 8M9 13L13 16L9 19M12 4V9"/></svg> Girar 360°</button>
+ <button id="save" class="primary"><svg viewBox="0 0 24 24"><path d="M3 7H7L9 4H15L17 7H21V20H3Z"/><circle cx="12" cy="13" r="4"/></svg> PNG</button>
+ </div>
+</aside>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
