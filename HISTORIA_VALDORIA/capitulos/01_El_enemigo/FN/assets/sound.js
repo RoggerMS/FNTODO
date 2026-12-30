@@ -26,8 +26,8 @@ export class Sound {
   for(const hit of palmHits)this.fx.push([score[hit.scene-1].start+hit.at,'palm',hit])
   const steps=(scene,a,b,dt)=>{for(let t=a;t<b;t+=dt)this.fx.push([score[scene-1].start+t,'step'])}
   steps(4,14.89,26.45,.48);steps(12,31.31,34.83,.51);steps(16,60.73,78,.49)
-  for(let t=.3;t<7.1;t+=.46)this.fx.push([t,'wheels'])
-  for(const t of [2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
+  for(let t=1.67;t<4.7;t+=.55)this.fx.push([t,'wheels'])
+  for(const t of [1.15,2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
   this.fx.sort((a,b)=>a[0]-b[0])
   this.loops=[]
  }
@@ -138,6 +138,9 @@ export class Sound {
     case 'kitchen':noise(826,.84,.031);tone(1448,.21,.016,1433,.18);tone(2007,.18,.019,1992,.27);noise(338,.49,.039,.52);break
     case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break
     case 'breath':noise(663,.69,.082,0,.62);noise(1340,.43,.045,.16);break
+    case 'flutter':
+     for(let j=0;j<4;j++)noise(2350-242*j,.124,.045-.007*j,.093*j,.81)
+     break
     case 'glitch':
      for(let j=0;j<10;j++){noise(650+(j%3)*1250,.079,.27,j*.08);tone(140+43*(j%4),.079,.05,315,j*.08,'square')}
      break

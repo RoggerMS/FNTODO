@@ -7222,22 +7222,21 @@ class Prop {
 return {World,Prop};})();
 modules["introCues"]=(()=>{
 // Reloj en segundos relativo a cada escena. El silencio del fallo tampoco lleva texto.
-const returnToAlley=2.68
 const introCues=[
  {
   title:'Introducción',duration:15.8,
   lines:[
-   [.1,7.2,'El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…','Narrador'],
+   [.1,7.2,'Estás a punto de conocer a un chico que te va a salvar. Lleva tres años entrenando para matar a los…','Narrador',{pace:1.02}],
    [9.55,12.3,'Mmm… cinco minutos más…','Viajero'],
    [13.61,15.2,'¡Ah! ¿Qué…?','Viajero']
   ],
   shots:[
-   [0,'Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón.'],
-   [returnToAlley,'El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s.'],
+   [0,'Una mariposa abre las alas sobre el farol del callejón. La cámara se despega del farol con ella.'],
+   [3.5,'Sin cortar, bajamos entre las fachadas. La mariposa se aparta y descubrimos al viajero tendido. La frase se rompe con una interferencia de 0,8 s.'],
    [8,'Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.'],
    [12.54,'Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista.']
   ],
-  fx:[[.21,'hoof'],[.89,'hoof'],[1.66,'hoof'],[2.34,'hoof'],[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
+  fx:[[.37,'flutter'],[4.94,'flutter'],[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
  },
  {
   title:'El despertar',duration:49,
@@ -7329,7 +7328,7 @@ const introCues=[
  }
 ]
 
-return {returnToAlley,introCues};})();
+return {introCues};})();
 modules["plazaCues"]=(()=>{
 // Tiempo local en segundos. Cada cambio de escena reinicia únicamente su propio reloj.
 const plazaCues=[
@@ -8684,7 +8683,6 @@ function sceneAt(t){
 return {score,scenes,marks,voices,effects,parts,partStart,duration,cueAt,sceneAt};})();
 modules["director"]=(()=>{
 const {voices,scenes,duration:filmDuration} = modules["cues"];
-const {returnToAlley} = modules["introCues"];
 const T = FNLib;
 const {PI,sin,cos}=Math
 const V=(...p)=>new T.Vector3(...p),rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
@@ -8701,13 +8699,30 @@ function shot(t){
  const chapter=chapters.findLastIndex(c=>c[0]<=t)
  return {s:{pose:'idle',hood:true},chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null,held:false}
 }
-// Se recorre la curva completa desde el corte de la rueda hasta la primera gota.
-// El avance sigue durante la interferencia anterior al corte cenital.
-function alleyTravel(t,cam){
- const k=(t-returnToAlley)/(8-returnToAlley),u=4.6*k,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
- cam(.24-1.25*pass+1.09*ease(2.6,4.6,u),1.53+.23*pass-.71*ease(2.85,4.6,u),z,
-   V(-.95*(1-ease(1.35,3.4,u)),1.61-1.23*ease(1.45,4.5,u),Math.max(-.15,z-5.4)),
-   55-10*ease(2.4,4.6,u))
+// C001 y C002 son dos momentos del mismo recorrido. La cámara sigue la
+// dirección del vuelo sin copiar el aleteo y termina sobre el rostro.
+// Cada punto corresponde a medio segundo del reloj del montaje.
+const path=points=>new T.CatmullRomCurve3(points.map(p=>V(...p)),false,'catmullrom')
+const alleyEye=path([
+ [-1.317,2.329,8.314],[-1.235,2.36,8.363],[-.963,2.435,8.25],
+ [-.58,2.33,7.79],[-.24,2.07,7.03],[.03,1.8,6.18],
+ [.13,1.61,5.32],[.035,1.37,4.48],[-.14,1.14,3.77],
+ [-.29,.97,3.11],[-.38,.98,2.52],[-.49,1.18,1.94],
+ [-.63,1.46,1.36],[-.68,1.705,.825],[-.61,1.861,.42],
+ [-.516,1.911,.226],[-.48,1.92,.18]
+])
+const alleyAim=path([
+ [-1.395,2.216,7.806],[-1.355,2.25,7.77],[-1.034,2.364,7.29],
+ [-.468,2.045,6.48],[.067,1.858,5.5],[.24,1.56,4.5],
+ [-.058,1.244,3.47],[-.33,1.09,2.52],[-.22,.827,1.37],
+ [.025,.604,.51],[.086,.484,.09],[.052,.43,-.28],
+ [0,.45,-.44]
+])
+function alleyTravel(t,cam,face){
+ const eye=alleyEye.getPoint(t/8)
+ const aim=alleyAim.getPoint(Math.min(t/6,1)).lerp(face,ease(4.85,6.86,t))
+ const fov=39+21*ease(.21,2.12,t)-12*ease(4.12,7.22,t)
+ cam(eye.x,eye.y,eye.z,aim,fov)
 }
 function view(camera,p,to,fov){
  camera.position.copy(p);camera.lookAt(to);camera.fov=fov;camera.updateProjectionMatrix()
@@ -8994,8 +9009,8 @@ class Sound {
   for(const hit of palmHits)this.fx.push([score[hit.scene-1].start+hit.at,'palm',hit])
   const steps=(scene,a,b,dt)=>{for(let t=a;t<b;t+=dt)this.fx.push([score[scene-1].start+t,'step'])}
   steps(4,14.89,26.45,.48);steps(12,31.31,34.83,.51);steps(16,60.73,78,.49)
-  for(let t=.3;t<7.1;t+=.46)this.fx.push([t,'wheels'])
-  for(const t of [2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
+  for(let t=1.67;t<4.7;t+=.55)this.fx.push([t,'wheels'])
+  for(const t of [1.15,2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
   this.fx.sort((a,b)=>a[0]-b[0])
   this.loops=[]
  }
@@ -9106,6 +9121,9 @@ class Sound {
     case 'kitchen':noise(826,.84,.031);tone(1448,.21,.016,1433,.18);tone(2007,.18,.019,1992,.27);noise(338,.49,.039,.52);break
     case 'latch':noise(1340,.19,.13);tone(612,.092,.09,371,.16);break
     case 'breath':noise(663,.69,.082,0,.62);noise(1340,.43,.045,.16);break
+    case 'flutter':
+     for(let j=0;j<4;j++)noise(2350-242*j,.124,.045-.007*j,.093*j,.81)
+     break
     case 'glitch':
      for(let j=0;j<10;j++){noise(650+(j%3)*1250,.079,.27,j*.08);tone(140+43*(j%4),.079,.05,315,j*.08,'square')}
      break
@@ -9609,6 +9627,80 @@ function market(world){
 }
 
 return {V,sin,cos,PI,put,group,ball,box,cyl,ring,line,at,pin,grip,glow,DX,figure,bunny,market};})();
+modules["butterfly"]=(()=>{
+// Mariposa del callejón. Las dos alas comparten un dibujo facetado de doble cara.
+const T = FNLib;
+const {ball,group,PI,sin,cos} = modules["market"];
+
+function wing(){
+ const xyz=[],rgb=[]
+ function fan(points,center,inner,outer,z){
+  const a=new T.Color(inner),b=new T.Color(outer)
+  for(let i=0;i<points.length;i++){
+   const p=points[i],q=points[(i+1)%points.length]
+   for(const side of [-1,1]){
+    xyz.push(...center,(z+.001)*side,...p,z*side,...q,z*side)
+    rgb.push(a.r,a.g,a.b,b.r,b.g,b.b,b.r,b.g,b.b)
+   }
+  }
+ }
+ const ink=0x2a1839,cream=0xfff4ba
+ const top=[[0,.008],[.028,.046],[.078,.091],[.134,.118],[.148,.113],[.139,.055],[.12,.009],[.082,-.008],[.035,-.015]]
+ const tail=[[.002,.002],[.057,.015],[.105,.006],[.118,-.015],[.111,-.038],[.092,-.046],[.081,-.076],[.074,-.05],[.053,-.054],[.029,-.045]]
+ fan(tail,[.062,-.019],ink,ink,.001)
+ fan(top,[.074,.035],ink,ink,.003)
+ const cell=(points,center,z)=>fan(points,center,0xffb62d,0xe95621,z)
+ cell([[.009,.011],[.033,.046],[.077,.084],[.117,.098],[.095,.068]],[.068,.064],.005)
+ cell([[.012,.009],[.094,.062],[.111,.052],[.1,.03]],[.078,.037],.005)
+ cell([[.012,.004],[.097,.024],[.093,.01],[.072,-.004],[.03,-.008]],[.062,.006],.005)
+ cell([[.015,-.009],[.076,-.005],[.097,-.013],[.086,-.029],[.054,-.032]],[.061,-.018],.003)
+ cell([[.01,-.01],[.064,-.036],[.05,-.045],[.032,-.039]],[.041,-.033],.003)
+ for(const [x,y,r] of [[.133,.099,.005],[.123,.079,.008],[.12,.05,.005],[.111,.024,.006],[.101,.01,.003],[.099,-.026,.006],[.079,-.042,.004]]){
+  const edge=Array.from({length:8},(_,j)=>[x+r*cos(j*PI/4),y+r*sin(j*PI/4)])
+  fan(edge,[x,y],cream,0xffd64f,.006)
+ }
+ const geo=new T.BufferGeometry()
+ geo.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
+ geo.setAttribute('color',new T.Float32BufferAttribute(rgb,3))
+ return new T.Mesh(geo,new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true}))
+}
+
+function butterfly(parent){
+ const root=group(parent),right=wing(),left=right.clone()
+ left.scale.x=-1
+ root.add(left,right)
+ const dark=0x261833
+ ball(root,dark,0,-.01,0,.011,.057,.011)
+ ball(root,dark,0,.038,0,.014)
+ for(const s of [-1,1]){
+  ball(root,dark,.013*s,.058,0,.0017,.025,.0017).rotation.z=-s*.52
+  ball(root,0xffcc52,.025*s,.079,0,.0034)
+ }
+ // Las posiciones están espaciadas medio segundo. La salida por arriba
+ // deja el rostro limpio antes de la interferencia.
+ const flight=new T.CatmullRomCurve3([
+  [-1.50,2.224,7.816],[-1.42,2.29,7.87],[-1.04,2.42,7.43],
+  [-.49,2.05,6.63],[.17,1.85,5.68],[.42,1.52,4.64],
+  [-.15,1.16,3.85],[-.54,1.25,3.1],[-.32,.92,2.47],
+  [.29,.67,1.85],[.65,.94,1.29],[1.13,1.61,1.39],[1.78,2.65,1.88]
+ ].map(p=>new T.Vector3(...p)),false,'catmullrom')
+ function animate(t){
+  root.visible=t<6
+  if(!root.visible)return
+  const move=T.MathUtils.smoothstep(t,.22,.68)
+  const u=(t<=.22?0:t-.22*(1-T.MathUtils.smoothstep(t,.22,1)))/6
+  const p=flight.getPoint(u),v=flight.getTangent(u)
+  p.y+=move*(.025*sin(13*t)+.009*sin(30*t))
+  root.position.copy(p)
+  root.rotation.set(-.63*move+.15*sin(5*t),.22-.57*move*v.x,-.12-.66*move*v.x,'YXZ')
+  const phase=t*25+1.35*sin(4.1*t)
+  right.rotation.y=.08+.12*sin(5*t)+move*(.81*sin(phase)-.23)
+  left.rotation.y=-right.rotation.y
+ }
+ return {root,animate}
+}
+
+return {butterfly};})();
 modules["belfry"]=(()=>{
 // El séptimo campanario se comparte entre el montaje y el Estudio 3D.
 const T = FNLib;
@@ -10520,12 +10612,14 @@ function cameraJob(ctx,p,knot,{ring,right,left}){
 return {solarSet,solarScene};})();
 modules["intro"]=(()=>{
 const T = FNLib;
+const {butterfly} = modules["butterfly"];
 const {alleyTravel} = modules["director"];
 const {DX,V,put,at,group,ball,box,PI,sin,cos} = modules["market"];
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
  const all=m.arrival=group(m.p),g=m.stream=group(all,-.31,0,.63)
+ m.butterfly=butterfly(all)
  box(g,0x302135,0,.016,0,.57,.018,.17)
  box(g,0x3486a6,0,.026,0,.53,.006,.13)
  for(let i=-2;i<=2;i++)box(g,0x66575e,.105*i,.033,0,.024,.021,.18)
@@ -10580,6 +10674,7 @@ function intro(ctx){
  const {n,t,m,prop}=ctx
  if(!m.arrival)props(m)
  m.arrival.visible=true
+ m.butterfly.root.visible=false
  for(const g of m.spray)g.visible=false
  for(const g of m.rings)g.visible=false
  for(const g of m.silt)g.visible=false
@@ -10621,7 +10716,8 @@ function establish({t,A,m,f,actor,L,I,E,W,cam}){
   g.scale.setScalar((.008+.002*(j%3))*(1-q*q))
  })
  if(t<8){
-  alleyTravel(t,cam)
+  m.butterfly.animate(t)
+  alleyTravel(t,cam,face)
  }else{
   const u=E(8,12.54),j=E(13.4,13.67)-E(13.67,14.3),k=E(14.79,15.8)
   cam(-.48+.67*u+.073*j-.43*k,1.92-.25*u+.126*j-.26*k,.18-.21*u-.235*k,face,48+4*j+4*k)
@@ -15499,7 +15595,6 @@ const {belfry} = modules["belfry"];
 const {market,V,put,line,at,sin,cos,ball} = modules["market"];
 const {cueAt,score,marks} = modules["cues"];
 const {solarSet,solarScene} = modules["solar"];
-const {returnToAlley} = modules["introCues"];
 const {intro} = modules["intro"];
 const {plaza} = modules["plaza"];
 const {Actor,liraDesign,fitGrip} = modules["actor"];
@@ -15581,19 +15676,6 @@ function stage(world){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
-  // Anticipo sin diálogo ni desenlace. Muestrear el rescate real conserva
-  // las manos, la ropa y la fase de la rueda aun si se salta desde el final.
-  if(n===1&&t<returnToAlley){
-   const u=t/returnToAlley,prior={...f,s:{...f.s},chapter:4}
-   direct(score[4].start+2.19+.49*u,A,prior,camera,prop,false,quality)
-   const eye=V(.59-.071*u,.52+.025*u,-15.976)
-   const aim=V(-.59,.82,-15.86-.076*u)
-   camera.position.copy(eye);camera.lookAt(aim);camera.rotateZ(.027-.068*u)
-   camera.fov=69;camera.updateProjectionMatrix()
-   Object.assign(f,prior,{shot:f.shot,chapter:0,scene:1,sceneTime:t,part:0,line:cue,
-     take:'wheel',eye,aim,fov:camera.fov})
-   return
-  }
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
   // Sólo el rescate y las escenas posteriores conservan la fase anterior.
   if(n===33&&t>=65&&t<87.47){
@@ -16502,7 +16584,7 @@ world.scene.add(actor.root)
 const camera=new T.PerspectiveCamera(42,16/9,.025,900)
 const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
-let cursor=0,opening=false
+let cursor=0
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
 let ground=null,carryingSince=null
 let doorView=null
@@ -16521,7 +16603,6 @@ function changeQuality(){
  dirty=true
 }
 function playNow(value){
- if(value&&opening){seek(0);opening=false}
  if(value&&stateName())narrator.start()
  if(!value)narrator.pause()
  play=value;last=performance.now();dirty=true
@@ -16529,7 +16610,7 @@ function playNow(value){
  else if(audio.on)audio.unlock()
  el('play').innerHTML=icon(play?'pause':'play')
 }
-function seek(v){opening=false;narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
+function seek(v){narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
 function setPose(name,auto=true){
  if(frame?.held&&chapter<0&&name!=='pickup'&&name!=='putdown'&&s.pose==='pickup')held=true
  if(name==='pickup'||name==='putdown'){
@@ -16670,7 +16751,7 @@ function rehearsal(now){
 function paint(now=performance.now()){
  dirty=false
  const film=stateName()
- const time=opening?score[1].start+11:t
+ const time=t
  frame=film?shot(time):rehearsal(now)
  const f=frame,state=f.s
  if(film)for(const k of ['skin','hair','cape','tunic'])state[k]=s[k]
@@ -16685,7 +16766,7 @@ function paint(now=performance.now()){
   const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
   world.night=s.day==='night'
   filmSet.direct(time,actor,f,camera,prop,speaking,s.quality)
-  const sunrise=f.take==='wheel'?1:f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
+  const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
   world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   if((f.scene===7||f.scene===11)&&!world.night)world.sun.position.copy(world.sun.target.position).add(V(0,23,-5.98))
   world.blob.position.y=.029
@@ -16708,7 +16789,6 @@ function paint(now=performance.now()){
   world.light(s,f.p,t)
   cameraControl(camera,actor,world,s,t,state)
  }
- if(opening){f.chapter=0;f.part=0;f.shot=1;f.line=null}
  extras.forEach(cb=>cb(t,frame))
  if(override)override(t,frame)
  bridge(camera,world.sky,f,film)
@@ -16893,10 +16973,10 @@ function present(film,f){
  el('cc').disabled=fallback
  const sub=el('subtitle'),text=q?.[2]||''
  let words=text
- if(film&&f.scene===1&&q?.[3]==='Narrador'&&text.includes(' lleva ')){
-  // Dos unidades de sentido. La frase se sintetiza una sola vez.
-  const split=text.indexOf(' lleva ')
-  words=t<3.48?text.slice(0,split):text.slice(split+1)
+ if(film&&q===voices[0]){
+  // Conservar las dos oraciones completas en pantalla con una sola locución.
+  const split=text.indexOf('. ')+1
+  words=t<3.94?text.slice(0,split):text.slice(split+1)
  }else if(text.length>72){
   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
   const progress=(t-q[0])/(q[1]-q[0])
@@ -16959,7 +17039,7 @@ document.querySelectorAll('[data-part]').forEach((b,i)=>{
 })
 window.addEventListener('pagehide',()=>{narrator.cancel();audio.stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)playNow(false)})
-changeQuality();movie(0,false);opening=true;paint();requestAnimationFrame(animate)
+changeQuality();movie(0,false);paint();requestAnimationFrame(animate)
 
 
 return {};})();

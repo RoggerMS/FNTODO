@@ -47,7 +47,7 @@ world.scene.add(actor.root)
 const camera=new T.PerspectiveCamera(42,16/9,.025,900)
 const s={...defaults},keys=new Set(),extras=[]
 const filmSet=stage(world)
-let cursor=0,opening=false
+let cursor=0
 let play=false,t=0,last=0,dirty=true,captions=true,drag=null,held=false,chapter=-2,override=null
 let ground=null,carryingSince=null
 let doorView=null
@@ -66,7 +66,6 @@ function changeQuality(){
  dirty=true
 }
 function playNow(value){
- if(value&&opening){seek(0);opening=false}
  if(value&&stateName())narrator.start()
  if(!value)narrator.pause()
  play=value;last=performance.now();dirty=true
@@ -74,7 +73,7 @@ function playNow(value){
  else if(audio.on)audio.unlock()
  el('play').innerHTML=icon(play?'pause':'play')
 }
-function seek(v){opening=false;narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
+function seek(v){narrator.cancel();t=clamp(v,0,duration);dirty=true;audio.stop()}
 function setPose(name,auto=true){
  if(frame?.held&&chapter<0&&name!=='pickup'&&name!=='putdown'&&s.pose==='pickup')held=true
  if(name==='pickup'||name==='putdown'){
@@ -215,7 +214,7 @@ function rehearsal(now){
 function paint(now=performance.now()){
  dirty=false
  const film=stateName()
- const time=opening?score[1].start+11:t
+ const time=t
  frame=film?shot(time):rehearsal(now)
  const f=frame,state=f.s
  if(film)for(const k of ['skin','hair','cape','tunic'])state[k]=s[k]
@@ -230,7 +229,7 @@ function paint(now=performance.now()){
   const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
   world.night=s.day==='night'
   filmSet.direct(time,actor,f,camera,prop,speaking,s.quality)
-  const sunrise=f.take==='wheel'?1:f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
+  const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
   world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   if((f.scene===7||f.scene===11)&&!world.night)world.sun.position.copy(world.sun.target.position).add(V(0,23,-5.98))
   world.blob.position.y=.029
@@ -253,7 +252,6 @@ function paint(now=performance.now()){
   world.light(s,f.p,t)
   cameraControl(camera,actor,world,s,t,state)
  }
- if(opening){f.chapter=0;f.part=0;f.shot=1;f.line=null}
  extras.forEach(cb=>cb(t,frame))
  if(override)override(t,frame)
  bridge(camera,world.sky,f,film)
@@ -438,10 +436,10 @@ function present(film,f){
  el('cc').disabled=fallback
  const sub=el('subtitle'),text=q?.[2]||''
  let words=text
- if(film&&f.scene===1&&q?.[3]==='Narrador'&&text.includes(' lleva ')){
-  // Dos unidades de sentido. La frase se sintetiza una sola vez.
-  const split=text.indexOf(' lleva ')
-  words=t<3.48?text.slice(0,split):text.slice(split+1)
+ if(film&&q===voices[0]){
+  // Conservar las dos oraciones completas en pantalla con una sola locución.
+  const split=text.indexOf('. ')+1
+  words=t<3.94?text.slice(0,split):text.slice(split+1)
  }else if(text.length>72){
   const chunks=text.match(/.{1,66}(?:\s|$)/g)||[text]
   const progress=(t-q[0])/(q[1]-q[0])
@@ -504,5 +502,5 @@ document.querySelectorAll('[data-part]').forEach((b,i)=>{
 })
 window.addEventListener('pagehide',()=>{narrator.cancel();audio.stop()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&play)playNow(false)})
-changeQuality();movie(0,false);opening=true;paint();requestAnimationFrame(animate)
+changeQuality();movie(0,false);paint();requestAnimationFrame(animate)
 

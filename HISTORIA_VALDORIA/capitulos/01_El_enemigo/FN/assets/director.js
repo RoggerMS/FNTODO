@@ -1,5 +1,4 @@
 import {voices,scenes,duration as filmDuration} from './cues.js'
-import {returnToAlley} from './introCues.js'
 import * as T from 'three'
 const {PI,sin,cos}=Math
 const V=(...p)=>new T.Vector3(...p),rad=T.MathUtils.degToRad,degrees=T.MathUtils.radToDeg
@@ -16,13 +15,30 @@ export function shot(t){
  const chapter=chapters.findLastIndex(c=>c[0]<=t)
  return {s:{pose:'idle',hood:true},chapter,local:t,yaw:0,p:V(),fov:47,eye:null,aim:null,held:false}
 }
-// Se recorre la curva completa desde el corte de la rueda hasta la primera gota.
-// El avance sigue durante la interferencia anterior al corte cenital.
-export function alleyTravel(t,cam){
- const k=(t-returnToAlley)/(8-returnToAlley),u=4.6*k,z=13.65-9.1*k-2.08*ease(3.1,4.6,u),pass=ease(0,2.55,u)
- cam(.24-1.25*pass+1.09*ease(2.6,4.6,u),1.53+.23*pass-.71*ease(2.85,4.6,u),z,
-   V(-.95*(1-ease(1.35,3.4,u)),1.61-1.23*ease(1.45,4.5,u),Math.max(-.15,z-5.4)),
-   55-10*ease(2.4,4.6,u))
+// C001 y C002 son dos momentos del mismo recorrido. La cámara sigue la
+// dirección del vuelo sin copiar el aleteo y termina sobre el rostro.
+// Cada punto corresponde a medio segundo del reloj del montaje.
+const path=points=>new T.CatmullRomCurve3(points.map(p=>V(...p)),false,'catmullrom')
+const alleyEye=path([
+ [-1.317,2.329,8.314],[-1.235,2.36,8.363],[-.963,2.435,8.25],
+ [-.58,2.33,7.79],[-.24,2.07,7.03],[.03,1.8,6.18],
+ [.13,1.61,5.32],[.035,1.37,4.48],[-.14,1.14,3.77],
+ [-.29,.97,3.11],[-.38,.98,2.52],[-.49,1.18,1.94],
+ [-.63,1.46,1.36],[-.68,1.705,.825],[-.61,1.861,.42],
+ [-.516,1.911,.226],[-.48,1.92,.18]
+])
+const alleyAim=path([
+ [-1.395,2.216,7.806],[-1.355,2.25,7.77],[-1.034,2.364,7.29],
+ [-.468,2.045,6.48],[.067,1.858,5.5],[.24,1.56,4.5],
+ [-.058,1.244,3.47],[-.33,1.09,2.52],[-.22,.827,1.37],
+ [.025,.604,.51],[.086,.484,.09],[.052,.43,-.28],
+ [0,.45,-.44]
+])
+export function alleyTravel(t,cam,face){
+ const eye=alleyEye.getPoint(t/8)
+ const aim=alleyAim.getPoint(Math.min(t/6,1)).lerp(face,ease(4.85,6.86,t))
+ const fov=39+21*ease(.21,2.12,t)-12*ease(4.12,7.22,t)
+ cam(eye.x,eye.y,eye.z,aim,fov)
 }
 function view(camera,p,to,fov){
  camera.position.copy(p);camera.lookAt(to);camera.fov=fov;camera.updateProjectionMatrix()

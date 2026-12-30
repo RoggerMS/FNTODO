@@ -1,4 +1,4 @@
-// Volver desde el negro final no debe contaminar el anticipo ni el despertar.
+// Volver desde el negro final no debe contaminar el vuelo ni el despertar.
 ()=>{
  const F=Flip,{T,camera,renderer,actor:A,filmSet:{m}}=F
  const saved=renderer.render,d=A.right,at=o=>o.getWorldPosition(new T.Vector3())
@@ -10,7 +10,9 @@
  }
  const pose=t=>{
   sample(t)
-  return [...at(d.hand).toArray(),...at(m.cart).toArray(),...camera.position.toArray(),
+  const b=m.butterfly.root
+  return [...at(d.hand).toArray(),...at(A.head).toArray(),...camera.position.toArray(),
+   ...(b.visible?[1,...at(b).toArray(),b.children[0].rotation.y]:[0]),
    ...camera.quaternion.toArray(),+m.cart.visible,+m.arrival.visible]
  }
  const point=new T.Vector3(),box=new T.Box3()
@@ -35,13 +37,35 @@
    }
    check(wheel>.01,'El guante toca la rueda')
   }
-  for(let j=0;j<30*F.score[0].shots[1][0];j++){
-   sample(j/30)
-   check(m.cart.visible&&F.frame.scene===1&&!F.frame.s.talk,'Anticipo')
-   visible(d.grasp,.81)
+  // El primer movimiento de cámara ya empieza en el callejón. Medir a
+  // ambos lados de la marca C002 y del fallo, hasta la primera gota.
+  let eye,turn
+  for(let j=0;j<=240;j++){
+   const t=j/30
+   sample(t)
+   check(m.arrival.visible&&!m.teo.root.visible&&!m.cart.visible&&!m.horse.visible,'Callejón ocupado')
+   check(F.frame.scene===1&&!F.frame.s.talk&&F.frame.s.pose==='lie','El viajero debe seguir dormido')
+   if(eye){
+    check(eye.distanceTo(camera.position)<.09,'Salto de cámara')
+    check(turn.angleTo(camera.quaternion)<.032,'Giro de cámara brusco')
+   }
+   eye=camera.position.clone()
+   turn=camera.quaternion.clone()
+   const b=m.butterfly.root
+   if(t<5){
+    const p=at(b).project(camera)
+    check(b.visible&&Math.abs(p.x)<.67&&Math.abs(p.y)<.5&&p.z<1&&p.z>0,'Vuelo fuera de plano')
+   }
+   if(t>=5.5){
+    const h=at(A.head).project(camera)
+    check(Math.abs(h.x)<.19&&Math.abs(h.y)<.25&&h.z<1,'Rostro fuera de plano')
+    if(b.visible){
+     const clip=camera.projectionMatrix.clone().multiply(camera.matrixWorldInverse)
+     const frustum=new T.Frustum().setFromProjectionMatrix(clip)
+     check(!frustum.intersectsSphere(new T.Sphere(at(b),.20)),'Mariposa sobre el rostro')
+    }
+   }
   }
-  sample(3)
-  check(!m.cart.visible&&!m.teo.root.visible&&m.arrival.visible,'Callejón ocupado')
   for(const t of [8.88,13.48]){
    sample(t)
    check(m.drip0.visible&&m.spray.every(g=>g.visible),'Gota sin impacto')
@@ -59,11 +83,11 @@
    }
    check(cloth>.01,'Mano bajo la capa')
   }
-  const times=[0,1.7,2.68,7.99,13.48,16.07,17.2],initial=times.map(pose)
+  const times=[0,.65,1.7,3.5,5.07,7.99,13.48,16.07,17.2],initial=times.map(pose)
   F.cut(F.duration)
   for(let i=times.length-1;i>=0;i--){
    check(pose(times[i]).every((v,k)=>Math.abs(v-initial[i][k])<1e-6),'Cambio al rebobinar')
   }
-  return {wheelMm:Math.round(1000*wheel),clothMm:Math.round(1000*cloth),rewinds:times.length}
+  return {alleyFrames:241,wheelMm:Math.round(1000*wheel),clothMm:Math.round(1000*cloth),rewinds:times.length}
  }finally{renderer.render=saved}
 }

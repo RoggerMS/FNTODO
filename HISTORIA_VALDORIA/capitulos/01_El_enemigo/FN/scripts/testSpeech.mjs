@@ -96,6 +96,9 @@ assert.ok(roles.get('Niño').pitch>roles.get('Espectador').pitch)
 const echoes=voices.filter(([a,,,role])=>a>=partStart[3]&&role==='Cristal')
 assert.deepEqual(echoes.map(q=>q[2]),['Probando… uno, dos…'])
 assert.ok(!voices.some(q=>q[2].includes('de tu especie') || (q[0]<8 && q[1]>7.2)))
+assert.equal(voices[0][2],'Estás a punto de conocer a un chico que te va a salvar. Lleva tres años entrenando para matar a los…')
+assert.equal(voices[0][1],7.2)
+assert.deepEqual(score[0].fx.filter(([t])=>t<8).map(q=>q[1]),['flutter','flutter','glitch'])
 const nostalgia=score[12].lines
 assert.equal(nostalgia[4][0]-nostalgia[3][1],3)
 // Cambiar el orden de las voces no debe hacer que Lira pierda su voz local.
