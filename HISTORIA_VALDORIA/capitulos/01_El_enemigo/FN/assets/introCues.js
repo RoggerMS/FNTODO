@@ -1,4 +1,5 @@
 // Reloj en segundos relativo a cada escena. El silencio del fallo tampoco lleva texto.
+export const returnToAlley=2.68
 export const introCues=[
  {
   title:'Introducción',duration:15.8,
@@ -8,12 +9,12 @@ export const introCues=[
    [13.61,15.2,'¡Ah! ¿Qué…?','Viajero']
   ],
   shots:[
-   [0,'Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda.'],
-   [5.1,'Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s.'],
+   [0,'Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón.'],
+   [returnToAlley,'El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s.'],
    [8,'Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.'],
    [12.54,'Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista.']
   ],
-  fx:[[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
+  fx:[[.21,'hoof'],[.89,'hoof'],[1.66,'hoof'],[2.34,'hoof'],[7.2,'glitch'],[8.8,'drop'],[13.4,'drop']]
  },
  {
   title:'El despertar',duration:49,

@@ -698,7 +698,10 @@ function animateCloth(a,b,t,s){
     const lifted=(s.liftCape||0)*ease((u-.49)/.5)*h*h
     const y=.32*lifted+mix(attach.y,hemY,h)+h*h*(.022*sin(p*5+t*2)+.017*cos(p*7))-.018*cos(p)*sin(h*PI)
     const z=.14*lifted+mix(attach.z,depth,h)-(.187+.046*h+offset)*cos(p)*fold-.082*sin(PI*h)+.041*sin(p*6)*h*h
-    return [x,mix(y,.032+.019*cos(p*4),lying),mix(z,-.72+.872*h+.045*cos(p*7),lying)]
+    // Al apoyarse en el suelo, el costado derecho de la capa queda
+    // recogido bajo el cuerpo. Forro y ribetes siguen el mismo pliegue.
+    const tuck=s.groundFold?s.groundFold*ease(-x/.26):0
+    return [x*(1-.38*tuck),mix(y,.032+.019*cos(p*4),lying)*(1-.43*tuck),mix(z,-.72+.872*h+.045*cos(p*7),lying)]
   }
   a.cloak.reshape((u,h)=>textile(u,h))
   a.lining.reshape((u,h)=>textile(u,h,-.007))

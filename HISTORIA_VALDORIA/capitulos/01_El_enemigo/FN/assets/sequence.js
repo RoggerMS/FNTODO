@@ -3,6 +3,7 @@ import {belfry} from './belfry.js'
 import {market,V,put,line,at,sin,cos,ball} from './market.js'
 import {cueAt,score,marks} from './cues.js'
 import {solarSet,solarScene} from './solar.js'
+import {returnToAlley} from './introCues.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
 import {Actor,liraDesign,fitGrip} from './actor.js'
@@ -84,6 +85,19 @@ export function stage(world){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
+  // Anticipo sin diálogo ni desenlace. Muestrear el rescate real conserva
+  // las manos, la ropa y la fase de la rueda aun si se salta desde el final.
+  if(n===1&&t<returnToAlley){
+   const u=t/returnToAlley,prior={...f,s:{...f.s},chapter:4}
+   direct(score[4].start+2.19+.49*u,A,prior,camera,prop,false,quality)
+   const eye=V(.59-.071*u,.52+.025*u,-15.976)
+   const aim=V(-.59,.82,-15.86-.076*u)
+   camera.position.copy(eye);camera.lookAt(aim);camera.rotateZ(.027-.068*u)
+   camera.fov=69;camera.updateProjectionMatrix()
+   Object.assign(f,prior,{shot:f.shot,chapter:0,scene:1,sceneTime:t,part:0,line:cue,
+     take:'wheel',eye,aim,fov:camera.fov})
+   return
+  }
   // Conservar las fases originales de marcha, viento y gestos fuera del inserto.
   // Sólo el rescate y las escenas posteriores conservan la fase anterior.
   if(n===33&&t>=65&&t<87.47){

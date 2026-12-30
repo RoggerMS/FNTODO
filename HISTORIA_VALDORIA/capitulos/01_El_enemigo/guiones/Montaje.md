@@ -14,13 +14,13 @@ Hasta el espejo, el viajero cree ser humano. Solo él ve las franjas violetas. L
 
 ### 01 · Introducción · 00:00,00–00:15,80
 
-Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.
+La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.
 
-*Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda.*
+*Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón.*
 
 **NARRADOR**<br>El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los…
 
-*Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s.*
+*El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s.*
 
 *Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos.*
 

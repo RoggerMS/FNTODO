@@ -20,7 +20,7 @@ const sounds={
  glitch:'Interferencia digital · 0,80 s',drop:'Gota en el rostro',slip:'Barro y deslizamiento',steps:'Pisada',step:'Paso',pocket:'Roce de la capa',tin:'Rebote del cristal',sparkle:'Destello',heat:'Calor repentino',blow:'Soplido',echo:'Resonancia del cristal',hoof:'Cascos',cloth:'Tela',splash:'Agua',magic:'Magia',portal:'Portal',paper:'Papel',stomach:'Estómago',wood:'Caja',rope:'Cuerda tirante',knock:'Golpe de madera',jump:'Salto',catch:'Captura',bread:'Pan',laugh:'Aire de la risa',bell:'Brillo del emblema',pulse:'Vibración bajo la tela'
 }
 const motives=[
- 'Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.',
+ 'La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.',
  'El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una explicación y descubre la ropa ajena.',
  'Primero quiere deshacerse de la piedra caliente. Al oír su propia voz, hace una prueba antes de confiarle la posibilidad de volver a casa.',
  'Una voz humana promete indicaciones y quizá un teléfono. La ciudad lo distrae justo cuando debería mirar la calzada.',

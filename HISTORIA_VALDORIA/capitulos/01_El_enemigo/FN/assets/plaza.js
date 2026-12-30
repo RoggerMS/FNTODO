@@ -42,7 +42,8 @@ export function plaza(ctx){
   a.gazeY=-.86*check-.83*W(29.3,34.5)
   a.lean=-.23*W(2.44,4.14)+.17*check+.18*W(29.6,34.29)+.053*sin(13*t)*W(23.71,25.53)
   a.lh=[.41,.86,-.044,touch]
-  a.rh=[-.23,.83,.25,W(2.56,5.62)]
+  // Retira la muñeca antes de levantar el puño, fuera del cubo de la rueda.
+  a.rh=[-.23,.83,.25-.17*W(2.28,3.1,.32),W(2.56,5.62)]
   if(t>12){
    const empty=W(33.59,36.82,.48)
    a.rh=t<29?palm(-1,check+W(17.75,20.05)+W(23.39,26),.93+.29*W(23.39,26)):pocket(W(29.8,32),false)

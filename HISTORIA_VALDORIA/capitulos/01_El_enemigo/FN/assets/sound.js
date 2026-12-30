@@ -27,7 +27,7 @@ export class Sound {
   const steps=(scene,a,b,dt)=>{for(let t=a;t<b;t+=dt)this.fx.push([score[scene-1].start+t,'step'])}
   steps(4,14.89,26.45,.48);steps(12,31.31,34.83,.51);steps(16,60.73,78,.49)
   for(let t=.3;t<7.1;t+=.46)this.fx.push([t,'wheels'])
-  for(const t of [1.23,2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
+  for(const t of [2.95,5.18,11.56,16.6,21.21,32.2,44.48])this.fx.push([t,'drip'])
   this.fx.sort((a,b)=>a[0]-b[0])
   this.loops=[]
  }

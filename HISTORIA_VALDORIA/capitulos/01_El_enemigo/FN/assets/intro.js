@@ -9,8 +9,23 @@ function props(m){
  box(g,0x3486a6,0,.026,0,.53,.006,.13)
  for(let i=-2;i<=2;i++)box(g,0x66575e,.105*i,.033,0,.024,.021,.18)
  m.ripples=Array.from({length:6},()=>ball(g,0x88d3e4,0,.031,0,.028,.003,.007))
- const mud=new T.MeshStandardMaterial({color:0x55403c,roughness:.53})
- ball(all,mud,-.42,.008,-.27,.29,.018,.32)
+ const mud=new T.MeshStandardMaterial({color:0x503f41,roughness:.27})
+ ball(all,mud,-.43,.008,-.23,.343,.018,.367)
+ for(let j=0;j<11;j++){
+  const a=j*2.4
+  ball(all,mud,-.43+.30*cos(a),.01,-.23+.32*sin(a),.058+.037*cos(j),.009,.05+.03*sin(j))
+ }
+ // El borde de luz y el reflejo viajan con la gota al caer.
+ const white=new T.MeshBasicMaterial({color:0xe5fbff})
+ ball(m.drip0,white,.21,.53,.57,.21,.21,.23)
+ m.spray=Array.from({length:8},(_,j)=>ball(all,j%3?0x8dccf2:white,0,0,0,.01))
+ m.silt=Array.from({length:9},(_,j)=>ball(all,j%2?0x94725c:0x644f46,0,0,0,.01))
+ const rings=new T.TorusGeometry(1,.023,5,40)
+ m.rings=Array.from({length:2},()=>{
+  const mat=new T.MeshBasicMaterial({color:0xe8d9c3,transparent:true,depthWrite:false})
+  const r=new T.Mesh(rings,mat)
+  r.rotation.x=PI/2;all.add(r);return r
+ })
  ball(all,0x566077,-.32,.009,.39,.42,.013,.24)
  ball(all,0x596684,.13,.01,-6.75,.57,.019,.86)
  for(let i=0;i<6;i++)ball(all,0x8a97a7,.36*sin(34*i),.028,-6.75+.39*sin(47*i),.066,.003,.015)
@@ -44,6 +59,9 @@ export function intro(ctx){
  const {n,t,m,prop}=ctx
  if(!m.arrival)props(m)
  m.arrival.visible=true
+ for(const g of m.spray)g.visible=false
+ for(const g of m.rings)g.visible=false
+ for(const g of m.silt)g.visible=false
  m.sheet.position.y=3.26
  m.crates.visible=m.beast.visible=false
  m.ripples.forEach((g,j)=>{g.position.x=-.24+((t*.27+.217*j)%.48);g.position.z=.047*sin(t*3+j)})
@@ -57,7 +75,7 @@ export function intro(ctx){
 function establish({t,A,m,f,actor,L,I,E,W,cam}){
  const fall1=E(8.77,8.94),fall2=E(13.39,13.52)
  const tense=W(8.8,9.54,.22)+W(13.38,13.92,.11)
- const state={hood:true,pose:'lie',emotion:t<13.48?'tired':'surprised',
+ const state={hood:true,pose:'lie',groundFold:1,emotion:t<13.48?'tired':'surprised',
   sleep:1-.78*E(9.02,9.58)+.72*E(10.55,12.05)-.94*E(13.42,13.73),
   headYaw:-.19-.28*fall1+.19*E(9.08,10.14)+.63*fall2-.64*E(14.7,15.78),
   headPitch:.17*tense,eyesOpen:t<13.4?.61:1.15,wind:1.6,scrunch:tense}
@@ -73,15 +91,23 @@ function establish({t,A,m,f,actor,L,I,E,W,cam}){
  m.drip0.position.y+=v<0?.83*(1-((v+.62)/.62)**2):.014
  m.drip0.scale.set(.025,.056-.043*E(t-v-.02,t-v+.05),.025)
  if(v>0){m.drip0.position.x-=v*.29;m.drip0.position.z+=v*.15}
+ m.spray.forEach((g,j)=>{
+  const q=v/(.16+.034*(j%4))
+  if(q<=0||q>=1)return
+  const r=.022+.108*q,a=j*2.4
+  g.visible=true
+  g.position.copy(impact).add(V(r*cos(a),.012+.244*q*(1-q),r*sin(a)))
+  g.scale.setScalar((.008+.002*(j%3))*(1-q*q))
+ })
  if(t<8){
   alleyTravel(t,cam)
  }else{
   const u=E(8,12.54),j=E(13.4,13.67)-E(13.67,14.3),k=E(14.79,15.8)
-  cam(-.48+.67*u+.073*j-.43*k,1.92-.25*u+.126*j-.56*k,.18-.21*u-.56*k,face,48+4*j)
+  cam(-.48+.67*u+.073*j-.43*k,1.92-.25*u+.126*j-.26*k,.18-.21*u-.235*k,face,48+4*j+4*k)
  }
 }
 
-function discover({t,A,f,camera,actor,I,L,E,W,cam,shot,path}){
+function discover({t,A,m,f,camera,actor,I,L,E,W,cam,shot,path}){
  const slip=W(.84,2.45,.37),rise=E(8.64,10.12),getUp=E(47.78,49)
  const look=.94*W(11.94,14.4,.69)-.96*W(14.37,16.44,.66)
  const sky=W(15.78,20.38,.93),think=W(20.91,30.12,1.1),rub=W(33,35.5,.65)
@@ -94,7 +120,22 @@ function discover({t,A,f,camera,actor,I,L,E,W,cam,shot,path}){
    blink:W(33.34,34.21,.16)||undefined}
  if(t<10.12){
   state.phase=.64+.34*E(.2,1.85)+.68*rise
-  state.rh=[-.33-.19*slip,.073,-.256+.124*slip,1-rise,1.57,.075,-PI,-.21]
+  state.groundFold=1-rise
+  state.rh=[-.401-.135*slip,.07,-.256+.118*slip,1-rise,1.57,.068,-PI,-.18]
+  // El guante desplaza una pequeña lámina de barro en la dirección del resbalón.
+  m.rings.forEach((r,j)=>{
+   const q=L(1.04+.115*j,1.64+.19*j)
+   r.visible=q>0&&q<1
+   put(r,-.55,.027-.004*q,-.099)
+   r.scale.setScalar(.037+.148*q)
+   r.material.opacity=.45*sin(PI*q)*(1-q)
+  })
+  m.silt.forEach((g,j)=>{
+   const q=L(.978+.024*j,1.331+.034*j),a=.48+.26*j
+   g.visible=q>0&&q<1
+   put(g,-.536+.164*q*cos(a),.021+(.17+.026*(j%4))*q*(1-q),-.087+.184*q*sin(a))
+   g.scale.setScalar((.008+.002*(j%4))*sin(PI*q))
+  })
  }else if(t>=47.78)state.phase=1.66+1.28*getUp
  if(think)state.rh=[-.384,.84,.16,think,.28,.31]
  if(rub)state.rh=[-.192,.84,.388,rub,.33,.16]
@@ -113,9 +154,13 @@ function discover({t,A,f,camera,actor,I,L,E,W,cam,shot,path}){
   camera.rotateZ(roll)
  }
  if(t<8.65){
-  const h=E(1.9,5.73)
-  eyes(V(-.304-.059*slip,.189+.34*h-.037*slip,-.695+.26*h),
-    V(-.414-2.53*h,.061+.47*h,-.244+1.06*E(5.15,8.45)),72,-.52+.39*h-.15*slip)
+  // Mirar por el exterior de la manga. La mirada sigue a los dedos
+  // con un pequeño retraso y después se eleva hasta el muro.
+  const h=E(2.21,5.73),follow=W(.956,2.58,.38)
+  const p=V(-.61-.051*slip+.24*h,.509+.13*h-.038*slip,-.315+.075*h)
+  const q=V(-.43-.082*follow,.052,-.18+.087*follow)
+  const direction=q.sub(p).normalize().lerp(V(-1,-.035,.04+.47*E(5.15,8.45)),h)
+  eyes(p,p.clone().add(direction),58+12*h,-.23+.18*h-.09*slip)
  }else if(t<11.9){
   cam(-1.39+.99*rise,.6+.28*rise,1.26+.42*rise,at(A.head,0,-.17,0),56)
  }else if(t<20.5){

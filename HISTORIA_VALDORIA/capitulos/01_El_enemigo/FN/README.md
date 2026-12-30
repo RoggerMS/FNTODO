@@ -57,6 +57,7 @@ Ambos comandos admiten una carpeta de destino alternativa como primer argumento.
 | theatre.js, requisites.js | Tarima, espectadores, magia sonora y utilería |
 | belfry.js, city.js, world.js | Campanario, oficio del pintor, viviendas y paso de inspección |
 | finalCues.js, finale.js, finalCamera.js | Voces, efectos, actuación y cámara de las escenas 31–33 |
+| applause.js | Ritmo de cada espectador y contactos compartidos por los brazos y el sonido |
 | auditorium.js | Sillas, familias, casco, espada infantil y cesta |
 | storyRoom.js, illustrations.js | Dormitorio, pliegos del cuento y manga en tinta |
 | bridgeCues.js, bridgeScene.js, bridgeCamera.js | Texto, trayectorias, vestuario, reparto y encuadres de las escenas 23–30 |
@@ -122,3 +123,17 @@ En la escena 11 se abre el nudo a los 34 s. El salto culmina a los 43,36 s y la 
 El despliegue empieza a los 68,48 s. La esfera queda en sombra hacia los 69,10 s. La caída libre usa 9,81 m/s² y termina al cruzar el plano de las palmas cerca de los 73,14 s. A partir de ese contacto la posición depende del agarre de Teo. El guion técnico recoge los demás cortes y sonidos.
 
 La verificación de Chromium incluye `scripts/solarChecks.js`. Mide el alcance de los dedos, los apoyos, la descarga, la aceleración, la intercepción y la recarga, y vuelve a los mismos instantes tras visitar otra escena.
+
+## Pruebas de la revisión del capítulo 1
+
+La primera toma usa 0,49 s del rescate de la escena 05 en 2,68 s de película. La narración y los cascos tienen su propio reloj. El corte precede al tirón. En el callejón la cámara recorre la curva original hasta la interferencia de 7,20 a 8,00 s. Al levantarse, el viajero recoge el costado derecho de la capa para apoyar la mano sobre el barro.
+
+El comando `python3 scripts/verify.py` ejecuta también estas comprobaciones sobre el HTML ya compilado.
+
+| Prueba | Qué comprueba |
+|---|---|
+| `openingChecks.js` | Guante frente a la llanta y el cubo de la rueda, proyección de la mano, separación de la capa, gotas y saltos desde el final |
+| `cityChecks.js` | Envolventes de casas, balcones, toldos, torre y tarima. Visibilidad desde cuatro puntos del recorrido |
+| `crateChecks.js` | Posición de los dedos, los brazos y la carga de Milo respecto a la madera, incluido el cambio de escena |
+| `clapChecks.js` | Apertura, contacto y orientación de las manos de cada intérprete en los instantes que disparan el sonido |
+| `finaleChecks.js` | Entre otras pruebas, comprueba los cuatro golpes previos y los dos acentos de C494 al gritar. Verifica también la separación de las manos de la tabla, la luz y el negro final |

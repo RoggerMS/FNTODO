@@ -31,19 +31,19 @@ C indica el plano. Las intervenciones llevan tiempo de entrada y de salida. Los 
 
 ### 01 · Introducción · 00:00,00–00:15,80
 
-Teo aún no ha aparecido. El corte impide oír a quién lleva tres años entrenando para matar.
+La rueda anticipa el peligro sin mostrar cómo se salva. Volvemos al callejón antes de que el narrador revele a quién lleva tres años entrenando para matar el chico.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
-| 00:00,00–00:05,10 | C001 | Travelling entre fachadas. Telas al viento, rumor de ruedas y voces lejanas. El farol pasa a la izquierda. |
+| 00:00,00–00:02,68 | C001 | Anticipo a ras de la calzada. El guante azul queda a un palmo de la rueda. Corte antes del tirón. |
 | 00:00,10–00:07,20 | Narrador | El chico que está a punto de salvarte la vida lleva tres años entrenando para matar a los… |
-| 00:05,10–00:08,00 | C002 | Descenso al adoquín y al cuerpo tendido. El fallo audiovisual interrumpe al narrador durante 0,8 s. |
+| 00:02,68–00:08,00 | C002 | El rumor de ruedas continúa entre las fachadas. Pasamos el farol y bajamos hasta el viajero. Interferencia de 0,8 s. |
 | 00:08,00–00:12,54 | C003 | Cenital corto. La primera gota le moja la cara. Encoge el gesto y entreabre los ojos. |
 | 00:09,55–00:12,30 | Protagonista | Mmm… cinco minutos más… |
 | 00:12,54–00:15,80 | C004 | Segunda gota. Sacude la cabeza, abre los ojos de golpe y giramos hacia su punto de vista. |
 | 00:13,61–00:15,20 | Protagonista | ¡Ah! ¿Qué…? |
 
-**Efectos** · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
+**Efectos** · 00:00,21 Cascos · 00:00,89 Cascos · 00:01,66 Cascos · 00:02,34 Cascos · 00:07,20 Interferencia digital · 0,80 s · 00:08,80 Gota en el rostro · 00:13,40 Gota en el rostro
 
 ### 02 · El despertar · 00:15,80–01:04,80
 
