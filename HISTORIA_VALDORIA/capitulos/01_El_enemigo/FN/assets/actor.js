@@ -93,7 +93,8 @@ const moods={
 function paint(m,t,s,skin,sleep){
   const c=m.map.image.getContext('2d'),name=s.emotion,a=moods[name]||moods.neutral
   const phase=(t+1.7)%4.1,blink=max(sleep,s.blink??(phase<.175?sin(PI*phase/.175):0))
-  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=s.talk?.055+(.6+.32*a[4])*abs(sin(t*12.5)*cos(t*6.2)):max(a[4],s.mouth||0)
+  const flap=.055+(.6+.32*a[4])*abs(sin(t*12.5)*cos(t*6.2))
+  const opening=(1-blink)*a[2]*(s.eyesOpen??1),mouth=s.mouth!=null?s.mouth:s.talk?flap:max(a[4],s.mouth||0)
   const opt=m.userData.features||{},feminine=opt.feminine
   const lift=s.browLift??(name==='playful'?.69:name==='curious'?.38:0)
   const res=m.map.image.width/512

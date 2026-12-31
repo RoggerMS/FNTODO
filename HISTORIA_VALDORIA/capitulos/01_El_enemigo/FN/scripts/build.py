@@ -4,6 +4,8 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re,sys
 root=Path(__file__).resolve().parents[1]
 a=root/'assets'
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from packVoces import pack
 base=root.parent
 # El original del niño vive en Neral. El ZIP conserva una copia local para
 # que también se pueda reconstruir la película fuera del repositorio.
@@ -27,8 +29,9 @@ def bundle(name):
 def header():return '/* Three.js r180\n'+read('THREE-LICENSE.txt')+'*/\n'+read('three.min.js')+'\n;(()=>{"use strict";const modules={};\n'
 def build(out):
     out.mkdir(parents=True,exist_ok=True)
+    pack()
     src=header()
-    for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','applause','bridgeCues','finalCues','cues','director','speech','sound','market','butterfly','belfry','solar','intro','plaza','friendship','theatre','requisites','chest','greeting','offer','washroom','troupe','home','headwear','bridgeCamera','bridgeScene','auditorium','finalCamera','illustrations','storyRoom','finale','sequence','studio','lastLight','ivo','door','main'):src+=bundle(f)
+    for f in ('costume','arms','actor','choreography','powers','alley','city','world','introCues','plazaCues','friendshipCues','greetingCues','offerCues','applause','bridgeCues','finalCues','cues','director','voiceBank','speech','sound','market','butterfly','belfry','solar','intro','plaza','friendship','theatre','requisites','chest','greeting','offer','washroom','troupe','home','headwear','bridgeCamera','bridgeScene','auditorium','finalCamera','illustrations','storyRoom','finale','sequence','studio','lastLight','ivo','door','main'):src+=bundle(f)
     src+='})();'
     html=read('studio.html').replace('/*STYLE*/',read('style.css')).replace('/*BUNDLE*/',src.replace('</script','<\\/script'))
     p=out/'Valdoria_Capitulo_01.html'
@@ -37,7 +40,7 @@ def build(out):
     with ZipFile(out/'Valdoria_Capitulo_01_Fuentes.zip','w',ZIP_DEFLATED,compresslevel=9) as z:
         # Incluir solo el código del capítulo y su documentación, sin recapturar salidas locales.
         files={f.relative_to(root):f for f in [root/'README.md', *a.rglob('*'), *(root/'scripts').rglob('*')]
-               if f.is_file() and f.suffix in {'.js','.mjs','.md','.css','.py','.txt','.html','.json'} and f!=p}
+               if f.is_file() and f.suffix in {'.js','.mjs','.md','.css','.py','.txt','.html','.json','.mp3'} and f!=p and f.name not in {'voiceBank.js','lineas.json'}}
         for name in child:
             files[Path('assets')/name]=source(name)
         for path,original in sorted(files.items()):

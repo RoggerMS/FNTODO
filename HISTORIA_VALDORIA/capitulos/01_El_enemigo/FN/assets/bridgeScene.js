@@ -602,6 +602,6 @@ export function bridgeScene(c){
  bridgeCamera(c)
  if(n===30&&t>38&&t<56){
   f.memory=T.MathUtils.smoothstep(t,38,38.94)-T.MathUtils.smoothstep(t,55.11,56)
-  c.bridge.home.animate(t-38,c.speaking?c.sp:null)
+  c.bridge.home.animate(t-38,c.speaking?c.sp:null,c.mouth)
  }
 }

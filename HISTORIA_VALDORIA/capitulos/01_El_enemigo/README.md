@@ -4,9 +4,9 @@
 
 **[Descargar el HTML 3D · Escenas 01–33](./Valdoria_Capitulo_01.html?raw=true)** · [Fuentes en ZIP](./Valdoria_Capitulo_01_Fuentes.zip) · [Estudio y compilación](FN/README.md)
 
-Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver el cierre, selecciona **06 · El enemigo** y pulsa **P**. Las seis partes duran **35 min 56,2 s** a velocidad normal. Una voz local lenta puede prolongar alguna intervención.
+Abre el HTML descargado en Chrome o Edge con WebGL 2. Para ver el cierre, selecciona **06 · El enemigo** y pulsa **P**. Las seis partes duran **35 min 56,2 s** a velocidad normal. Si una toma neural dura más que su hueco, la reproducción espera al final de esa intervención.
 
-La reproducción funciona sin conexión. Si el equipo no tiene voces locales en español, el reproductor muestra un aviso y conserva los subtítulos. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
+La reproducción funciona sin conexión. Las voces van dentro del HTML: no dependen de las voces instaladas en el dispositivo. La boca de quien habla sigue la amplitud de esa toma. Puedes controlar por separado las voces, el sonido ambiental y los subtítulos.
 
 [**Revisión del capítulo con fotogramas y tiempos**](capturas/revision/README.md) · [Capturas del montaje anterior](capturas/cierre/README.md)
 

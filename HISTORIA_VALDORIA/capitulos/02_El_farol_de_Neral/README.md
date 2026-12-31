@@ -4,7 +4,7 @@
 
 **[Leer el guion completo](guiones/N01-N22_Neral.md)** · [Reparto y puesta en escena](guiones/N01-N22_Neral.md#reparto-y-puesta-en-escena)
 
-La historia transcurre cuarenta años antes. Se proyecta entre las escenas 33 y 34, sin narrador ni cortes al presente. Duración prevista de 19 a 25 minutos. El montaje del capítulo está pendiente de animación.
+La historia transcurre cuarenta años antes. Se proyecta entre las escenas 33 y 34, sin narrador ni cortes al presente. Duración prevista de 19 a 25 minutos. El montaje del capítulo está pendiente de animación. Cuando existan las pistas de diálogo, las voces se generan con el [sistema neural de Valdoria](../../voz/).
 
 ## Protagonista · Ivo
 
