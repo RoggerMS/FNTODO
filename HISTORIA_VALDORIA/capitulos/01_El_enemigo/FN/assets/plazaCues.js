@@ -103,7 +103,7 @@ export const plazaCues=[
    [54.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
    [60.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
    [65.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
-   [75.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
+   [75.05,'Teo se ríe y le da dos palmadas en el hombro. El viajero baja la mirada, avergonzado.']
   ],
   fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[61.08,'magic'],[66.9,'magic'],[75.75,'laugh']]
  },
@@ -127,7 +127,7 @@ export const plazaCues=[
    [5.64,'Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.'],
    [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario.'],
    [15.28,'Entrecierra los ojos y da un paso lateral para reconocer la silueta.'],
-   [18,'Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.'],
+   [18,'Contrapicado desde la plaza. Entre dos torres altas con ventanas en arco, una torre más baja aloja la única campana. El tejado sigue a medio cubrir.'],
    [22.26,'Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.'],
    [32.68,'La sonrisa se borra. El viajero intenta confirmar el número de campanarios.'],
    [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre en obras.'],
@@ -179,10 +179,10 @@ export const plazaCues=[
    [0,'Recorre la ciudad con la mirada y cuenta tesoros con los dedos.'],
    [7.67,'El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre.'],
    [14,'Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno.'],
-   [19.75,'Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior.'],
-   [25.05,'El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto.'],
+   [19.75,'Palpa la tela. La mano derecha se detiene en el borde del bolsillo y saca el cristal.'],
+   [25.05,'Gira el guante para examinar el cristal. El pulgar sujeta una de las caras.'],
    [30.28,'Se detiene. La mirada pasa de la comida a su capa.'],
-   [37.23,'Cierra y presiona la tela antes de apartar la mano.'],
+   [37.23,'Devuelve el cristal al bolsillo. Solo entonces retira la mano.'],
    [41.34,'El vendedor se esfuerza con una caja mientras atiende a otros dos clientes.'],
    [46.93,'Acercamiento al puesto. El viajero ofrece las manos para ayudar.'],
    [52.7,'Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos.']

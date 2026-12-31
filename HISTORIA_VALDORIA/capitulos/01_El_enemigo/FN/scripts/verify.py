@@ -58,7 +58,7 @@ with sync_playwright() as p:
             const uncovered=(scene===25&&t>=10.77)||(scene===26&&(t<5||t>=10))||(scene===27&&t<=22.4)
             check(F.actor.hood.visible===!uncovered,'Capucha')
             if(uncovered||scene<25||scene>27)check(F.actor.bare.visible===uncovered,'Cuernos reales')
-            const gem=(scene===3 && t<81.62)||(scene===16 && t>23.53 && t<55.32)||
+            const gem=(scene===3 && t<81.62)||(scene===10 && t>23.4 && t<38.96)||(scene===16 && t>23.53 && t<55.32)||
                       (scene===20 && t>=1.04)||(scene===21 && t<3.73)
             check(F.prop.root.visible===gem,'Cristal')
             check(held===(gem && (scene!==3 || t>=25.29)),'Mano')
@@ -198,16 +198,16 @@ with sync_playwright() as p:
     gap = page.evaluate(Path(__file__).with_name("solarChecks.js").read_text(encoding="utf8"))
     print(f"OK · Frutas solares · margen mínimo del salto {gap} cm", flush=True)
     for suite in ("openingChecks.js", "chestChecks.js", "routeChecks.js", "memoryChecks.js", "armChecks.js", "finaleChecks.js", "polishChecks.js", "contactChecks.js",
-                  "cityChecks.js", "crateChecks.js", "clapChecks.js"):
+                  "recollectionChecks.js", "cityChecks.js", "crateChecks.js", "clapChecks.js"):
         result = page.evaluate(Path(__file__).with_name(suite).read_text(encoding="utf8"))
         print(f"OK · {suite} · {result}", flush=True)
     # Dibujo WebGL, incluidas dos vueltas a instantes anteriores.
-    frames = [0, 7.4, 19, 90.09, 203.9, 220, 298, 311, 395, 335.8, 465, 508, 548.3,
-              562.16, 581.3, 591.95, 600, 635, 672, 730, 783.8, 837.8, 854, 926.2,
+    frames = [0, 7.4, 19, 29.5, 42, 90.09, 203.9, 220, 298, 311, 395, 335.8, 381.5, 402, 465, 498, 503, 508, 548.3,
+              562.16, 581.3, 591.95, 600, 635, 672, 676, 716, 730, 768, 783.8, 837.8, 854, 926.2,
               972.37, 1028.93, 1092.8, 1121, 972.37, 854, 562.16, 203.9, 90.09]
     frames += page.evaluate('''()=>[[7,68],[8,43],[9,12.2],[9,24],[9,25.15],[15,22.2],[16,10.2],[16,26.2],[16,30.2],[12,32.4],[12,35.94],[16,59.62],[23,2.14],[24,17],[25,14],
         [25,26.5],[26,39],[27,35.4],[28,17.5],[29,18],[25,6.3],[25,8.42],[25,23.22],[26,24],[27,25.8],[27,32.9],[30,41.8],[30,45.8],[30,57.42],[30,69.17],
-        [31,7],[32,11],[33,8.19],[33,11.1],[33,30.2],[33,68],[33,172],[33,239],[33,282],
+        [31,7],[32,11],[33,8.19],[33,11.1],[33,30.2],[33,45],[33,68],[33,172],[33,239],[33,282],
         [33,308.19],[33,329],[33,347],[33,382.48],[33,388],[33,471],[33,515],[33,519.6],
         [33,546],[33,596],[33,624.27],[33,626.7],[33,630],[33,627.6],[33,630],[33,11.1],[31,7],[1,0],[27,35.4],[25,14]]
         .map(([n,t])=>+(Flip.score[n-1].start+t).toFixed(4))''')

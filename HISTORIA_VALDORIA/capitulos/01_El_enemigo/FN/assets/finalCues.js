@@ -191,7 +191,7 @@ export const finaleCues=[
   [32.7,'Aldren muestra al público la más peligrosa de las armas.','daro'],
   [37.43,'La acusación alcanza al viajero.','traveler'],
   [41.58,'La misma madre vuelve a acomodarle el pelo al hijo.','embrace'],
-  [43.98,'La respuesta que el viajero se reserva.','traveler'],
+  [43.98,'El viajero se guarda la respuesta. Recuerda la mano de su madre al despeinarlo en la cocina.','traveler'],
   [46.86,'Una espada de juguete se alza entre los espectadores.','knight'],
   [48.64,'El vecino de orejas largas lo anima.','heckler'],
   [50.4,'La elfa exige el desenlace.','elf'],

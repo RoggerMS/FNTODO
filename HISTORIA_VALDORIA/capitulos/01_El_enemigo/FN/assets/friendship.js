@@ -1,7 +1,7 @@
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
 import * as T from 'three'
-import {contact,holdAt,fitGrip} from './actor.js'
+import {contact,holdAt,fitGrip,patShoulder} from './actor.js'
 import {pin,DX,V,put,at,PI,sin,cos} from './market.js'
 
 export function friendship(ctx){
@@ -13,6 +13,7 @@ export function friendship(ctx){
  const isPay=n===12,finish=n===16
  const seated=isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
+ const support=n===15?W(33.22,40.76,.73):0
  let x=-8.04+DX,z=-13.78,yaw=PI+.23,bx=-9.02+DX,bz=-13.78,byaw=PI-.23
  let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
@@ -78,8 +79,8 @@ export function friendship(ctx){
   const food=n===13?W(-1,9.7)+W(10.3,26.4):n===14?1-E(32,36):0
   const biteA=n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   const biteB=n===13?W(1,3.7,1):n===14?W(11.29,14.27,1.16)+W(31,33):0
-  a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.17,.47]
-  b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.2,.45]
+  a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.53,.24]
+  b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.53,.24]
   if(phone)a.lh=[.28,.502-.24*phone,.28-.141*phone,phone,1.29,.47]
   a.stretchL=.14*cup
   b.stretchR=.14*cup
@@ -109,7 +110,6 @@ export function friendship(ctx){
    if(I(29.82,35.76))a.rh=[-.32+.273*E(30.3,35.01),.585,.404,W(29.82,35.76),1.29,.11]
   }
   if(n===15){
-   const support=W(33.22,40.76,.73)
    a.emotion=mood(0,'happy',2.31,'confused',7.1,'neutral',14.2,'worried',37.53,'shy')
    b.emotion=mood(0,'neutral',26,'worried',34.15,'happy')
    a.headYaw=.083*breath+.83*W(2.14,19.98)+.48*W(20,28.25)+.79*W(28.44,33.52)+.53*E(33.5,34.88)
@@ -117,7 +117,7 @@ export function friendship(ctx){
    b.headYaw=.58*W(4,19.63)-.56*E(19.87,20.62)
    bx+=.18*support
    b.lean=.12*support
-   if(t>=33)b.rh=[-.608,.472,.115,support,1.72,.122,-2.63,.23]
+   b.stretchR=.14*support
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
    extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
@@ -180,6 +180,7 @@ export function friendship(ctx){
  }
  actor(A,'Viajero',x,z,yaw,a)
  extra(B,true,'Teo',bx,bz,byaw,b)
+ if(support)patShoulder(B,A.left.upperSleeve,support)
  extra(M,!road,'Milo',mx,mz,myaw,milo)
  if(road){
   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
@@ -211,6 +212,14 @@ export function friendship(ctx){
   m.half.visible=leftover>.01&&portion>.01
   move(m.half,path(path(lifted,carry(A.left,.81),leftover),carry(B.left,.81*portion),share))
   m.half.scale.setScalar(.81*leftover*portion)
+  // Al comer cambia el diámetro de la corteza. El pan descansa en la
+  // palma y las falanges se cierran hasta ese nuevo diámetro.
+  if(!isPay)for(const [owner,d,roll] of [[A,A.right,m.bread],[B,B.left,m.half]]){
+   if(!roll.visible)continue
+   const r=roll.scale.x
+   move(roll,at(d.hand,0,.05,-.04-.102*r/owner.root.scale.x))
+   fitGrip(d,roll.position,.116*r)
+  }
  }
  if(water){
   m.flask.visible=true

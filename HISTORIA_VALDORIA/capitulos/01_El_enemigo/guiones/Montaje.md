@@ -46,13 +46,13 @@ El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una exp
 
 **PROTAGONISTA**<br>¿Dónde estoy?
 
-*Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha.*
+*Una rata se detiene junto a las cajas. La mirada del viajero la sigue mientras corre en semicírculo hacia los toneles.*
 
 *Picado inverso hacia la estrecha franja de cielo entre tejados y telas.*
 
 **PENSAMIENTO**<br>¿Qué rayos hago en un callejón?
 
-*Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño.*
+*Se sujeta la sien. Fundido al dormitorio. Desde el pie de la cama vemos al viajero acostado, con las tapas del manga entre las manos y el rostro oculto. Regreso al callejón.*
 
 **PENSAMIENTO**<br>A ver… tranquilo. Lo último que recuerdo es que estaba en mi cuarto, acostado, leyendo el manga…
 
@@ -280,7 +280,7 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 
 ### 07 · Su primer contacto con la magia · 05:04,80–06:22,80
 
-Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
+Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y recibe una palmada de Teo entre risas.
 
 *Teo se limpia. La mirada del viajero descubre las azules sobre el borde soleado.*
 
@@ -348,7 +348,7 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 
 **MILO**<br>Desde el principio. ¿La vas a comprar o seguimos jugando?
 
-*Teo se ríe y el viajero deja caer los brazos, avergonzado.*
+*Teo se ríe y le da dos palmadas en el hombro. El viajero baja la mirada, avergonzado.*
 
 **PENSAMIENTO**<br>Bueno… casi.
 
@@ -368,7 +368,7 @@ El portal descarta la feria. El campanario a medio terminar le resulta familiar 
 
 **PENSAMIENTO**<br>Un momento…
 
-*Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.*
+*Contrapicado desde la plaza. Entre dos torres altas con ventanas en arco, una torre más baja aloja la única campana. El tejado sigue a medio cubrir.*
 
 **PENSAMIENTO**<br>Esas dos torres… y esa más pequeña en medio…
 
@@ -452,19 +452,19 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 
 **PENSAMIENTO**<br>Primero debería conseguir algo de comer.
 
-*Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior.*
+*Palpa la tela. La mano derecha se detiene en el borde del bolsillo y saca el cristal.*
 
 **PENSAMIENTO**<br>Claro… sin dinero. Qué conveniente.
 
 **PENSAMIENTO**<br>Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla.
 
-*El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto.*
+*Gira el guante para examinar el cristal. El pulgar sujeta una de las caras.*
 
 *Se detiene. La mirada pasa de la comida a su capa.*
 
 **PENSAMIENTO**<br>No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa.
 
-*Cierra y presiona la tela antes de apartar la mano.*
+*Devuelve el cristal al bolsillo. Solo entonces retira la mano.*
 
 **PENSAMIENTO**<br>No pienso cambiar mi única pista por un desayuno.
 
@@ -630,7 +630,7 @@ El gesto automático de buscar un teléfono lo devuelve a casa por un instante. 
 
 **PENSAMIENTO**<br>Ah… cierto.
 
-*Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá.*
+*Baja la mirada al pan. Recuerda cómo mamá le servía el desayuno. Al volver a la plaza se apaga su sonrisa.*
 
 **PENSAMIENTO**<br>Esto se lo habría mandado a mamá.
 
@@ -1586,7 +1586,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 
 **PENSAMIENTO**<br>Pero yo sí quiero encontrar a mi mamá.
 
-*La respuesta que el viajero se reserva.*
+*El viajero se guarda la respuesta. Recuerda la mano de su madre al despeinarlo en la cocina.*
 
 *Una espada de juguete se alza entre los espectadores.*
 

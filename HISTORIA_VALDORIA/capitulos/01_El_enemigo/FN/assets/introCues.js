@@ -32,9 +32,9 @@ export const introCues=[
    [0,'Subjetiva ladeada contra las piedras mojadas. El guante busca apoyo, resbala en el barro y vuelve a afirmarse.'],
    [4.9,'La vista sube hasta la pared. Gira la cabeza despacio al reconocer la piedra.'],
    [8.65,'Contrapicado corto. Se incorpora de golpe y queda sentado.'],
-   [11.9,'Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha.'],
+   [11.9,'Una rata se detiene junto a las cajas. La mirada del viajero la sigue mientras corre en semicírculo hacia los toneles.'],
    [15.95,'Picado inverso hacia la estrecha franja de cielo entre tejados y telas.'],
-   [20.5,'Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño.'],
+   [20.5,'Se sujeta la sien. Fundido al dormitorio. Desde el pie de la cama vemos al viajero acostado, con las tapas del manga entre las manos y el rostro oculto. Regreso al callejón.'],
    [33,'Intenta frotarse un ojo y detiene la mano al ver el cuero.'],
    [35,'Subjetiva. Abre y cierra los dedos ante los ojos, mira mangas y botas.'],
    [40.4,'Reacción. Pellizca el borde de la capa. Pequeña sonrisa, pausa y último esfuerzo para ponerse de pie.']

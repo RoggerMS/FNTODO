@@ -9,13 +9,13 @@ Formato HTML autónomo, 16:9, paso de revisión de 1/30 s. Los tiempos son de mo
 ### Continuidad de rodaje
 
 - Cámara entre fachadas y primer plano de gotas. La introducción termina la frase en «los…». No hay palabras ocultas en el audio ni en los subtítulos. El defecto de señal ocupa 00:07,20–00:08,00.
-- Escena 03, segundo local 25,29. La mano derecha toma el cristal tras medio segundo de duda. A los 81,62 s ya está dentro. Durante el rescate, el trabajo y la conversación sobre demonios, ambas manos quedan libres de la piedra.
+- Escena 03, segundo local 25,29. La mano derecha toma el cristal tras medio segundo de duda. A los 81,62 s ya está dentro. En la escena 10 vuelve a sacarlo del bolsillo y lo guarda antes de ofrecerse a ayudar a Milo. Durante el rescate, el trabajo y la conversación sobre demonios, ambas manos quedan libres de la piedra.
 - Escena 05. Sacudida entre 2,50 y 3,25 s. El ambiente se retira entre 3,82 y 5,25 s. En la escena 09 el cambio a tinta se aplica al mundo 3D y deja legibles los subtítulos.
 - Escena 13. Tras la pregunta sobre mamá, dejar tres segundos sin voces. Mantener el mercado. Escena 16. Dos destellos detrás de la tela, una repetición conocida y una muestra parcial antes de volver a guardar el cristal.
 
 ### Geografía y reparto
 
-Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El séptimo campanario tiene una sola campana de bronce de 11,76 m. El andamio del tejador cuelga a 29,36 m del suelo, junto al pilar derecho. En la entrega del pan, las palmas de Milo y el viajero coinciden bajo la corteza antes de separarse. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
+Unidades en metros. +Y hacia arriba. El callejón desemboca en el mercado hacia −Z. El carro cruza en +X por Z −17,20. El séptimo campanario tiene una sola campana de bronce de 7,13 m, entre dos torres de 50,75 m. El andamio del tejador cuelga a 29,36 m del suelo, junto al pilar derecho. En la entrega del pan, las palmas de Milo y el viajero coinciden bajo la corteza antes de separarse. La cámara sigue las golondrinas al entrar en el mercado y al cambiar de calle camino de los Juglares. Entre las partes 2 y 3 retrocede desde Milo hacia el conjunto del puesto. La voz de Lira llega desde fuera de campo en la escena 16. La 17 continúa el mismo recorrido hasta la tarima, sin fundido. En la 20 el cristal pasa del guante derecho a la mano izquierda de Lira. Solo se oye la prueba que hizo en el callejón. En la 21 se invierte la entrega y la piedra queda guardada a los 3,73 s. En la 22 la espada del viajero pertenece a su imaginación. La diadema pasa de Lira al viajero en la 23. En la 25 se retira la capucha frente al espejo. Antes de abrir la puerta en la 28 los dos cuernos verdaderos ya están cubiertos y la cinta sujeta la diadema. En la 30 Teo mueve los labios sin voz. El viajero piensa «Mamá…» con la boca quieta. Del segundo 38 al 56 vemos la cocina por sus ojos. Daro se oye antes del regreso. «A mi mamá.» sí llega a los espectadores.
 
 ### Color y movimiento del cierre
 
@@ -57,10 +57,10 @@ El frío y la piedra desmienten el recuerdo de la cama. El viajero busca una exp
 | 00:22,05–00:24,40 | Pensamiento | Espera… ¿qué piso? |
 | 00:24,45–00:27,70 | C007 | Contrapicado corto. Se incorpora de golpe y queda sentado. |
 | 00:26,10–00:27,55 | Protagonista | ¿Dónde estoy? |
-| 00:27,70–00:31,75 | C008 | Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha. |
+| 00:27,70–00:31,75 | C008 | Una rata se detiene junto a las cajas. La mirada del viajero la sigue mientras corre en semicírculo hacia los toneles. |
 | 00:31,75–00:36,30 | C009 | Picado inverso hacia la estrecha franja de cielo entre tejados y telas. |
 | 00:32,80–00:36,10 | Pensamiento | ¿Qué rayos hago en un callejón? |
-| 00:36,30–00:48,80 | C010 | Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño. |
+| 00:36,30–00:48,80 | C010 | Se sujeta la sien. Fundido al dormitorio. Desde el pie de la cama vemos al viajero acostado, con las tapas del manga entre las manos y el rostro oculto. Regreso al callejón. |
 | 00:37,10–00:45,40 | Pensamiento | A ver… tranquilo. Lo último que recuerdo es que estaba en mi cuarto, acostado, leyendo el manga… |
 | 00:46,80–00:48,70 | Pensamiento | ¿Me quedé dormido? |
 | 00:48,80–00:50,80 | C011 | Intenta frotarse un ojo y detiene la mano al ver el cuero. |
@@ -208,7 +208,7 @@ El movimiento independiente de una oreja lo distrae de su presentación. La hip�
 
 ### 07 · Su primer contacto con la magia · 05:04,80–06:22,80
 
-Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y termina riéndose de sí mismo.
+Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelve a pesar y se cosecha de madrugada. El viajero intenta repetir lo que hace Milo, confunde el resultado y recibe una palmada de Teo entre risas.
 
 | Tiempo | Pista | Dirección o texto |
 |---|---|---|
@@ -245,7 +245,7 @@ Milo muestra cómo la fruta solar pierde su energía a la sombra. De noche vuelv
 | 06:09,92–06:19,85 | C069 | Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo. |
 | 06:13,92–06:16,50 | Protagonista | Espera… ¿la estás moviendo tú? |
 | 06:16,90–06:20,73 | Milo | Desde el principio. ¿La vas a comprar o seguimos jugando? |
-| 06:19,85–06:22,80 | C070 | Teo se ríe y el viajero deja caer los brazos, avergonzado. |
+| 06:19,85–06:22,80 | C070 | Teo se ríe y le da dos palmadas en el hombro. El viajero baja la mirada, avergonzado. |
 | 06:21,11–06:22,34 | Pensamiento | Bueno… casi. |
 
 **Efectos** · 05:06,10 Tela · 05:09,96 Tela · 05:31,10 Cuerda tirante · 05:34,00 Descarga solar · 05:35,70 Tela · 05:38,30 Recarga solar · 05:39,90 Cuerda tirante · 05:47,66 Magia · 05:48,31 Magia · 05:48,99 Magia · 06:05,88 Magia · 06:11,70 Magia · 06:20,55 Aire de la risa
@@ -262,7 +262,7 @@ El portal descarta la feria. El campanario a medio terminar le resulta familiar 
 | 06:33,47–06:37,03 | Pensamiento | Definitivamente esto ya no parece un evento medieval. |
 | 06:38,08–06:40,80 | C074 | Entrecierra los ojos y da un paso lateral para reconocer la silueta. |
 | 06:38,45–06:39,63 | Pensamiento | Un momento… |
-| 06:40,80–06:45,06 | C075 | Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir. |
+| 06:40,80–06:45,06 | C075 | Contrapicado desde la plaza. Entre dos torres altas con ventanas en arco, una torre más baja aloja la única campana. El tejado sigue a medio cubrir. |
 | 06:40,86–06:44,65 | Pensamiento | Esas dos torres… y esa más pequeña en medio… |
 | 06:45,06–06:55,48 | C076 | Plano corto de ambos. El viajero pregunta por el nombre de la ciudad. |
 | 06:45,85–06:48,90 | Pensamiento | ¿Por qué siento que ya he visto esto antes? |
@@ -318,13 +318,13 @@ El hambre le hace considerar vender la piedra. Conservar la posibilidad de volve
 | 08:07,06–08:09,64 | Protagonista | Estoy tratando de que no vuelva a pasar. |
 | 08:09,80–08:15,55 | C091 | Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno. |
 | 08:12,52–08:15,44 | Pensamiento | Primero debería conseguir algo de comer. |
-| 08:15,55–08:20,85 | C092 | Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior. |
+| 08:15,55–08:20,85 | C092 | Palpa la tela. La mano derecha se detiene en el borde del bolsillo y saca el cristal. |
 | 08:17,19–08:19,75 | Pensamiento | Claro… sin dinero. Qué conveniente. |
 | 08:20,80–08:25,42 | Pensamiento | Aunque… esta piedra parece bastante valiosa. Tal vez podría venderla. |
-| 08:20,85–08:26,08 | C093 | El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto. |
+| 08:20,85–08:26,08 | C093 | Gira el guante para examinar el cristal. El pulgar sujeta una de las caras. |
 | 08:26,08–08:33,03 | C094 | Se detiene. La mirada pasa de la comida a su capa. |
 | 08:26,47–08:32,89 | Pensamiento | No, espera. Si quedó grabado cómo llegué aquí, también podría ayudarme a descubrir cómo regresar a casa. |
-| 08:33,03–08:37,14 | C095 | Cierra y presiona la tela antes de apartar la mano. |
+| 08:33,03–08:37,14 | C095 | Devuelve el cristal al bolsillo. Solo entonces retira la mano. |
 | 08:34,07–08:36,99 | Pensamiento | No pienso cambiar mi única pista por un desayuno. |
 | 08:37,14–08:42,73 | C096 | El vendedor se esfuerza con una caja mientras atiende a otros dos clientes. |
 | 08:38,81–08:42,69 | Pensamiento | Aunque… parece que a alguien le vendría bien un poco de ayuda. |
@@ -430,7 +430,7 @@ El gesto automático de buscar un teléfono lo devuelve a casa por un instante. 
 | 11:04,46–11:08,76 | Pensamiento | Un desayuno en otro mundo… esto sí que merece una foto. |
 | 11:08,80–11:13,40 | C131 | Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío. |
 | 11:11,35–11:12,84 | Pensamiento | Ah… cierto. |
-| 11:13,40–11:18,25 | C132 | Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá. |
+| 11:13,40–11:18,25 | C132 | Baja la mirada al pan. Recuerda cómo mamá le servía el desayuno. Al volver a la plaza se apaga su sonrisa. |
 | 11:14,48–11:17,22 | Pensamiento | Esto se lo habría mandado a mamá. |
 | 11:18,25–11:24,15 | C133 | Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza. |
 | 11:18,74–11:21,81 | Pensamiento | ¿Ya se habrá dado cuenta de que no estoy? |
@@ -1054,7 +1054,7 @@ Los tres golpes despiertan una lección aprendida en casa. La edición de la Cor
 | 26:02,23–26:06,38 | C369 | La acusación alcanza al viajero. |
 | 26:06,38–26:08,78 | C370 | La misma madre vuelve a acomodarle el pelo al hijo. |
 | 26:08,06–26:11,25 | Pensamiento | Pero yo sí quiero encontrar a mi mamá. |
-| 26:08,78–26:11,66 | C371 | La respuesta que el viajero se reserva. |
+| 26:08,78–26:11,66 | C371 | El viajero se guarda la respuesta. Recuerda la mano de su madre al despeinarlo en la cocina. |
 | 26:11,66–26:13,44 | C372 | Una espada de juguete se alza entre los espectadores. |
 | 26:11,80–26:13,29 | Caballerito | ¡Derrótalo, Aldren! |
 | 26:13,44–26:15,20 | C373 | El vecino de orejas largas lo anima. |

@@ -34,14 +34,21 @@
   tower.base.traverse(o=>{if(o.geometry?.type==='LatheGeometry')bells.push(o)})
   check(bells.length===1,'Debe haber una sola campana')
   const size=new T.Box3().setFromObject(bells[0]).getSize(V())
-  check(size.y>11.7&&size.x>11,'Campana pequeña')
+  check(Math.abs(size.y-7.13)<.01&&Math.abs(size.x-5.43)<.01,'Proporciones de la campana')
+  for(const [n,t] of [[8,19.2],[8,43],[9,12.2]]){
+   cut(n,t)
+   F.camera.updateMatrixWorld()
+   const [left,middle,right]=tower.summits.map(p=>p.clone().project(F.camera))
+   check(left.x<middle.x&&middle.x<right.x&&middle.y+.29<Math.min(left.y,right.y),'Silueta de las tres torres')
+   check([left,middle,right].every(p=>Math.abs(p.x)<1&&Math.abs(p.y)<.97&&p.z<1),'Aguja fuera de plano')
+  }
   cut(9,11.65)
   const tip=at(A.right.indexTip)
   check(tip.clone().sub(at(A.right.fingers[0].knuckle)).normalize()
    .dot(tower.hanger(0,1,0).sub(tip).normalize())>.99,'El índice no señala el andamio')
   cut(9,12.2)
   F.camera.updateMatrixWorld()
-  for(const point of [at(bells[0]),at(bells[0],0,size.y,0),at(m.roofer.head),at(tower.base,0,45.4,6.32)]){
+  for(const point of [at(bells[0]),at(bells[0],0,11.76,0),at(m.roofer.head)]){
    const q=point.project(F.camera)
    check(Math.abs(q.x)<1&&Math.abs(q.y)<1&&q.z<1,'La cámara corta el campanario')
   }

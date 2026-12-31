@@ -31,7 +31,7 @@ En el repositorio, `ivo.js` y `door.js` se editan juntos en `capitulos/02_El_far
 
 ### Inspeccionar el campanario
 
-En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. En **07:18,70** la cámara sube hasta el tejado a medio cubrir del séptimo campanario. Hay una sola campana de 11,76 m de alto sin contar el badajo. Desde Z ≈ −26,4 se puede cruzar el soportal entre los cuatro pilares. Con la cámara libre se ven las tejas, las vigas y el andamio a 29,36 m del suelo. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
+En el Estudio elige **Valdoria** y usa **W A S D**. Desde la posición inicial del mercado, avanza hacia la izquierda hasta X ≈ −8,5 y sigue la calle hacia Z negativa. La fachada mira hacia la plaza. En **07:18,70** la cámara sube hasta el tejado a medio cubrir del séptimo campanario. Dos torres de 50,75 m flanquean la torre central de 37,31 m. La única campana mide 7,13 m de alto y 5,43 m de diámetro sin contar el badajo. Desde Z ≈ −26,4 se puede cruzar el soportal entre los cuatro pilares. Con la cámara libre se ven las tejas, las vigas y el andamio a 29,36 m del suelo. El andamio, los anclajes y el trabajador pertenecen a la ciudad y siguen visibles al salir del montaje.
 
 [Revisión de los gestos y del recuerdo en las partes 4 y 5](../capturas/actual/README.md) · [Capturas anteriores y Estudio](../capturas/anterior/README.md)
 
@@ -84,6 +84,8 @@ Las intervenciones cuya toma dura más que su hueco prolongan la reproducción h
 
 Para una nueva interacción utiliza `reachFor` con un anclaje de la mano, el objetivo en coordenadas del mundo, un vector de orientación del codo y los ejes de la palma. El peso entre cero y uno controla tanto el acercamiento como la retirada. `costumeHands` muestra cómo dirigir la yema del índice en lugar de la palma. `pattern` genera el borde de la tela y los puntos donde lo sujetan los guantes. Los contactos se reconstruyen desde el tiempo solicitado, incluso después de un salto en el montaje.
 
+La escena 2 sigue a la rata y después funde al dormitorio de `recollection.js`. La cámara apunta a las cubiertas y el lector sujeta ambos cantos del libro. En las escenas 13 y 33 se reutiliza el decorado de `home.js` para mostrar dos recuerdos breves del desayuno. Los fundidos se calculan con el tiempo local de cada escena.
+
 En la escena 30 el tiempo del teatro se detiene mientras vemos la cocina. Los diálogos y las expresiones usan el segundo local de la escena. El pensamiento «Mamá…» precede al recuerdo. Daro empieza a hablar mientras aún se ve el desayuno y el viajero pronuncia «A mi mamá.» después de regresar.
 
 ## Cierre y continuidad con N19
@@ -107,6 +109,7 @@ Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se compl
 
 | Prueba a 30 Hz | Qué se mide |
 |---|---|
+| `recollectionChecks.js` | Encuadre de la rata, manos del lector, recuerdos de mamá, palmadas y agarres del bolsillo, el cristal, el pan y la cantimplora |
 | `contactChecks.js` | Torre, andamio, señal del viajero, brocha, manos en reposo, cantimplora y cristal |
 | `finaleChecks.js` | Distancia de la espada, señales, manos, rebobinado, selector de apartados y corte en negro |
 | `polishChecks.js` | Ala del sombrero, base del pan, pasillo, barrido de la puerta y distancias de los brazos de Lira, Teo y el caballerito |

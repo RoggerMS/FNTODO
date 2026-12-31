@@ -273,7 +273,8 @@ function paint(now=performance.now()){
    doorView.update(timeInRoom-623.84)
    finishPlea(doorView.actor,timeInRoom)
    renderer.render(doorView.scene,doorView.camera)
-  }else if(film&&f.room)renderer.render(f.room.scene,camera)
+  }else if(film&&f.bedroom)f.bedroom.render(renderer,world.scene,camera,f.reading)
+  else if(film&&f.room)renderer.render(f.room.scene,camera)
   else if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)
   else renderer.render(world.scene,camera)
  }finally{exterior.forEach((o,i)=>o.visible=visible[i])}

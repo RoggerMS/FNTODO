@@ -1,11 +1,60 @@
 import * as T from 'three'
 import {butterfly} from './butterfly.js'
 import {alleyTravel} from './director.js'
-import {DX,V,put,at,group,ball,box,PI,sin,cos} from './market.js'
+import {DX,V,put,at,group,ball,box,cyl,line,PI,sin,cos} from './market.js'
+
+// Se detiene al oír al viajero. La cola recorre el mismo arco que el cuerpo
+// unos pasos antes, incluso si se entra en el plano a mitad de la carrera.
+function alleyRat(parent){
+ const root=group(parent),body=group(root),face=group(body,0,.111,.137)
+ const fur=0x4c3d4d,cream=0xc29284,pink=0xea938a,feet=[],tail=[]
+ ball(body,fur,0,.105,0,.094,.092,.178)
+ ball(body,cream,0,.063,.052,.079,.047,.128)
+ ball(face,fur,0,.008,.006,.076,.074,.097)
+ ball(face,cream,0,-.014,.065,.056,.045,.071)
+ ball(face,pink,0,-.014,.134,.018)
+ for(const side of [-1,1]){
+  ball(face,fur,side*.063,.06,-.021,.042,.05,.023)
+  ball(face,pink,side*.063,.061,-.009,.031,.036,.015)
+  ball(face,0x171221,side*.052,.022,.064,.015)
+  ball(face,0xfff6eb,side*.055,.028,.075,.004)
+  for(const a of [-1,1])box(face,cream,side*.073,-.015,.097,.101,.003,.003).rotation.y=a*.32
+  for(const d of [-1,1]){
+   const paw=group(root,side*.056,0,d*.101)
+   ball(paw,fur,0,.058,0,.03,.042,.039)
+   ball(paw,pink,0,.023,.019,.022,.016,.044)
+   feet.push({paw,side,d})
+  }
+ }
+ for(let i=0;i<16;i++)tail.push(cyl(root,0xc98282,0,0,0,.012-.00052*i,1))
+ const shade=new T.MeshBasicMaterial({color:0x281829,transparent:true,opacity:.39,depthWrite:false})
+ ball(root,shade,0,.013,0,.129,.004,.21)
+ function run(t){
+  const E=(a,b)=>T.MathUtils.smoothstep(t,a,b)
+  const angle=1.58-.61*E(11.93,12.85)-2.11*E(13.23,15.26)-1.56*E(15.26,16.08)
+  const stride=angle*20,look=E(12.61,12.91)-E(13.14,13.45)
+  root.position.set(1.58*sin(angle),0,.37+1.58*cos(angle))
+  root.rotation.y=angle-PI/2
+  body.position.y=.012*(1+sin(stride))
+  face.rotation.set(-.39*look+.08*cos(stride),-.86*look,0)
+  for(const {paw,side,d} of feet){
+   paw.position.z=d*(.101+.039*side*cos(stride))
+   paw.position.y=.036*Math.max(0,side*d*sin(stride))
+  }
+  let a=V(0,.092,-.123)
+  tail.forEach((part,j)=>{
+   const u=(j+1)/tail.length
+   const b=V(.053*sin(6*u+8*t)*u-.076*u*u,.026+.066*(1-u)**5,-.123-.347*u)
+   line(part,a,b);a=b
+  })
+ }
+ return {root,run}
+}
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
  const all=m.arrival=group(m.p),g=m.stream=group(all,-.31,0,.63)
+ m.rat=alleyRat(all)
  m.butterfly=butterfly(all)
  box(g,0x302135,0,.016,0,.57,.018,.17)
  box(g,0x3486a6,0,.026,0,.53,.006,.13)
@@ -61,6 +110,7 @@ export function intro(ctx){
  const {n,t,m,prop}=ctx
  if(!m.arrival)props(m)
  m.arrival.visible=true
+ m.rat.root.visible=false
  m.butterfly.root.visible=false
  for(const g of m.spray)g.visible=false
  for(const g of m.rings)g.visible=false
@@ -168,8 +218,10 @@ function discover({t,A,m,f,camera,actor,I,L,E,W,cam,shot,path}){
  }else if(t<11.9){
   cam(-1.39+.99*rise,.6+.28*rise,1.26+.42*rise,at(A.head,0,-.17,0),56)
  }else if(t<20.5){
-  const pan=E(13.55,15.41),up=E(15.86,17.89)
-  const a=1.03-2.09*pan+1.37*up,b=.18-.16*pan+1.43*up
+  m.rat.root.visible=t<16.1
+  m.rat.run(t)
+  const pan=E(13.42,15.44),up=E(15.86,17.89)
+  const a=1.03-2.09*pan+1.37*up,b=.05-.494*W(11.94,16.03,.76)+1.4*up
   const p=at(A.eyes,0,.04,.119)
   eyes(p,p.clone().add(V(sin(a)*cos(b),sin(b),cos(a)*cos(b))),70)
  }else if(t<35){

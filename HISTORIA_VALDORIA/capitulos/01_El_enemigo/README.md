@@ -23,6 +23,12 @@ La reproducción funciona sin conexión. Las voces van dentro del HTML: no depen
 
 El [guion del montaje](guiones/Montaje.md) y el [guion técnico](guiones/Tecnico.md) se generan desde `FN/`. Edita a mano los guiones de trabajo de las partes 5 y 6. Después de la escena 33 viene Neral.
 
+## Recuerdos del viajero
+
+La rata se detiene junto a las cajas en **00:29**. En **00:42** vemos al lector desde los pies de la cama. El tomo le tapa la cara. El desayuno con Teo le hace recordar a mamá en **11:15** y la caricia de la cocina vuelve durante la función en **26:09**.
+
+[Ver los recuerdos y los gestos de los dos amigos](capturas/revision/README.md#el-viajero-y-teo) · [Comparar las vistas de las tres torres](capturas/revision/README.md#del-portal-al-campanario)
+
 ## Parte 6 · El enemigo
 
 | Escena | Inicio | Título |
