@@ -8,7 +8,7 @@ const stone=0xe0a877,block=0xb66e50,cream=0xffdea5,wood=0x70352a,cedar=0xb76232,
 const slate=0x234e79,brass=0xb46725,gold=0xffc052,red=0xb52c44
 const sides=[-1,1],{px,pz,foot}=bellSite
 // El andamio queda por fuera del pilar derecho y debajo de las tres ménsulas.
-const deckY=29.36,wallZ=pz+.85,deckZ=wallZ+.5,boltY=34.88,lipY=19.7
+const deckY=29.36,wallZ=pz+.85,deckZ=wallZ+.5,boltY=34.88,lipY=21.89
 const anchors=[[-.86,0],[.86,0],[.73,.43]]
 
 function beam(p,c,x,y,z,X,Y,Z,w,d=w){
@@ -23,64 +23,102 @@ function arc(p,r,y,z,width,depth,c,count=19){
   box(p,i===(count-1)/2?cream:c,r*cos(a),y+r*sin(a),z,width,r*PI/count*1.04,depth).rotation.z=a
  }
 }
+// Las dos agujas enmarcan una tercera torre más baja. Comparten la galería
+// del pasaje, pero la celosía, los huecos y las cornisas siguen cada fuste.
+function lancet(side,x,y,z,width,height){
+ const win=group(side,x,y,z)
+ const r=width*.5,h=height*.5
+ box(win,iron,0,0,0,width,height,.13)
+ ball(win,iron,0,h,0,r,r,.062)
+ box(win,slate,0,.035,.08,width*.79,height-.08,.04)
+ box(win,cream,0,.07,.115,.075,height+.16,.105)
+ box(win,brass,0,h*.31,.125,width,.078,.112)
+ for(const s of sides)box(win,cream,s*r,0,.12,.135,height,.176)
+ arc(win,r,h,.12,.143,.178,cream,9)
+ box(win,block,0,-h-.117,.09,width+.44,.23,.36)
+ box(win,cream,0,-h,.13,width+.56,.083,.42)
+}
+function spire(base,s){
+ const shaft=group(base,s*px,0,wallZ-2.02)
+ box(shaft,stone,0,23.1,0,4.04,36.2,4.04)
+ for(const i of sides)for(const j of sides){
+  box(shaft,block,1.91*i,23.14,1.91*j,.41,36.02,.41)
+  box(shaft,cream,2.066*i,23.14,2.066*j,.19,36.02,.19)
+ }
+ for(const y of [5.2,10.45,15.79,21.12,26.57,32,36.22,41.1]){
+  box(shaft,block,0,y,0,4.38,.32,4.38)
+  box(shaft,cream,0,y+.19,0,4.5,.12,4.5)
+ }
+ for(let j=0;j<4;j++){
+  const side=group(shaft)
+  side.rotation.y=j*PI/2
+  for(const [k,y] of [7.56,12.81,18.16,23.54,28.89,33.78,38.45].entries()){
+   if(s>0&&j===0&&k===4)continue // Paño que está pintando el obrero.
+   if(k===5)lancet(side,0,y,2.04,1.35,2.07)
+   else for(const x of [-.787,.787])lancet(side,x,y,2.04,.93,k===6?2.89:3.09)
+  }
+  const pennant=group(side,0,15.52,2.39)
+  cyl(pennant,brass,0,0,0,.062,1.7).rotation.z=PI/2
+  box(pennant,red,0,-1.98,0,1.23,3.94,.061)
+  box(pennant,red,0,-3.9,0,.865,.865,.061).rotation.z=PI/4
+  ring(pennant,gold,0,-.93,.061,.373)
+  box(pennant,gold,0,-.93,.061,.342,.342,.084).rotation.z=PI/4
+  for(const d of sides)box(pennant,gold,d*.536,-1.976,.04,.046,3.94,.04)
+ }
+ // Cubierta de cuatro aguas con bandas de pizarra y remate de cobre.
+ for(let j=0;j<7;j++){
+  const y=41.39+j*1.14
+  const r=3.45*(1-j/7)
+  const cone=new T.Mesh(new T.CylinderGeometry(Math.max(.024,r-.545),r,1.26,4,1,false,PI/4),new T.MeshStandardMaterial({color:j%2?slate:0x30639a}))
+  shaft.add(cone);cone.position.y=y+.61
+ }
+ box(shaft,brass,0,41.38,0,4.88,.16,4.88)
+ ball(shaft,gold,0,49.48,0,.258)
+ cyl(shaft,brass,0,49.94,0,.082,1.32)
+ ball(shaft,gold,0,50.64,0,.113)
+}
 function stonework(base){
- box(base,stone,0,9.59,0,2*px+1.18,9.24,2*pz+1.18)
+ // Conservar el paso libre entre las cuatro pilas a nivel de la calle.
+ for(const s of sides){
+  spire(base,s)
+  for(const j of sides){
+   box(base,stone,s*px,7.5,j*pz,1.48,15,1.48)
+   for(const y of [.26,4.68,8.14,14.74])box(base,block,s*px,y,j*pz,foot,.53,foot)
+   beam(base,wood,s*(px-.64),2.8,j*pz,s*(px-3.02),5,j*pz,.49,.75)
+  }
+ }
+ box(base,stone,0,9.9,0,13.14,9.85,11.1)
+ for(const y of [5.17,9.96,14.87]){
+  box(base,block,0,y,0,13.95,.42,11.93)
+  box(base,cream,0,y+.25,0,14.19,.14,12.15)
+ }
+ for(let j=0;j<4;j++){
+  const face=group(base)
+  face.rotation.y=j*PI/2
+  for(const h of [7.28,12.08]){
+   for(const x of [-2.22,0,2.22])lancet(face,x,h,j%2?6.59:5.57,1.25,2.68)
+  }
+  const archway=group(face,0,0,3.67)
+  for(const x of [-2.13,0,2.13])lancet(archway,x,17.16,.056,1.09,2.43)
+  arc(archway,3.27,26.23,0,.62,.83,stone)
+  arc(archway,3.01,26.23,.44,.17,.15,cream)
+  box(archway,cream,0,29.37,.48,.48,.76,.28)
+  for(const s of sides)beam(archway,wood,s*3.41,27.64,0,s*1.84,30.42,0,.29)
+ }
+ box(base,stone,0,17.19,0,7.34,4.41,7.34)
  for(const x of sides)for(const z of sides){
-  box(base,stone,x*px,8,z*pz,1.48,16,1.48)
-  for(const y of [.26,4.68,8.14,14.74])
-   box(base,block,x*px,y,z*pz,foot,.53,foot)
-  box(base,cream,x*px,24.43,z*pz,1.46,19.62,1.46)
-  box(base,stone,x*px,24.33,z*pz,1.7,18.68,1.7)
-  for(const y of [15,16.13,26.91,32.87,33.9]){
-   box(base,block,x*px,y,z*pz,2,.46,2)
-   box(base,cream,x*px,y+.29,z*pz,2.08,.15,2.08)
-  }
+  box(base,stone,3.38*x,24.94,3.38*z,.98,10.96,.98)
+  box(base,cream,3.38*x,24.94,3.898*z,.44,10.96,.095)
  }
- for(const y of [5.17,13.74,14.41]){
-  box(base,block,0,y,0,2*px+2.01,.48,2*pz+2.01)
-  box(base,cream,0,y+.25,0,2*px+2.23,.18,2*pz+2.23)
- }
- for(let i=0;i<4;i++){
-  const side=group(base),w=i%2?pz:px,d=i%2?px:pz
-  side.rotation.y=i*PI/2
-  // Pasaje abierto al nivel de la calle y vanos de la planta ya terminada.
-  for(const s of sides){
-   beam(side,wood,s*(w-.64),2.8,d,s*(w-3.02),5,d,.49,.75)
-   box(side,cream,s*(w-.68),9.49,d+.59,.36,7.94,.33)
-  }
-  for(const j of [-1,0,1]){
-   const win=group(side,j*w*.51,9.11,d+.62)
-   box(win,iron,0,0,0,1.65,4.26,.12)
-   ball(win,iron,0,2.12,0,.83,.83,.06)
-   box(win,slate,0,0,.08,1.19,4.11,.052)
-   box(win,cream,0,.29,.156,.13,4.72,.22)
-   for(const s of sides)box(win,cream,s*.88,0,.12,.29,4.39,.36)
-   arc(win,.88,2.11,.12,.32,.35,cream,11)
-   box(win,block,0,-2.29,.17,2.37,.4,.58)
-   box(win,cream,0,-2.1,.25,2.5,.14,.57)
-  }
-  // La cámara de bronce está abierta por los cuatro costados.
-  arc(side,w,26.98,d,1.25,1.43,stone,25)
-  arc(side,w-.55,26.98,d+.71,.25,.24,cream,25)
-  box(side,cream,0,26.98+w,d+.79,.7,1.32,.37)
-  for(const s of sides){
-   box(side,cream,s*(w-.55),21.46,d+.859,.27,10.4,.13)
-   beam(side,wood,s*(w-.43),30.36,d,s*(w-3.55),34.15,d,.43,.55)
-   // Pendones con la divisa del sol, a resguardo del andamio.
-   const flag=group(side,s*(w-.17),14.6,d+1.26)
-   cyl(flag,brass,0,0,0,.099,2.06).rotation.z=PI/2
-   box(flag,red,0,-2.47,0,1.48,4.91,.07)
-   box(flag,red,0,-4.87,0,1.048,1.048,.067).rotation.z=PI/4
-   for(const k of sides)box(flag,gold,.633*k,-2.43,.051,.053,4.79,.034)
-   ring(flag,gold,0,-1.13,.063,.33)
-   box(flag,gold,0,-1.13,.075,.36,.36,.07).rotation.z=PI/4
-  }
+ for(const y of [19.54,30.29]){
+  box(base,block,0,y,0,8.09,.52,8.09)
+  box(base,cream,0,y+.29,0,8.23,.134,8.23)
  }
 }
-
 // Sección de fundición en metros. El labio vuelve hacia dentro para dejar la boca hueca.
 function bronzeBell(base){
  const bell=group(base,0,lipY,0)
+ bell.scale.set(.458,.606,.458)
  const profile=[
   [4.91,0,0x5b2b22],[5.77,0,0xa35524],[5.93,.16,0xffc251],[5.93,.35,0xffcd63],
   [5.74,.48,0xb06624],[5.45,.82,0xf5a840],[5.02,1.49,0xcd7122],[4.72,2.17,0xf5a83a],
@@ -134,15 +172,17 @@ function bronzeBell(base){
   ball(bell,gold,1.12*x,12.91,.86,.133)
  }
  box(bell,wood,0,12.94,0,9.2,1.03,1.55)
- cyl(bell,iron,0,12.94,0,.34,12.91).rotation.z=PI/2
+ cyl(bell,iron,0,12.94,0,.34,15.12).rotation.z=PI/2
  for(const s of sides){
-  box(bell,wood,s*px,12.61,0,.78,.92,10.34)
-  cyl(bell,brass,s*px,12.94,0,.636,1.04).rotation.z=PI/2
+  box(bell,wood,s*7.41,12.61,0,.78,.92,15.88)
+  cyl(bell,brass,s*7.41,12.94,0,.636,1.04).rotation.z=PI/2
  }
  return shell
 }
 // Media cubierta de pizarra. Por el otro faldón se ven el cielo y la armadura.
-function roof(base){
+function roof(parent){
+ const base=group(parent,0,8.13,0)
+ base.scale.set(.512,.64,.635)
  const eave=35.55,rise=9.79,span=7.47
  for(const s of sides){
   box(base,wood,0,34.38,s*pz,13.99,.64,.71)
@@ -170,6 +210,8 @@ function roof(base){
   for(const s of sides)beam(base,cedar,0,eave+.3,z,s*3.65,eave+4.92,z,.27)
   for(const x of [-6,-3,0,3,6])ball(base,brass,x,eave,z+Math.sign(z)*.25,.105)
  }
+}
+function hoist(base){
  // Pasarela lateral, escalera y cabrestante que eleva un palé de tejas.
  for(const z of [-5,0,5]){
   beam(base,wood,px,30.06,z,8.41,32.6,z,.24)
@@ -182,7 +224,7 @@ function roof(base){
  ladder.rotation.z=.21
  for(const s of sides)box(ladder,cedar,s*.057,0,s*.452,.125,6.74,.12)
  for(let i=-6;i<=6;i++)box(ladder,wood,0,.48*i,0,.142,.12,1.03)
- const derrick=group(base,6.51,32.78,1.26)
+ const derrick=group(base,7.84,32.78,-.46)
  box(derrick,wood,0,3.74,0,.48,7.66,.48)
  beam(derrick,cedar,0,4.07,0,3.73,7.05,0,.35)
  box(derrick,cedar,1.94,7.14,0,6.27,.46,.43)
@@ -207,6 +249,7 @@ function tower(parent){
  stonework(base)
  const shell=bronzeBell(base)
  roof(base)
+ hoist(base)
  // Agrupar el decorado inmóvil por geometría y material.
  base.updateWorldMatrix(true,true)
  const inverse=base.matrixWorld.clone().invert(),batches=new Map()
@@ -301,5 +344,5 @@ export function belfry(world,m){
   line(safety,at(eye),at(a.spine,0,.21,-.197))
  }
  paint(4)
- return {base,paint,hanger,boltY}
+ return {base,paint,hanger,boltY,summits:[at(base,-px,50.75,wallZ-2.02),at(base,0,37.31,0),at(base,px,50.75,wallZ-2.02)]}
 }

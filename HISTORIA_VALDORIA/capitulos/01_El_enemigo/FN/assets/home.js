@@ -216,7 +216,7 @@ function domesticMother(){
  for(let i=0;i<3;i++)ball(mom.spine,red,.082,.203+.044*i,.197,.009)
  return mom
 }
-function dissolve(){
+export function dissolve(){
  const overlay=new T.Scene(),lens=new T.OrthographicCamera(-1,1,1,-1,0,2)
  const target=new T.WebGLRenderTarget(1,1)
  const material=new T.MeshBasicMaterial({map:target.texture,depthTest:false,depthWrite:false,transparent:true})

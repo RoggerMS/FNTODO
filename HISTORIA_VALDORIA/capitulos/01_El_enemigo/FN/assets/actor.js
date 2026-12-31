@@ -389,6 +389,22 @@ export function holdAt(a,d,anchor,world,rotation,weight){
   protectHead(a,d)
 }
 
+// La palma de Teo sigue la superficie exterior de la manga del viajero.
+// El eje -Z de la mano mira al hombro. +Y apunta hacia delante, tangente
+// a la tela, para que las puntas no entren en el brazo al girar el torso.
+export function patShoulder(a,sleeve,weight,lift=0){
+  if(weight<=0)return
+  const d=a.right,normal=v(-.74,.23,-.67).normalize()
+  const x=v(.12,-1,-.55).cross(normal).normalize(),y=normal.clone().cross(x)
+  const world=sleeve.localToWorld(v(0,-.094,0))
+  world.addScaledVector(normal,.084+.041*a.root.scale.x+lift)
+  world.z-=.11*sin(PI*weight)
+  const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,normal))
+  q.premultiply(a.root.getWorldQuaternion(new T.Quaternion()).invert())
+  holdAt(a,d,d.surface[0],world,q,weight)
+  animateFingers(d,.17-.14*weight,0,0,0,0,false)
+}
+
 // El volumen de contacto se mide en la mano, independientemente de la escala
 // del intérprete. Cada falange se detiene al tocar la pieza o su mango.
 export function fitGrip(d,object,radius,weight=1,handle=false){

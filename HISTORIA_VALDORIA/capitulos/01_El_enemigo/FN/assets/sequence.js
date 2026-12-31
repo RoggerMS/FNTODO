@@ -3,6 +3,7 @@ import {belfry} from './belfry.js'
 import {market,V,put,line,at,sin,cos,ball} from './market.js'
 import {cueAt,score,marks} from './cues.js'
 import {solarSet,solarScene} from './solar.js'
+import {readingRoom} from './recollection.js'
 import {intro} from './intro.js'
 import {plaza} from './plaza.js'
 import {Actor,liraDesign,fitGrip} from './actor.js'
@@ -31,6 +32,7 @@ function performanceClock(u){
  return result
 }
 export function stage(world){
+ let room
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m),tower=belfry(world,m)
  const D=new Actor(liraDesign)
@@ -174,6 +176,17 @@ export function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  // Los tres recuerdos se superponen a la acción sin mover el reloj de voz.
+  if(n===2&&I(23.56,30.12)){
+   f.bedroom=room??=readingRoom()
+   f.reading=W(23.56,30.12,.61)
+   room.animate(t-23.56)
+  }
+  if(n===13&&I(10.46,14.21)||n===33&&I(43.13,46.65)){
+   const breakfast=n===13
+   f.memory=breakfast?W(10.46,14.21,.46):W(43.13,46.65,.47)
+   bridge.home.animate(breakfast?3.71+.82*(t-10.46):7.61+.91*(t-43.13),null)
+  }
   if(kit.sword.visible){
    const hand=n>=23?bridge.show.daro.a.right:n===18?D.right:A.right
    fitGrip(hand,kit.sword.position,.023,1,true)
@@ -199,7 +212,7 @@ export function stage(world){
    const j=.079*W(2.5,3.25,.09)
    camera.translateY(j*sin(t*64));camera.translateX(j*cos(t*38));camera.rotateZ(j*sin(t*29))
   }
-  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
+  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===10||n===16||n===20||n===21)
  }
  return {end,bridge,tower,m,direct,theatre,kit,lira:D}
 }

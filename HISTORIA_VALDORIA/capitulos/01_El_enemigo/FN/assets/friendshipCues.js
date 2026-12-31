@@ -92,7 +92,7 @@ export const friendshipCues=[
   shots:[
    [0,'Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria.'],
    [5,'Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío.'],
-   [9.6,'Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá.'],
+   [9.6,'Baja la mirada al pan. Recuerda cómo mamá le servía el desayuno. Al volver a la plaza se apaga su sonrisa.'],
    [14.45,'Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza.'],
    [20.35,'Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente.']
   ],

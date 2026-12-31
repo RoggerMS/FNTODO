@@ -1,7 +1,7 @@
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
 import * as T from 'three'
-import {fitGrip} from './actor.js'
+import {fitGrip,holdAt,patShoulder} from './actor.js'
 import {pin,DX,V,put,line,at,grip,PI,sin,cos} from './market.js'
 
 export function plaza(ctx){
@@ -9,6 +9,7 @@ export function plaza(ctx){
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
+ const laugh=n===7?W(55.05,57.99,.51):0
  let x=-5.51+DX,z=-14.16,yaw=1.02,bx=-6.55+DX,bz=-14.28,byaw=1.36,mx=-3.19+DX,mz=-13.14,myaw=-2.22
  const step=(r,pace,move,pose='walk')=>{if(move>0)Object.assign(r,{pose,pace,move})}
  const show=(g,p)=>{g.visible=true;g.position.copy(p);return g}
@@ -120,6 +121,8 @@ export function plaza(ctx){
   m.mudHand.visible=t<46.2
  }
  if(n===7){
+  // El aro queda sujeto al poste mientras Milo hace la demostración.
+  ctx.solar.canopy(0,0,undefined,V(-11.55,1.54,-14.21))
   const imitate=W(34.4,45.99,.85),reveal=E(45.4,47.3)
   const steer=.27*(E(47,48.1)-2*E(48.45,49.8)+E(50.3,51.45))
   a.emotion=mood(0,'surprised',27,'confused',33,'happy',36,'determined',42,'surprised',43.4,'happy',46.5,'confused',52.9,'shy',56.4,'sad')
@@ -130,9 +133,15 @@ export function plaza(ctx){
   a.lean=-.108*W(43.8,45.94)+.09*E(55,57)
   b.emotion=mood(0,'neutral',46,'happy')
   b.headYaw=look+.47*W(45,52)
-  b.lean=.11*sin(t*12)*W(54.9,57.97)
-  b.rh=[-.075,1.21,.36,W(54.8,58),1.42,.51]
-  m.towel.visible=t>=54.8
+  const turn=E(54.38,55.46)
+  yaw+=1.46*turn;byaw+=.7*turn
+  bx+=.215*laugh;bz-=.078*laugh
+  b.headYaw-=.38*turn
+  b.lean=.052*sin(t*12)*laugh
+  b.eyesOpen=1-.91*W(55.49,56.99,.38)
+  if(laugh)b.mouth=.54+(.22+.21*sin(t*12))*laugh
+  b.stretchR=.14*laugh
+  a.headPitch+=.094*W(55.62,56.12,.24)+.08*W(56.32,56.82,.24)
   c.emotion=mood(0,'neutral',37,'suspicious',52,'happy')
   c.rh=[-.114-.66*steer,1.04+.047*cos(t*4)+.13*reveal,.35,W(22,26.82)+W(40.08,56.89),1.25,.37]
   c.pointR=reveal
@@ -251,7 +260,7 @@ export function plaza(ctx){
   }
  }
  if(n===10){
-  const cross=E(13.55,20.52),reach=W(24.12,39.7,.89),toward=E(46.83,48.99)
+  const cross=E(13.55,20.52),toward=E(46.83,48.99)
   x=-6.51+DX+1.36*toward;z=-14.75+.75*toward
   bx=-7.51+DX+1.17*toward;bz=-14.73+.49*toward
   yaw=PI+.251-.89*W(1.94,13.86,.95)-.63*E(14.73,19.38)-1.742*E(41.91,46.49)
@@ -267,8 +276,11 @@ export function plaza(ctx){
   if(t>7.69)a.rh=[-.025,.789,.197,W(7.69,13.68),1.36,.44]
   if(t>19.63){
    a.lh=pocket(W(19.76,22.6),true)
-   a.rh=pocket(W(21.14,23.74)+reach,false,.76+.06*W(28.6,37.27))
-   a.rh[5]=.68-.39*W(28.31,30.13)
+   a.gemGrip=W(21.06,40.09,1.01)
+   a.gripRadius=.044
+   a.stretchR=.13*a.gemGrip
+   a.gazeY=-.7*W(21,31)
+   a.rh=[-.23,.715,.299,a.gemGrip,1.78,.24]
   }
   if(t>48){a.rh=palm(-1,W(48.04,54.32));a.lh=palm(1,W(48.29,54.32))}
   extra(m.lady,I(13.3,20.6),'-',-10.31+DX+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
@@ -333,6 +345,22 @@ export function plaza(ctx){
  }
  extra(B,true,'Teo',bx,bz,byaw,b)
  extra(M,true,'Milo',mx,mz,myaw,c)
+ if(laugh)patShoulder(B,A.left.upperSleeve,laugh,.074*W(55.78,56.33,.27))
+ if(n===10&&a.gemGrip){
+  // El borde del bolsillo y la palma comparten el mismo recorrido al
+  // extraer y guardar la piedra. Sólo asoma al sobrepasar el ribete.
+  const lift=E(23.4,25.62)-E(37.35,38.96)
+  const target=at(A.pocket,-.011-.038*lift,.018+.243*lift,.047+.205*lift+.058*sin(PI*lift))
+  const q=new T.Quaternion().setFromEuler(new T.Euler(.22,.12,-2.93))
+  q.slerp(new T.Quaternion().setFromEuler(new T.Euler(2.01,-.36,-.13)),lift)
+  holdAt(A,A.right,A.grip,target,q,a.gemGrip)
+  prop.root.visible=lift>0
+  prop.root.position.copy(at(A.grip))
+  prop.root.scale.setScalar(.77*Math.min(1,4*lift))
+  prop.root.rotation.set(.19,.43+.17*lift,.1)
+  prop.halo.scale.setScalar(.19)
+  prop.halo.material.opacity=.28
+ }
  if(n===6){
   const wring=W(41.15,42.85,.35),give=E(44.55,45.25)
   if(I(40.75,45.26)){
@@ -428,24 +456,24 @@ export function plaza(ctx){
   else if(t<55.05){
    const reveal=E(45.12,46.96)
    cam(-3.89+DX-.141*reveal,1.19+.32*(1-reveal),-13.82-3.03*reveal,path(frame(eye,0,.032,.078),mi,.17+.35*reveal).add(V(0,-.21*reveal,0)),46+2*reveal)
-  }else pair(2.49,.08,.77)
+  }else pair(2.29,.04,.83,43)
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
   else if(t<15.28)own(path(V(-10.35,.55,-17.35),at(tower.base,0,24,0),E(12.24,15.14)),64-6*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-10.49+1.24*E(18,22),2.21,-15.44,at(tower.base,0,21.5,0),64)
+  else if(t<22.26)shot(at(tower.base,-2.44+2.09*E(18,22),5.22,19.4),at(tower.base,0,23.75,2),62)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-7.94,4.88,-14.48,at(tower.base,0,23.6,0),62)
+  else shot(at(tower.base,1.14,7.9,20.45),at(tower.base,0,24.5,2),62)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
   else if(t<15.08){
    // Un solo ascenso desde la boca de bronce hasta la obra, antes de pasar a tinta.
    const h=E(11.9,15.08)
-   shot(at(tower.base,2.83+6.68*h,13.9+10.7*h,29.5-7.5*h),at(tower.base,.66+1.95*h,28.5+.58*h,1.6*h),62-14*h)
+   shot(at(tower.base,2.3+6.11*h,14.6+11.4*h,39.5-17.5*h),at(tower.base,.28+2.72*h,28.53-1.63*h,1.8*h),60-16*h)
   }else if(t<21.12){
    const h=E(15.08,21.7)
    shot(tower.hanger(5.1-1.25*h,-3.05+3.38*h,13.52-7.3*h),
@@ -468,9 +496,9 @@ export function plaza(ctx){
   else if(t<14)pair(2.61,.04-.46*W(7.67,10.42,.67),.21)
   else if(t<19.75)shot(frame(m.bread.position,-.17,.23,-1.88),path(m.bread.position,eye,.25),49)
   else if(t<25.05)shot(frame(eye,.19,-.39,-1.06),at(A.spine,0,.171,.2),41)
-  else if(t<30.28)shot(frame(eye,.75,-.46,-.79),cloth,33)
-  else if(t<37.23)close(eye,.48,1.63-.17*L(30.28,37.23))
-  else if(t<41.34)shot(frame(eye,.65,-.23,-1.01),path(cloth,eye,.71*E(38,40.77)),43)
+  else if(t<30.28)shot(frame(eye,.69,-.29,-1.15),at(A.grip),33)
+  else if(t<37.23)close(eye,.48,1.73-.15*L(30.28,37.23),-.214,44)
+  else if(t<41.34)shot(frame(eye,.65,-.23,-1.13),path(path(eye,cloth,E(37.23,38.8)),eye,.71*E(39.37,40.77)),43)
   else if(t<46.93)cam(-5.19+DX,1.44,-16.62,V(-3.47+DX,1.13,-13.71),52)
   else if(t<52.7)cam(-4.21+DX,1.73,-17.67,path(mi,eye,.42),49)
   else close(mi,-.81,2.16,-.19-.24*W(52.69,54.36,.36),40)

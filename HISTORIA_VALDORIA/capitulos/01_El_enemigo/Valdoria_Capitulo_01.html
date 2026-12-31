@@ -5034,6 +5034,22 @@ function holdAt(a,d,anchor,world,rotation,weight){
   protectHead(a,d)
 }
 
+// La palma de Teo sigue la superficie exterior de la manga del viajero.
+// El eje -Z de la mano mira al hombro. +Y apunta hacia delante, tangente
+// a la tela, para que las puntas no entren en el brazo al girar el torso.
+function patShoulder(a,sleeve,weight,lift=0){
+  if(weight<=0)return
+  const d=a.right,normal=v(-.74,.23,-.67).normalize()
+  const x=v(.12,-1,-.55).cross(normal).normalize(),y=normal.clone().cross(x)
+  const world=sleeve.localToWorld(v(0,-.094,0))
+  world.addScaledVector(normal,.084+.041*a.root.scale.x+lift)
+  world.z-=.11*sin(PI*weight)
+  const q=new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x,y,normal))
+  q.premultiply(a.root.getWorldQuaternion(new T.Quaternion()).invert())
+  holdAt(a,d,d.surface[0],world,q,weight)
+  animateFingers(d,.17-.14*weight,0,0,0,0,false)
+}
+
 // El volumen de contacto se mide en la mano, independientemente de la escala
 // del intérprete. Cada falange se detiene al tocar la pieza o su mango.
 function fitGrip(d,object,radius,weight=1,handle=false){
@@ -5513,7 +5529,7 @@ class Actor{
   }
 }
 
-return {liraDesign,animateFingers,holdAt,fitGrip,contact,Actor};})();
+return {liraDesign,animateFingers,holdAt,patShoulder,fitGrip,contact,Actor};})();
 modules["choreography"]=(()=>{
 // Una pista por intérprete. La escritura avanza el cursor, sample(t) evalúa sin avanzar.
 const {Actor} = modules["actor"];
@@ -7256,9 +7272,9 @@ const introCues=[
    [0,'Subjetiva ladeada contra las piedras mojadas. El guante busca apoyo, resbala en el barro y vuelve a afirmarse.'],
    [4.9,'La vista sube hasta la pared. Gira la cabeza despacio al reconocer la piedra.'],
    [8.65,'Contrapicado corto. Se incorpora de golpe y queda sentado.'],
-   [11.9,'Barrido subjetivo a la puerta de madera de la izquierda, las cajas y los toneles de la derecha.'],
+   [11.9,'Una rata se detiene junto a las cajas. La mirada del viajero la sigue mientras corre en semicírculo hacia los toneles.'],
    [15.95,'Picado inverso hacia la estrecha franja de cielo entre tejados y telas.'],
-   [20.5,'Se sujeta la sien. Respiración, tentativa de recordar y una pausa antes de dudar del sueño.'],
+   [20.5,'Se sujeta la sien. Fundido al dormitorio. Desde el pie de la cama vemos al viajero acostado, con las tapas del manga entre las manos y el rostro oculto. Regreso al callejón.'],
    [33,'Intenta frotarse un ojo y detiene la mano al ver el cuero.'],
    [35,'Subjetiva. Abre y cierra los dedos ante los ojos, mira mangas y botas.'],
    [40.4,'Reacción. Pellizca el borde de la capa. Pequeña sonrisa, pausa y último esfuerzo para ponerse de pie.']
@@ -7436,7 +7452,7 @@ const plazaCues=[
    [54.21,'El viajero examina su palma, elige la manzana roja e imita el gesto.'],
    [60.5,'Contracampo sin Milo. La manzana se eleva junto al guante y al rostro del viajero.'],
    [65.12,'Retroceso lateral que revela el hilo de luz entre la manzana y la mano de Milo.'],
-   [75.05,'Teo se ríe y el viajero deja caer los brazos, avergonzado.']
+   [75.05,'Teo se ríe y le da dos palmadas en el hombro. El viajero baja la mirada, avergonzado.']
   ],
   fx:[[1.3,'cloth'],[5.16,'cloth'],[26.3,'rope'],[29.2,'drain'],[30.9,'cloth'],[33.5,'charge'],[35.1,'rope'],[42.86,'magic'],[43.51,'magic'],[44.19,'magic'],[61.08,'magic'],[66.9,'magic'],[75.75,'laugh']]
  },
@@ -7460,7 +7476,7 @@ const plazaCues=[
    [5.64,'Segundo portal a ras de suelo. Un brazo vuelve únicamente para llevarse el sombrero.'],
    [10.56,'Desde los ojos del viajero, el hueco del portal conduce la mirada al séptimo campanario.'],
    [15.28,'Entrecierra los ojos y da un paso lateral para reconocer la silueta.'],
-   [18,'Contrapicado desde la plaza. Una campana de bronce ocupa todo el vano bajo el tejado a medio cubrir.'],
+   [18,'Contrapicado desde la plaza. Entre dos torres altas con ventanas en arco, una torre más baja aloja la única campana. El tejado sigue a medio cubrir.'],
    [22.26,'Plano corto de ambos. El viajero pregunta por el nombre de la ciudad.'],
    [32.68,'La sonrisa se borra. El viajero intenta confirmar el número de campanarios.'],
    [39.32,'Milo objeta desde el mostrador y alza una mano hacia la torre en obras.'],
@@ -7512,10 +7528,10 @@ const plazaCues=[
    [0,'Recorre la ciudad con la mirada y cuenta tesoros con los dedos.'],
    [7.67,'El estómago ruge. Teo mira hacia abajo y el viajero se tapa el vientre.'],
    [14,'Travelling con la mujer que carga el pan. La mirada del viajero sigue el desayuno.'],
-   [19.75,'Plano detalle de los bolsillos vacíos y del contacto con el bolsillo interior.'],
-   [25.05,'El pulgar insinúa la apertura del bolsillo. El cristal sigue oculto.'],
+   [19.75,'Palpa la tela. La mano derecha se detiene en el borde del bolsillo y saca el cristal.'],
+   [25.05,'Gira el guante para examinar el cristal. El pulgar sujeta una de las caras.'],
    [30.28,'Se detiene. La mirada pasa de la comida a su capa.'],
-   [37.23,'Cierra y presiona la tela antes de apartar la mano.'],
+   [37.23,'Devuelve el cristal al bolsillo. Solo entonces retira la mano.'],
    [41.34,'El vendedor se esfuerza con una caja mientras atiende a otros dos clientes.'],
    [46.93,'Acercamiento al puesto. El viajero ofrece las manos para ayudar.'],
    [52.7,'Milo sopesa la oferta mirando las manos y la caja, y levanta los ojos.']
@@ -7620,7 +7636,7 @@ const friendshipCues=[
   shots:[
    [0,'Punto de vista del viajero. Levanta su porción contra los tejados de Valdoria.'],
    [5,'Busca el celular con la mano libre. Se queda detenido con el bolsillo vacío.'],
-   [9.6,'Desciende la mirada al pan. Su sonrisa se apaga al pensar en mamá.'],
+   [9.6,'Baja la mirada al pan. Recuerda cómo mamá le servía el desayuno. Al volver a la plaza se apaga su sonrisa.'],
    [14.45,'Acercamiento sostenido al rostro. Tres segundos sin voces desde 18,01 hasta 21,01. Sigue el murmullo de la plaza.'],
    [20.35,'Teo lo observa y tiende su cantimplora. Una sonrisa tímida le devuelve al presente.']
   ],
@@ -8513,7 +8529,7 @@ const finaleCues=[
   [32.7,'Aldren muestra al público la más peligrosa de las armas.','daro'],
   [37.43,'La acusación alcanza al viajero.','traveler'],
   [41.58,'La misma madre vuelve a acomodarle el pelo al hijo.','embrace'],
-  [43.98,'La respuesta que el viajero se reserva.','traveler'],
+  [43.98,'El viajero se guarda la respuesta. Recuerda la mano de su madre al despeinarlo en la cocina.','traveler'],
   [46.86,'Una espada de juguete se alza entre los espectadores.','knight'],
   [48.64,'El vecino de orejas largas lo anima.','heckler'],
   [50.4,'La elfa exige el desenlace.','elf'],
@@ -9880,7 +9896,7 @@ const stone=0xe0a877,block=0xb66e50,cream=0xffdea5,wood=0x70352a,cedar=0xb76232,
 const slate=0x234e79,brass=0xb46725,gold=0xffc052,red=0xb52c44
 const sides=[-1,1],{px,pz,foot}=bellSite
 // El andamio queda por fuera del pilar derecho y debajo de las tres ménsulas.
-const deckY=29.36,wallZ=pz+.85,deckZ=wallZ+.5,boltY=34.88,lipY=19.7
+const deckY=29.36,wallZ=pz+.85,deckZ=wallZ+.5,boltY=34.88,lipY=21.89
 const anchors=[[-.86,0],[.86,0],[.73,.43]]
 
 function beam(p,c,x,y,z,X,Y,Z,w,d=w){
@@ -9895,64 +9911,102 @@ function arc(p,r,y,z,width,depth,c,count=19){
   box(p,i===(count-1)/2?cream:c,r*cos(a),y+r*sin(a),z,width,r*PI/count*1.04,depth).rotation.z=a
  }
 }
+// Las dos agujas enmarcan una tercera torre más baja. Comparten la galería
+// del pasaje, pero la celosía, los huecos y las cornisas siguen cada fuste.
+function lancet(side,x,y,z,width,height){
+ const win=group(side,x,y,z)
+ const r=width*.5,h=height*.5
+ box(win,iron,0,0,0,width,height,.13)
+ ball(win,iron,0,h,0,r,r,.062)
+ box(win,slate,0,.035,.08,width*.79,height-.08,.04)
+ box(win,cream,0,.07,.115,.075,height+.16,.105)
+ box(win,brass,0,h*.31,.125,width,.078,.112)
+ for(const s of sides)box(win,cream,s*r,0,.12,.135,height,.176)
+ arc(win,r,h,.12,.143,.178,cream,9)
+ box(win,block,0,-h-.117,.09,width+.44,.23,.36)
+ box(win,cream,0,-h,.13,width+.56,.083,.42)
+}
+function spire(base,s){
+ const shaft=group(base,s*px,0,wallZ-2.02)
+ box(shaft,stone,0,23.1,0,4.04,36.2,4.04)
+ for(const i of sides)for(const j of sides){
+  box(shaft,block,1.91*i,23.14,1.91*j,.41,36.02,.41)
+  box(shaft,cream,2.066*i,23.14,2.066*j,.19,36.02,.19)
+ }
+ for(const y of [5.2,10.45,15.79,21.12,26.57,32,36.22,41.1]){
+  box(shaft,block,0,y,0,4.38,.32,4.38)
+  box(shaft,cream,0,y+.19,0,4.5,.12,4.5)
+ }
+ for(let j=0;j<4;j++){
+  const side=group(shaft)
+  side.rotation.y=j*PI/2
+  for(const [k,y] of [7.56,12.81,18.16,23.54,28.89,33.78,38.45].entries()){
+   if(s>0&&j===0&&k===4)continue // Paño que está pintando el obrero.
+   if(k===5)lancet(side,0,y,2.04,1.35,2.07)
+   else for(const x of [-.787,.787])lancet(side,x,y,2.04,.93,k===6?2.89:3.09)
+  }
+  const pennant=group(side,0,15.52,2.39)
+  cyl(pennant,brass,0,0,0,.062,1.7).rotation.z=PI/2
+  box(pennant,red,0,-1.98,0,1.23,3.94,.061)
+  box(pennant,red,0,-3.9,0,.865,.865,.061).rotation.z=PI/4
+  ring(pennant,gold,0,-.93,.061,.373)
+  box(pennant,gold,0,-.93,.061,.342,.342,.084).rotation.z=PI/4
+  for(const d of sides)box(pennant,gold,d*.536,-1.976,.04,.046,3.94,.04)
+ }
+ // Cubierta de cuatro aguas con bandas de pizarra y remate de cobre.
+ for(let j=0;j<7;j++){
+  const y=41.39+j*1.14
+  const r=3.45*(1-j/7)
+  const cone=new T.Mesh(new T.CylinderGeometry(Math.max(.024,r-.545),r,1.26,4,1,false,PI/4),new T.MeshStandardMaterial({color:j%2?slate:0x30639a}))
+  shaft.add(cone);cone.position.y=y+.61
+ }
+ box(shaft,brass,0,41.38,0,4.88,.16,4.88)
+ ball(shaft,gold,0,49.48,0,.258)
+ cyl(shaft,brass,0,49.94,0,.082,1.32)
+ ball(shaft,gold,0,50.64,0,.113)
+}
 function stonework(base){
- box(base,stone,0,9.59,0,2*px+1.18,9.24,2*pz+1.18)
+ // Conservar el paso libre entre las cuatro pilas a nivel de la calle.
+ for(const s of sides){
+  spire(base,s)
+  for(const j of sides){
+   box(base,stone,s*px,7.5,j*pz,1.48,15,1.48)
+   for(const y of [.26,4.68,8.14,14.74])box(base,block,s*px,y,j*pz,foot,.53,foot)
+   beam(base,wood,s*(px-.64),2.8,j*pz,s*(px-3.02),5,j*pz,.49,.75)
+  }
+ }
+ box(base,stone,0,9.9,0,13.14,9.85,11.1)
+ for(const y of [5.17,9.96,14.87]){
+  box(base,block,0,y,0,13.95,.42,11.93)
+  box(base,cream,0,y+.25,0,14.19,.14,12.15)
+ }
+ for(let j=0;j<4;j++){
+  const face=group(base)
+  face.rotation.y=j*PI/2
+  for(const h of [7.28,12.08]){
+   for(const x of [-2.22,0,2.22])lancet(face,x,h,j%2?6.59:5.57,1.25,2.68)
+  }
+  const archway=group(face,0,0,3.67)
+  for(const x of [-2.13,0,2.13])lancet(archway,x,17.16,.056,1.09,2.43)
+  arc(archway,3.27,26.23,0,.62,.83,stone)
+  arc(archway,3.01,26.23,.44,.17,.15,cream)
+  box(archway,cream,0,29.37,.48,.48,.76,.28)
+  for(const s of sides)beam(archway,wood,s*3.41,27.64,0,s*1.84,30.42,0,.29)
+ }
+ box(base,stone,0,17.19,0,7.34,4.41,7.34)
  for(const x of sides)for(const z of sides){
-  box(base,stone,x*px,8,z*pz,1.48,16,1.48)
-  for(const y of [.26,4.68,8.14,14.74])
-   box(base,block,x*px,y,z*pz,foot,.53,foot)
-  box(base,cream,x*px,24.43,z*pz,1.46,19.62,1.46)
-  box(base,stone,x*px,24.33,z*pz,1.7,18.68,1.7)
-  for(const y of [15,16.13,26.91,32.87,33.9]){
-   box(base,block,x*px,y,z*pz,2,.46,2)
-   box(base,cream,x*px,y+.29,z*pz,2.08,.15,2.08)
-  }
+  box(base,stone,3.38*x,24.94,3.38*z,.98,10.96,.98)
+  box(base,cream,3.38*x,24.94,3.898*z,.44,10.96,.095)
  }
- for(const y of [5.17,13.74,14.41]){
-  box(base,block,0,y,0,2*px+2.01,.48,2*pz+2.01)
-  box(base,cream,0,y+.25,0,2*px+2.23,.18,2*pz+2.23)
- }
- for(let i=0;i<4;i++){
-  const side=group(base),w=i%2?pz:px,d=i%2?px:pz
-  side.rotation.y=i*PI/2
-  // Pasaje abierto al nivel de la calle y vanos de la planta ya terminada.
-  for(const s of sides){
-   beam(side,wood,s*(w-.64),2.8,d,s*(w-3.02),5,d,.49,.75)
-   box(side,cream,s*(w-.68),9.49,d+.59,.36,7.94,.33)
-  }
-  for(const j of [-1,0,1]){
-   const win=group(side,j*w*.51,9.11,d+.62)
-   box(win,iron,0,0,0,1.65,4.26,.12)
-   ball(win,iron,0,2.12,0,.83,.83,.06)
-   box(win,slate,0,0,.08,1.19,4.11,.052)
-   box(win,cream,0,.29,.156,.13,4.72,.22)
-   for(const s of sides)box(win,cream,s*.88,0,.12,.29,4.39,.36)
-   arc(win,.88,2.11,.12,.32,.35,cream,11)
-   box(win,block,0,-2.29,.17,2.37,.4,.58)
-   box(win,cream,0,-2.1,.25,2.5,.14,.57)
-  }
-  // La cámara de bronce está abierta por los cuatro costados.
-  arc(side,w,26.98,d,1.25,1.43,stone,25)
-  arc(side,w-.55,26.98,d+.71,.25,.24,cream,25)
-  box(side,cream,0,26.98+w,d+.79,.7,1.32,.37)
-  for(const s of sides){
-   box(side,cream,s*(w-.55),21.46,d+.859,.27,10.4,.13)
-   beam(side,wood,s*(w-.43),30.36,d,s*(w-3.55),34.15,d,.43,.55)
-   // Pendones con la divisa del sol, a resguardo del andamio.
-   const flag=group(side,s*(w-.17),14.6,d+1.26)
-   cyl(flag,brass,0,0,0,.099,2.06).rotation.z=PI/2
-   box(flag,red,0,-2.47,0,1.48,4.91,.07)
-   box(flag,red,0,-4.87,0,1.048,1.048,.067).rotation.z=PI/4
-   for(const k of sides)box(flag,gold,.633*k,-2.43,.051,.053,4.79,.034)
-   ring(flag,gold,0,-1.13,.063,.33)
-   box(flag,gold,0,-1.13,.075,.36,.36,.07).rotation.z=PI/4
-  }
+ for(const y of [19.54,30.29]){
+  box(base,block,0,y,0,8.09,.52,8.09)
+  box(base,cream,0,y+.29,0,8.23,.134,8.23)
  }
 }
-
 // Sección de fundición en metros. El labio vuelve hacia dentro para dejar la boca hueca.
 function bronzeBell(base){
  const bell=group(base,0,lipY,0)
+ bell.scale.set(.458,.606,.458)
  const profile=[
   [4.91,0,0x5b2b22],[5.77,0,0xa35524],[5.93,.16,0xffc251],[5.93,.35,0xffcd63],
   [5.74,.48,0xb06624],[5.45,.82,0xf5a840],[5.02,1.49,0xcd7122],[4.72,2.17,0xf5a83a],
@@ -10006,15 +10060,17 @@ function bronzeBell(base){
   ball(bell,gold,1.12*x,12.91,.86,.133)
  }
  box(bell,wood,0,12.94,0,9.2,1.03,1.55)
- cyl(bell,iron,0,12.94,0,.34,12.91).rotation.z=PI/2
+ cyl(bell,iron,0,12.94,0,.34,15.12).rotation.z=PI/2
  for(const s of sides){
-  box(bell,wood,s*px,12.61,0,.78,.92,10.34)
-  cyl(bell,brass,s*px,12.94,0,.636,1.04).rotation.z=PI/2
+  box(bell,wood,s*7.41,12.61,0,.78,.92,15.88)
+  cyl(bell,brass,s*7.41,12.94,0,.636,1.04).rotation.z=PI/2
  }
  return shell
 }
 // Media cubierta de pizarra. Por el otro faldón se ven el cielo y la armadura.
-function roof(base){
+function roof(parent){
+ const base=group(parent,0,8.13,0)
+ base.scale.set(.512,.64,.635)
  const eave=35.55,rise=9.79,span=7.47
  for(const s of sides){
   box(base,wood,0,34.38,s*pz,13.99,.64,.71)
@@ -10042,6 +10098,8 @@ function roof(base){
   for(const s of sides)beam(base,cedar,0,eave+.3,z,s*3.65,eave+4.92,z,.27)
   for(const x of [-6,-3,0,3,6])ball(base,brass,x,eave,z+Math.sign(z)*.25,.105)
  }
+}
+function hoist(base){
  // Pasarela lateral, escalera y cabrestante que eleva un palé de tejas.
  for(const z of [-5,0,5]){
   beam(base,wood,px,30.06,z,8.41,32.6,z,.24)
@@ -10054,7 +10112,7 @@ function roof(base){
  ladder.rotation.z=.21
  for(const s of sides)box(ladder,cedar,s*.057,0,s*.452,.125,6.74,.12)
  for(let i=-6;i<=6;i++)box(ladder,wood,0,.48*i,0,.142,.12,1.03)
- const derrick=group(base,6.51,32.78,1.26)
+ const derrick=group(base,7.84,32.78,-.46)
  box(derrick,wood,0,3.74,0,.48,7.66,.48)
  beam(derrick,cedar,0,4.07,0,3.73,7.05,0,.35)
  box(derrick,cedar,1.94,7.14,0,6.27,.46,.43)
@@ -10079,6 +10137,7 @@ function tower(parent){
  stonework(base)
  const shell=bronzeBell(base)
  roof(base)
+ hoist(base)
  // Agrupar el decorado inmóvil por geometría y material.
  base.updateWorldMatrix(true,true)
  const inverse=base.matrixWorld.clone().invert(),batches=new Map()
@@ -10173,7 +10232,7 @@ function belfry(world,m){
   line(safety,at(eye),at(a.spine,0,.21,-.197))
  }
  paint(4)
- return {base,paint,hanger,boltY}
+ return {base,paint,hanger,boltY,summits:[at(base,-px,50.75,wallZ-2.02),at(base,0,37.31,0),at(base,px,50.75,wallZ-2.02)]}
 }
 
 return {belfry};})();
@@ -10782,11 +10841,60 @@ modules["intro"]=(()=>{
 const T = FNLib;
 const {butterfly} = modules["butterfly"];
 const {alleyTravel} = modules["director"];
-const {DX,V,put,at,group,ball,box,PI,sin,cos} = modules["market"];
+const {DX,V,put,at,group,ball,box,cyl,line,PI,sin,cos} = modules["market"];
+
+// Se detiene al oír al viajero. La cola recorre el mismo arco que el cuerpo
+// unos pasos antes, incluso si se entra en el plano a mitad de la carrera.
+function alleyRat(parent){
+ const root=group(parent),body=group(root),face=group(body,0,.111,.137)
+ const fur=0x4c3d4d,cream=0xc29284,pink=0xea938a,feet=[],tail=[]
+ ball(body,fur,0,.105,0,.094,.092,.178)
+ ball(body,cream,0,.063,.052,.079,.047,.128)
+ ball(face,fur,0,.008,.006,.076,.074,.097)
+ ball(face,cream,0,-.014,.065,.056,.045,.071)
+ ball(face,pink,0,-.014,.134,.018)
+ for(const side of [-1,1]){
+  ball(face,fur,side*.063,.06,-.021,.042,.05,.023)
+  ball(face,pink,side*.063,.061,-.009,.031,.036,.015)
+  ball(face,0x171221,side*.052,.022,.064,.015)
+  ball(face,0xfff6eb,side*.055,.028,.075,.004)
+  for(const a of [-1,1])box(face,cream,side*.073,-.015,.097,.101,.003,.003).rotation.y=a*.32
+  for(const d of [-1,1]){
+   const paw=group(root,side*.056,0,d*.101)
+   ball(paw,fur,0,.058,0,.03,.042,.039)
+   ball(paw,pink,0,.023,.019,.022,.016,.044)
+   feet.push({paw,side,d})
+  }
+ }
+ for(let i=0;i<16;i++)tail.push(cyl(root,0xc98282,0,0,0,.012-.00052*i,1))
+ const shade=new T.MeshBasicMaterial({color:0x281829,transparent:true,opacity:.39,depthWrite:false})
+ ball(root,shade,0,.013,0,.129,.004,.21)
+ function run(t){
+  const E=(a,b)=>T.MathUtils.smoothstep(t,a,b)
+  const angle=1.58-.61*E(11.93,12.85)-2.11*E(13.23,15.26)-1.56*E(15.26,16.08)
+  const stride=angle*20,look=E(12.61,12.91)-E(13.14,13.45)
+  root.position.set(1.58*sin(angle),0,.37+1.58*cos(angle))
+  root.rotation.y=angle-PI/2
+  body.position.y=.012*(1+sin(stride))
+  face.rotation.set(-.39*look+.08*cos(stride),-.86*look,0)
+  for(const {paw,side,d} of feet){
+   paw.position.z=d*(.101+.039*side*cos(stride))
+   paw.position.y=.036*Math.max(0,side*d*sin(stride))
+  }
+  let a=V(0,.092,-.123)
+  tail.forEach((part,j)=>{
+   const u=(j+1)/tail.length
+   const b=V(.053*sin(6*u+8*t)*u-.076*u*u,.026+.066*(1-u)**5,-.123-.347*u)
+   line(part,a,b);a=b
+  })
+ }
+ return {root,run}
+}
 
 // Elementos pequeños de la apertura. La geometría de las calles sigue compartida.
 function props(m){
  const all=m.arrival=group(m.p),g=m.stream=group(all,-.31,0,.63)
+ m.rat=alleyRat(all)
  m.butterfly=butterfly(all)
  box(g,0x302135,0,.016,0,.57,.018,.17)
  box(g,0x3486a6,0,.026,0,.53,.006,.13)
@@ -10842,6 +10950,7 @@ function intro(ctx){
  const {n,t,m,prop}=ctx
  if(!m.arrival)props(m)
  m.arrival.visible=true
+ m.rat.root.visible=false
  m.butterfly.root.visible=false
  for(const g of m.spray)g.visible=false
  for(const g of m.rings)g.visible=false
@@ -10949,8 +11058,10 @@ function discover({t,A,m,f,camera,actor,I,L,E,W,cam,shot,path}){
  }else if(t<11.9){
   cam(-1.39+.99*rise,.6+.28*rise,1.26+.42*rise,at(A.head,0,-.17,0),56)
  }else if(t<20.5){
-  const pan=E(13.55,15.41),up=E(15.86,17.89)
-  const a=1.03-2.09*pan+1.37*up,b=.18-.16*pan+1.43*up
+  m.rat.root.visible=t<16.1
+  m.rat.run(t)
+  const pan=E(13.42,15.44),up=E(15.86,17.89)
+  const a=1.03-2.09*pan+1.37*up,b=.05-.494*W(11.94,16.03,.76)+1.4*up
   const p=at(A.eyes,0,.04,.119)
   eyes(p,p.clone().add(V(sin(a)*cos(b),sin(b),cos(a)*cos(b))),70)
  }else if(t<35){
@@ -11152,7 +11263,7 @@ modules["plaza"]=(()=>{
 // Escenas 05–10. En el mercado la línea de la calzada está en z=-17.2.
 // Las coordenadas de las manos se resuelven después de colocar los cuerpos.
 const T = FNLib;
-const {fitGrip} = modules["actor"];
+const {fitGrip,holdAt,patShoulder} = modules["actor"];
 const {pin,DX,V,put,line,at,grip,PI,sin,cos} = modules["market"];
 
 function plaza(ctx){
@@ -11160,6 +11271,7 @@ function plaza(ctx){
  prop.root.visible=false
  const look=.048*sin(t*1.73), nod=.033*cos(t*2.3)
  const a={hood:true,headPitch:nod,headYaw:look},b={headPitch:-nod,headYaw:-look},c={headYaw:.15*sin(.85*t),headPitch:nod}
+ const laugh=n===7?W(55.05,57.99,.51):0
  let x=-5.51+DX,z=-14.16,yaw=1.02,bx=-6.55+DX,bz=-14.28,byaw=1.36,mx=-3.19+DX,mz=-13.14,myaw=-2.22
  const step=(r,pace,move,pose='walk')=>{if(move>0)Object.assign(r,{pose,pace,move})}
  const show=(g,p)=>{g.visible=true;g.position.copy(p);return g}
@@ -11271,6 +11383,8 @@ function plaza(ctx){
   m.mudHand.visible=t<46.2
  }
  if(n===7){
+  // El aro queda sujeto al poste mientras Milo hace la demostración.
+  ctx.solar.canopy(0,0,undefined,V(-11.55,1.54,-14.21))
   const imitate=W(34.4,45.99,.85),reveal=E(45.4,47.3)
   const steer=.27*(E(47,48.1)-2*E(48.45,49.8)+E(50.3,51.45))
   a.emotion=mood(0,'surprised',27,'confused',33,'happy',36,'determined',42,'surprised',43.4,'happy',46.5,'confused',52.9,'shy',56.4,'sad')
@@ -11281,9 +11395,15 @@ function plaza(ctx){
   a.lean=-.108*W(43.8,45.94)+.09*E(55,57)
   b.emotion=mood(0,'neutral',46,'happy')
   b.headYaw=look+.47*W(45,52)
-  b.lean=.11*sin(t*12)*W(54.9,57.97)
-  b.rh=[-.075,1.21,.36,W(54.8,58),1.42,.51]
-  m.towel.visible=t>=54.8
+  const turn=E(54.38,55.46)
+  yaw+=1.46*turn;byaw+=.7*turn
+  bx+=.215*laugh;bz-=.078*laugh
+  b.headYaw-=.38*turn
+  b.lean=.052*sin(t*12)*laugh
+  b.eyesOpen=1-.91*W(55.49,56.99,.38)
+  if(laugh)b.mouth=.54+(.22+.21*sin(t*12))*laugh
+  b.stretchR=.14*laugh
+  a.headPitch+=.094*W(55.62,56.12,.24)+.08*W(56.32,56.82,.24)
   c.emotion=mood(0,'neutral',37,'suspicious',52,'happy')
   c.rh=[-.114-.66*steer,1.04+.047*cos(t*4)+.13*reveal,.35,W(22,26.82)+W(40.08,56.89),1.25,.37]
   c.pointR=reveal
@@ -11402,7 +11522,7 @@ function plaza(ctx){
   }
  }
  if(n===10){
-  const cross=E(13.55,20.52),reach=W(24.12,39.7,.89),toward=E(46.83,48.99)
+  const cross=E(13.55,20.52),toward=E(46.83,48.99)
   x=-6.51+DX+1.36*toward;z=-14.75+.75*toward
   bx=-7.51+DX+1.17*toward;bz=-14.73+.49*toward
   yaw=PI+.251-.89*W(1.94,13.86,.95)-.63*E(14.73,19.38)-1.742*E(41.91,46.49)
@@ -11418,8 +11538,11 @@ function plaza(ctx){
   if(t>7.69)a.rh=[-.025,.789,.197,W(7.69,13.68),1.36,.44]
   if(t>19.63){
    a.lh=pocket(W(19.76,22.6),true)
-   a.rh=pocket(W(21.14,23.74)+reach,false,.76+.06*W(28.6,37.27))
-   a.rh[5]=.68-.39*W(28.31,30.13)
+   a.gemGrip=W(21.06,40.09,1.01)
+   a.gripRadius=.044
+   a.stretchR=.13*a.gemGrip
+   a.gazeY=-.7*W(21,31)
+   a.rh=[-.23,.715,.299,a.gemGrip,1.78,.24]
   }
   if(t>48){a.rh=palm(-1,W(48.04,54.32));a.lh=palm(1,W(48.29,54.32))}
   extra(m.lady,I(13.3,20.6),'-',-10.31+DX+7.93*cross,-16.04,PI/2,{pose:'walk',pace:7.93*cross,rh:[-.12,.858,.38],lh:[.12,.84,.35]})
@@ -11484,6 +11607,22 @@ function plaza(ctx){
  }
  extra(B,true,'Teo',bx,bz,byaw,b)
  extra(M,true,'Milo',mx,mz,myaw,c)
+ if(laugh)patShoulder(B,A.left.upperSleeve,laugh,.074*W(55.78,56.33,.27))
+ if(n===10&&a.gemGrip){
+  // El borde del bolsillo y la palma comparten el mismo recorrido al
+  // extraer y guardar la piedra. Sólo asoma al sobrepasar el ribete.
+  const lift=E(23.4,25.62)-E(37.35,38.96)
+  const target=at(A.pocket,-.011-.038*lift,.018+.243*lift,.047+.205*lift+.058*sin(PI*lift))
+  const q=new T.Quaternion().setFromEuler(new T.Euler(.22,.12,-2.93))
+  q.slerp(new T.Quaternion().setFromEuler(new T.Euler(2.01,-.36,-.13)),lift)
+  holdAt(A,A.right,A.grip,target,q,a.gemGrip)
+  prop.root.visible=lift>0
+  prop.root.position.copy(at(A.grip))
+  prop.root.scale.setScalar(.77*Math.min(1,4*lift))
+  prop.root.rotation.set(.19,.43+.17*lift,.1)
+  prop.halo.scale.setScalar(.19)
+  prop.halo.material.opacity=.28
+ }
  if(n===6){
   const wring=W(41.15,42.85,.35),give=E(44.55,45.25)
   if(I(40.75,45.26)){
@@ -11579,24 +11718,24 @@ function plaza(ctx){
   else if(t<55.05){
    const reveal=E(45.12,46.96)
    cam(-3.89+DX-.141*reveal,1.19+.32*(1-reveal),-13.82-3.03*reveal,path(frame(eye,0,.032,.078),mi,.17+.35*reveal).add(V(0,-.21*reveal,0)),46+2*reveal)
-  }else pair(2.49,.08,.77)
+  }else pair(2.29,.04,.83,43)
  }else if(n===8){
   if(t<5.64)cam(-11.75+.65*E(0,5.64),1.42,-14.35,V(-10.85+.55*E(0,4.75),1.12,-17.15),54)
   else if(t<10.56)cam(-11.45,.66,-15.18,V(-10.62,.38,-17.08),46)
   else if(t<15.28)own(path(V(-10.35,.55,-17.35),at(tower.base,0,24,0),E(12.24,15.14)),64-6*E(12,15))
   else if(t<18)close(eye,-.28,1.5)
-  else if(t<22.26)cam(-10.49+1.24*E(18,22),2.21,-15.44,at(tower.base,0,21.5,0),64)
+  else if(t<22.26)shot(at(tower.base,-2.44+2.09*E(18,22),5.22,19.4),at(tower.base,0,23.75,2),62)
   else if(t<32.68)pair(2.98-.5*E(25,30),.14,-.29+.58*E(22,32))
   else if(t<39.32)close(eye,-.51,1.69-.22*E(32.68,38.7))
   else if(t<42.54)close(mi,-.64,2.17,-.11,44)
-  else cam(-7.94,4.88,-14.48,at(tower.base,0,23.6,0),62)
+  else shot(at(tower.base,1.14,7.9,20.45),at(tower.base,0,24.5,2),62)
  }else if(n===9){
   if(t<5.72)cam(-6.57+DX,1.69,-16.64,frame(eye,0,-.044),46)
   else if(t<11.9)cam(-6.31+DX,1.47,-17.59,path(sleeve,mid,E(6.39,7.95)),43)
   else if(t<15.08){
    // Un solo ascenso desde la boca de bronce hasta la obra, antes de pasar a tinta.
    const h=E(11.9,15.08)
-   shot(at(tower.base,2.83+6.68*h,13.9+10.7*h,29.5-7.5*h),at(tower.base,.66+1.95*h,28.5+.58*h,1.6*h),62-14*h)
+   shot(at(tower.base,2.3+6.11*h,14.6+11.4*h,39.5-17.5*h),at(tower.base,.28+2.72*h,28.53-1.63*h,1.8*h),60-16*h)
   }else if(t<21.12){
    const h=E(15.08,21.7)
    shot(tower.hanger(5.1-1.25*h,-3.05+3.38*h,13.52-7.3*h),
@@ -11619,9 +11758,9 @@ function plaza(ctx){
   else if(t<14)pair(2.61,.04-.46*W(7.67,10.42,.67),.21)
   else if(t<19.75)shot(frame(m.bread.position,-.17,.23,-1.88),path(m.bread.position,eye,.25),49)
   else if(t<25.05)shot(frame(eye,.19,-.39,-1.06),at(A.spine,0,.171,.2),41)
-  else if(t<30.28)shot(frame(eye,.75,-.46,-.79),cloth,33)
-  else if(t<37.23)close(eye,.48,1.63-.17*L(30.28,37.23))
-  else if(t<41.34)shot(frame(eye,.65,-.23,-1.01),path(cloth,eye,.71*E(38,40.77)),43)
+  else if(t<30.28)shot(frame(eye,.69,-.29,-1.15),at(A.grip),33)
+  else if(t<37.23)close(eye,.48,1.73-.15*L(30.28,37.23),-.214,44)
+  else if(t<41.34)shot(frame(eye,.65,-.23,-1.13),path(path(eye,cloth,E(37.23,38.8)),eye,.71*E(39.37,40.77)),43)
   else if(t<46.93)cam(-5.19+DX,1.44,-16.62,V(-3.47+DX,1.13,-13.71),52)
   else if(t<52.7)cam(-4.21+DX,1.73,-17.67,path(mi,eye,.42),49)
   else close(mi,-.81,2.16,-.19-.24*W(52.69,54.36,.36),40)
@@ -11633,7 +11772,7 @@ modules["friendship"]=(()=>{
 // La primera amistad. Vectores de cámara en el mundo, blancos de IK en la raíz
 // del intérprete. Cada plano es función del tiempo local, también al rebobinar.
 const T = FNLib;
-const {contact,holdAt,fitGrip} = modules["actor"];
+const {contact,holdAt,fitGrip,patShoulder} = modules["actor"];
 const {pin,DX,V,put,at,PI,sin,cos} = modules["market"];
 
 function friendship(ctx){
@@ -11645,6 +11784,7 @@ function friendship(ctx){
  const isPay=n===12,finish=n===16
  const seated=isPay?E(34.18,35.74):finish?1-E(58.72,60.14):1
  const road=finish&&t>=63
+ const support=n===15?W(33.22,40.76,.73):0
  let x=-8.04+DX,z=-13.78,yaw=PI+.23,bx=-9.02+DX,bz=-13.78,byaw=PI-.23
  let mx=-3.54+DX,mz=-13.73,myaw=-2.22
  let baked=false,leftover=0,water=false,borrow=0,showStone=0
@@ -11710,8 +11850,8 @@ function friendship(ctx){
   const food=n===13?W(-1,9.7)+W(10.3,26.4):n===14?1-E(32,36):0
   const biteA=n===14?W(19,21.33,.9)+W(27.65,29.7,.84):0
   const biteB=n===13?W(1,3.7,1):n===14?W(11.29,14.27,1.16)+W(31,33):0
-  a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.17,.47]
-  b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.2,.45]
+  a.rh=[-.18,.534+.25*inspect+.247*biteA,.346+.061*inspect,food,1.53,.24]
+  b.lh=[.163,.528+.243*biteB,.363,n===13?1:n===14?1-E(32,34):0,1.53,.24]
   if(phone)a.lh=[.28,.502-.24*phone,.28-.141*phone,phone,1.29,.47]
   a.stretchL=.14*cup
   b.stretchR=.14*cup
@@ -11741,7 +11881,6 @@ function friendship(ctx){
    if(I(29.82,35.76))a.rh=[-.32+.273*E(30.3,35.01),.585,.404,W(29.82,35.76),1.29,.11]
   }
   if(n===15){
-   const support=W(33.22,40.76,.73)
    a.emotion=mood(0,'happy',2.31,'confused',7.1,'neutral',14.2,'worried',37.53,'shy')
    b.emotion=mood(0,'neutral',26,'worried',34.15,'happy')
    a.headYaw=.083*breath+.83*W(2.14,19.98)+.48*W(20,28.25)+.79*W(28.44,33.52)+.53*E(33.5,34.88)
@@ -11749,7 +11888,7 @@ function friendship(ctx){
    b.headYaw=.58*W(4,19.63)-.56*E(19.87,20.62)
    bx+=.18*support
    b.lean=.12*support
-   if(t>=33)b.rh=[-.608,.472,.115,support,1.72,.122,-2.63,.23]
+   b.stretchR=.14*support
    const hop=W(-.2,1.92,.53),scared=E(1.58,2.61)
    extra(m.kid,true,'-',-10.03+DX+.32*hop,-14.14,-1.16,{emotion:t<1.77?'happy':'scared',headPitch:-.67*scared,headYaw:.68*scared,armL:1.93*hop},.119*hop)
    for(const [j,e] of m.kid.ears.entries())e.rotation.z=(j?-.29:.29)*(1+2.4*scared)
@@ -11812,6 +11951,7 @@ function friendship(ctx){
  }
  actor(A,'Viajero',x,z,yaw,a)
  extra(B,true,'Teo',bx,bz,byaw,b)
+ if(support)patShoulder(B,A.left.upperSleeve,support)
  extra(M,!road,'Milo',mx,mz,myaw,milo)
  if(road){
   extra(m.lady,true,'-',-34.2,-28.3,2.85,{pose:'wave'})
@@ -11843,6 +11983,14 @@ function friendship(ctx){
   m.half.visible=leftover>.01&&portion>.01
   move(m.half,path(path(lifted,carry(A.left,.81),leftover),carry(B.left,.81*portion),share))
   m.half.scale.setScalar(.81*leftover*portion)
+  // Al comer cambia el diámetro de la corteza. El pan descansa en la
+  // palma y las falanges se cierran hasta ese nuevo diámetro.
+  if(!isPay)for(const [owner,d,roll] of [[A,A.right,m.bread],[B,B.left,m.half]]){
+   if(!roll.visible)continue
+   const r=roll.scale.x
+   move(roll,at(d.hand,0,.05,-.04-.102*r/owner.root.scale.x))
+   fitGrip(d,roll.position,.116*r)
+  }
  }
  if(water){
   m.flask.visible=true
@@ -13807,7 +13955,196 @@ function homeSet(){
  return {scene,eyes,reader,mom,plate,phone,animate,render}
 }
 
-return {motherDesign,homeSet};})();
+return {motherDesign,dissolve,homeSet};})();
+modules["recollection"]=(()=>{
+// El cuarto del viajero en su mundo. La cámara mira las tapas desde los
+// pies de la cama. El lector conserva la escala y las manos de la cocina.
+const T = FNLib;
+const {Actor,holdAt} = modules["actor"];
+const {at,ball,box,cyl,ring,glow,group,put,V,PI,sin,cos} = modules["market"];
+const {dissolve} = modules["home"];
+
+const ivory=0xffeac8,wood=0x944e38,night=0x202747,honey=0xf7b55d,blue=0x29638b
+const moon=glow(0xfff3bc),lamp=glow(0xffd791)
+function furnish(scene){
+ const room=group(scene)
+ box(room,0x36405c,0,1.7,-1.21,6,3.6,.08)
+ box(room,0x402739,0,-.06,0,6,.12,6)
+ // La luz azul de la ventana recorta la cama contra el velador encendido.
+ const window=group(room,1.04,1.87,-1.14)
+ box(window,night,0,0,0,1.8,1.68,.074)
+ box(window,glow(0x4467ac),0,0,.04,1.71,1.58,.01)
+ ball(window,moon,.36,-.086,.054,.194,.194,.008)
+ for(let j=0;j<14;j++){
+  const x=-.79+.12*j,y=.23+.087*cos(j*8)
+  box(window,glow(j%2?0x272c53:0x353c6c),x,-.79+y,.072,.127,2*y,.015)
+  for(let i=0;i<3;i++)if((j+i)%3)box(window,i===2?lamp:moon,x,-.832+2*y-.088*i,.084,.035,.051,.007)
+ }
+ for(let j=-1;j<=1;j++)box(window,0x948599,j*.87,0,.091,.05,1.62,.051)
+ box(window,ivory,0,-.822,.083,1.88,.08,.27)
+ for(let i=0;i<4;i++)ball(window,i%2?0x27517c:0x354c7a,.8-i*.083,.01,.166,.086,.99,.065)
+ // Cabecero, dos almohadas y láminas de la mesita.
+ box(room,0x522d32,0,.694,-.938,1.78,1.35,.088)
+ box(room,wood,0,1.351,-.934,1.821,.088,.148)
+ for(let j=-4;j<=4;j++)box(room,0x8b4533,j*.192,.968,-.881,.178,.734,.043)
+ box(room,ivory,0,.482,.31,1.68,.235,2.38)
+ for(const s of [-1,1]){
+  const pillow=group(room,s*.341,.713,-.476)
+  pillow.rotation.set(.19,-s*.143,s*.092)
+  ball(pillow,0xe8cfbf,0,0,0,.465,.178,.365)
+  ball(pillow,0xffefd6,0,.032,0,.466,.172,.361)
+  for(const d of [-1,1])ball(pillow,ivory,s*.362,0,d*.227,.092,.082,.136).rotation.y=s*d*.69
+ }
+ const nightstand=group(room,-1.259,.71,-.525)
+ box(nightstand,wood,0,0,0,.719,.073,.644)
+ box(nightstand,0x673038,0,-.336,0,.651,.602,.571)
+ for(const h of [-.174,-.467]){
+  box(nightstand,wood,0,h,.289,.613,.25,.044)
+  ball(nightstand,honey,0,h,.338,.044,.037,.034)
+ }
+ const light=group(nightstand,-.041,0,-.067)
+ cyl(light,night,0,.067,0,.163,.052)
+ cyl(light,honey,0,.294,0,.022,.43)
+ const shade=new T.Mesh(new T.CylinderGeometry(.156,.249,.28,32,1,true),new T.MeshBasicMaterial({color:0xffba68,side:T.DoubleSide}))
+ put(shade,0,.539,0);light.add(shade)
+ for(const [y,r] of [[.399,.25],[.68,.16]])cyl(light,lamp,0,y,0,r,.019)
+ ball(light,moon,0,.391,0,.076)
+ light.add(put(new T.PointLight(0xff934a,2.46,3.82,1.65),.081,.366,.123))
+ for(const j of [0,1,2]){
+  const b=group(nightstand,.065,.061+j*.052,.185)
+  b.rotation.y=.084*cos(3*j)
+  box(b,[0xbd4e3c,blue,honey][j],0,0,0,.281,.051,.203)
+  box(b,ivory,0,0,.009,.264,.034,.196)
+ }
+ const clock=group(nightstand,-.182,.185,.212)
+ clock.rotation.y=.32
+ ball(clock,0xc04e35,0,0,0,.129,.129,.061)
+ ball(clock,ivory,0,0,.037,.112,.112,.034)
+ for(let j=0;j<12;j++)box(clock,night,.091*sin(j*PI/6),.091*cos(j*PI/6),.06,.01,.016,.007).rotation.z=-j*PI/6
+ box(clock,night,-.022,.015,.074,.061,.01,.009).rotation.z=-.59
+ box(clock,night,.021,.032,.074,.009,.081,.009).rotation.z=-.58
+ for(const d of [-1,1])ball(clock,honey,d*.079,.111,0,.059,.035,.048).rotation.z=-d*.57
+ const shelf=group(room,-1.115,1.73,-1.031)
+ box(shelf,wood,0,0,0,1.53,.05,.277)
+ for(let j=0;j<9;j++){
+  const h=.293+.044*cos(j*19.7)
+  box(shelf,[0x974843,ivory,blue,honey][j%4],-.55+.077*j,h/2+.025,0,.073,h,.201)
+  box(shelf,ivory,-.55+.077*j,.094,.102,.06,.019,.005)
+ }
+ // Alfombra trenzada y pantuflas a los pies de la cama.
+ for(let i=0;i<5;i++)ball(room,i%2?0x97514c:0x572f43,1.45,.006+i*.003,.55,.896-.084*i,.018,.675-.073*i)
+ for(const s of [-1,1]){
+  const shoe=group(room,1.231+s*.093,.038,.524+s*.076)
+  shoe.rotation.y=-.17+s*.22
+  ball(shoe,0x3a3242,0,0,0,.089,.021,.179)
+  ball(shoe,ivory,0,.016,0,.083,.018,.17)
+  ball(shoe,0xd8814c,0,.042,.067,.089,.052,.112)
+ }
+ cyl(shelf,0xb4573a,.4,.132,0,.104,.21)
+ for(let j=-2;j<=2;j++)ball(shelf,0x368b68,.4+.058*j,.306-.015*j*j,.04*cos(j),.06,.148,.035).rotation.z=-j*.52
+}
+
+// Una superficie continua sobre el cuerpo. El borde y las franjas usan la
+// misma función que los pliegues, incluida la caída por los laterales.
+function quilt(scene){
+ const cover=group(scene)
+ function panel(color,from,to,dy=0){
+  const geo=new T.PlaneGeometry(1,1,56,24),p=geo.attributes.position
+  for(let j=0;j<p.count;j++){
+   const u=2*p.getX(j),z=from+(to-from)*(.5-p.getY(j)),x=.89*u
+   const fall=.39*Math.max(0,(Math.abs(u)-.85)/.15)**2
+   const rise=.218*Math.exp(-8*x*x)+.144*Math.exp(-21*(z-.447)**2-292*x**4)+.109*Math.exp(-17*((x-.19)**2+(z-.92)**2))
+   const folds=.017*cos(26*x+3*z)+.01*sin(55*x-5*z)+.01*sin(z*28+sin(x*6))
+   p.setXYZ(j,x,.636+rise+folds-fall+dy,z+.032*sin(7*x))
+  }
+  geo.computeVertexNormals()
+  const cloth=new T.Mesh(geo,new T.MeshStandardMaterial({color,side:T.DoubleSide}))
+  cover.add(cloth)
+ }
+ panel(0x216388,.431,1.79)
+ panel(0x4294ac,.42,.546,.017)
+ for(const z of [.528,.568,.846,.904,1.24,1.298])panel(z<.6?ivory:0x53a7b0,z,z+.017,.023)
+ return cover
+}
+
+function pajamas(a){
+ const {skin}=a.c
+ for(const d of [a.right,a.left]){
+  ball(d.upperSleeve,blue,0,-.092,0,.095,.177,.093)
+  cyl(d.upperSleeve,ivory,0,-.151,0,.094,.032)
+  ball(d.lowerSleeve,skin,0,-.114,0,.066,.158,.065)
+ }
+ ball(a.spine,blue,0,.18,0,.263,.337,.171)
+ ball(a.spine,blue,0,-.03,.003,.218,.223,.139)
+ for(let j=0;j<3;j++)ball(a.spine,ivory,0,.11*j,.163,.014)
+ ball(a.neck,skin,0,.03,0,.102,.178,.113)
+ // Sólo el pelo asoma tras el tomo. No hay una cara visible desde otro ángulo.
+ ball(a.neck,night,0,.331,-.088,.329,.333,.281)
+ for(let i=-3;i<=3;i++)ball(a.neck,night,i*.077,.576-.012*i*i,-.003,.097,.138,.105).rotation.z=-.38
+ return (body,t)=>{a.neck.rotation.z=.016*sin(1.67*t)}
+}
+
+function volume(scene){
+ const book=group(scene),gold=0xffc965,red=0xbe4943
+ for(const s of [-1,1]){
+  const cover=group(book)
+  cover.rotation.y=s*.174
+  box(cover,ivory,s*.213,0,-.029,.416,.589,.053)
+  box(cover,night,s*.216,0,.006,.434,.614,.015)
+  box(cover,red,s*.219,-.219,.015,.426,.059,.006)
+  for(const y of [-.251,-.185,.272])box(cover,gold,s*.216,y,.019,.41,.006,.004)
+  for(const x of [.039,.405])box(cover,gold,s*x,.045,.019,.005,.458,.005)
+  const emblem=group(cover,s*.222,.049,.021)
+  if(s===-1){
+   ring(emblem,gold,0,0,0,.103)
+   for(let j=0;j<8;j++){
+    const a=j*PI/4
+    box(emblem,gold,.135*sin(a),.135*cos(a),0,.014,.028,.006).rotation.z=-a
+   }
+   box(emblem,red,0,0,.001,.106,.106,.008).rotation.z=PI/4
+   box(emblem,gold,0,0,.008,.066,.066,.008).rotation.z=PI/4
+  }else box(emblem,gold,0,0,0,.042,.042,.004).rotation.z=PI/4
+ }
+ cyl(book,red,0,0,0,.027,.616)
+ for(const y of [-.244,-.22,.22,.244])cyl(book,gold,0,y,0,.029,.011)
+ return book
+}
+
+function readingRoom(){
+ const scene=new T.Scene(),camera=new T.PerspectiveCamera(43,16/9,.025,10),mix=dissolve()
+ scene.background=new T.Color(0x232947)
+ scene.add(new T.HemisphereLight(0xffe9da,0x827090,1.31),put(new T.DirectionalLight(0x86c5ff,1.46),1,2,-1))
+ furnish(scene)
+ const reader=new Actor({horns:false,styleHair:'crop',tailor:pajamas,skin:'#d88d57'})
+ scene.add(reader.root)
+ reader.root.rotation.x=-PI/2
+ const book=volume(scene),blanket=quilt(scene)
+ function animate(t){
+  const breath=sin(2.04*t),u=T.MathUtils.smoothstep(t,0,6.1)
+  reader.root.position.set(0,.804+.008*breath,.988)
+  reader.update(t,{clock:t,first:true,stretchL:.12,stretchR:.12,curl:.12})
+  blanket.position.y=.006*breath
+  book.position.set(.009*sin(t),1.278+.012*breath,.034+.008*cos(t))
+  book.rotation.set(-.477+.03*sin(1.36*t),.038*cos(1.52*t),.033*sin(1.67*t))
+  for(const d of [reader.right,reader.left]){
+   const cover=book.children[d.i===1?1:0],q=cover.getWorldQuaternion(new T.Quaternion())
+   q.multiply(new T.Quaternion().setFromAxisAngle(V(0,0,1),d.i*PI/2))
+   q.premultiply(reader.root.getWorldQuaternion(new T.Quaternion()).invert())
+   const target=at(cover,d.i*.431,-.123+.016*d.i,.057)
+   holdAt(reader,d,d.surface[0],target,q,1)
+   // Cuatro dedos quedan sobre la tapa. El pulgar se opone tras el canto.
+   d.thumb.position.z=-.033
+   d.thumb.rotation.set(-1.96,0,0)
+   d.thumbTip.rotation.x=.94
+  }
+  camera.position.set(.38-.55*u,2.37+.038*u,2.32-.37*u)
+  camera.lookAt(0,1.055+.098*u,.154-.09*u)
+ }
+ const render=(renderer,world,lens,k)=>mix(renderer,world,lens,k,scene,camera)
+ return {scene,camera,book,reader,animate,render}
+}
+
+return {readingRoom};})();
 modules["headwear"]=(()=>{
 // Los contactos usan metros en el espacio del actor. Todas las curvas son
 // reversibles y comparten reloj con la cámara del espejo.
@@ -15763,6 +16100,7 @@ const {belfry} = modules["belfry"];
 const {market,V,put,line,at,sin,cos,ball} = modules["market"];
 const {cueAt,score,marks} = modules["cues"];
 const {solarSet,solarScene} = modules["solar"];
+const {readingRoom} = modules["recollection"];
 const {intro} = modules["intro"];
 const {plaza} = modules["plaza"];
 const {Actor,liraDesign,fitGrip} = modules["actor"];
@@ -15791,6 +16129,7 @@ function performanceClock(u){
  return result
 }
 function stage(world){
+ let room
  const m=market(world),{teo:B,milo:M}=m
  const solar=solarSet(m),tower=belfry(world,m)
  const D=new Actor(liraDesign)
@@ -15934,6 +16273,17 @@ function stage(world){
     rh:[-.18,.824,.46,1,2.29,.35],lh:[.176,.738,.399,1,2.21,.4]},.4)
   }
   run(ctx)
+  // Los tres recuerdos se superponen a la acción sin mover el reloj de voz.
+  if(n===2&&I(23.56,30.12)){
+   f.bedroom=room??=readingRoom()
+   f.reading=W(23.56,30.12,.61)
+   room.animate(t-23.56)
+  }
+  if(n===13&&I(10.46,14.21)||n===33&&I(43.13,46.65)){
+   const breakfast=n===13
+   f.memory=breakfast?W(10.46,14.21,.46):W(43.13,46.65,.47)
+   bridge.home.animate(breakfast?3.71+.82*(t-10.46):7.61+.91*(t-43.13),null)
+  }
   if(kit.sword.visible){
    const hand=n>=23?bridge.show.daro.a.right:n===18?D.right:A.right
    fitGrip(hand,kit.sword.position,.023,1,true)
@@ -15959,7 +16309,7 @@ function stage(world){
    const j=.079*W(2.5,3.25,.09)
    camera.translateY(j*sin(t*64));camera.translateX(j*cos(t*38));camera.rotateZ(j*sin(t*29))
   }
-  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===16||n===20||n===21)
+  f.held=prop.root.visible&&((n===3&&t>=25.29)||n===10||n===16||n===20||n===21)
  }
  return {end,bridge,tower,m,direct,theatre,kit,lira:D}
 }
@@ -16979,7 +17329,8 @@ function paint(now=performance.now()){
    doorView.update(timeInRoom-623.84)
    finishPlea(doorView.actor,timeInRoom)
    renderer.render(doorView.scene,doorView.camera)
-  }else if(film&&f.room)renderer.render(f.room.scene,camera)
+  }else if(film&&f.bedroom)f.bedroom.render(renderer,world.scene,camera,f.reading)
+  else if(film&&f.room)renderer.render(f.room.scene,camera)
   else if(film&&f.memory)filmSet.bridge.home.render(renderer,world.scene,camera,f.memory)
   else renderer.render(world.scene,camera)
  }finally{exterior.forEach((o,i)=>o.visible=visible[i])}
