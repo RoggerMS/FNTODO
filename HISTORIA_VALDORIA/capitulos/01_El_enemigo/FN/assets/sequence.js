@@ -80,7 +80,7 @@ export function stage(world){
   prop.root.visible=false;prop.root.rotation.x=prop.root.rotation.z=0
   prop.halo.scale.setScalar(.5)
  }
- function direct(time,A,f,camera,prop,speaking=true,quality='medium'){
+ function direct(time,A,f,camera,prop,speaking=true,quality='medium',mouth=null){
   const scene=score[f.chapter],n=f.chapter+1,t=Math.round((time-scene.start)*10000)/10000
   const cue=cueAt(time)
   f.shot=marks.findLastIndex(x=>x<=time)+1
@@ -117,6 +117,7 @@ export function stage(world){
    const rest=state.freeze==null&&!pace&&!state.seated&&!['wake','lie','pickup','sit','jump'].includes(state.pose)
    const opts={wind:1.24+.3*sin(time),headYaw:.05*sin(beat*1.4),headPitch:.035*cos(beat*2),...state,
     clock:state.freeze??beat,weight:state.weight??(rest?.012*sin(beat*1.94):0),hood:a===A,talk:active,storyPocket:a===A}
+   if(active&&mouth!=null)opts.mouth=mouth
    if(rest){
     opts.gazeX??=.115*sin(beat*2.9)+.08*sin(beat*.8)
     opts.gazeY??=.076*cos(beat*2.3)
@@ -165,7 +166,7 @@ export function stage(world){
   })
   tower.paint(n===9?t-20.5:time)
   const run=n>=31?finale:n>=23?bridgeScene:n>=20?offer:n>=17?greeting:n===11||n===7&&t<42.19?solarScene:n<=4?intro:n<=10?plaza:friendship
-  const ctx={t:local,time,quality,solar,tower,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking}
+  const ctx={t:local,time,quality,solar,tower,n,A,B,M,D,m,f,camera,prop,world,actor,extra,I,L,E,W,mood,cam,shot,own,sp,path,theatre,kit,bridge,end,speaking,mouth}
   theatre.animate(ctx)
   if(n===16&&t>=63){
    theatre.lid.rotation.x=-1.72

@@ -7,11 +7,11 @@ El montaje de Flip Nuclear dura **35 min 56,2 s** a velocidad normal. Incluye 33
 Descarga [Valdoria_Capitulo_01.html](../Valdoria_Capitulo_01.html?raw=true) desde la carpeta superior y ábrelo en un navegador de escritorio con WebGL 2 y aceleración gráfica. Funciona sin servidor ni conexión a Internet. Para ir al cierre selecciona **06 · El enemigo** y pulsa **P**.
 
 - **Desde el inicio** reproduce la historia con voces, subtítulos y ambiente activados. Pulsa **P** o la imagen para pausar y reanudar.
-- **Voces**, **CC** y el altavoz controlan por separado la narración, los subtítulos y el ambiente con efectos. La voz depende de las voces locales en español instaladas en el dispositivo. El reparto combina timbre, tono, ritmo y volumen. Si no hay una voz compatible, se muestra un aviso y se mantienen los subtítulos mientras se soliciten voces.
+- **Voces**, **CC** y el altavoz controlan por separado la narración, los subtítulos y el ambiente con efectos. Las voces son tomas neurales en español, empaquetadas en el HTML. Cada personaje tiene timbre propio. La boca se abre según la onda de esa toma. Si falta el banco de audio, se muestra un aviso y se mantienen los subtítulos.
 - Las seis partes y la tira de escenas permiten saltar en pausa. **R** vuelve al comienzo y las flechas avanzan o retroceden 1/30 s. **Tab** oculta la interfaz y **Esc** la recupera.
 - **Estudio 3D** abre las herramientas del personaje, la cámara, la iluminación y la resolución. Si el equipo tiene dificultades para reproducir el mercado, prueba la calidad baja y desactiva las sombras. **Volver al montaje** recupera el instante anterior.
 
-En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten una voz local española, preferentemente femenina si el sistema la identifica. La silla habla más despacio y en un registro más grave. La plazuela empieza con doce espectadores. El caballerito y su madre se incorporan para la función. El bebé va en brazos. Hay 56 sillas de público. En calidad baja se reduce el número de figurantes lejanos. Se conservan los que intervienen en cada plano.
+En el **Estudio 3D** selecciona a **Lira** para girar la cámara y ensayar expresiones y gestos. Su voz y la de la silla comparten la misma toma neural femenina. La silla habla más despacio y en un registro más grave. La plazuela empieza con doce espectadores. El caballerito y su madre se incorporan para la función. El bebé va en brazos. Hay 56 sillas de público. En calidad baja se reduce el número de figurantes lejanos. Se conservan los que intervienen en cada plano.
 
 ### Animar un contacto
 
@@ -41,10 +41,11 @@ Desde la carpeta `FN`, con Node.js 22.7 o posterior y Python 3.9 o posterior, si
 
 ```bash
 node scripts/guiones.mjs
+python3 scripts/voces.py
 python3 scripts/build.py
 ```
 
-La primera orden regenera el guion de animación y el técnico a partir de los textos, tiempos y planos. La segunda empaqueta los módulos y la licencia de Three.js en el HTML y crea el ZIP de fuentes. El capítulo recibe el HTML y el ZIP junto a `FN/`. Los guiones automáticos van a `../guiones/Montaje.md` y `../guiones/Tecnico.md`. El guion de la parte 5 y el cierre de las escenas 31–33 se editan a mano. Ningún generador los sobrescribe.
+La primera orden regenera el guion de animación y el técnico a partir de los textos, tiempos y planos. La segunda genera o reutiliza las tomas neurales. La tercera empaqueta los módulos, las voces y la licencia de Three.js en el HTML y crea el ZIP de fuentes. El sistema compartido de voces está en [voz](../../../voz/). El capítulo recibe el HTML y el ZIP junto a `FN/`. Los guiones automáticos van a `../guiones/Montaje.md` y `../guiones/Tecnico.md`. El guion de la parte 5 y el cierre de las escenas 31–33 se editan a mano. Ningún generador los sobrescribe.
 
 Ambos comandos admiten una carpeta de destino alternativa como primer argumento. La verificación acepta la ruta al HTML. Si descomprimes el ZIP de fuentes en una carpeta vacía, los comandos desde `FN/` reproducen el montaje y sus dos guiones. Los documentos de autor y las capturas se consultan en el repositorio.
 
@@ -72,9 +73,10 @@ Ambos comandos admiten una carpeta de destino alternativa como primer argumento.
 | intro.js, plaza.js, friendship.js | Actuación, objetos y cámaras de los tres grupos de escenas |
 | solar.js | Puesto, lona, cinemática y cámaras de las frutas solares en las escenas 07 y 11 |
 | sequence.js, actor.js, market.js | Restablecimiento al saltar en el tiempo, gestos y utilería |
-| speech.js, sound.js, main.js | Voces, ambiente, efectos, subtítulos y reproducción |
+| speech.js, sound.js, main.js, voces/ | Tomas neurales, ambiente, efectos, subtítulos y reproducción |
+| voiceBank.js | Banco empaquetado que genera `scripts/packVoces.py` al compilar |
 
-Las intervenciones largas pueden prolongar la reproducción hasta que el dispositivo termine de leer. El pensamiento comparte la voz del viajero sin activar la boca. El cristal repite únicamente palabras que él ya pronunció. Se guarda durante la escena 03 y vuelve a asomar en la 16. Lira lo examina en la 20 y lo devuelve en la 21. Desde entonces el cristal permanece en el bolsillo. A solas en el baño, el viajero se quita la capucha y vuelve a ponérsela antes de abrir. El espejo utiliza el mismo personaje, visto por una segunda cámara con resolución ajustada a la calidad. En los planos con la puerta cerrada se omite el exterior. El montaje se puede recorrer en ambos sentidos.
+Las intervenciones cuya toma dura más que su hueco prolongan la reproducción hasta el final de la voz. El pensamiento comparte la voz del viajero sin activar la boca. El cristal repite únicamente palabras que él ya pronunció. Se guarda durante la escena 03 y vuelve a asomar en la 16. Lira lo examina en la 20 y lo devuelve en la 21. Desde entonces el cristal permanece en el bolsillo. A solas en el baño, el viajero se quita la capucha y vuelve a ponérsela antes de abrir. El espejo utiliza el mismo personaje, visto por una segunda cámara con resolución ajustada a la calidad. En los planos con la puerta cerrada se omite el exterior. El montaje se puede recorrer en ambos sentidos.
 
 ### Animar una mano cerca de la cabeza
 
@@ -90,7 +92,7 @@ En la escena 33 los tiempos de `sections`, `lines`, `shots` y `fx` son locales. 
 
 Sobre la tarima, los pensamientos usan una veladura fría y la narración tiene un tono sepia. El reloj de los gestos secundarios avanza al 42 % y al 29 % respectivamente. La pista de voz, los contactos y la duración de los planos conservan sus tiempos.
 
-El cuento de la Corona usa dibujos 2D sobre las hojas del libro 3D. El reloj de la página actualiza a 10 fotogramas por segundo solo las texturas animadas. El papel conserva su grano y cada vecino cambia de capa al cruzar el umbral. Las manos del niño salen del mismo dibujo en las dos lecturas. Al final, `lastLight.js` dibuja el sol que se filtra entre las tablas y el polvo en el interior. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML utiliza síntesis local. Para conservar exactamente el mismo timbre, usa la misma voz del dispositivo o conserva la toma al grabar. La continuación de N19 pertenece al capítulo 2.
+El cuento de la Corona usa dibujos 2D sobre las hojas del libro 3D. El reloj de la página actualiza a 10 fotogramas por segundo solo las texturas animadas. El papel conserva su grano y cada vecino cambia de capa al cruzar el umbral. Las manos del niño salen del mismo dibujo en las dos lecturas. Al final, `lastLight.js` dibuja el sol que se filtra entre las tablas y el polvo en el interior. La súplica final pertenece a otra puerta. Al montar N19, reutiliza `lastPlea` de `finalCues.js` con el mismo origen para golpes y voz, incluida la respiración. El HTML lleva las tomas neurales del capítulo, incluida la súplica de N19. La continuación de esa escena pertenece al capítulo 2 y reutilizará el mismo sistema de voces.
 
 ## Comprobación
 
@@ -99,7 +101,7 @@ node scripts/testSpeech.mjs
 python3 scripts/verify.py
 ```
 
-La primera prueba usa un motor de voz simulado y comprueba reparto, tiempos, pausas, interrupciones y recuperación de errores. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. El archivo `scripts/bridgeChecks.js` verifica los extremos del haz de Milo, las piernas y los apoyos en las cajas, la entrega de la diadema, el espejo, la puerta, la cinta y la distancia de la punta de madera. Se comprueban también el paso bajo el campanario, el retorno al instante de edición y los controles de fotograma. La síntesis local varía entre dispositivos. Los gestos y los contactos entre manos y objetos se animan de forma procedural.
+La primera prueba empaqueta el catálogo neural y comprueba reparto, tiempos, pausas e interrupciones. La segunda requiere Playwright para Python y Chromium con WebGL 2. Admite la ruta del HTML como argumento. Muestrea la actuación en cada plano e intervención y dibuja fotogramas seleccionados para comprobar la cámara, la geometría y los saltos. El archivo `scripts/bridgeChecks.js` verifica los extremos del haz de Milo, las piernas y los apoyos en las cajas, la entrega de la diadema, el espejo, la puerta, la cinta y la distancia de la punta de madera. Se comprueban también el paso bajo el campanario, el retorno al instante de edición y los controles de fotograma. Las tomas neurales son las mismas en cualquier equipo. Los gestos y los contactos entre manos y objetos se animan de forma procedural. La boca de quien habla sigue la amplitud de su toma.
 
 Los barridos sin dibujo de GPU se ejecutan dentro de la misma página y se complementan con fotogramas WebGL de la película.
 

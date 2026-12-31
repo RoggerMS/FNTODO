@@ -259,7 +259,7 @@ export function homeSet(){
  const contactShadow=ball(scene,shadow,0,.769,0,.187,.003,.18)
  const mix=dissolve()
  const render=(renderer,world,camera,amount)=>mix(renderer,world,camera,amount,scene,eyes)
- function animate(t,voice){
+ function animate(t,voice,mouth=null){
   const E=(a,b)=>ramp(t,a,b),W=(a,b,len=.38)=>E(a,a+len)-E(b-len,b)
   const steps=E(.1,4.61),down=E(3.76,5.49),place=E(4.52,5.98),release=E(5.98,6.76)
   const near=E(6.26,8.26),ruffle=W(8.06,11.06,.733),turn=E(11.03,12.83),away=E(12.05,16.62)
@@ -277,7 +277,7 @@ export function homeSet(){
    headPitch:.135+.241*W(4.02,6.84,.72)+.022*ruffle,headYaw:.27*W(.51,4.91,1)-.12*W(10.31,12.47),
    weight:.026*sin(2*t),lean:.16*W(4,6.8,.62)+.018*ruffle,headRoll:.02*sin(2*t)+.079*ruffle,
    gazeY:-.46*W(4,6.8)-.19-.29*ruffle,emotion:t<.74?'neutral':t<4.7?'curious':t<7.28?'neutral':t<11.7?'playful':'happy',
-   talk:voice==='Mamá',browLift:W(.66,3.51,.64)+.9*W(9.56,11.36,.45),
+   talk:voice==='Mamá',mouth:voice==='Mamá'&&mouth!=null?mouth:voice==='Mamá'?undefined:0,browLift:W(.66,3.51,.64)+.9*W(9.56,11.36,.45),
    lh:[.212+.05*release,.886+.035*release,.323-.085*release,1-E(11.29,12.04),1.54+.08*release,.19,-1.986*release],
    rh:[-.267+.022*touch,1.315+.018*touch,.459-.013*touch,ruffle,1.062+.083*touch,.076,-2.95]
   })
@@ -301,7 +301,7 @@ export function homeSet(){
   }
   contactShadow.position.set(plate.position.x,.769,plate.position.z)
   shadow.opacity=.21*place
-  reader.update(t,{first:true,clock:t,storyPocket:false,talk:voice==='Viajero · recuerdo',
+  reader.update(t,{first:true,clock:t,storyPocket:false,talk:voice==='Viajero · recuerdo',mouth:voice==='Viajero · recuerdo'&&mouth!=null?mouth:voice==='Viajero · recuerdo'?undefined:0,
    rh:[-.203-.13*down,1.193-.158*down,.356-.07*down,1,.099+.52*down,.69,-1.36],
    lh:[.215,.991,.306,1,1.64,.09,.11]})
   const support=at(reader.right.grasp)

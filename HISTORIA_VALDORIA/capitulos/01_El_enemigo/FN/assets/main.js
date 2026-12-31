@@ -225,10 +225,11 @@ function paint(now=performance.now()){
   powers.root.visible=false
   prop.show(actor,'gem',false,time,V())
   const q=cueAt(time)
-  if(play)narrator.play(q,+el('rate').value)
+  narrator.locate(time,play)
+  if(play)narrator.play(q,+el('rate').value,time)
   const speaking=!play||!narrator.enabled||!narrator.available||narrator.active===q
   world.night=s.day==='night'
-  filmSet.direct(time,actor,f,camera,prop,speaking,s.quality)
+  filmSet.direct(time,actor,f,camera,prop,speaking,s.quality,narrator.face(q?.[3]))
   const sunrise=f.scene<4?0:f.scene===4?T.MathUtils.smoothstep(f.sceneTime,15,27):1
   world.light({...s,light:s.light*(.78+.28*sunrise)},actor.root.position,time)
   if((f.scene===7||f.scene===11)&&!world.night)world.sun.position.copy(world.sun.target.position).add(V(0,23,-5.98))

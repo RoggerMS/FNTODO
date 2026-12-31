@@ -2,7 +2,7 @@
 
 [Capítulo 2 · El farol de Neral](../02_El_farol_de_Neral/) · [Valdoria](../../README.md) · [Continuidad](../../produccion/Continuidad.md#continuidad-entre-capítulos)
 
-La escena 34 retoma el aplauso en la plazuela. El guion llega hasta la escena 55. El HTML queda pendiente de animación.
+La escena 34 retoma el aplauso en la plazuela. El guion llega hasta la escena 55. El HTML queda pendiente de animación. Las voces usarán el [sistema neural de Valdoria](../../voz/), el mismo del capítulo 1.
 
 | Parte | Escenas | Guion |
 |---|---|---|

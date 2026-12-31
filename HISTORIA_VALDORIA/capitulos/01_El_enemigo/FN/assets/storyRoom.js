@@ -155,7 +155,7 @@ export function storyRoom(){
  bed.root.add(helm)
  helm.position.set(1.763,.632,.047);helm.scale.setScalar(.674);helm.rotation.set(.03,-.714,.056)
  child.shadow.visible=mom.shadow.visible=false
- function animate({t,sp,speaking,shot,path},key,p){
+ function animate({t,sp,speaking,shot,path,mouth},key,p){
   const manga=t>=539.63&&t<561.68
   const black=t>=620.84
   room.visible=manga
@@ -190,14 +190,14 @@ export function storyRoom(){
    child.update(t,{seated:1,clock:t,headPitch:.298-.456*parent-.083*smile+.043*tick,
     headYaw:.058+.681*parent+.039*sin(2.77*t),lean:.103-.19*fret,headRoll:.069*sin(t*2),
     emotion:fret?'worried':smile?'happy':t<334||t>492?'curious':'determined',eyesOpen:1-.22*stroke,
-    talk:speaking&&sp==='Caballerito',storyPocket:false,curl:.64})
+    talk:speaking&&sp==='Caballerito',mouth:speaking&&sp==='Caballerito'&&mouth!=null?mouth:undefined,storyPocket:false,curl:.64})
    for(const d of [child.right,child.left])contact(child,d,at(bed.cloth,d.i*.176,.129,.051),1,1.49)
    mom.root.position.set(.506-.09*stroke,0,.023)
    mom.root.rotation.y=-.56-.253*stroke
    mom.update(t,{clock:t,seated:1,hipOffset:.416/.959,crate:true,footR:[-.12,.091,.446],footL:[.12,.091,.446],
     lean:.178+.13*stroke,headPitch:.254-.161*parent+.043*sin(t*2.7),
     headYaw:-.077-.49*parent+.089*sin(t*.87),headRoll:.047*cos(t*1.71),
-    talk:speaking&&sp==='Madre del caballerito',emotion:t<334||t>489?'happy':'curious',
+    talk:speaking&&sp==='Madre del caballerito',mouth:speaking&&sp==='Madre del caballerito'&&mouth!=null?mouth:undefined,emotion:t<334||t>489?'happy':'curious',
     stretchR:.15*(stroke+show),liftR:.075*stroke,curl:.24+.73*show,stretchL:.089,storyPocket:false})
    const hair=at(child.head,.288-.074*E(513.1,515.61),.182+.026*sin(t*4),.045)
    const lid=at(book.root,-.273,-.234+.083*show,.012+show*(.088+.102*(1-tap)))

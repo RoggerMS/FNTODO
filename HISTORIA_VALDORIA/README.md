@@ -2,7 +2,7 @@
 
 [Índice de historias](../README.md) · [Personajes](personajes/) · [Cuaderno de producción](produccion/) · [Continuidad](produccion/Continuidad.md)
 
-**[Descargar el montaje en HTML](capitulos/01_El_enemigo/Valdoria_Capitulo_01.html?raw=true)** · Capítulo 1, partes 1–6 · 35 min 56,2 s. Para ver el cierre, selecciona **06 · El enemigo** y pulsa **P**.
+**[Descargar el montaje en HTML](capitulos/01_El_enemigo/Valdoria_Capitulo_01.html?raw=true)** · Capítulo 1, partes 1–6 · 35 min 56,2 s. Para ver el cierre, selecciona **06 · El enemigo** y pulsa **P**. Las voces son tomas neurales empaquetadas; el [sistema de audio](voz/) queda listo para los capítulos 2 y 3.
 
 ## Capítulos en orden de proyección
 

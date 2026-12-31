@@ -1,0 +1,45 @@
+{
+  "idioma": "es",
+  "nota": "Voces neurales por personaje. Los alias reutilizan el mismo timbre.",
+  "alias": {
+    "Pensamiento": "Viajero",
+    "Cristal": "Viajero",
+    "Viajero · recuerdo": "Viajero",
+    "Teo · recuerdo": "Teo",
+    "Milo · recuerdo": "Milo",
+    "Vendedor": "Milo",
+    "Lira · pensamiento": "Lira",
+    "Silla": "Lira",
+    "Niño": "Caballerito",
+    "Niño del libreto": "Caballerito",
+    "Niño del cuento": "Caballerito",
+    "Niño · voz real": "Ivo",
+    "Madre": "Madre del caballerito",
+    "Otra voz": "Espectador",
+    "Público": "Espectador"
+  },
+  "voces": {
+    "Narrador": {"voice": "es-ES-AlvaroNeural", "rate": "-8%", "pitch": "-4Hz", "volume": "+0%"},
+    "Viajero": {"voice": "es-US-AlonsoNeural", "rate": "+0%", "pitch": "+1Hz", "volume": "+0%"},
+    "Teo": {"voice": "es-US-AlonsoNeural", "rate": "+6%", "pitch": "+10Hz", "volume": "+0%"},
+    "Milo": {"voice": "es-CO-GonzaloNeural", "rate": "-4%", "pitch": "-2Hz", "volume": "+0%"},
+    "Bram": {"voice": "es-MX-JorgeNeural", "rate": "-6%", "pitch": "-8Hz", "volume": "+2%"},
+    "Lira": {"voice": "es-ES-ElviraNeural", "rate": "+2%", "pitch": "+1Hz", "volume": "+0%"},
+    "Daro": {"voice": "es-AR-TomasNeural", "rate": "-2%", "pitch": "-3Hz", "volume": "+2%"},
+    "Espectador": {"voice": "es-PE-AlexNeural", "rate": "+2%", "pitch": "+0Hz", "volume": "-2%"},
+    "Elfa": {"voice": "es-ES-XimenaNeural", "rate": "+4%", "pitch": "+3Hz", "volume": "+0%"},
+    "Mamá": {"voice": "es-MX-DaliaNeural", "rate": "-4%", "pitch": "-1Hz", "volume": "+0%"},
+    "Madre del caballerito": {"voice": "es-ES-XimenaNeural", "rate": "-3%", "pitch": "-2Hz", "volume": "+0%"},
+    "Caballerito": {"voice": "es-US-AlonsoNeural", "rate": "+4%", "pitch": "+16Hz", "volume": "+0%"},
+    "Ivo": {"voice": "es-US-AlonsoNeural", "rate": "+2%", "pitch": "+18Hz", "volume": "+4%"}
+  },
+  "efectos": {
+    "Pensamiento": {"gain": 0.78, "filtro": "pensamiento"},
+    "Lira · pensamiento": {"gain": 0.78, "filtro": "pensamiento"},
+    "Cristal": {"gain": 0.9, "filtro": "cristal"},
+    "Viajero · recuerdo": {"gain": 0.86, "filtro": "recuerdo"},
+    "Teo · recuerdo": {"gain": 0.62, "filtro": "recuerdo"},
+    "Milo · recuerdo": {"gain": 0.62, "filtro": "recuerdo"},
+    "Silla": {"gain": 0.9, "rate": "-12%", "pitch": "-10Hz"}
+  }
+}

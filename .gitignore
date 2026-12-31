@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .DS_Store
 Thumbs.db
+HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN/assets/voiceBank.js
+HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN/assets/voces/lineas.json
+HISTORIA_VALDORIA/capitulos/01_El_enemigo/FN/assets/voces/_trabajo/
